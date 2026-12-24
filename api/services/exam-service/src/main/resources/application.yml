@@ -1,0 +1,30 @@
+server:
+  port: ${SERVER_PORT:8703}
+
+spring:
+  application:
+    name: exam-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/exam_db}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 1
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-prod-change-me-in-prod-please}
+  internal-token: ${INTERNAL_TOKEN:}
+  services:
+    question-url: ${QUESTION_SERVICE_URL:http://localhost:8702}
+  exam:
+    auto-expire-grace-seconds: ${EXAM_AUTO_EXPIRE_GRACE_SECONDS:30}
+    auto-expire-interval-ms: ${EXAM_AUTO_EXPIRE_INTERVAL_MS:60000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

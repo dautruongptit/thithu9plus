@@ -1,0 +1,39 @@
+# ---- Secrets / env ----
+.env
+.env.*
+!.env.example
+
+# ---- Java / Maven (api/) ----
+target/
+*.class
+*.jar
+*.war
+!**/.mvn/wrapper/maven-wrapper.jar
+*.tsbuildinfo
+
+# ---- Node / Vite (web/) ----
+node_modules/
+dist/
+build/
+.vite/
+.cache/
+
+# ---- Runtime data volumes / deploy backups (created on host) ----
+/uploads/
+/documents/
+/backups/
+
+# ---- Logs ----
+*.log
+logs/
+*-debug.log*
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ---- Build/tmp ----
+.tmp-*

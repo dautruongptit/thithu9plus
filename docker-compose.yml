@@ -1,0 +1,152 @@
+# thithu9plus (LuyenThi24) — full stack for an Ubuntu Docker host.
+# Only the gateway is published (to 127.0.0.1); every other container is reachable
+# only on the internal network by its service name. Database-per-service on one MySQL.
+#
+#   cp .env.example .env   # then edit secrets
+#   docker compose build
+#   docker compose up -d
+
+x-common-env: &common-env
+  DB_USER: root
+  DB_PASSWORD: ${DB_ROOT_PASSWORD}
+  JWT_SECRET: ${JWT_SECRET}
+  INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+
+x-service-base: &service-base
+  restart: unless-stopped
+  networks: [thithu9plus-net]
+  depends_on:
+    mysql:
+      condition: service_healthy
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ${PROJECT_NAME:-thithu9plus}-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./infrastructure/database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [thithu9plus-net]
+
+  auth-service:
+    <<: *service-base
+    build:
+      context: ./api
+      args: { MODULE: services/auth-service }
+    image: ${PROJECT_NAME:-thithu9plus}-auth:latest
+    container_name: ${PROJECT_NAME:-thithu9plus}-auth
+    environment:
+      <<: *common-env
+      SERVER_PORT: 8701
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/auth_db
+
+  question-service:
+    <<: *service-base
+    build:
+      context: ./api
+      args: { MODULE: services/question-service }
+    image: ${PROJECT_NAME:-thithu9plus}-question:latest
+    container_name: ${PROJECT_NAME:-thithu9plus}-question
+    environment:
+      <<: *common-env
+      SERVER_PORT: 8702
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/question_db
+
+  exam-service:
+    <<: *service-base
+    build:
+      context: ./api
+      args: { MODULE: services/exam-service }
+    image: ${PROJECT_NAME:-thithu9plus}-exam:latest
+    container_name: ${PROJECT_NAME:-thithu9plus}-exam
+    environment:
+      <<: *common-env
+      SERVER_PORT: 8703
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/exam_db
+      QUESTION_SERVICE_URL: http://question-service:8702
+
+  support-service:
+    <<: *service-base
+    build:
+      context: ./api
+      args: { MODULE: services/support-service }
+    image: ${PROJECT_NAME:-thithu9plus}-support:latest
+    container_name: ${PROJECT_NAME:-thithu9plus}-support
+    environment:
+      <<: *common-env
+      SERVER_PORT: 8704
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/support_db
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - uploads:/app/uploads
+
+  document-service:
+    <<: *service-base
+    build:
+      context: ./api
+      args: { MODULE: services/document-service }
+    image: ${PROJECT_NAME:-thithu9plus}-document:latest
+    container_name: ${PROJECT_NAME:-thithu9plus}-document
+    environment:
+      <<: *common-env
+      SERVER_PORT: 8705
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/document_db
+      DOCUMENT_DIR: /app/documents
+    volumes:
+      - documents:/app/documents
+
+  school-service:
+    <<: *service-base
+    build:
+      context: ./api
+      args: { MODULE: services/school-service }
+    image: ${PROJECT_NAME:-thithu9plus}-school:latest
+    container_name: ${PROJECT_NAME:-thithu9plus}-school
+    environment:
+      <<: *common-env
+      SERVER_PORT: 8706
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/school_db
+
+  web:
+    build:
+      context: ./web
+    image: ${PROJECT_NAME:-thithu9plus}-web:latest
+    container_name: ${PROJECT_NAME:-thithu9plus}-web
+    restart: unless-stopped
+    networks: [thithu9plus-net]
+
+  gateway:
+    build:
+      context: ./infrastructure/gateway
+    image: ${PROJECT_NAME:-thithu9plus}-gateway:latest
+    container_name: ${PROJECT_NAME:-thithu9plus}-gateway
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8700}:80"
+    depends_on:
+      - auth-service
+      - question-service
+      - exam-service
+      - support-service
+      - document-service
+      - school-service
+      - web
+    networks: [thithu9plus-net]
+
+volumes:
+  mysql_data:
+  uploads:
+  documents:
+
+networks:
+  thithu9plus-net:
+    name: thithu9plus-net
+    driver: bridge

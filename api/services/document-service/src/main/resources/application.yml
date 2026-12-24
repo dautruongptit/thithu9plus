@@ -1,0 +1,30 @@
+server:
+  port: ${SERVER_PORT:8705}
+
+spring:
+  application:
+    name: document-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/document_db}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 1
+  servlet:
+    multipart:
+      max-file-size: ${UPLOAD_MAX_FILE_SIZE:25MB}
+      max-request-size: ${UPLOAD_MAX_REQUEST_SIZE:26MB}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-prod-change-me-in-prod-please}
+  document:
+    dir: ${DOCUMENT_DIR:documents}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

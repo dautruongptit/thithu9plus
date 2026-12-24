@@ -1,0 +1,23 @@
+server:
+  port: ${SERVER_PORT:8702}
+
+spring:
+  application:
+    name: question-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/question_db}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 1
+
+app:
+  internal-token: ${INTERNAL_TOKEN:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

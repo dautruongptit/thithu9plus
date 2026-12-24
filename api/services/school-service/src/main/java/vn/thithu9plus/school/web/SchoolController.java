@@ -1,0 +1,77 @@
+package vn.thithu9plus.school.web;
+
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CookieValue;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+import vn.thithu9plus.school.auth.AuthSupport;
+import vn.thithu9plus.school.dto.SchoolRequest;
+import vn.thithu9plus.school.dto.SchoolResponse;
+import vn.thithu9plus.school.service.SchoolService;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/schools")
+public class SchoolController {
+
+    private static final String ACCESS_COOKIE = "auth_token";
+
+    private final SchoolService schoolService;
+    private final AuthSupport authSupport;
+
+    public SchoolController(SchoolService schoolService, AuthSupport authSupport) {
+        this.schoolService = schoolService;
+        this.authSupport = authSupport;
+    }
+
+    @GetMapping
+    public List<SchoolResponse> list(@RequestParam(name = "region", required = false) String region,
+                                     @RequestParam(name = "q", required = false) String keyword) {
+        return schoolService.list(region, keyword);
+    }
+
+    @GetMapping("/compare")
+    public List<SchoolResponse> compare(@RequestParam("ids") List<Long> ids) {
+        return schoolService.compare(ids);
+    }
+
+    @GetMapping("/{id}")
+    public SchoolResponse get(@PathVariable long id) {
+        return schoolService.get(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public SchoolResponse create(@Valid @RequestBody SchoolRequest req,
+                                 @CookieValue(name = ACCESS_COOKIE, required = false) String token) {
+        authSupport.requireAdmin(token);
+        return schoolService.create(req);
+    }
+
+    @PutMapping("/{id}")
+    public SchoolResponse update(@PathVariable long id,
+                                 @Valid @RequestBody SchoolRequest req,
+                                 @CookieValue(name = ACCESS_COOKIE, required = false) String token) {
+        authSupport.requireAdmin(token);
+        return schoolService.update(id, req);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable long id,
+                                       @CookieValue(name = ACCESS_COOKIE, required = false) String token) {
+        authSupport.requireAdmin(token);
+        schoolService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+}

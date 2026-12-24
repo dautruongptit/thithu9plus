@@ -1,0 +1,84 @@
+package vn.thithu9plus.document.web;
+
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CookieValue;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+import vn.thithu9plus.common.exception.BusinessException;
+import vn.thithu9plus.document.auth.AuthSupport;
+import vn.thithu9plus.document.dto.DocumentResponse;
+import vn.thithu9plus.document.service.DocumentService;
+import vn.thithu9plus.document.service.DownloadFile;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/documents")
+public class DocumentController {
+
+    private static final String ACCESS_COOKIE = "auth_token";
+
+    private final DocumentService documentService;
+    private final AuthSupport authSupport;
+
+    public DocumentController(DocumentService documentService, AuthSupport authSupport) {
+        this.documentService = documentService;
+        this.authSupport = authSupport;
+    }
+
+    @GetMapping
+    public List<DocumentResponse> list(@RequestParam(name = "subject", required = false) String subject,
+                                       @RequestParam(name = "q", required = false) String keyword) {
+        return documentService.list(subject, keyword);
+    }
+
+    @GetMapping("/{id}")
+    public DocumentResponse get(@PathVariable long id) {
+        return documentService.get(id);
+    }
+
+    @GetMapping("/{id}/download")
+    public ResponseEntity<Resource> download(@PathVariable long id) {
+        DownloadFile file = documentService.download(id);
+        Resource resource = new FileSystemResource(file.path());
+        if (!resource.exists()) {
+            throw new BusinessException(404, "FILE_MISSING", "Tệp không tồn tại");
+        }
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(file.contentType() == null ? "application/pdf" : file.contentType()))
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + file.downloadName() + "\"")
+                .body(resource);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public DocumentResponse upload(@RequestParam("file") MultipartFile file,
+                                   @RequestParam("title") String title,
+                                   @RequestParam(name = "subject", required = false) String subject,
+                                   @RequestParam(name = "topic", required = false) String topic,
+                                   @RequestParam(name = "description", required = false) String description,
+                                   @CookieValue(name = ACCESS_COOKIE, required = false) String token) {
+        long adminId = authSupport.requireAdmin(token);
+        return documentService.upload(adminId, title, subject, topic, description, file);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable long id,
+                                       @CookieValue(name = ACCESS_COOKIE, required = false) String token) {
+        authSupport.requireAdmin(token);
+        documentService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+}
