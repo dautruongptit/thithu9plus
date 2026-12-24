@@ -4,7 +4,31 @@ import { pad } from "@/utils/format";
 import { useAuth } from "@/lib/auth";
 import { ApiError, api, type ExamResult, type Session, type Subject, type Topic } from "@/lib/api";
 
-const DURATIONS = [30, 45, 60, 90];
+/**
+ * Môn thi và cấu trúc đề theo kỳ thi tốt nghiệp THPT 2025 (Bộ GD&ĐT).
+ * p1: trắc nghiệm nhiều lựa chọn, p2: đúng/sai nhiều ý, p3: trả lời ngắn.
+ * Tham khảo — cấu hình thực tế có thể đổi theo từng năm.
+ */
+type OfficialSubject = { code: string; name: string; minutes: number; p1: number; p2: number; p3: number };
+const OFFICIAL_SUBJECTS: OfficialSubject[] = [
+  { code: "TOAN", name: "Toán", minutes: 90, p1: 12, p2: 4, p3: 6 },
+  { code: "VATLI", name: "Vật lí", minutes: 50, p1: 18, p2: 4, p3: 6 },
+  { code: "HOA", name: "Hóa học", minutes: 50, p1: 18, p2: 4, p3: 6 },
+  { code: "SINH", name: "Sinh học", minutes: 50, p1: 18, p2: 4, p3: 6 },
+  { code: "DIA", name: "Địa lí", minutes: 50, p1: 18, p2: 4, p3: 6 },
+  { code: "SU", name: "Lịch sử", minutes: 50, p1: 24, p2: 4, p3: 0 },
+  { code: "GDKTPL", name: "Giáo dục kinh tế và pháp luật", minutes: 50, p1: 24, p2: 4, p3: 0 },
+  { code: "TIN", name: "Tin học", minutes: 50, p1: 24, p2: 6, p3: 0 },
+  { code: "CNCN", name: "Công nghệ công nghiệp", minutes: 50, p1: 24, p2: 4, p3: 0 },
+  { code: "CNNN", name: "Công nghệ nông nghiệp", minutes: 50, p1: 24, p2: 4, p3: 0 },
+  { code: "ANH", name: "Tiếng Anh", minutes: 50, p1: 40, p2: 0, p3: 0 },
+  { code: "PHAP", name: "Tiếng Pháp", minutes: 50, p1: 40, p2: 0, p3: 0 },
+  { code: "TRUNG", name: "Tiếng Trung", minutes: 50, p1: 40, p2: 0, p3: 0 },
+  { code: "NHAT", name: "Tiếng Nhật", minutes: 50, p1: 40, p2: 0, p3: 0 },
+  { code: "HAN", name: "Tiếng Hàn", minutes: 50, p1: 40, p2: 0, p3: 0 },
+  { code: "NGA", name: "Tiếng Nga", minutes: 50, p1: 40, p2: 0, p3: 0 },
+  { code: "DUC", name: "Tiếng Đức", minutes: 50, p1: 40, p2: 0, p3: 0 },
+];
 
 type Stage =
   | { s: "select" }
@@ -58,31 +82,38 @@ function LoginPrompt() {
 /* ---------- State 1: selection ---------- */
 function Select({ onStart }: { onStart: (s: Session) => void }) {
   const [subjects, setSubjects] = useState<Subject[]>([]);
-  const [subjectId, setSubjectId] = useState<number | null>(null);
+  const [code, setCode] = useState<string>("TOAN");
   const [topics, setTopics] = useState<Topic[]>([]);
   const [counts, setCounts] = useState<Record<number, number>>({});
-  const [minutes, setMinutes] = useState(60);
   const [error, setError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
 
+  const apiSubject = subjects.find((s) => s.code === code) ?? null;
+  const available = apiSubject !== null;
+  const official = OFFICIAL_SUBJECTS.find((o) => o.code === code) ?? OFFICIAL_SUBJECTS[0];
+  const minutes = official.minutes;
+
   useEffect(() => {
-    api.questions.subjects().then((s) => {
-      setSubjects(s);
-      if (s.length && subjectId === null) setSubjectId(s[0].id);
-    }).catch(() => setError("Không tải được danh sách môn."));
+    api.questions.subjects().then(setSubjects).catch(() => setError("Không tải được danh sách môn."));
   }, []);
 
   useEffect(() => {
-    if (subjectId === null) return;
     setCounts({});
-    api.questions.topics(subjectId).then(setTopics).catch(() => setTopics([]));
-  }, [subjectId]);
+    setTopics([]);
+    if (!apiSubject) return;
+    api.questions.topics(apiSubject.id).then(setTopics).catch(() => setTopics([]));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [apiSubject?.id]);
 
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
   const step = (id: number, d: number) =>
     setCounts((c) => ({ ...c, [id]: Math.max(0, Math.min(20, (c[id] || 0) + d)) }));
 
   const start = async () => {
+    if (!available) {
+      setError("Môn này chưa có ngân hàng câu hỏi — hiện đã mở Toán, Vật lí, Hóa học.");
+      return;
+    }
     const chosen = Object.entries(counts)
       .filter(([, n]) => n > 0)
       .map(([topicId, count]) => ({ topicId: Number(topicId), count }));
@@ -102,61 +133,83 @@ function Select({ onStart }: { onStart: (s: Session) => void }) {
     }
   };
 
+  const structure: [string, number][] = [
+    ["Phần I · Nhiều lựa chọn", official.p1],
+    ["Phần II · Đúng/Sai", official.p2],
+    ["Phần III · Trả lời ngắn", official.p3],
+  ];
+
   return (
     <Page title="Thi thử Online theo môn">
       <Crumbs items={[["Trang chủ", "#/"], ["Thi thử Online"]]} />
       <h1 className="text-3xl md:text-5xl">Chọn môn & vào phòng thi thử</h1>
-      <p className="mt-2 text-slate-600">Đề bốc ngẫu nhiên theo chủ đề, chấm điểm tức thì và lời giải chi tiết.</p>
+      <p className="mt-2 text-slate-600">Môn thi và thời gian theo cấu trúc kỳ thi tốt nghiệp THPT 2025.</p>
 
       <Card className="mt-6 space-y-5 p-5 md:p-6">
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Môn thi</p>
-          <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Môn thi">
-            {subjects.map((s) => (
-              <button key={s.id} aria-pressed={subjectId === s.id} onClick={() => setSubjectId(s.id)}
-                className={`shrink-0 rounded-full border px-4 py-2 text-sm font-bold transition ${subjectId === s.id ? "border-indigo-brand bg-indigo-brand text-white" : "border-line bg-white hover:border-indigo-300"}`}>
-                {s.name}
-              </button>
-            ))}
+          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Môn thi (THPT 2025)</p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Môn thi">
+            {OFFICIAL_SUBJECTS.map((o) => {
+              const has = subjects.some((s) => s.code === o.code);
+              const active = code === o.code;
+              return (
+                <button key={o.code} aria-pressed={active} onClick={() => setCode(o.code)}
+                  className={`shrink-0 rounded-full border px-4 py-2 text-sm font-bold transition ${active ? "border-indigo-brand bg-indigo-brand text-white" : has ? "border-line bg-white hover:border-indigo-300" : "border-dashed border-line bg-slate-50 text-slate-400 hover:border-slate-300"}`}>
+                  {o.name}
+                  {!has && <span className={`ml-1.5 text-[10px] font-extrabold ${active ? "text-white/80" : "text-slate-400"}`}>• Sắp có</span>}
+                </button>
+              );
+            })}
             {subjects.length === 0 && <span className="text-sm text-slate-400">Đang tải môn…</span>}
           </div>
         </div>
 
-        <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Chủ đề & số câu</p>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {topics.map((t) => (
-              <div key={t.id} className="flex items-center justify-between gap-3 rounded-2xl border border-line p-3">
-                <span className="min-w-0 flex-1 truncate text-sm font-semibold">{t.name}</span>
-                <div className="flex items-center gap-2">
-                  <button onClick={() => step(t.id, -1)} aria-label="Giảm" className="grid size-8 place-items-center rounded-lg border border-line font-bold disabled:opacity-40" disabled={!counts[t.id]}>−</button>
-                  <span className="w-6 text-center font-mono font-bold">{counts[t.id] || 0}</span>
-                  <button onClick={() => step(t.id, 1)} aria-label="Tăng" className="grid size-8 place-items-center rounded-lg border border-line font-bold">+</button>
-                </div>
-              </div>
+        <div className="grid gap-3 rounded-2xl bg-slate-50 p-4 sm:grid-cols-[auto_1fr] sm:items-center">
+          <div className="flex items-center gap-3">
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-ink font-mono text-lg font-extrabold text-mint">{minutes}′</span>
+            <div>
+              <p className="text-sm font-bold">{official.name}</p>
+              <p className="text-xs text-slate-500">Thời gian làm bài: {minutes} phút</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2 sm:justify-end">
+            {structure.filter(([, n]) => n > 0).map(([l, n]) => (
+              <span key={l} className="rounded-xl border border-line bg-white px-3 py-1.5 text-xs font-bold text-slate-600">{l}: <b className="text-ink">{n}</b> câu</span>
             ))}
-            {topics.length === 0 && <span className="text-sm text-slate-400">Chưa có chủ đề cho môn này.</span>}
           </div>
         </div>
+        <p className="-mt-2 text-xs text-slate-400">Cấu trúc tham khảo theo Bộ GD&ĐT 2025; cấu hình thực tế có thể thay đổi theo từng năm.</p>
 
-        <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Thời gian làm bài</p>
-          <div className="flex gap-2">
-            {DURATIONS.map((m) => (
-              <button key={m} aria-pressed={minutes === m} onClick={() => setMinutes(m)}
-                className={`shrink-0 rounded-full border px-4 py-2 text-sm font-bold transition ${minutes === m ? "border-indigo-brand bg-indigo-brand text-white" : "border-line bg-white hover:border-indigo-300"}`}>
-                {m} phút
-              </button>
-            ))}
+        {available ? (
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Chủ đề & số câu</p>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {topics.map((t) => (
+                <div key={t.id} className="flex items-center justify-between gap-3 rounded-2xl border border-line p-3">
+                  <span className="min-w-0 flex-1 truncate text-sm font-semibold">{t.name}</span>
+                  <div className="flex items-center gap-2">
+                    <button onClick={() => step(t.id, -1)} aria-label="Giảm" className="grid size-8 place-items-center rounded-lg border border-line font-bold disabled:opacity-40" disabled={!counts[t.id]}>−</button>
+                    <span className="w-6 text-center font-mono font-bold">{counts[t.id] || 0}</span>
+                    <button onClick={() => step(t.id, 1)} aria-label="Tăng" className="grid size-8 place-items-center rounded-lg border border-line font-bold">+</button>
+                  </div>
+                </div>
+              ))}
+              {topics.length === 0 && <span className="text-sm text-slate-400">Đang tải chủ đề…</span>}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-line bg-slate-50 p-6 text-center">
+            <p className="text-sm font-bold text-slate-600">Môn {official.name} sắp có ngân hàng câu hỏi</p>
+            <p className="mt-1 text-xs text-slate-500">Hiện đã mở: Toán, Vật lí, Hóa học. Các môn khác đang được cập nhật.</p>
+          </div>
+        )}
 
         {error && <p className="rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-600">{error}</p>}
 
         <div className="flex flex-wrap items-center gap-3">
           <Chip tone="indigo">{total} câu</Chip>
           <Chip>{minutes} phút</Chip>
-          <button onClick={start} disabled={starting || total === 0} className={btnPrimary + " ml-auto"}>
+          <button onClick={start} disabled={starting || !available || total === 0} className={btnPrimary + " ml-auto"}>
             <Icon n="play" className="size-4" fill />{starting ? "Đang tạo đề…" : "Bắt đầu thi"}
           </button>
         </div>
