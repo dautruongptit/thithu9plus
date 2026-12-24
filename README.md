@@ -59,3 +59,5 @@ mvn clean verify      # compile + unit test tất cả module
 Chi tiết kế hoạch: `documentation/architecture/deployment-plan.md`.
 
 <!-- ci verified: 2026-12-24 -->
+
+<!-- deploy telegram test: 1635 -->
