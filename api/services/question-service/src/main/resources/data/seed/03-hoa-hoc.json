@@ -1,0 +1,279 @@
+{
+  "code": "HOA",
+  "name": "Hóa học",
+  "topics": [
+    {
+      "code": "ESTE",
+      "name": "Este – Lipit",
+      "questions": [
+        {
+          "content": "Công thức chung của este no, đơn chức, mạch hở (n ≥ 2) là?",
+          "difficulty": 3,
+          "explanation": "Este no, đơn chức, mạch hở có công thức CnH2nO2 (n ≥ 2).",
+          "options": [
+            {"content": "CnH2nO2", "correct": true, "position": 1},
+            {"content": "CnH2n+2O", "correct": false, "position": 2},
+            {"content": "CnH2n-2O2", "correct": false, "position": 3},
+            {"content": "CnH2n+1O2", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Phản ứng thủy phân este trong môi trường kiềm được gọi là phản ứng gì?",
+          "difficulty": 2,
+          "explanation": "Thủy phân este trong môi trường kiềm là phản ứng xà phòng hóa, tạo muối của axit cacboxylic và ancol.",
+          "options": [
+            {"content": "Phản ứng xà phòng hóa", "correct": true, "position": 1},
+            {"content": "Phản ứng este hóa", "correct": false, "position": 2},
+            {"content": "Phản ứng trung hòa", "correct": false, "position": 3},
+            {"content": "Phản ứng hiđro hóa", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Chất béo là trieste của glixerol với loại axit nào?",
+          "difficulty": 2,
+          "explanation": "Chất béo là trieste của glixerol với các axit béo (axit monocacboxylic mạch dài).",
+          "options": [
+            {"content": "Axit béo", "correct": true, "position": 1},
+            {"content": "Ancol", "correct": false, "position": 2},
+            {"content": "Axit vô cơ", "correct": false, "position": 3},
+            {"content": "Amin", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CACBOHIDRAT",
+      "name": "Cacbohiđrat",
+      "questions": [
+        {
+          "content": "Glucozơ thuộc loại cacbohiđrat nào?",
+          "difficulty": 2,
+          "explanation": "Glucozơ là monosaccarit (đường đơn), không bị thủy phân.",
+          "options": [
+            {"content": "Monosaccarit", "correct": true, "position": 1},
+            {"content": "Đisaccarit", "correct": false, "position": 2},
+            {"content": "Polisaccarit", "correct": false, "position": 3},
+            {"content": "Lipit", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Chất nào sau đây là polisaccarit?",
+          "difficulty": 2,
+          "explanation": "Tinh bột là polisaccarit; glucozơ, fructozơ là monosaccarit, saccarozơ là đisaccarit.",
+          "options": [
+            {"content": "Tinh bột", "correct": true, "position": 1},
+            {"content": "Glucozơ", "correct": false, "position": 2},
+            {"content": "Saccarozơ", "correct": false, "position": 3},
+            {"content": "Fructozơ", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Phản ứng tráng bạc của glucozơ chứng tỏ trong phân tử glucozơ có nhóm chức nào?",
+          "difficulty": 3,
+          "explanation": "Glucozơ có nhóm anđehit -CHO nên tham gia phản ứng tráng bạc (phản ứng với AgNO3/NH3).",
+          "options": [
+            {"content": "Nhóm anđehit (-CHO)", "correct": true, "position": 1},
+            {"content": "Nhóm ancol (-OH)", "correct": false, "position": 2},
+            {"content": "Nhóm cacboxyl (-COOH)", "correct": false, "position": 3},
+            {"content": "Nhóm amino (-NH2)", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "AMIN",
+      "name": "Amin – Amino axit – Protein",
+      "questions": [
+        {
+          "content": "Chất nào sau đây là amin bậc một?",
+          "difficulty": 3,
+          "explanation": "Amin bậc một có nhóm -NH2 gắn với 1 gốc hiđrocacbon. CH3NH2 (metylamin) là amin bậc một.",
+          "options": [
+            {"content": "CH3NH2", "correct": true, "position": 1},
+            {"content": "(CH3)2NH", "correct": false, "position": 2},
+            {"content": "(CH3)3N", "correct": false, "position": 3},
+            {"content": "(C2H5)2NH", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Amino axit là hợp chất hữu cơ tạp chức, trong phân tử chứa đồng thời hai loại nhóm chức nào?",
+          "difficulty": 2,
+          "explanation": "Amino axit chứa đồng thời nhóm amino -NH2 và nhóm cacboxyl -COOH.",
+          "options": [
+            {"content": "-NH2 và -COOH", "correct": true, "position": 1},
+            {"content": "-OH và -CHO", "correct": false, "position": 2},
+            {"content": "-NH2 và -OH", "correct": false, "position": 3},
+            {"content": "-COOH và -CHO", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Dung dịch glyxin (H2N-CH2-COOH) có môi trường gần như thế nào?",
+          "difficulty": 4,
+          "explanation": "Glyxin có 1 nhóm -NH2 và 1 nhóm -COOH nên dung dịch có môi trường gần như trung tính (không làm đổi màu quỳ tím).",
+          "options": [
+            {"content": "Trung tính", "correct": true, "position": 1},
+            {"content": "Axit mạnh", "correct": false, "position": 2},
+            {"content": "Bazơ mạnh", "correct": false, "position": 3},
+            {"content": "Axit rất yếu nhưng làm quỳ hóa đỏ", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "POLIME",
+      "name": "Polime và vật liệu polime",
+      "questions": [
+        {
+          "content": "Phản ứng tạo thành polime từ các monome có liên kết bội (hoặc vòng kém bền) được gọi là?",
+          "difficulty": 3,
+          "explanation": "Trùng hợp là quá trình kết hợp nhiều monome có liên kết bội thành polime, không tạo sản phẩm phụ.",
+          "options": [
+            {"content": "Phản ứng trùng hợp", "correct": true, "position": 1},
+            {"content": "Phản ứng trùng ngưng", "correct": false, "position": 2},
+            {"content": "Phản ứng thủy phân", "correct": false, "position": 3},
+            {"content": "Phản ứng xà phòng hóa", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Polietilen (PE) được điều chế bằng phản ứng trùng hợp monome nào?",
+          "difficulty": 2,
+          "explanation": "PE được điều chế bằng trùng hợp etilen CH2=CH2.",
+          "options": [
+            {"content": "Etilen (CH2=CH2)", "correct": true, "position": 1},
+            {"content": "Propilen", "correct": false, "position": 2},
+            {"content": "Stiren", "correct": false, "position": 3},
+            {"content": "Vinyl clorua", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Tơ nilon-6,6 được điều chế bằng loại phản ứng nào?",
+          "difficulty": 4,
+          "explanation": "Nilon-6,6 được tạo thành bằng phản ứng trùng ngưng giữa hexametylenđiamin và axit ađipic, giải phóng nước.",
+          "options": [
+            {"content": "Phản ứng trùng ngưng", "correct": true, "position": 1},
+            {"content": "Phản ứng trùng hợp", "correct": false, "position": 2},
+            {"content": "Phản ứng cộng", "correct": false, "position": 3},
+            {"content": "Phản ứng thế", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DAICUONG_KL",
+      "name": "Đại cương về kim loại",
+      "questions": [
+        {
+          "content": "Tính chất hóa học đặc trưng của kim loại là?",
+          "difficulty": 2,
+          "explanation": "Kim loại dễ nhường electron nên có tính khử đặc trưng: M → M^n+ + ne.",
+          "options": [
+            {"content": "Tính khử", "correct": true, "position": 1},
+            {"content": "Tính oxi hóa", "correct": false, "position": 2},
+            {"content": "Tính axit", "correct": false, "position": 3},
+            {"content": "Tính bazơ", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Kim loại nào sau đây dẫn điện tốt nhất?",
+          "difficulty": 3,
+          "explanation": "Thứ tự dẫn điện tốt: Ag > Cu > Au > Al. Bạc (Ag) dẫn điện tốt nhất.",
+          "options": [
+            {"content": "Ag", "correct": true, "position": 1},
+            {"content": "Cu", "correct": false, "position": 2},
+            {"content": "Au", "correct": false, "position": 3},
+            {"content": "Al", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Phương pháp điện phân nóng chảy thường dùng để điều chế kim loại nào sau đây?",
+          "difficulty": 4,
+          "explanation": "Các kim loại hoạt động mạnh như Al, Na, Mg được điều chế bằng điện phân nóng chảy hợp chất của chúng.",
+          "options": [
+            {"content": "Al", "correct": true, "position": 1},
+            {"content": "Cu", "correct": false, "position": 2},
+            {"content": "Fe", "correct": false, "position": 3},
+            {"content": "Ag", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "KIMLOAI_KIEM",
+      "name": "Kim loại kiềm – kiềm thổ – nhôm",
+      "questions": [
+        {
+          "content": "Kim loại kiềm thuộc nhóm nào trong bảng tuần hoàn?",
+          "difficulty": 2,
+          "explanation": "Kim loại kiềm (Li, Na, K, Rb, Cs) thuộc nhóm IA.",
+          "options": [
+            {"content": "Nhóm IA", "correct": true, "position": 1},
+            {"content": "Nhóm IIA", "correct": false, "position": 2},
+            {"content": "Nhóm IIIA", "correct": false, "position": 3},
+            {"content": "Nhóm VIIA", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Nước cứng là nước chứa nhiều các ion nào?",
+          "difficulty": 3,
+          "explanation": "Nước cứng chứa nhiều cation Ca²⁺ và Mg²⁺.",
+          "options": [
+            {"content": "Ca²⁺ và Mg²⁺", "correct": true, "position": 1},
+            {"content": "Na⁺ và K⁺", "correct": false, "position": 2},
+            {"content": "Cl⁻ và SO₄²⁻", "correct": false, "position": 3},
+            {"content": "H⁺ và OH⁻", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Nhôm bền trong không khí và nước ở nhiệt độ thường là nhờ có lớp gì bảo vệ?",
+          "difficulty": 3,
+          "explanation": "Trên bề mặt nhôm có lớp oxit Al2O3 mỏng, bền, mịn, ngăn không cho nhôm tiếp tục bị oxi hóa.",
+          "options": [
+            {"content": "Lớp oxit Al2O3", "correct": true, "position": 1},
+            {"content": "Lớp Al(OH)3 lỏng", "correct": false, "position": 2},
+            {"content": "Lớp AlCl3", "correct": false, "position": 3},
+            {"content": "Không có lớp bảo vệ nào", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SAT_CROM",
+      "name": "Sắt và một số kim loại quan trọng",
+      "questions": [
+        {
+          "content": "Trong các hợp chất, sắt thường có những số oxi hóa đặc trưng nào?",
+          "difficulty": 3,
+          "explanation": "Sắt thể hiện hai số oxi hóa đặc trưng là +2 và +3.",
+          "options": [
+            {"content": "+2 và +3", "correct": true, "position": 1},
+            {"content": "+1 và +2", "correct": false, "position": 2},
+            {"content": "+3 và +6", "correct": false, "position": 3},
+            {"content": "Chỉ +2", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Quặng hematit đỏ có thành phần chính là hợp chất nào của sắt?",
+          "difficulty": 3,
+          "explanation": "Hematit đỏ có thành phần chính là Fe2O3; manhetit là Fe3O4, xiđerit là FeCO3, pirit là FeS2.",
+          "options": [
+            {"content": "Fe2O3", "correct": true, "position": 1},
+            {"content": "Fe3O4", "correct": false, "position": 2},
+            {"content": "FeCO3", "correct": false, "position": 3},
+            {"content": "FeS2", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Gang và thép đều là hợp kim của sắt với nguyên tố nào là chủ yếu?",
+          "difficulty": 3,
+          "explanation": "Gang và thép đều là hợp kim của sắt với cacbon (gang: 2–5% C, thép: dưới 2% C).",
+          "options": [
+            {"content": "Cacbon", "correct": true, "position": 1},
+            {"content": "Silic", "correct": false, "position": 2},
+            {"content": "Crom", "correct": false, "position": 3},
+            {"content": "Niken", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -15,6 +15,11 @@ spring:
 
 app:
   internal-token: ${INTERNAL_TOKEN:}
+  seed:
+    # Enable idempotent question-bank seeding on startup (SEED_ON_START=true).
+    on-start: ${SEED_ON_START:false}
+    # Glob of seed files (one subject per file).
+    location: ${SEED_LOCATION:classpath*:data/seed/*.json}
 
 management:
   endpoints:

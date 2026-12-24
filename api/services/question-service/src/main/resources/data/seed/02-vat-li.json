@@ -1,0 +1,279 @@
+{
+  "code": "VATLI",
+  "name": "Vật lí",
+  "topics": [
+    {
+      "code": "DAODONGCO",
+      "name": "Dao động cơ",
+      "questions": [
+        {
+          "content": "Chu kì dao động điều hòa của con lắc lò xo gồm vật nặng khối lượng m và lò xo độ cứng k là?",
+          "difficulty": 3,
+          "explanation": "Con lắc lò xo dao động điều hòa với chu kì T = 2π√(m/k).",
+          "options": [
+            {"content": "T = 2π√(m/k)", "correct": true, "position": 1},
+            {"content": "T = 2π√(k/m)", "correct": false, "position": 2},
+            {"content": "T = 2π√(l/g)", "correct": false, "position": 3},
+            {"content": "T = (1/2π)√(k/m)", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Đơn vị của tần số dao động trong hệ SI là?",
+          "difficulty": 1,
+          "explanation": "Tần số đo bằng héc (Hz), 1 Hz = 1 dao động/giây.",
+          "options": [
+            {"content": "Hz", "correct": true, "position": 1},
+            {"content": "s", "correct": false, "position": 2},
+            {"content": "rad", "correct": false, "position": 3},
+            {"content": "m/s", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Một vật dao động điều hòa với biên độ A và tần số góc ω. Tốc độ cực đại của vật là?",
+          "difficulty": 3,
+          "explanation": "Trong dao động điều hòa, tốc độ cực đại đạt tại vị trí cân bằng: v_max = ωA.",
+          "options": [
+            {"content": "ωA", "correct": true, "position": 1},
+            {"content": "ω^2A", "correct": false, "position": 2},
+            {"content": "A/ω", "correct": false, "position": 3},
+            {"content": "ωA^2", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SONGCO",
+      "name": "Sóng cơ",
+      "questions": [
+        {
+          "content": "Công thức liên hệ giữa bước sóng λ, tốc độ truyền sóng v và tần số f là?",
+          "difficulty": 2,
+          "explanation": "λ = v·T = v/f.",
+          "options": [
+            {"content": "λ = v/f", "correct": true, "position": 1},
+            {"content": "λ = v·f", "correct": false, "position": 2},
+            {"content": "λ = f/v", "correct": false, "position": 3},
+            {"content": "λ = v·f^2", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Sóng cơ không truyền được trong môi trường nào sau đây?",
+          "difficulty": 2,
+          "explanation": "Sóng cơ cần môi trường vật chất đàn hồi để lan truyền, nên không truyền được trong chân không.",
+          "options": [
+            {"content": "Chân không", "correct": true, "position": 1},
+            {"content": "Chất rắn", "correct": false, "position": 2},
+            {"content": "Chất lỏng", "correct": false, "position": 3},
+            {"content": "Chất khí", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Trong giao thoa sóng của hai nguồn kết hợp cùng pha, điểm có hiệu đường đi bằng một số nguyên lần bước sóng sẽ dao động với biên độ như thế nào?",
+          "difficulty": 4,
+          "explanation": "Với hai nguồn cùng pha, d2 - d1 = kλ (k nguyên) là điều kiện cực đại giao thoa, biên độ dao động cực đại.",
+          "options": [
+            {"content": "Cực đại", "correct": true, "position": 1},
+            {"content": "Cực tiểu", "correct": false, "position": 2},
+            {"content": "Bằng không (đứng yên)", "correct": false, "position": 3},
+            {"content": "Giảm dần theo thời gian", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "XOAYCHIEU",
+      "name": "Dòng điện xoay chiều",
+      "questions": [
+        {
+          "content": "Dung kháng của tụ điện có điện dung C trong mạch điện xoay chiều tần số góc ω là?",
+          "difficulty": 3,
+          "explanation": "Dung kháng Z_C = 1/(ωC).",
+          "options": [
+            {"content": "Z_C = 1/(ωC)", "correct": true, "position": 1},
+            {"content": "Z_C = ωC", "correct": false, "position": 2},
+            {"content": "Z_C = ωL", "correct": false, "position": 3},
+            {"content": "Z_C = 1/(ωL)", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Cảm kháng của cuộn cảm thuần có độ tự cảm L trong mạch xoay chiều tần số góc ω là?",
+          "difficulty": 3,
+          "explanation": "Cảm kháng Z_L = ωL.",
+          "options": [
+            {"content": "Z_L = ωL", "correct": true, "position": 1},
+            {"content": "Z_L = 1/(ωL)", "correct": false, "position": 2},
+            {"content": "Z_L = ωC", "correct": false, "position": 3},
+            {"content": "Z_L = 1/(ωC)", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Mạch RLC nối tiếp xảy ra cộng hưởng điện khi nào?",
+          "difficulty": 4,
+          "explanation": "Cộng hưởng xảy ra khi Z_L = Z_C, khi đó tổng trở nhỏ nhất và cường độ dòng điện hiệu dụng đạt cực đại.",
+          "options": [
+            {"content": "Z_L = Z_C", "correct": true, "position": 1},
+            {"content": "R = 0", "correct": false, "position": 2},
+            {"content": "Z_L = R", "correct": false, "position": 3},
+            {"content": "Z_C = R", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SONGDIENTU",
+      "name": "Dao động và sóng điện từ",
+      "questions": [
+        {
+          "content": "Chu kì dao động riêng của mạch dao động LC lí tưởng là?",
+          "difficulty": 3,
+          "explanation": "Mạch LC lí tưởng dao động điện từ tự do với chu kì T = 2π√(LC).",
+          "options": [
+            {"content": "T = 2π√(LC)", "correct": true, "position": 1},
+            {"content": "T = 2π√(L/C)", "correct": false, "position": 2},
+            {"content": "T = 2π√(C/L)", "correct": false, "position": 3},
+            {"content": "T = 1/(2π√(LC))", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Sóng điện từ truyền trong chân không với tốc độ xấp xỉ bằng?",
+          "difficulty": 2,
+          "explanation": "Trong chân không, sóng điện từ truyền với tốc độ ánh sáng c ≈ 3·10^8 m/s.",
+          "options": [
+            {"content": "3·10^8 m/s", "correct": true, "position": 1},
+            {"content": "3·10^6 m/s", "correct": false, "position": 2},
+            {"content": "340 m/s", "correct": false, "position": 3},
+            {"content": "1500 m/s", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Sóng điện từ là loại sóng gì?",
+          "difficulty": 2,
+          "explanation": "Sóng điện từ là sóng ngang vì vectơ E và B luôn vuông góc với phương truyền sóng.",
+          "options": [
+            {"content": "Sóng ngang", "correct": true, "position": 1},
+            {"content": "Sóng dọc", "correct": false, "position": 2},
+            {"content": "Sóng cơ", "correct": false, "position": 3},
+            {"content": "Sóng âm", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ANHSANG",
+      "name": "Sóng ánh sáng",
+      "questions": [
+        {
+          "content": "Hiện tượng tán sắc ánh sáng chứng tỏ ánh sáng trắng có bản chất như thế nào?",
+          "difficulty": 3,
+          "explanation": "Ánh sáng trắng là hỗn hợp của nhiều ánh sáng đơn sắc có màu biến thiên liên tục từ đỏ đến tím.",
+          "options": [
+            {"content": "Là hỗn hợp của nhiều ánh sáng đơn sắc", "correct": true, "position": 1},
+            {"content": "Là một ánh sáng đơn sắc", "correct": false, "position": 2},
+            {"content": "Không mang năng lượng", "correct": false, "position": 3},
+            {"content": "Chỉ gồm màu trắng", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Trong thí nghiệm giao thoa ánh sáng Y-âng với khoảng cách hai khe a và khoảng cách đến màn D, khoảng vân i được tính bằng?",
+          "difficulty": 4,
+          "explanation": "Khoảng vân i = λD/a.",
+          "options": [
+            {"content": "i = λD/a", "correct": true, "position": 1},
+            {"content": "i = aD/λ", "correct": false, "position": 2},
+            {"content": "i = λa/D", "correct": false, "position": 3},
+            {"content": "i = D/(λa)", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Trong các ánh sáng đơn sắc sau, ánh sáng nào có bước sóng lớn nhất?",
+          "difficulty": 2,
+          "explanation": "Trong vùng ánh sáng nhìn thấy, ánh sáng đỏ có bước sóng lớn nhất (≈ 640–760 nm), tím nhỏ nhất.",
+          "options": [
+            {"content": "Đỏ", "correct": true, "position": 1},
+            {"content": "Tím", "correct": false, "position": 2},
+            {"content": "Lục", "correct": false, "position": 3},
+            {"content": "Lam", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LUONGTU",
+      "name": "Lượng tử ánh sáng",
+      "questions": [
+        {
+          "content": "Hiện tượng quang điện ngoài được giải thích dựa trên thuyết nào?",
+          "difficulty": 3,
+          "explanation": "Thuyết lượng tử ánh sáng (phôtôn) của Einstein giải thích được hiện tượng quang điện.",
+          "options": [
+            {"content": "Thuyết lượng tử ánh sáng", "correct": true, "position": 1},
+            {"content": "Thuyết sóng ánh sáng", "correct": false, "position": 2},
+            {"content": "Thuyết điện từ", "correct": false, "position": 3},
+            {"content": "Thuyết tương đối", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Năng lượng của một phôtôn ứng với ánh sáng có tần số f (h là hằng số Planck) được tính bằng?",
+          "difficulty": 3,
+          "explanation": "Năng lượng của một phôtôn ε = hf.",
+          "options": [
+            {"content": "ε = hf", "correct": true, "position": 1},
+            {"content": "ε = h/f", "correct": false, "position": 2},
+            {"content": "ε = hf^2", "correct": false, "position": 3},
+            {"content": "ε = f/h", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Giới hạn quang điện của một kim loại phụ thuộc vào yếu tố nào?",
+          "difficulty": 4,
+          "explanation": "Giới hạn quang điện λ₀ = hc/A chỉ phụ thuộc vào bản chất kim loại (công thoát A).",
+          "options": [
+            {"content": "Bản chất của kim loại", "correct": true, "position": 1},
+            {"content": "Cường độ chùm sáng chiếu tới", "correct": false, "position": 2},
+            {"content": "Nhiệt độ phòng", "correct": false, "position": 3},
+            {"content": "Diện tích bề mặt kim loại", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HATNHAN",
+      "name": "Hạt nhân nguyên tử",
+      "questions": [
+        {
+          "content": "Hạt nhân nguyên tử được cấu tạo từ các hạt nào?",
+          "difficulty": 2,
+          "explanation": "Hạt nhân gồm các nuclôn: proton (mang điện dương) và nơtron (không mang điện).",
+          "options": [
+            {"content": "Proton và nơtron", "correct": true, "position": 1},
+            {"content": "Proton và electron", "correct": false, "position": 2},
+            {"content": "Nơtron và electron", "correct": false, "position": 3},
+            {"content": "Chỉ có proton", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Số proton trong hạt nhân natri ²³₁₁Na là?",
+          "difficulty": 2,
+          "explanation": "Số dưới (Z = 11) là số proton; số trên (A = 23) là số khối.",
+          "options": [
+            {"content": "11", "correct": true, "position": 1},
+            {"content": "23", "correct": false, "position": 2},
+            {"content": "12", "correct": false, "position": 3},
+            {"content": "34", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Chu kì bán rã của một chất phóng xạ là khoảng thời gian để điều gì xảy ra?",
+          "difficulty": 3,
+          "explanation": "Chu kì bán rã T là thời gian để một nửa số hạt nhân ban đầu bị phân rã.",
+          "options": [
+            {"content": "Một nửa số hạt nhân ban đầu bị phân rã", "correct": true, "position": 1},
+            {"content": "Toàn bộ số hạt nhân bị phân rã", "correct": false, "position": 2},
+            {"content": "Khối lượng chất tăng gấp đôi", "correct": false, "position": 3},
+            {"content": "Số hạt nhân tăng gấp đôi", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    }
+  ]
+}
