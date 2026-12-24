@@ -1,0 +1,120 @@
+// Same-origin API client for the thithu9plus gateway (/api/*).
+// Cookies (auth_token, refresh_token) are sent automatically; on a 401 we try
+// /api/auth/refresh once, then replay the original request.
+
+export class ApiError extends Error {
+  status: number;
+  code: string;
+  constructor(status: number, code: string, message: string) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+
+type Options = {
+  method?: string;
+  body?: unknown;
+  // internal: prevents infinite refresh loops
+  _retried?: boolean;
+};
+
+async function request<T>(path: string, opts: Options = {}): Promise<T> {
+  const init: RequestInit = {
+    method: opts.method ?? "GET",
+    credentials: "include",
+    headers: {},
+  };
+  if (opts.body !== undefined) {
+    (init.headers as Record<string, string>)["Content-Type"] = "application/json";
+    init.body = JSON.stringify(opts.body);
+  }
+
+  const res = await fetch(`/api${path}`, init);
+
+  // Try a one-time silent refresh on 401 for non-auth endpoints.
+  if (res.status === 401 && !opts._retried && !path.startsWith("/auth/")) {
+    const refreshed = await fetch("/api/auth/refresh", { method: "POST", credentials: "include" });
+    if (refreshed.ok) {
+      return request<T>(path, { ...opts, _retried: true });
+    }
+  }
+
+  if (res.status === 204) {
+    return undefined as T;
+  }
+
+  const text = await res.text();
+  const data = text ? JSON.parse(text) : undefined;
+
+  if (!res.ok) {
+    const code = (data && data.code) || "ERROR";
+    const message = (data && data.message) || res.statusText;
+    throw new ApiError(res.status, code, message);
+  }
+  return data as T;
+}
+
+/* ---------- Types (mirror backend DTOs) ---------- */
+export type User = { id: number; email: string; name: string; role: string };
+export type Subject = { id: number; code: string; name: string };
+export type Topic = { id: number; subjectId: number; code: string; name: string };
+export type DocumentItem = {
+  id: number; title: string; subject: string | null; topic: string | null;
+  description: string | null; fileSize: number; contentType: string; downloads: number; createdAt: string;
+};
+export type School = {
+  id: number; code: string; name: string; region: string | null; scores: number[];
+  tuition: string | null; employmentRate: number | null; rating: number | null;
+  review: string | null; description: string | null;
+};
+export type RoomOption = { id: number; content: string; position: number };
+export type RoomQuestion = { questionId: number; topicId: number; content: string; difficulty: number; position: number; options: RoomOption[] };
+export type Session = { id: number; startTime: string; durationSeconds: number; totalQuestions: number; status: string; questions: RoomQuestion[] };
+export type ResultOption = { id: number; content: string; correct: boolean; position: number };
+export type ResultQuestion = { questionId: number; content: string; explanation: string | null; position: number; options: ResultOption[]; selectedOptionIds: number[]; correct: boolean };
+export type ExamResult = { id: number; score: number; correctCount: number; totalQuestions: number; durationSeconds: number; startTime: string; submittedAt: string | null; status: string; questions: ResultQuestion[] };
+export type HistoryItem = { id: number; score: number; correctCount: number; totalQuestions: number; status: string; startTime: string; submittedAt: string | null };
+
+/* ---------- Endpoints ---------- */
+export const api = {
+  auth: {
+    register: (b: { email: string; password: string; name: string }) => request<User>("/auth/register", { method: "POST", body: b }),
+    login: (b: { email: string; password: string }) => request<User>("/auth/login", { method: "POST", body: b }),
+    logout: () => request<{ message: string }>("/auth/logout", { method: "POST" }),
+    me: () => request<User>("/auth/me"),
+  },
+  questions: {
+    subjects: () => request<Subject[]>("/questions/subjects"),
+    topics: (subjectId?: number) => request<Topic[]>(`/questions/topics${subjectId != null ? `?subjectId=${subjectId}` : ""}`),
+  },
+  exams: {
+    generate: (b: { subjectId?: number; topics: { topicId: number; count: number }[]; level?: number; levels?: number[]; durationSeconds?: number }) =>
+      request<Session>("/exams/generate", { method: "POST", body: b }),
+    session: (id: number) => request<Session>(`/exams/sessions/${id}`),
+    submit: (id: number, b: { answers: { questionId: number; selectedOptionIds: number[] }[] }) =>
+      request<ExamResult>(`/exams/sessions/${id}/submit`, { method: "POST", body: b }),
+    result: (id: number) => request<ExamResult>(`/exams/sessions/${id}/result`),
+    history: () => request<HistoryItem[]>("/exams/sessions"),
+  },
+  documents: {
+    list: (params?: { subject?: string; q?: string }) => {
+      const qs = new URLSearchParams();
+      if (params?.subject) qs.set("subject", params.subject);
+      if (params?.q) qs.set("q", params.q);
+      const s = qs.toString();
+      return request<DocumentItem[]>(`/documents${s ? `?${s}` : ""}`);
+    },
+    downloadUrl: (id: number) => `/api/documents/${id}/download`,
+  },
+  schools: {
+    list: (params?: { region?: string; q?: string }) => {
+      const qs = new URLSearchParams();
+      if (params?.region) qs.set("region", params.region);
+      if (params?.q) qs.set("q", params.q);
+      const s = qs.toString();
+      return request<School[]>(`/schools${s ? `?${s}` : ""}`);
+    },
+    compare: (ids: number[]) => request<School[]>(`/schools/compare?ids=${ids.join(",")}`),
+  },
+};
