@@ -5,7 +5,7 @@ import HomePage from "@/features/home";
 import ExamPage from "@/features/exam";
 import DocsPage from "@/features/docs";
 import QaPage from "@/features/qa";
-import UniversitiesPage from "@/features/universities";
+import UniversitiesPage, { UniversityDetailPage } from "@/features/universities";
 import LeaderboardPage from "@/features/leaderboard";
 import CalendarPage from "@/features/calendar";
 import PricingPage from "@/features/pricing";
@@ -24,8 +24,13 @@ function useHashRoute() {
 
 export default function AppRoutes() {
   const route = useHashRoute();
-  // The exam room renders full-screen, so ExamPage controls its own layout.
+  // Full-screen routes control their own layout (no site header/footer).
   if (route === ROUTES.exam) return <ExamPage Shell={MainLayout} />;
+  if (route === ROUTES.login) return <AuthPage />;
+  // School detail lives at /tra-cuu/<code>, inside the normal shell.
+  if (route.startsWith(ROUTES.universities + "/")) {
+    return <MainLayout route={route}><UniversityDetailPage /></MainLayout>;
+  }
   const page = {
     [ROUTES.home]: <HomePage />,
     [ROUTES.docs]: <DocsPage />,
@@ -34,7 +39,6 @@ export default function AppRoutes() {
     [ROUTES.leaderboard]: <LeaderboardPage />,
     [ROUTES.calendar]: <CalendarPage />,
     [ROUTES.pricing]: <PricingPage />,
-    [ROUTES.login]: <AuthPage />,
   }[route] ?? <HomePage />;
   return <MainLayout route={route}>{page}</MainLayout>;
 }
