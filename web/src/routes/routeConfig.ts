@@ -4,7 +4,6 @@ export const ROUTES = {
   exam: "/thi-thu",
   docs: "/tai-lieu",
   universities: "/tra-cuu",
-  leaderboard: "/bang-xep-hang",
   qa: "/hoi-dap",
   pricing: "/goi-thanh-vien",
   calendar: "/lich-hoc",
@@ -18,6 +17,5 @@ export const NAV: [string, string][] = [
   ["Thi thử", ROUTES.exam],
   ["Tài liệu", ROUTES.docs],
   ["Tra cứu điểm chuẩn", ROUTES.universities],
-  ["Bảng xếp hạng", ROUTES.leaderboard],
   ["Q&A", ROUTES.qa],
 ];

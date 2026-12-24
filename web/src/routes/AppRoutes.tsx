@@ -6,7 +6,6 @@ import ExamPage from "@/features/exam";
 import DocsPage from "@/features/docs";
 import QaPage from "@/features/qa";
 import UniversitiesPage, { UniversityDetailPage } from "@/features/universities";
-import LeaderboardPage from "@/features/leaderboard";
 import CalendarPage from "@/features/calendar";
 import PricingPage from "@/features/pricing";
 import AuthPage from "@/features/auth";
@@ -36,7 +35,6 @@ export default function AppRoutes() {
     [ROUTES.docs]: <DocsPage />,
     [ROUTES.qa]: <QaPage />,
     [ROUTES.universities]: <UniversitiesPage />,
-    [ROUTES.leaderboard]: <LeaderboardPage />,
     [ROUTES.calendar]: <CalendarPage />,
     [ROUTES.pricing]: <PricingPage />,
   }[route] ?? <HomePage />;

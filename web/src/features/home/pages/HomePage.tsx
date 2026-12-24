@@ -56,7 +56,7 @@ export default function HomePage() {
             <Chip tone="mint"><span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-70" /><span className="relative size-2 rounded-full bg-emerald-500" /></span>1,240+ sĩ tử đang thi</Chip>
           </div>
           <h1 className="mt-5 text-[2.2rem] leading-[1.05] md:text-5xl">Luyện thi Đại học chuẩn Gen Z, cày đề mượt mà – bứt phá <span className="rounded-2xl bg-indigo-brand px-2 text-white">9+</span></h1>
-          <p className="mt-5 max-w-xl text-base text-slate-600">Phòng thi thử THPT Quốc Gia & ĐGNL thời gian thực, kho đề chuẩn Bộ GD&ĐT 2021-2026 kèm lời giải chi tiết từng bước và bảng xếp hạng toàn quốc.</p>
+          <p className="mt-5 max-w-xl text-base text-slate-600">Phòng thi thử THPT Quốc Gia & ĐGNL thời gian thực, kho đề chuẩn Bộ GD&ĐT 2021-2026 kèm lời giải chi tiết từng bước cho mọi môn.</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <a href="#/thi-thu" className={btnPrimary + " !py-4 text-base"}><Icon n="play" className="size-4" fill />Vào phòng thi thử ngay</a>
             <a href="#/thi-thu" className={btnGhost + " !py-4 text-base"}><Icon n="file" />Kho đề các năm</a>
