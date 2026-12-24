@@ -124,6 +124,19 @@ public class SchoolService {
         return out;
     }
 
+    /**
+     * Majors used for the headline stats (highest/popular 2025). THPT and TSA
+     * scores live on different scales (≈30 vs ≈100), so headline figures use
+     * THPT only; TSA shows in its own tab. Falls back to all majors if a school
+     * has no THPT rows.
+     */
+    private static List<SchoolMajor> primaryMajors(List<SchoolMajor> majors) {
+        List<SchoolMajor> thpt = majors.stream()
+                .filter(m -> "THPT".equalsIgnoreCase(m.getMethod()))
+                .toList();
+        return thpt.isEmpty() ? majors : thpt;
+    }
+
     private static List<String> topCombos(List<SchoolMajor> majors) {
         LinkedHashSet<String> set = new LinkedHashSet<>();
         for (SchoolMajor m : majors) {
@@ -160,25 +173,26 @@ public class SchoolService {
                 hi == null ? null : hi.getScore2025(),
                 hi == null ? null : hi.getMethod(),
                 hi == null ? List.of() : splitCombos(hi.getCombos()),
-                maxScore2025(majors),
+                maxScore2025(primaryMajors(majors)),
                 topCombos(majors),
                 majors.size());
     }
 
     static SchoolDetailResponse toDetail(School s) {
         List<SchoolMajor> majors = s.getMajors() == null ? List.of() : s.getMajors();
-        List<BigDecimal> scores2025 = majors.stream()
+        // Headline stats over THPT only (TSA is a different scale, shown in its own tab).
+        List<BigDecimal> primary2025 = primaryMajors(majors).stream()
                 .map(SchoolMajor::getScore2025)
                 .filter(x -> x != null)
                 .toList();
-        BigDecimal popularMin = scores2025.stream().min(Comparator.naturalOrder()).orElse(null);
-        BigDecimal popularMax = scores2025.stream().max(Comparator.naturalOrder()).orElse(null);
+        BigDecimal popularMin = primary2025.stream().min(Comparator.naturalOrder()).orElse(null);
+        BigDecimal popularMax = primary2025.stream().max(Comparator.naturalOrder()).orElse(null);
         return new SchoolDetailResponse(
                 s.getId(), s.getCode(), s.getName(), s.getType(), s.getRegion(),
                 s.getAddress(), s.getWebsite(),
                 s.getScores() == null ? List.of() : s.getScores(),
                 s.getTuition(), s.getEmploymentRate(), s.getRating(), s.getReview(), s.getDescription(),
-                maxScore2025(majors), popularMin, popularMax, topCombos(majors),
+                maxScore2025(primaryMajors(majors)), popularMin, popularMax, topCombos(majors),
                 majors.stream().map(SchoolService::toMajor).toList());
     }
 }

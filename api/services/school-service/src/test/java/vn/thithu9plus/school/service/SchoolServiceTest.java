@@ -68,17 +68,19 @@ class SchoolServiceTest {
         s.setType("Công lập");
         s.addMajor(major("IT1", "Khoa học máy tính", "A00,A01", "THPT", 28.4, 28.7));
         s.addMajor(major("EE2", "Điều khiển & Tự động hóa", "A00, A01", "THPT", 27.6, 27.4));
+        s.addMajor(major("IT1", "Khoa học máy tính", "K00", "TSA", 83.5, 85.0));
         when(repository.findByCode("BKA")).thenReturn(Optional.of(s));
 
         SchoolDetailResponse d = service.getByCode("BKA");
         assertEquals("Công lập", d.type());
-        assertEquals(2, d.majors().size());
+        assertEquals(3, d.majors().size());
+        // Headline stats use THPT only, so the 85.0 TSA score is ignored.
         assertEquals(0, new BigDecimal("28.7").compareTo(d.highestScore2025()));
         assertEquals(0, new BigDecimal("27.4").compareTo(d.popularMin()));
         assertEquals(0, new BigDecimal("28.7").compareTo(d.popularMax()));
         assertEquals(List.of("A00", "A01"), d.majors().get(0).combos());
         assertEquals(0, new BigDecimal("0.3").compareTo(d.majors().get(0).delta()));
-        assertEquals(List.of("A00", "A01"), d.topCombos());
+        assertEquals(List.of("A00", "A01", "K00"), d.topCombos());
     }
 
     @Test
