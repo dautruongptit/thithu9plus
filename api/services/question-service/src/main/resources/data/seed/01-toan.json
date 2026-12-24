@@ -1,0 +1,318 @@
+{
+  "code": "TOAN",
+  "name": "Toán",
+  "topics": [
+    {
+      "code": "HAMSO",
+      "name": "Khảo sát hàm số",
+      "questions": [
+        {
+          "content": "Hàm số y = x^3 - 3x + 2 đồng biến trên khoảng nào?",
+          "difficulty": 4,
+          "explanation": "y' = 3x^2 - 3 = 3(x^2 - 1) > 0 khi x < -1 hoặc x > 1, nên hàm đồng biến trên (1; +∞).",
+          "options": [
+            {"content": "(-1; 1)", "correct": false, "position": 1},
+            {"content": "(1; +∞)", "correct": true, "position": 2},
+            {"content": "(0; +∞)", "correct": false, "position": 3},
+            {"content": "(-∞; 1)", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Giá trị cực đại của hàm số y = x^3 - 3x^2 + 4 bằng bao nhiêu?",
+          "difficulty": 4,
+          "explanation": "y' = 3x^2 - 6x = 3x(x - 2) = 0 ⇒ x = 0 hoặc x = 2. Tại x = 0, y'' = -6 < 0 nên là điểm cực đại, giá trị cực đại y(0) = 4.",
+          "options": [
+            {"content": "0", "correct": false, "position": 1},
+            {"content": "4", "correct": true, "position": 2},
+            {"content": "2", "correct": false, "position": 3},
+            {"content": "8", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Đường tiệm cận ngang của đồ thị hàm số y = (2x + 1)/(x - 1) là đường nào?",
+          "difficulty": 3,
+          "explanation": "Bậc tử bằng bậc mẫu, tiệm cận ngang là y = (hệ số bậc cao tử)/(hệ số bậc cao mẫu) = 2/1 = 2.",
+          "options": [
+            {"content": "y = 2", "correct": true, "position": 1},
+            {"content": "y = 1", "correct": false, "position": 2},
+            {"content": "x = 1", "correct": false, "position": 3},
+            {"content": "y = -1", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MULOGA",
+      "name": "Mũ và lôgarit",
+      "questions": [
+        {
+          "content": "Giá trị của log₂ 8 bằng bao nhiêu?",
+          "difficulty": 1,
+          "explanation": "log₂ 8 = log₂ 2^3 = 3.",
+          "options": [
+            {"content": "2", "correct": false, "position": 1},
+            {"content": "3", "correct": true, "position": 2},
+            {"content": "4", "correct": false, "position": 3},
+            {"content": "8", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Nghiệm của phương trình 2^x = 16 là?",
+          "difficulty": 2,
+          "explanation": "16 = 2^4 nên 2^x = 2^4 ⇒ x = 4.",
+          "options": [
+            {"content": "x = 2", "correct": false, "position": 1},
+            {"content": "x = 4", "correct": true, "position": 2},
+            {"content": "x = 8", "correct": false, "position": 3},
+            {"content": "x = 16", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Tập xác định của hàm số y = ln(x - 2) là?",
+          "difficulty": 3,
+          "explanation": "Hàm lôgarit xác định khi biểu thức dưới dấu ln dương: x - 2 > 0 ⇒ x > 2, tức khoảng (2; +∞).",
+          "options": [
+            {"content": "(2; +∞)", "correct": true, "position": 1},
+            {"content": "[2; +∞)", "correct": false, "position": 2},
+            {"content": "(-∞; 2)", "correct": false, "position": 3},
+            {"content": "ℝ", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "NGUYENHAM",
+      "name": "Nguyên hàm – Tích phân",
+      "questions": [
+        {
+          "content": "Họ nguyên hàm của hàm số f(x) = 2x là?",
+          "difficulty": 2,
+          "explanation": "∫ 2x dx = x^2 + C.",
+          "options": [
+            {"content": "x^2 + C", "correct": true, "position": 1},
+            {"content": "2 + C", "correct": false, "position": 2},
+            {"content": "2x^2 + C", "correct": false, "position": 3},
+            {"content": "x^2", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Tích phân ∫₀¹ x dx bằng bao nhiêu?",
+          "difficulty": 3,
+          "explanation": "∫₀¹ x dx = [x^2/2]₀¹ = 1/2.",
+          "options": [
+            {"content": "1/2", "correct": true, "position": 1},
+            {"content": "1", "correct": false, "position": 2},
+            {"content": "0", "correct": false, "position": 3},
+            {"content": "2", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Một nguyên hàm của hàm số f(x) = cos x là?",
+          "difficulty": 2,
+          "explanation": "(sin x)' = cos x nên ∫ cos x dx = sin x + C.",
+          "options": [
+            {"content": "sin x + C", "correct": true, "position": 1},
+            {"content": "-sin x + C", "correct": false, "position": 2},
+            {"content": "cos x + C", "correct": false, "position": 3},
+            {"content": "-cos x + C", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SOPHUC",
+      "name": "Số phức",
+      "questions": [
+        {
+          "content": "Phần thực của số phức z = 3 - 4i là?",
+          "difficulty": 1,
+          "explanation": "Số phức z = a + bi có phần thực a. Với z = 3 - 4i thì phần thực là 3.",
+          "options": [
+            {"content": "3", "correct": true, "position": 1},
+            {"content": "-4", "correct": false, "position": 2},
+            {"content": "4", "correct": false, "position": 3},
+            {"content": "-3", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Môđun của số phức z = 3 + 4i bằng bao nhiêu?",
+          "difficulty": 2,
+          "explanation": "|z| = √(3^2 + 4^2) = √25 = 5.",
+          "options": [
+            {"content": "5", "correct": true, "position": 1},
+            {"content": "7", "correct": false, "position": 2},
+            {"content": "25", "correct": false, "position": 3},
+            {"content": "1", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Số phức liên hợp của z = 2 - 5i là?",
+          "difficulty": 2,
+          "explanation": "Liên hợp của z = a + bi là a - bi. Với z = 2 - 5i, liên hợp là 2 + 5i.",
+          "options": [
+            {"content": "2 + 5i", "correct": true, "position": 1},
+            {"content": "-2 + 5i", "correct": false, "position": 2},
+            {"content": "-2 - 5i", "correct": false, "position": 3},
+            {"content": "2 - 5i", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "THETICH",
+      "name": "Thể tích khối đa diện",
+      "questions": [
+        {
+          "content": "Thể tích khối lập phương cạnh a là?",
+          "difficulty": 1,
+          "explanation": "Thể tích khối lập phương cạnh a là a^3.",
+          "options": [
+            {"content": "a^3", "correct": true, "position": 1},
+            {"content": "a^2", "correct": false, "position": 2},
+            {"content": "3a", "correct": false, "position": 3},
+            {"content": "6a^2", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Thể tích khối chóp có diện tích đáy B và chiều cao h là?",
+          "difficulty": 2,
+          "explanation": "Thể tích khối chóp V = (1/3)·B·h.",
+          "options": [
+            {"content": "(1/3)Bh", "correct": true, "position": 1},
+            {"content": "Bh", "correct": false, "position": 2},
+            {"content": "(1/2)Bh", "correct": false, "position": 3},
+            {"content": "3Bh", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Thể tích khối hộp chữ nhật có ba kích thước 2, 3, 4 là?",
+          "difficulty": 2,
+          "explanation": "V = 2·3·4 = 24.",
+          "options": [
+            {"content": "24", "correct": true, "position": 1},
+            {"content": "9", "correct": false, "position": 2},
+            {"content": "12", "correct": false, "position": 3},
+            {"content": "20", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TRONXOAY",
+      "name": "Mặt tròn xoay (nón – trụ – cầu)",
+      "questions": [
+        {
+          "content": "Thể tích khối trụ có bán kính đáy r và chiều cao h là?",
+          "difficulty": 2,
+          "explanation": "Thể tích khối trụ V = πr^2h.",
+          "options": [
+            {"content": "πr^2h", "correct": true, "position": 1},
+            {"content": "(1/3)πr^2h", "correct": false, "position": 2},
+            {"content": "2πrh", "correct": false, "position": 3},
+            {"content": "πrh", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Thể tích khối cầu bán kính r là?",
+          "difficulty": 2,
+          "explanation": "Thể tích khối cầu V = (4/3)πr^3.",
+          "options": [
+            {"content": "(4/3)πr^3", "correct": true, "position": 1},
+            {"content": "(3/4)πr^3", "correct": false, "position": 2},
+            {"content": "4πr^2", "correct": false, "position": 3},
+            {"content": "(1/3)πr^3", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Diện tích xung quanh của hình nón có bán kính đáy r và đường sinh l là?",
+          "difficulty": 3,
+          "explanation": "Diện tích xung quanh hình nón S_xq = πrl.",
+          "options": [
+            {"content": "πrl", "correct": true, "position": 1},
+            {"content": "2πrl", "correct": false, "position": 2},
+            {"content": "πr^2", "correct": false, "position": 3},
+            {"content": "πr(r + l)", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "OXYZ",
+      "name": "Phương pháp tọa độ trong không gian",
+      "questions": [
+        {
+          "content": "Trong không gian Oxyz, cho điểm A(1; 2; 3). Khoảng cách từ A đến gốc tọa độ O bằng?",
+          "difficulty": 3,
+          "explanation": "OA = √(1^2 + 2^2 + 3^2) = √14.",
+          "options": [
+            {"content": "√14", "correct": true, "position": 1},
+            {"content": "6", "correct": false, "position": 2},
+            {"content": "14", "correct": false, "position": 3},
+            {"content": "√6", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Một vectơ pháp tuyến của mặt phẳng 2x - y + 3z + 1 = 0 là?",
+          "difficulty": 3,
+          "explanation": "Mặt phẳng ax + by + cz + d = 0 có vectơ pháp tuyến (a; b; c) = (2; -1; 3).",
+          "options": [
+            {"content": "(2; -1; 3)", "correct": true, "position": 1},
+            {"content": "(2; 1; 3)", "correct": false, "position": 2},
+            {"content": "(-1; 2; 3)", "correct": false, "position": 3},
+            {"content": "(2; -1; 1)", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Mặt cầu (x - 1)^2 + (y + 2)^2 + z^2 = 9 có tâm là?",
+          "difficulty": 3,
+          "explanation": "Dạng (x - a)^2 + (y - b)^2 + (z - c)^2 = R^2 có tâm I(a; b; c). Ở đây I(1; -2; 0).",
+          "options": [
+            {"content": "I(1; -2; 0)", "correct": true, "position": 1},
+            {"content": "I(-1; 2; 0)", "correct": false, "position": 2},
+            {"content": "I(1; 2; 0)", "correct": false, "position": 3},
+            {"content": "I(1; -2; 3)", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TOHOP",
+      "name": "Tổ hợp – Xác suất",
+      "questions": [
+        {
+          "content": "Số các hoán vị của 3 phần tử phân biệt là?",
+          "difficulty": 2,
+          "explanation": "Số hoán vị của n phần tử là n!. Với n = 3: 3! = 6.",
+          "options": [
+            {"content": "6", "correct": true, "position": 1},
+            {"content": "3", "correct": false, "position": 2},
+            {"content": "9", "correct": false, "position": 3},
+            {"content": "8", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Giá trị của tổ hợp chập 2 của 5 phần tử C(5, 2) là?",
+          "difficulty": 3,
+          "explanation": "C(5, 2) = 5!/(2!·3!) = (5·4)/2 = 10.",
+          "options": [
+            {"content": "10", "correct": true, "position": 1},
+            {"content": "20", "correct": false, "position": 2},
+            {"content": "5", "correct": false, "position": 3},
+            {"content": "25", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "content": "Gieo một con xúc xắc cân đối và đồng chất. Xác suất xuất hiện mặt 6 chấm là?",
+          "difficulty": 2,
+          "explanation": "Không gian mẫu có 6 kết quả đồng khả năng, biến cố 'mặt 6 chấm' có 1 kết quả, nên xác suất là 1/6.",
+          "options": [
+            {"content": "1/6", "correct": true, "position": 1},
+            {"content": "1/2", "correct": false, "position": 2},
+            {"content": "1/3", "correct": false, "position": 3},
+            {"content": "1/5", "correct": false, "position": 4}
+          ]
+        }
+      ]
+    }
+  ]
+}
