@@ -2,49 +2,55 @@ package vn.thithu9plus.question.seed;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.jdbc.core.simple.JdbcClient;
-import org.springframework.jdbc.support.GeneratedKeyHolder;
-import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.thithu9plus.question.domain.Question;
+import vn.thithu9plus.question.domain.QuestionOption;
+import vn.thithu9plus.question.domain.Subject;
+import vn.thithu9plus.question.domain.Topic;
+import vn.thithu9plus.question.repository.QuestionRepository;
+import vn.thithu9plus.question.repository.SubjectRepository;
+import vn.thithu9plus.question.repository.TopicRepository;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 /**
- * Idempotent upsert of one seed subject into {@code question_db}.
+ * Idempotent upsert of one seed subject into {@code question_db} via Spring Data JPA.
  *
- * <p>Natural keys avoid duplicates on re-run without touching the schema:
+ * <p>Natural keys avoid duplicates on re-run (no schema change):
  * <ul>
- *   <li>{@code subjects.code} is UNIQUE &rarr; INSERT &hellip; ON DUPLICATE KEY UPDATE.</li>
- *   <li>{@code topics (subject_id, code)} is UNIQUE &rarr; same.</li>
- *   <li>{@code questions} have no natural key in the schema, so an existing question is
- *       recognised by its trimmed {@code content} within the topic; already-present
- *       content is skipped (its options too).</li>
+ *   <li>{@code subject.code} unique;</li>
+ *   <li>{@code topic (subject_id, code)} unique;</li>
+ *   <li>questions have no natural key, so an existing question is recognised by its
+ *       trimmed {@code content} within the topic; already-present content is skipped.</li>
  * </ul>
- *
- * <p>Each subject is loaded in its own transaction, so a failure in one file does not
- * roll back subjects that already loaded cleanly.
+ * Each subject loads in its own transaction.
  */
 @Service
 public class SeedLoader {
 
     private static final Logger log = LoggerFactory.getLogger(SeedLoader.class);
 
-    private final JdbcClient db;
+    private final SubjectRepository subjectRepository;
+    private final TopicRepository topicRepository;
+    private final QuestionRepository questionRepository;
 
-    public SeedLoader(JdbcClient db) {
-        this.db = db;
+    public SeedLoader(SubjectRepository subjectRepository,
+                      TopicRepository topicRepository,
+                      QuestionRepository questionRepository) {
+        this.subjectRepository = subjectRepository;
+        this.topicRepository = topicRepository;
+        this.questionRepository = questionRepository;
     }
 
-    /** Result counts for one subject load. */
     public record Stats(int topics, int questionsInserted, int questionsSkipped, int optionsInserted) {
     }
 
     @Transactional
     public Stats loadSubject(SeedData.Subject subject) {
-        long subjectId = upsertSubject(subject.code(), subject.name());
+        Subject savedSubject = upsertSubject(subject.code(), subject.name());
         int topics = 0;
         int inserted = 0;
         int skipped = 0;
@@ -52,17 +58,11 @@ public class SeedLoader {
 
         List<SeedData.Topic> topicList = subject.topics() == null ? List.of() : subject.topics();
         for (SeedData.Topic topic : topicList) {
-            long topicId = upsertTopic(subjectId, topic.code(), topic.name());
+            Topic savedTopic = upsertTopic(savedSubject.getId(), topic.code(), topic.name());
             topics++;
 
-            Set<String> existing = new HashSet<>(db
-                    .sql("SELECT content FROM questions WHERE topic_id = :t")
-                    .param("t", topicId)
-                    .query(String.class)
-                    .list());
-            // normalise existing content for comparison
             Set<String> seen = new HashSet<>();
-            for (String c : existing) {
+            for (String c : questionRepository.findContentsByTopicId(savedTopic.getId())) {
                 if (c != null) {
                     seen.add(c.trim());
                 }
@@ -79,14 +79,23 @@ public class SeedLoader {
                     skipped++;
                     continue; // already in DB or duplicated within this file
                 }
-                long questionId = insertQuestion(topicId, content, clampDifficulty(q.difficulty()), q.explanation());
-                inserted++;
+                Question question = new Question();
+                question.setTopicId(savedTopic.getId());
+                question.setContent(content);
+                question.setDifficulty(clampDifficulty(q.difficulty()));
+                question.setExplanation(q.explanation());
 
                 List<SeedData.Option> opts = q.options() == null ? List.of() : q.options();
                 for (SeedData.Option o : opts) {
-                    insertOption(questionId, o.content(), o.correct(), o.position());
+                    QuestionOption option = new QuestionOption();
+                    option.setContent(o.content());
+                    option.setCorrect(o.correct());
+                    option.setPosition(o.position());
+                    question.addOption(option);
                     options++;
                 }
+                questionRepository.save(question);
+                inserted++;
             }
         }
 
@@ -96,56 +105,19 @@ public class SeedLoader {
         return stats;
     }
 
-    private long upsertSubject(String code, String name) {
-        db.sql("INSERT INTO subjects (code, name) VALUES (:code, :name) "
-                        + "ON DUPLICATE KEY UPDATE name = VALUES(name)")
-                .param("code", code)
-                .param("name", name)
-                .update();
-        return db.sql("SELECT id FROM subjects WHERE code = :code")
-                .param("code", code)
-                .query(Long.class)
-                .single();
+    private Subject upsertSubject(String code, String name) {
+        Subject subject = subjectRepository.findByCode(code).orElseGet(Subject::new);
+        subject.setCode(code);
+        subject.setName(name);
+        return subjectRepository.save(subject);
     }
 
-    private long upsertTopic(long subjectId, String code, String name) {
-        db.sql("INSERT INTO topics (subject_id, code, name) VALUES (:sid, :code, :name) "
-                        + "ON DUPLICATE KEY UPDATE name = VALUES(name)")
-                .param("sid", subjectId)
-                .param("code", code)
-                .param("name", name)
-                .update();
-        return db.sql("SELECT id FROM topics WHERE subject_id = :sid AND code = :code")
-                .param("sid", subjectId)
-                .param("code", code)
-                .query(Long.class)
-                .single();
-    }
-
-    private long insertQuestion(long topicId, String content, int difficulty, String explanation) {
-        KeyHolder keyHolder = new GeneratedKeyHolder();
-        db.sql("INSERT INTO questions (topic_id, content, difficulty, explanation) "
-                        + "VALUES (:topicId, :content, :difficulty, :explanation)")
-                .param("topicId", topicId)
-                .param("content", content)
-                .param("difficulty", difficulty)
-                .param("explanation", explanation)
-                .update(keyHolder);
-        Number key = keyHolder.getKey();
-        if (key == null) {
-            throw new IllegalStateException("No generated id returned for inserted question");
-        }
-        return key.longValue();
-    }
-
-    private void insertOption(long questionId, String content, boolean correct, int position) {
-        db.sql("INSERT INTO question_options (question_id, content, is_correct, position) "
-                        + "VALUES (:qid, :content, :correct, :position)")
-                .param("qid", questionId)
-                .param("content", content)
-                .param("correct", correct)
-                .param("position", position)
-                .update();
+    private Topic upsertTopic(Long subjectId, String code, String name) {
+        Topic topic = topicRepository.findBySubjectIdAndCode(subjectId, code).orElseGet(Topic::new);
+        topic.setSubjectId(subjectId);
+        topic.setCode(code);
+        topic.setName(name);
+        return topicRepository.save(topic);
     }
 
     private static int clampDifficulty(int difficulty) {
