@@ -23,6 +23,19 @@ public class GlobalExceptionHandler {
                 .body(new ErrorResponse(Instant.now(), ex.getStatus(), ex.getCode(), ex.getMessage(), req.getRequestURI()));
     }
 
+    @ExceptionHandler(org.springframework.web.bind.MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorResponse> handleValidation(
+            org.springframework.web.bind.MethodArgumentNotValidException ex, HttpServletRequest req) {
+        String message = ex.getBindingResult().getFieldErrors().stream()
+                .map(fe -> fe.getField() + ": " + fe.getDefaultMessage())
+                .distinct()
+                .reduce((a, b) -> a + "; " + b)
+                .orElse("Dữ liệu không hợp lệ");
+        return ResponseEntity
+                .status(400)
+                .body(new ErrorResponse(Instant.now(), 400, "VALIDATION_ERROR", message, req.getRequestURI()));
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleUnexpected(Exception ex, HttpServletRequest req) {
         return ResponseEntity

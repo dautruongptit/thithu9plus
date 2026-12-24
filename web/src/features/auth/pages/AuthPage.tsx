@@ -23,7 +23,15 @@ export default function AuthPage() {
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
-    setError(null);
+    // Same rules as the API, so the user sees a readable message before any request.
+    const invalid =
+      mode === "register" && !name.trim() ? "Vui lòng nhập họ và tên."
+      : !/^\S+@\S+$/.test(email.trim()) ? "Vui lòng nhập email hợp lệ."
+      : !password.trim() ? "Vui lòng nhập mật khẩu."
+      : mode === "register" && password.length < 6 ? "Mật khẩu cần ít nhất 6 ký tự."
+      : null;
+    setError(invalid);
+    if (invalid) return;
     setBusy(true);
     try {
       if (mode === "login") {
