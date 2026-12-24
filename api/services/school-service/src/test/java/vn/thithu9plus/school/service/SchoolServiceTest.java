@@ -3,9 +3,12 @@ package vn.thithu9plus.school.service;
 import org.junit.jupiter.api.Test;
 import vn.thithu9plus.common.exception.BusinessException;
 import vn.thithu9plus.school.domain.School;
+import vn.thithu9plus.school.domain.SchoolMajor;
+import vn.thithu9plus.school.dto.SchoolDetailResponse;
 
 import vn.thithu9plus.school.repository.SchoolRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -46,6 +49,43 @@ class SchoolServiceTest {
         BusinessException ex = assertThrows(BusinessException.class,
                 () -> service.compare(List.of(1L, 2L, 3L, 4L)));
         assertEquals(400, ex.getStatus());
+    }
+
+    private SchoolMajor major(String code, String name, String combos, String method, double s24, double s25) {
+        SchoolMajor m = new SchoolMajor();
+        m.setCode(code);
+        m.setName(name);
+        m.setCombos(combos);
+        m.setMethod(method);
+        m.setScore2024(BigDecimal.valueOf(s24));
+        m.setScore2025(BigDecimal.valueOf(s25));
+        return m;
+    }
+
+    @Test
+    void getByCode_mapsMajorsStatsAndDelta() {
+        School s = school(1L, "BKA", "ĐH Bách khoa HN", "Hà Nội", List.of(), null, null, null, null);
+        s.setType("Công lập");
+        s.addMajor(major("IT1", "Khoa học máy tính", "A00,A01", "THPT", 28.4, 28.7));
+        s.addMajor(major("EE2", "Điều khiển & Tự động hóa", "A00, A01", "THPT", 27.6, 27.4));
+        when(repository.findByCode("BKA")).thenReturn(Optional.of(s));
+
+        SchoolDetailResponse d = service.getByCode("BKA");
+        assertEquals("Công lập", d.type());
+        assertEquals(2, d.majors().size());
+        assertEquals(0, new BigDecimal("28.7").compareTo(d.highestScore2025()));
+        assertEquals(0, new BigDecimal("27.4").compareTo(d.popularMin()));
+        assertEquals(0, new BigDecimal("28.7").compareTo(d.popularMax()));
+        assertEquals(List.of("A00", "A01"), d.majors().get(0).combos());
+        assertEquals(0, new BigDecimal("0.3").compareTo(d.majors().get(0).delta()));
+        assertEquals(List.of("A00", "A01"), d.topCombos());
+    }
+
+    @Test
+    void getByCode_notFound_throws404() {
+        when(repository.findByCode("XXX")).thenReturn(Optional.empty());
+        BusinessException ex = assertThrows(BusinessException.class, () -> service.getByCode("XXX"));
+        assertEquals(404, ex.getStatus());
     }
 
     @Test

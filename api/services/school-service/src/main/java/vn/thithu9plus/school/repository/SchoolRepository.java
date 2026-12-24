@@ -6,6 +6,7 @@ import org.springframework.data.repository.query.Param;
 import vn.thithu9plus.school.domain.School;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Spring Data JPA repository for {@link School}. Replaces the former
@@ -15,6 +16,9 @@ public interface SchoolRepository extends JpaRepository<School, Long> {
 
     /** Fetch the given schools, ordered by id (used by compare). */
     List<School> findByIdInOrderById(List<Long> ids);
+
+    /** Find a school by its unique code (used by the detail page and the seeder). */
+    Optional<School> findByCode(String code);
 
     /**
      * List schools, optionally filtered by exact region and/or a name/code keyword.

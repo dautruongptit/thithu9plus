@@ -64,9 +64,25 @@ export type DocumentItem = {
   description: string | null; fileSize: number; contentType: string; downloads: number; createdAt: string;
 };
 export type School = {
-  id: number; code: string; name: string; region: string | null; scores: number[];
+  id: number; code: string; name: string; type: string | null; region: string | null;
+  address: string | null; website: string | null; scores: number[];
   tuition: string | null; employmentRate: number | null; rating: number | null;
   review: string | null; description: string | null;
+  // derived from majors (null/empty when the school has no majors yet)
+  highlightMajor: string | null; highlightScore: number | null; highlightMethod: string | null;
+  highlightCombos: string[]; highestScore: number | null; topCombos: string[]; majorsCount: number;
+};
+export type Major = {
+  code: string; name: string; combos: string[]; method: string; // method: "THPT" | "TSA"
+  score2024: number | null; score2025: number | null; delta: number | null;
+};
+export type SchoolDetail = {
+  id: number; code: string; name: string; type: string | null; region: string | null;
+  address: string | null; website: string | null; scores: number[];
+  tuition: string | null; employmentRate: number | null; rating: number | null;
+  review: string | null; description: string | null;
+  highestScore2025: number | null; popularMin: number | null; popularMax: number | null;
+  topCombos: string[]; majors: Major[];
 };
 export type RoomOption = { id: number; content: string; position: number };
 export type RoomQuestion = { questionId: number; topicId: number; content: string; difficulty: number; position: number; options: RoomOption[] };
@@ -116,5 +132,6 @@ export const api = {
       return request<School[]>(`/schools${s ? `?${s}` : ""}`);
     },
     compare: (ids: number[]) => request<School[]>(`/schools/compare?ids=${ids.join(",")}`),
+    detail: (code: string) => request<SchoolDetail>(`/schools/code/${encodeURIComponent(code)}`),
   },
 };

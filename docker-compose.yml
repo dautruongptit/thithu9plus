@@ -115,6 +115,7 @@ services:
       <<: *common-env
       SERVER_PORT: 8706
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/school_db
+      SEED_ON_START: ${SEED_ON_START:-false}
 
   web:
     build:

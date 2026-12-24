@@ -8,7 +8,10 @@ import java.util.List;
 public record SchoolRequest(
         @NotBlank @Size(max = 50) String code,
         @NotBlank @Size(max = 255) String name,
+        @Size(max = 50) String type,
         @Size(max = 100) String region,
+        @Size(max = 255) String address,
+        @Size(max = 255) String website,
         List<Double> scores,
         @Size(max = 100) String tuition,
         Integer employmentRate,

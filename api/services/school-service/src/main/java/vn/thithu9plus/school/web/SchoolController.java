@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import vn.thithu9plus.school.auth.AuthSupport;
+import vn.thithu9plus.school.dto.SchoolDetailResponse;
 import vn.thithu9plus.school.dto.SchoolRequest;
 import vn.thithu9plus.school.dto.SchoolResponse;
 import vn.thithu9plus.school.service.SchoolService;
@@ -44,6 +45,11 @@ public class SchoolController {
     @GetMapping("/compare")
     public List<SchoolResponse> compare(@RequestParam("ids") List<Long> ids) {
         return schoolService.compare(ids);
+    }
+
+    @GetMapping("/code/{code}")
+    public SchoolDetailResponse getByCode(@PathVariable String code) {
+        return schoolService.getByCode(code);
     }
 
     @GetMapping("/{id}")

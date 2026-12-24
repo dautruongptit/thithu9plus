@@ -23,6 +23,9 @@ spring:
 app:
   jwt:
     secret: ${JWT_SECRET:change-me-in-prod-change-me-in-prod-please}
+  seed:
+    # Idempotently seed illustrative schools + majors on startup (SEED_ON_START=true).
+    on-start: ${SEED_ON_START:false}
 
 management:
   endpoints:

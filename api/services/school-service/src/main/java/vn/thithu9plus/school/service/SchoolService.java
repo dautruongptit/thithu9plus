@@ -4,11 +4,19 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.thithu9plus.common.exception.BusinessException;
 import vn.thithu9plus.school.domain.School;
+import vn.thithu9plus.school.domain.SchoolMajor;
+import vn.thithu9plus.school.dto.MajorResponse;
+import vn.thithu9plus.school.dto.SchoolDetailResponse;
 import vn.thithu9plus.school.dto.SchoolRequest;
 import vn.thithu9plus.school.dto.SchoolResponse;
 import vn.thithu9plus.school.repository.SchoolRepository;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class SchoolService {
@@ -31,7 +39,14 @@ public class SchoolService {
     public SchoolResponse get(long id) {
         return repository.findById(id)
                 .map(SchoolService::toResponse)
-                .orElseThrow(() -> new BusinessException(404, "SCHOOL_NOT_FOUND", "Không tìm thấy trường"));
+                .orElseThrow(SchoolService::notFound);
+    }
+
+    @Transactional(readOnly = true)
+    public SchoolDetailResponse getByCode(String code) {
+        return repository.findByCode(code)
+                .map(SchoolService::toDetail)
+                .orElseThrow(SchoolService::notFound);
     }
 
     @Transactional(readOnly = true)
@@ -56,8 +71,7 @@ public class SchoolService {
 
     @Transactional
     public SchoolResponse update(long id, SchoolRequest req) {
-        School school = repository.findById(id)
-                .orElseThrow(() -> new BusinessException(404, "SCHOOL_NOT_FOUND", "Không tìm thấy trường"));
+        School school = repository.findById(id).orElseThrow(SchoolService::notFound);
         apply(school, req);
         return toResponse(repository.save(school));
     }
@@ -65,15 +79,22 @@ public class SchoolService {
     @Transactional
     public void delete(long id) {
         if (!repository.existsById(id)) {
-            throw new BusinessException(404, "SCHOOL_NOT_FOUND", "Không tìm thấy trường");
+            throw notFound();
         }
         repository.deleteById(id);
+    }
+
+    private static BusinessException notFound() {
+        return new BusinessException(404, "SCHOOL_NOT_FOUND", "Không tìm thấy trường");
     }
 
     private static School apply(School school, SchoolRequest req) {
         school.setCode(req.code());
         school.setName(req.name());
+        school.setType(req.type());
         school.setRegion(req.region());
+        school.setAddress(req.address());
+        school.setWebsite(req.website());
         school.setScores(req.scores());
         school.setTuition(req.tuition());
         school.setEmploymentRate(req.employmentRate());
@@ -87,17 +108,77 @@ public class SchoolService {
         return (s == null || s.isBlank()) ? null : s;
     }
 
-    private static SchoolResponse toResponse(School s) {
+    /* ---------- mapping ---------- */
+
+    static List<String> splitCombos(String combos) {
+        if (combos == null || combos.isBlank()) {
+            return List.of();
+        }
+        List<String> out = new ArrayList<>();
+        for (String part : combos.split(",")) {
+            String t = part.trim();
+            if (!t.isEmpty()) {
+                out.add(t);
+            }
+        }
+        return out;
+    }
+
+    private static List<String> topCombos(List<SchoolMajor> majors) {
+        LinkedHashSet<String> set = new LinkedHashSet<>();
+        for (SchoolMajor m : majors) {
+            set.addAll(splitCombos(m.getCombos()));
+        }
+        return set.stream().limit(5).toList();
+    }
+
+    private static BigDecimal maxScore2025(List<SchoolMajor> majors) {
+        return majors.stream()
+                .map(SchoolMajor::getScore2025)
+                .filter(s -> s != null)
+                .max(Comparator.naturalOrder())
+                .orElse(null);
+    }
+
+    private static MajorResponse toMajor(SchoolMajor m) {
+        BigDecimal delta = (m.getScore2024() != null && m.getScore2025() != null)
+                ? m.getScore2025().subtract(m.getScore2024())
+                : null;
+        return new MajorResponse(m.getCode(), m.getName(), splitCombos(m.getCombos()),
+                m.getMethod(), m.getScore2024(), m.getScore2025(), delta);
+    }
+
+    static SchoolResponse toResponse(School s) {
+        List<SchoolMajor> majors = s.getMajors() == null ? List.of() : s.getMajors();
+        SchoolMajor hi = majors.isEmpty() ? null : majors.get(0);
         return new SchoolResponse(
-                s.getId(),
-                s.getCode(),
-                s.getName(),
-                s.getRegion(),
+                s.getId(), s.getCode(), s.getName(), s.getType(), s.getRegion(),
+                s.getAddress(), s.getWebsite(),
                 s.getScores() == null ? List.of() : s.getScores(),
-                s.getTuition(),
-                s.getEmploymentRate(),
-                s.getRating(),
-                s.getReview(),
-                s.getDescription());
+                s.getTuition(), s.getEmploymentRate(), s.getRating(), s.getReview(), s.getDescription(),
+                hi == null ? null : hi.getName(),
+                hi == null ? null : hi.getScore2025(),
+                hi == null ? null : hi.getMethod(),
+                hi == null ? List.of() : splitCombos(hi.getCombos()),
+                maxScore2025(majors),
+                topCombos(majors),
+                majors.size());
+    }
+
+    static SchoolDetailResponse toDetail(School s) {
+        List<SchoolMajor> majors = s.getMajors() == null ? List.of() : s.getMajors();
+        List<BigDecimal> scores2025 = majors.stream()
+                .map(SchoolMajor::getScore2025)
+                .filter(x -> x != null)
+                .toList();
+        BigDecimal popularMin = scores2025.stream().min(Comparator.naturalOrder()).orElse(null);
+        BigDecimal popularMax = scores2025.stream().max(Comparator.naturalOrder()).orElse(null);
+        return new SchoolDetailResponse(
+                s.getId(), s.getCode(), s.getName(), s.getType(), s.getRegion(),
+                s.getAddress(), s.getWebsite(),
+                s.getScores() == null ? List.of() : s.getScores(),
+                s.getTuition(), s.getEmploymentRate(), s.getRating(), s.getReview(), s.getDescription(),
+                maxScore2025(majors), popularMin, popularMax, topCombos(majors),
+                majors.stream().map(SchoolService::toMajor).toList());
     }
 }
