@@ -8,6 +8,7 @@ import QaPage from "@/features/qa";
 import UniversitiesPage from "@/features/universities";
 import CalendarPage from "@/features/calendar";
 import PricingPage from "@/features/pricing";
+import AuthPage from "@/features/auth";
 
 function useHashRoute() {
   const get = () => location.hash.replace(/^#/, "") || "/";
@@ -31,6 +32,7 @@ export default function AppRoutes() {
     [ROUTES.universities]: <UniversitiesPage />,
     [ROUTES.calendar]: <CalendarPage />,
     [ROUTES.pricing]: <PricingPage />,
+    [ROUTES.login]: <AuthPage />,
   }[route] ?? <HomePage />;
   return <MainLayout route={route}>{page}</MainLayout>;
 }

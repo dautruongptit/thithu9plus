@@ -7,6 +7,7 @@ export const ROUTES = {
   qa: "/hoi-dap",
   pricing: "/goi-thanh-vien",
   calendar: "/lich-hoc",
+  login: "/dang-nhap",
 } as const;
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
