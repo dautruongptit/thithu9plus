@@ -51,13 +51,24 @@ class QuestionServiceTest {
                         new DrawRequest.TopicCount(20L, 1),
                         new DrawRequest.TopicCount(30L, 0) // skipped
                 ),
-                levels);
+                levels, null, null);
 
         List<QuestionDto> result = service.draw(req);
 
         assertEquals(3, result.size());
         verify(questionRepository).drawByLevels(eq(10L), eq(levels), eq(2));
         verify(questionRepository).drawByLevels(eq(20L), eq(levels), eq(1));
+    }
+
+    @Test
+    void draw_subjectMode_drawsAcrossSubject() {
+        when(questionRepository.drawBySubject(eq(2L), eq(18))).thenReturn(List.of(q(1, 10), q(2, 11)));
+        DrawRequest req = new DrawRequest(null, null, 2L, 18);
+
+        List<QuestionDto> result = service.draw(req);
+
+        assertEquals(2, result.size());
+        verify(questionRepository).drawBySubject(eq(2L), eq(18));
     }
 
     @Test

@@ -58,11 +58,29 @@ public class QuestionService {
                 .orElseThrow(() -> new BusinessException(404, "QUESTION_NOT_FOUND", "Không tìm thấy câu hỏi"));
     }
 
-    /** Draws random questions per requested topic; levels (difficulty) optional. */
+    /**
+     * Draws random questions. Whole-subject mode when {@code subjectId}+{@code count}
+     * are set (draws across all the subject's topics); otherwise per-topic mode.
+     * Difficulty levels optional in both modes.
+     */
     @Transactional(readOnly = true)
     public List<QuestionDto> draw(DrawRequest request) {
         boolean hasLevels = request.levels() != null && !request.levels().isEmpty();
         List<QuestionDto> drawn = new ArrayList<>();
+
+        if (request.subjectId() != null && request.count() != null && request.count() > 0) {
+            List<Question> questions = hasLevels
+                    ? questionRepository.drawBySubjectAndLevels(request.subjectId(), request.levels(), request.count())
+                    : questionRepository.drawBySubject(request.subjectId(), request.count());
+            for (Question q : questions) {
+                drawn.add(toDto(q));
+            }
+            return drawn;
+        }
+
+        if (request.topics() == null) {
+            return drawn;
+        }
         for (DrawRequest.TopicCount tc : request.topics()) {
             if (tc.count() <= 0) {
                 continue;

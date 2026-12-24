@@ -7,11 +7,14 @@ import java.util.List;
 
 /**
  * Internal request from exam-service to draw random questions.
+ * Two modes: per-topic ({@code topics}) OR whole-subject ({@code subjectId}+{@code count}).
  * {@code levels} is optional (empty = any difficulty).
  */
 public record DrawRequest(
-        @NotNull List<TopicCount> topics,
-        List<Integer> levels
+        List<TopicCount> topics,
+        List<Integer> levels,
+        Long subjectId,
+        Integer count
 ) {
     public record TopicCount(
             @NotNull Long topicId,

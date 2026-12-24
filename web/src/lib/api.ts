@@ -105,7 +105,7 @@ export const api = {
     topics: (subjectId?: number) => request<Topic[]>(`/questions/topics${subjectId != null ? `?subjectId=${subjectId}` : ""}`),
   },
   exams: {
-    generate: (b: { subjectId?: number; topics: { topicId: number; count: number }[]; level?: number; levels?: number[]; durationSeconds?: number }) =>
+    generate: (b: { subjectId?: number; topics?: { topicId: number; count: number }[]; level?: number; levels?: number[]; count?: number; durationSeconds?: number }) =>
       request<Session>("/exams/generate", { method: "POST", body: b }),
     session: (id: number) => request<Session>(`/exams/sessions/${id}`),
     submit: (id: number, b: { answers: { questionId: number; selectedOptionIds: number[] }[] }) =>

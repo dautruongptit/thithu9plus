@@ -51,11 +51,23 @@ public class ExamService {
     @Transactional
     public SessionResponse generate(long userId, GenerateRequest req) {
         List<Integer> levels = resolveLevels(req);
-        List<DrawCommand.TopicCount> topics = req.topics().stream()
-                .map(t -> new DrawCommand.TopicCount(t.topicId(), t.count()))
-                .toList();
+        boolean hasTopics = req.topics() != null && !req.topics().isEmpty();
+        boolean subjectMode = req.subjectId() != null && req.count() != null && req.count() > 0 && !hasTopics;
 
-        List<DrawnQuestion> drawn = questionClient.draw(new DrawCommand(topics, levels));
+        DrawCommand command;
+        if (subjectMode) {
+            command = new DrawCommand(List.of(), levels, req.subjectId(), req.count());
+        } else if (hasTopics) {
+            List<DrawCommand.TopicCount> topics = req.topics().stream()
+                    .map(t -> new DrawCommand.TopicCount(t.topicId(), t.count()))
+                    .toList();
+            command = new DrawCommand(topics, levels, null, null);
+        } else {
+            throw new BusinessException(400, "INVALID_CONFIG",
+                    "Cần chọn môn (subjectId + count) hoặc danh sách chủ đề");
+        }
+
+        List<DrawnQuestion> drawn = questionClient.draw(command);
         if (drawn.isEmpty()) {
             throw new BusinessException(400, "NO_QUESTIONS", "Không bốc được câu hỏi nào cho cấu hình này");
         }

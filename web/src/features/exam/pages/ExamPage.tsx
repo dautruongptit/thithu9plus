@@ -2,32 +2,21 @@ import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 
 import { Card, Chip, Crumbs, Icon, Page, btnPrimary } from "@/components/common";
 import { pad } from "@/utils/format";
 import { useAuth } from "@/lib/auth";
-import { ApiError, api, type ExamResult, type Session, type Subject, type Topic } from "@/lib/api";
+import { ApiError, api, type ExamResult, type Session, type Subject } from "@/lib/api";
 
 /**
- * Môn thi và cấu trúc đề theo kỳ thi tốt nghiệp THPT 2025 (Bộ GD&ĐT).
- * p1: trắc nghiệm nhiều lựa chọn, p2: đúng/sai nhiều ý, p3: trả lời ngắn.
- * Tham khảo — cấu hình thực tế có thể đổi theo từng năm.
+ * Môn thi trắc nghiệm, thời gian và cấu trúc theo Quyết định 764/QĐ-BGDĐT (THPT 2025).
+ * Đây là kỳ thi THPT QG nên thời gian cố định theo Bộ GD&ĐT, không cho người thi chọn.
+ * count = số câu đề thi thử sinh ra (hiện lấy theo Phần I — trắc nghiệm nhiều lựa chọn;
+ * Phần II đúng/sai và Phần III trả lời ngắn hiển thị tham khảo, chưa sinh tự động).
  */
-type OfficialSubject = { code: string; name: string; minutes: number; p1: number; p2: number; p3: number };
-const OFFICIAL_SUBJECTS: OfficialSubject[] = [
-  { code: "TOAN", name: "Toán", minutes: 90, p1: 12, p2: 4, p3: 6 },
-  { code: "VATLI", name: "Vật lí", minutes: 50, p1: 18, p2: 4, p3: 6 },
-  { code: "HOA", name: "Hóa học", minutes: 50, p1: 18, p2: 4, p3: 6 },
-  { code: "SINH", name: "Sinh học", minutes: 50, p1: 18, p2: 4, p3: 6 },
-  { code: "DIA", name: "Địa lí", minutes: 50, p1: 18, p2: 4, p3: 6 },
-  { code: "SU", name: "Lịch sử", minutes: 50, p1: 24, p2: 4, p3: 0 },
-  { code: "GDKTPL", name: "Giáo dục kinh tế và pháp luật", minutes: 50, p1: 24, p2: 4, p3: 0 },
-  { code: "TIN", name: "Tin học", minutes: 50, p1: 24, p2: 6, p3: 0 },
-  { code: "CNCN", name: "Công nghệ công nghiệp", minutes: 50, p1: 24, p2: 4, p3: 0 },
-  { code: "CNNN", name: "Công nghệ nông nghiệp", minutes: 50, p1: 24, p2: 4, p3: 0 },
-  { code: "ANH", name: "Tiếng Anh", minutes: 50, p1: 40, p2: 0, p3: 0 },
-  { code: "PHAP", name: "Tiếng Pháp", minutes: 50, p1: 40, p2: 0, p3: 0 },
-  { code: "TRUNG", name: "Tiếng Trung", minutes: 50, p1: 40, p2: 0, p3: 0 },
-  { code: "NHAT", name: "Tiếng Nhật", minutes: 50, p1: 40, p2: 0, p3: 0 },
-  { code: "HAN", name: "Tiếng Hàn", minutes: 50, p1: 40, p2: 0, p3: 0 },
-  { code: "NGA", name: "Tiếng Nga", minutes: 50, p1: 40, p2: 0, p3: 0 },
-  { code: "DUC", name: "Tiếng Đức", minutes: 50, p1: 40, p2: 0, p3: 0 },
+type ExamSubject = { code: string; name: string; minutes: number; count: number; p1: number; p2: number; p3: number };
+const EXAM_SUBJECTS: ExamSubject[] = [
+  { code: "TOAN", name: "Toán", minutes: 90, count: 12, p1: 12, p2: 4, p3: 6 },
+  { code: "VATLI", name: "Vật lí", minutes: 50, count: 18, p1: 18, p2: 4, p3: 6 },
+  { code: "HOA", name: "Hóa học", minutes: 50, count: 18, p1: 18, p2: 4, p3: 6 },
+  { code: "SINH", name: "Sinh học", minutes: 50, count: 18, p1: 18, p2: 4, p3: 6 },
+  { code: "ANH", name: "Ngoại ngữ", minutes: 50, count: 40, p1: 40, p2: 0, p3: 0 },
 ];
 
 type Stage =
@@ -83,48 +72,31 @@ function LoginPrompt() {
 function Select({ onStart }: { onStart: (s: Session) => void }) {
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [code, setCode] = useState<string>("TOAN");
-  const [topics, setTopics] = useState<Topic[]>([]);
-  const [counts, setCounts] = useState<Record<number, number>>({});
   const [error, setError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
 
   const apiSubject = subjects.find((s) => s.code === code) ?? null;
   const available = apiSubject !== null;
-  const official = OFFICIAL_SUBJECTS.find((o) => o.code === code) ?? OFFICIAL_SUBJECTS[0];
+  const official = EXAM_SUBJECTS.find((o) => o.code === code) ?? EXAM_SUBJECTS[0];
   const minutes = official.minutes;
 
   useEffect(() => {
     api.questions.subjects().then(setSubjects).catch(() => setError("Không tải được danh sách môn."));
   }, []);
 
-  useEffect(() => {
-    setCounts({});
-    setTopics([]);
-    if (!apiSubject) return;
-    api.questions.topics(apiSubject.id).then(setTopics).catch(() => setTopics([]));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [apiSubject?.id]);
-
-  const total = Object.values(counts).reduce((a, b) => a + b, 0);
-  const step = (id: number, d: number) =>
-    setCounts((c) => ({ ...c, [id]: Math.max(0, Math.min(20, (c[id] || 0) + d)) }));
-
   const start = async () => {
-    if (!available) {
+    if (!apiSubject) {
       setError("Môn này chưa có ngân hàng câu hỏi — hiện đã mở Toán, Vật lí, Hóa học.");
-      return;
-    }
-    const chosen = Object.entries(counts)
-      .filter(([, n]) => n > 0)
-      .map(([topicId, count]) => ({ topicId: Number(topicId), count }));
-    if (chosen.length === 0) {
-      setError("Chọn ít nhất 1 chủ đề (số câu > 0).");
       return;
     }
     setError(null);
     setStarting(true);
     try {
-      const session = await api.exams.generate({ topics: chosen, durationSeconds: minutes * 60 });
+      const session = await api.exams.generate({
+        subjectId: apiSubject.id,
+        count: official.count,
+        durationSeconds: minutes * 60,
+      });
       onStart(session);
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Không tạo được đề thi.");
@@ -143,18 +115,18 @@ function Select({ onStart }: { onStart: (s: Session) => void }) {
     <Page title="Thi thử Online theo môn">
       <Crumbs items={[["Trang chủ", "#/"], ["Thi thử Online"]]} />
       <h1 className="text-3xl md:text-5xl">Chọn môn & vào phòng thi thử</h1>
-      <p className="mt-2 text-slate-600">Môn thi và thời gian theo cấu trúc kỳ thi tốt nghiệp THPT 2025.</p>
+      <p className="mt-2 text-slate-600">Thi thử THPT Quốc gia — đề bốc ngẫu nhiên từ ngân hàng, thời gian theo quy định của Bộ GD&ĐT cho từng môn.</p>
 
       <Card className="mt-6 space-y-5 p-5 md:p-6">
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Môn thi (THPT 2025)</p>
+          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Chọn môn thi</p>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Môn thi">
-            {OFFICIAL_SUBJECTS.map((o) => {
+            {EXAM_SUBJECTS.map((o) => {
               const has = subjects.some((s) => s.code === o.code);
               const active = code === o.code;
               return (
                 <button key={o.code} aria-pressed={active} onClick={() => setCode(o.code)}
-                  className={`shrink-0 rounded-full border px-4 py-2 text-sm font-bold transition ${active ? "border-indigo-brand bg-indigo-brand text-white" : has ? "border-line bg-white hover:border-indigo-300" : "border-dashed border-line bg-slate-50 text-slate-400 hover:border-slate-300"}`}>
+                  className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-bold transition ${active ? "border-indigo-brand bg-indigo-brand text-white" : has ? "border-line bg-white hover:border-indigo-300" : "border-dashed border-line bg-slate-50 text-slate-400 hover:border-slate-300"}`}>
                   {o.name}
                   {!has && <span className={`ml-1.5 text-[10px] font-extrabold ${active ? "text-white/80" : "text-slate-400"}`}>• Sắp có</span>}
                 </button>
@@ -166,10 +138,10 @@ function Select({ onStart }: { onStart: (s: Session) => void }) {
 
         <div className="grid gap-3 rounded-2xl bg-slate-50 p-4 sm:grid-cols-[auto_1fr] sm:items-center">
           <div className="flex items-center gap-3">
-            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-ink font-mono text-lg font-extrabold text-mint">{minutes}′</span>
+            <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-ink font-mono text-xl font-extrabold text-mint">{minutes}′</span>
             <div>
               <p className="text-sm font-bold">{official.name}</p>
-              <p className="text-xs text-slate-500">Thời gian làm bài: {minutes} phút</p>
+              <p className="text-xs text-slate-500">Thời gian làm bài: {minutes} phút (theo Bộ GD&ĐT)</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2 sm:justify-end">
@@ -178,24 +150,13 @@ function Select({ onStart }: { onStart: (s: Session) => void }) {
             ))}
           </div>
         </div>
-        <p className="-mt-2 text-xs text-slate-400">Cấu trúc tham khảo theo Bộ GD&ĐT 2025; cấu hình thực tế có thể thay đổi theo từng năm.</p>
+        <p className="-mt-2 text-xs text-slate-400">Cấu trúc tham khảo theo Quyết định 764/QĐ-BGDĐT (THPT 2025); có thể thay đổi theo từng năm.</p>
 
         {available ? (
-          <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Chủ đề & số câu</p>
-            <div className="grid gap-2 sm:grid-cols-2">
-              {topics.map((t) => (
-                <div key={t.id} className="flex items-center justify-between gap-3 rounded-2xl border border-line p-3">
-                  <span className="min-w-0 flex-1 truncate text-sm font-semibold">{t.name}</span>
-                  <div className="flex items-center gap-2">
-                    <button onClick={() => step(t.id, -1)} aria-label="Giảm" className="grid size-8 place-items-center rounded-lg border border-line font-bold disabled:opacity-40" disabled={!counts[t.id]}>−</button>
-                    <span className="w-6 text-center font-mono font-bold">{counts[t.id] || 0}</span>
-                    <button onClick={() => step(t.id, 1)} aria-label="Tăng" className="grid size-8 place-items-center rounded-lg border border-line font-bold">+</button>
-                  </div>
-                </div>
-              ))}
-              {topics.length === 0 && <span className="text-sm text-slate-400">Đang tải chủ đề…</span>}
-            </div>
+          <div className="rounded-2xl border border-line p-5 text-center">
+            <p className="text-sm text-slate-500">Đề thi thử sẽ gồm</p>
+            <p className="mt-1 text-2xl font-extrabold"><span className="text-indigo-brand">{official.count}</span> câu trắc nghiệm · {minutes} phút</p>
+            <p className="mt-1 text-xs text-slate-500">Bốc ngẫu nhiên từ ngân hàng câu hỏi môn {official.name}, chấm điểm và có lời giải chi tiết.</p>
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-line bg-slate-50 p-6 text-center">
@@ -207,9 +168,9 @@ function Select({ onStart }: { onStart: (s: Session) => void }) {
         {error && <p className="rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-600">{error}</p>}
 
         <div className="flex flex-wrap items-center gap-3">
-          <Chip tone="indigo">{total} câu</Chip>
+          <Chip tone="indigo">{available ? `${official.count} câu` : "Sắp có"}</Chip>
           <Chip>{minutes} phút</Chip>
-          <button onClick={start} disabled={starting || !available || total === 0} className={btnPrimary + " ml-auto"}>
+          <button onClick={start} disabled={starting || !available} className={btnPrimary + " ml-auto"}>
             <Icon n="play" className="size-4" fill />{starting ? "Đang tạo đề…" : "Bắt đầu thi"}
           </button>
         </div>
