@@ -5,7 +5,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-import vn.thithu9plus.exam.repository.ExamRepository;
+import org.springframework.transaction.annotation.Transactional;
+import vn.thithu9plus.exam.repository.ExamSessionRepository;
 
 /**
  * Periodically closes sessions whose whole-paper clock (durationSeconds + grace)
@@ -16,18 +17,19 @@ public class AutoExpire {
 
     private static final Logger log = LoggerFactory.getLogger(AutoExpire.class);
 
-    private final ExamRepository repository;
+    private final ExamSessionRepository sessionRepository;
     private final int graceSeconds;
 
-    public AutoExpire(ExamRepository repository,
+    public AutoExpire(ExamSessionRepository sessionRepository,
                       @Value("${app.exam.auto-expire-grace-seconds:30}") int graceSeconds) {
-        this.repository = repository;
+        this.sessionRepository = sessionRepository;
         this.graceSeconds = graceSeconds;
     }
 
     @Scheduled(fixedDelayString = "${app.exam.auto-expire-interval-ms:60000}")
+    @Transactional
     public void expireOverdueSessions() {
-        int expired = repository.expireOverdue(graceSeconds);
+        int expired = sessionRepository.expireOverdue(graceSeconds);
         if (expired > 0) {
             log.info("Auto-expired {} overdue exam session(s)", expired);
         }
