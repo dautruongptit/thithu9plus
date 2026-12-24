@@ -23,10 +23,9 @@ public class QuestionClient {
     private final RestClient client;
     private final String internalToken;
 
-    public QuestionClient(RestClient.Builder builder,
-                          @Value("${app.services.question-url:http://localhost:8702}") String questionUrl,
+    public QuestionClient(@Value("${app.services.question-url:http://localhost:8702}") String questionUrl,
                           @Value("${app.internal-token:}") String internalToken) {
-        this.client = builder.baseUrl(questionUrl).build();
+        this.client = RestClient.builder().baseUrl(questionUrl).build();
         this.internalToken = internalToken;
     }
 
