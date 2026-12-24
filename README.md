@@ -57,3 +57,5 @@ mvn clean verify      # compile + unit test tất cả module
 - Trợ lý AI (support) — cần cấu hình Ollama/Gemini.
 
 Chi tiết kế hoạch: `documentation/architecture/deployment-plan.md`.
+
+<!-- ci verified: 2026-12-24 -->
