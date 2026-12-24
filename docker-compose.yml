@@ -59,6 +59,7 @@ services:
       <<: *common-env
       SERVER_PORT: 8702
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/question_db
+      SEED_ON_START: ${SEED_ON_START:-false}
 
   exam-service:
     <<: *service-base
