@@ -54,20 +54,17 @@ người thi **không được chọn** thời gian.
 - **Đã hỗ trợ ĐỦ 3 dạng câu hỏi:** Phần I (Nhiều lựa chọn), Phần II (Đúng/Sai — mỗi câu 4 ý, chấm theo
   biểu điểm Bộ: 1 ý 0,1 – 2 ý 0,25 – 3 ý 0,5 – 4 ý 1,0), Phần III (Trả lời ngắn — chuẩn hóa đáp án khi chấm).
   Phòng thi render riêng từng dạng; kết quả hiện đúng/sai từng ý (Đúng/Sai) và đáp án đúng (Trả lời ngắn).
-- **Cách tính điểm hiện tại:** mỗi câu cho một `pointsRatio` trong [0,1] (MC được-trọn/không; Đúng/Sai theo
-  biểu điểm trên; Trả lời ngắn đúng/sai), rồi **điểm = Σ(pointsRatio)/tổng_câu × 10** (các câu trọng số bằng nhau).
-  Đây KHÔNG phải phân bổ điểm chính thức từng phần của Bộ (vd Toán Phần III 0,5đ/câu) — phù hợp cho đề thử
-  trộn số câu; nếu cần đúng tuyệt đối thì gán trọng số điểm theo đúng cấu trúc từng môn/năm.
-- Ngân hàng câu hỏi hiện mới có **Toán, Vật lí, Hóa học** (mỗi môn đã có vài câu Đúng/Sai + Trả lời ngắn mẫu);
-  **Sinh học, Ngoại ngữ** hiển thị "Sắp có" cho tới khi được cập nhật dữ liệu.
+- **Cách tính điểm:** theo biểu điểm từng phần — Phần I 0,25 điểm/câu; Phần II tối đa 1,0 điểm/câu;
+  Phần III Toán 0,5, môn khác 0,25 điểm/câu. Một đề đủ cấu trúc đúng bằng 10 điểm (làm tròn 2 chữ số).
+- Server tự quyết định thời gian, số câu từng phần và điểm (`ExamBlueprint` trong exam-service); người thi chỉ chọn môn.
+- **Ngân hàng câu hỏi:** đủ 5 môn (Toán, Vật lí, Hóa học, Sinh học, Tiếng Anh). Đây là **câu hỏi mẫu do AI soạn,
+  chưa được giáo viên thẩm định**, số lượng mới vừa đủ một đề nên các lần thi sẽ lặp câu nhiều.
 
 ## 6. Việc cần làm tiếp
 
-- ✅ Đã xong: 3 dạng câu hỏi (Nhiều lựa chọn / Đúng-Sai / Trả lời ngắn) + chấm điểm từng dạng (biểu điểm Bộ cho Đúng/Sai).
-- ⏳ Còn lại:
-  1. Cập nhật **ngân hàng câu hỏi** đủ số câu từng phần, từng môn (gồm **Sinh học, Ngoại ngữ** đang "Sắp có").
-  2. Nếu cần điểm **đúng tuyệt đối theo Bộ**: gán trọng số điểm theo đúng cấu trúc từng môn (vd Toán Phần III 0,5đ/câu) thay cho cách Σ(pointsRatio)/tổng×10 hiện tại.
-  3. Cho phép **cấu hình theo năm thi** (số câu/điểm có thể đổi theo văn bản mỗi năm).
+1. Giáo viên rà soát câu hỏi mẫu; bổ sung ngân hàng để đề đa dạng hơn.
+2. Ngoại ngữ khác ngoài Tiếng Anh.
+3. Cấu hình cấu trúc đề theo năm thi (hiện cố định theo 2025).
 
 ## Nguồn tham khảo
 

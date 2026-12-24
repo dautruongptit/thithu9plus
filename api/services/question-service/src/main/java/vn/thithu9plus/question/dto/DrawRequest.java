@@ -14,7 +14,8 @@ public record DrawRequest(
         List<TopicCount> topics,
         List<Integer> levels,
         Long subjectId,
-        Integer count
+        Integer count,
+        String type
 ) {
     public record TopicCount(
             @NotNull Long topicId,

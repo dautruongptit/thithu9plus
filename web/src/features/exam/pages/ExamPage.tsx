@@ -5,18 +5,16 @@ import { useAuth } from "@/lib/auth";
 import { ApiError, api, type ExamResult, type Session, type Subject } from "@/lib/api";
 
 /**
- * Môn thi trắc nghiệm, thời gian và cấu trúc theo Quyết định 764/QĐ-BGDĐT (THPT 2025).
- * Đây là kỳ thi THPT QG nên thời gian cố định theo Bộ GD&ĐT, không cho người thi chọn.
- * count = số câu đề thi thử sinh ra (hiện lấy theo Phần I — trắc nghiệm nhiều lựa chọn;
- * Phần II đúng/sai và Phần III trả lời ngắn hiển thị tham khảo, chưa sinh tự động).
+ * Môn thi, thời gian và cấu trúc đề theo Quyết định 764/QĐ-BGDĐT (THPT 2025).
+ * Chỉ để hiển thị: server tự áp thời gian, số câu và điểm khi tạo đề (ExamBlueprint).
  */
-type ExamSubject = { code: string; name: string; minutes: number; count: number; p1: number; p2: number; p3: number };
+type ExamSubject = { code: string; name: string; minutes: number; p1: number; p2: number; p3: number };
 const EXAM_SUBJECTS: ExamSubject[] = [
-  { code: "TOAN", name: "Toán", minutes: 90, count: 12, p1: 12, p2: 4, p3: 6 },
-  { code: "VATLI", name: "Vật lí", minutes: 50, count: 18, p1: 18, p2: 4, p3: 6 },
-  { code: "HOA", name: "Hóa học", minutes: 50, count: 18, p1: 18, p2: 4, p3: 6 },
-  { code: "SINH", name: "Sinh học", minutes: 50, count: 18, p1: 18, p2: 4, p3: 6 },
-  { code: "ANH", name: "Ngoại ngữ", minutes: 50, count: 40, p1: 40, p2: 0, p3: 0 },
+  { code: "TOAN", name: "Toán", minutes: 90, p1: 12, p2: 4, p3: 6 },
+  { code: "VATLI", name: "Vật lí", minutes: 50, p1: 18, p2: 4, p3: 6 },
+  { code: "HOA", name: "Hóa học", minutes: 50, p1: 18, p2: 4, p3: 6 },
+  { code: "SINH", name: "Sinh học", minutes: 50, p1: 18, p2: 4, p3: 6 },
+  { code: "ANH", name: "Ngoại ngữ (Anh)", minutes: 50, p1: 40, p2: 0, p3: 0 },
 ];
 
 const TYPE_LABEL: Record<string, string> = {
@@ -29,6 +27,10 @@ const TYPE_HINT: Record<string, string> = {
   TRUE_FALSE: "Chọn Đúng hoặc Sai cho từng ý.",
   SHORT_ANSWER: "Nhập đáp án ngắn (số hoặc chuỗi).",
 };
+
+/** Ý of a Đúng/Sai question already gets an a/b/c/d badge, so drop a typed "a)" prefix. */
+const stripLabel = (s: string) => s.replace(/^[a-d]\)\s*/, "");
+const fmtPoints = (n: number) => n.toLocaleString("vi-VN", { maximumFractionDigits: 2 });
 
 type Stage =
   | { s: "select" }
@@ -90,6 +92,7 @@ function Select({ onStart }: { onStart: (s: Session) => void }) {
   const available = apiSubject !== null;
   const official = EXAM_SUBJECTS.find((o) => o.code === code) ?? EXAM_SUBJECTS[0];
   const minutes = official.minutes;
+  const questionCount = official.p1 + official.p2 + official.p3;
 
   useEffect(() => {
     api.questions.subjects().then(setSubjects).catch(() => setError("Không tải được danh sách môn."));
@@ -97,17 +100,13 @@ function Select({ onStart }: { onStart: (s: Session) => void }) {
 
   const start = async () => {
     if (!apiSubject) {
-      setError("Môn này chưa có ngân hàng câu hỏi — hiện đã mở Toán, Vật lí, Hóa học.");
+      setError("Môn này chưa có ngân hàng câu hỏi.");
       return;
     }
     setError(null);
     setStarting(true);
     try {
-      const session = await api.exams.generate({
-        subjectId: apiSubject.id,
-        count: official.count,
-        durationSeconds: minutes * 60,
-      });
+      const session = await api.exams.generate({ subjectId: apiSubject.id });
       onStart(session);
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Không tạo được đề thi.");
@@ -166,20 +165,20 @@ function Select({ onStart }: { onStart: (s: Session) => void }) {
         {available ? (
           <div className="rounded-2xl border border-line p-5 text-center">
             <p className="text-sm text-slate-500">Đề thi thử sẽ gồm</p>
-            <p className="mt-1 text-2xl font-extrabold"><span className="text-indigo-brand">{official.count}</span> câu trắc nghiệm · {minutes} phút</p>
+            <p className="mt-1 text-2xl font-extrabold"><span className="text-indigo-brand">{questionCount}</span> câu · {minutes} phút</p>
             <p className="mt-1 text-xs text-slate-500">Bốc ngẫu nhiên từ ngân hàng câu hỏi môn {official.name}, chấm điểm và có lời giải chi tiết.</p>
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-line bg-slate-50 p-6 text-center">
             <p className="text-sm font-bold text-slate-600">Môn {official.name} sắp có ngân hàng câu hỏi</p>
-            <p className="mt-1 text-xs text-slate-500">Hiện đã mở: Toán, Vật lí, Hóa học. Các môn khác đang được cập nhật.</p>
+            <p className="mt-1 text-xs text-slate-500">Ngân hàng câu hỏi đang được cập nhật.</p>
           </div>
         )}
 
         {error && <p className="rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-600">{error}</p>}
 
         <div className="flex flex-wrap items-center gap-3">
-          <Chip tone="indigo">{available ? `${official.count} câu` : "Sắp có"}</Chip>
+          <Chip tone="indigo">{available ? `${questionCount} câu` : "Sắp có"}</Chip>
           <Chip>{minutes} phút</Chip>
           <button onClick={start} disabled={starting || !available} className={btnPrimary + " ml-auto"}>
             <Icon n="play" className="size-4" fill />{starting ? "Đang tạo đề…" : "Bắt đầu thi"}
@@ -328,7 +327,7 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
                   <div key={o.id} className={`rounded-2xl border-2 p-4 ${D ? "border-slate-700" : "border-line"}`}>
                     <div className="flex items-start gap-3">
                       <span className={`grid size-8 shrink-0 place-items-center rounded-lg font-mono font-bold ${D ? "bg-slate-700" : "bg-slate-100"}`}>{"abcd"[i] ?? i + 1}</span>
-                      <span className="flex-1 font-semibold">{o.content}</span>
+                      <span className="flex-1 font-semibold">{stripLabel(o.content)}</span>
                     </div>
                     <div className="mt-3 flex gap-2 pl-11">
                       <button onClick={() => markTF(o.id, "T")} aria-pressed={isT} className={`rounded-xl border-2 px-6 py-1.5 text-sm font-bold transition ${isT ? "border-mint bg-mint text-ink" : D ? "border-slate-600 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>Đúng</button>
@@ -444,7 +443,7 @@ function Results({ result, onRetry }: { result: ExamResult; onRetry: () => void 
                 <circle cx="64" cy="64" r={R} fill="none" stroke="#1e293b" strokeWidth="14" />
                 {segs.map(([n, c]) => { const len = total ? (n / total) * C : 0; const el = n > 0 && <circle key={c} cx="64" cy="64" r={R} fill="none" stroke={c} strokeWidth="14" strokeDasharray={`${len} ${C - len}`} strokeDashoffset={-off} />; off += len; return el; })}
               </svg>
-              <div className="absolute inset-0 grid place-items-center text-center"><div><div className="font-mono text-4xl font-bold">{score.toFixed(1)}</div><div className="text-xs text-slate-400">/ 10 điểm</div></div></div>
+              <div className="absolute inset-0 grid place-items-center text-center"><div><div className="font-mono text-4xl font-bold">{score.toFixed(2)}</div><div className="text-xs text-slate-400">/ 10 điểm</div></div></div>
             </div>
             <ul className="space-y-2 text-sm font-semibold">
               <li className="flex items-center gap-2"><i className="size-3 rounded-full bg-mint" />Đúng <b className="font-mono">{ok}</b></li>
@@ -491,7 +490,7 @@ function Drawer({ qs, i, setOpen }: { qs: ExamResult["questions"]; i: number; se
         </div>
         <div className="mt-2 flex items-center gap-2">
           <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-extrabold text-indigo-brand">{TYPE_LABEL[q.type] ?? "Trắc nghiệm"}</span>
-          {!q.correct && q.pointsRatio > 0 && <span className="text-xs font-bold text-amber-600">Đạt {Math.round(q.pointsRatio * 100)}% điểm câu này</span>}
+          <span className="text-xs font-bold text-slate-500">Đạt {fmtPoints(q.pointsRatio * q.points)} / {fmtPoints(q.points)} điểm</span>
         </div>
         <p className="mt-3 whitespace-pre-line font-medium leading-relaxed">{q.content}</p>
         <div className="mt-4 space-y-2">
@@ -515,7 +514,7 @@ function Drawer({ qs, i, setOpen }: { qs: ExamResult["questions"]; i: number; se
                 <div key={o.id} className={`rounded-2xl border-2 p-3 ${!answered ? "border-line" : yCorrect ? "border-mint bg-emerald-50" : "border-coral bg-red-50"}`}>
                   <div className="flex items-start gap-3">
                     <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-slate-100 font-mono text-sm font-bold">{"abcd"[k] ?? k + 1}</span>
-                    <span className="flex-1 font-semibold">{o.content}</span>
+                    <span className="flex-1 font-semibold">{stripLabel(o.content)}</span>
                     <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${o.correct ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}`}>Đáp án: {o.correct ? "Đúng" : "Sai"}</span>
                   </div>
                   <p className="mt-1 pl-10 text-xs font-semibold text-slate-500">Bạn chọn: {markedT ? "Đúng" : markedF ? "Sai" : "—"}</p>

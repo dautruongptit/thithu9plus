@@ -1,0 +1,178 @@
+{
+  "code": "VATLI",
+  "name": "Vật lí",
+  "topics": [
+    {
+      "code": "TONGHOP",
+      "name": "Tổng hợp (Đúng/Sai & Trả lời ngắn)",
+      "questions": [
+        {
+          "type": "TRUE_FALSE",
+          "content": "Một sóng cơ có tần số 50 Hz truyền với tốc độ 20 m/s. Xét các mệnh đề:",
+          "difficulty": 4,
+          "explanation": "T = 1/f = 0,02 s; λ = v/f = 0,4 m.",
+          "options": [
+            {
+              "content": "Chu kì sóng là 0,02 s.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "Bước sóng là 0,4 m.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "Sóng cơ truyền được trong chân không.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "Hai điểm trên một phương truyền cách nhau một bước sóng dao động ngược pha.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "type": "TRUE_FALSE",
+          "content": "Đặt hiệu điện thế không đổi 20 V vào điện trở 10 Ω. Xét các mệnh đề:",
+          "difficulty": 4,
+          "explanation": "I = U/R = 2 A; P = UI = 40 W; Q = Pt.",
+          "options": [
+            {
+              "content": "Cường độ dòng điện là 2 A.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "Công suất tiêu thụ là 40 W.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "Trong 10 s điện trở tỏa nhiệt lượng 400 J.",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "Nếu hiệu điện thế tăng gấp đôi thì công suất tăng gấp đôi.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "type": "TRUE_FALSE",
+          "content": "Một vật rơi tự do không vận tốc đầu, lấy g = 10 m/s². Xét các mệnh đề:",
+          "difficulty": 4,
+          "explanation": "v = gt; s = gt²/2; giây thứ hai đi được 20 - 5 = 15 m.",
+          "options": [
+            {
+              "content": "Vận tốc sau 2 s là 20 m/s.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "Quãng đường rơi sau 2 s là 20 m.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "Gia tốc của vật tăng dần theo thời gian.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "Quãng đường đi được trong giây thứ hai là 20 m.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "type": "TRUE_FALSE",
+          "content": "Xét một lượng khí lí tưởng xác định:",
+          "difficulty": 4,
+          "explanation": "Quá trình đẳng nhiệt: pV không đổi, nội năng khí lí tưởng không đổi.",
+          "options": [
+            {
+              "content": "Khi nhiệt độ không đổi thì tích pV không đổi.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "Nén đẳng nhiệt còn một nửa thể tích thì áp suất tăng gấp đôi.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "Nội năng của khí thay đổi trong quá trình đẳng nhiệt.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "Nhiệt độ 27 °C ứng với khoảng 300 K.",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Con lắc lò xo có m = 0,1 kg, k = 40 N/m. Tần số góc dao động bằng bao nhiêu rad/s?",
+          "difficulty": 4,
+          "explanation": "ω = √(k/m) = √400 = 20.",
+          "answers": [
+            "20"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Vật khối lượng 2 kg chuyển động với tốc độ 3 m/s. Động năng bằng bao nhiêu jun?",
+          "difficulty": 4,
+          "explanation": "W = mv²/2 = 9 J.",
+          "answers": [
+            "9"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Hai điện trở 3 Ω và 6 Ω mắc song song. Điện trở tương đương bằng bao nhiêu ôm?",
+          "difficulty": 4,
+          "explanation": "R = 3·6/(3 + 6) = 2 Ω.",
+          "answers": [
+            "2"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Sóng có tần số 100 Hz và bước sóng 0,5 m. Tốc độ truyền sóng bằng bao nhiêu m/s?",
+          "difficulty": 4,
+          "explanation": "v = λf = 50 m/s.",
+          "answers": [
+            "50"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Máy biến áp lí tưởng có N₁ = 1000, N₂ = 100, U₁ = 220 V. Tính U₂ (V).",
+          "difficulty": 4,
+          "explanation": "U₂ = U₁·N₂/N₁ = 22 V.",
+          "answers": [
+            "22"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Lực 20 N làm vật dịch chuyển 5 m theo hướng của lực. Công của lực bằng bao nhiêu jun?",
+          "difficulty": 4,
+          "explanation": "A = Fs = 100 J.",
+          "answers": [
+            "100"
+          ]
+        }
+      ]
+    }
+  ]
+}

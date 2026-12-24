@@ -61,6 +61,28 @@ class ExamServiceTest {
     }
 
     @Test
+    void blueprint_everyOfficialPaperIsWorthTenPoints() {
+        for (String code : List.of("TOAN", "VATLI", "HOA", "SINH", "ANH")) {
+            assertEquals(10.0, ExamBlueprint.forSubject(code).totalPoints(), 1e-9, code);
+        }
+        assertEquals(0.5, ExamBlueprint.forSubject("TOAN").pointsOf("SHORT_ANSWER"), 1e-9);
+        assertEquals(0.25, ExamBlueprint.forSubject("HOA").pointsOf("SHORT_ANSWER"), 1e-9);
+    }
+
+    @Test
+    void scaledScore_isWeightedAndRoundedToTwoDecimals() {
+        assertEquals(7.25, ExamService.scaledScore(7.25, 10.0), 1e-9);
+        assertEquals(5.0, ExamService.scaledScore(1.5, 3.0), 1e-9);
+        assertEquals(0.0, ExamService.scaledScore(0, 0), 1e-9);
+    }
+
+    @Test
+    void shortAnswer_decimalCommaEqualsDot() {
+        SessionQuestion sq = q("SHORT_ANSWER", List.of(), List.of("0,1"));
+        assertTrue(ExamService.gradeQuestion(sq, Set.of(), Set.of(), "0.1").correct());
+    }
+
+    @Test
     void tfRatio_fallsBackToLinearForNonFour() {
         assertEquals(0.5, ExamService.tfRatio(1, 2), 1e-9);
         assertEquals(1.0, ExamService.tfRatio(3, 3), 1e-9);

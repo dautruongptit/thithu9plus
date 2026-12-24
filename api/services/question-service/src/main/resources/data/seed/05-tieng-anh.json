@@ -1,0 +1,1110 @@
+{
+  "code": "ANH",
+  "name": "Tiếng Anh",
+  "topics": [
+    {
+      "code": "GRAMMAR",
+      "name": "Ngữ pháp",
+      "questions": [
+        {
+          "content": "She ____ to school by bus every day.",
+          "difficulty": 3,
+          "explanation": "Hiện tại đơn, ngôi thứ ba số ít.",
+          "options": [
+            {
+              "content": "goes",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "go",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "going",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "gone",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "I ____ my homework when the phone rang.",
+          "difficulty": 3,
+          "explanation": "Quá khứ tiếp diễn bị hành động khác xen vào.",
+          "options": [
+            {
+              "content": "do",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "was doing",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "have done",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "am doing",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "They ____ in this city since 2015.",
+          "difficulty": 3,
+          "explanation": "'since' dùng hiện tại hoàn thành.",
+          "options": [
+            {
+              "content": "lived",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "live",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "have lived",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "are living",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "If it rains tomorrow, we ____ at home.",
+          "difficulty": 3,
+          "explanation": "Câu điều kiện loại 1.",
+          "options": [
+            {
+              "content": "would stay",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "stayed",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "had stayed",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "will stay",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "If I ____ you, I would accept the offer.",
+          "difficulty": 3,
+          "explanation": "Câu điều kiện loại 2.",
+          "options": [
+            {
+              "content": "were",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "am",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "will be",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "have been",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "This bridge ____ in 1990.",
+          "difficulty": 3,
+          "explanation": "Câu bị động ở quá khứ.",
+          "options": [
+            {
+              "content": "built",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "was built",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "is building",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "has built",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "The man ____ lives next door is a doctor.",
+          "difficulty": 3,
+          "explanation": "Đại từ quan hệ chỉ người làm chủ ngữ.",
+          "options": [
+            {
+              "content": "which",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "whose",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "who",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "whom",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "He suggested ____ to the museum.",
+          "difficulty": 3,
+          "explanation": "suggest + V-ing.",
+          "options": [
+            {
+              "content": "to go",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "go",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "went",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "going",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "I am looking forward to ____ you again.",
+          "difficulty": 3,
+          "explanation": "look forward to + V-ing.",
+          "options": [
+            {
+              "content": "seeing",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "see",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "seen",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "saw",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "She is ____ than her sister.",
+          "difficulty": 3,
+          "explanation": "So sánh hơn của tính từ ngắn.",
+          "options": [
+            {
+              "content": "tall",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "taller",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "tallest",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "more tall",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "This is ____ interesting book I have ever read.",
+          "difficulty": 3,
+          "explanation": "So sánh nhất.",
+          "options": [
+            {
+              "content": "more",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "most of",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "the most",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "as",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "We have known each other ____ ten years.",
+          "difficulty": 3,
+          "explanation": "for + khoảng thời gian.",
+          "options": [
+            {
+              "content": "since",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "in",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "during",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "for",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "____ the heavy rain, the match continued.",
+          "difficulty": 3,
+          "explanation": "Despite + cụm danh từ.",
+          "options": [
+            {
+              "content": "Despite",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "Although",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "Because",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "However",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "You ____ smoke here. It is forbidden.",
+          "difficulty": 3,
+          "explanation": "mustn't diễn tả cấm đoán.",
+          "options": [
+            {
+              "content": "needn't",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "mustn't",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "don't have to",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "might not",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "She asked me where I ____.",
+          "difficulty": 3,
+          "explanation": "Câu tường thuật lùi thì.",
+          "options": [
+            {
+              "content": "do live",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "am living",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "lived",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "have live",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "By the time we arrived, the film ____.",
+          "difficulty": 3,
+          "explanation": "Quá khứ hoàn thành.",
+          "options": [
+            {
+              "content": "has started",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "starts",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "was start",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "had started",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VOCAB",
+      "name": "Từ vựng và thành ngữ",
+      "questions": [
+        {
+          "content": "Choose the word closest in meaning to 'happy'.",
+          "difficulty": 3,
+          "explanation": "glad = happy.",
+          "options": [
+            {
+              "content": "glad",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "sad",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "angry",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "tired",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Choose the word closest in meaning to 'important'.",
+          "difficulty": 3,
+          "explanation": "essential = rất quan trọng.",
+          "options": [
+            {
+              "content": "trivial",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "essential",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "optional",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "minor",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Choose the word opposite in meaning to 'increase'.",
+          "difficulty": 3,
+          "explanation": "decrease = giảm.",
+          "options": [
+            {
+              "content": "rise",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "grow",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "decrease",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "expand",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Choose the word opposite in meaning to 'ancient'.",
+          "difficulty": 3,
+          "explanation": "modern = hiện đại.",
+          "options": [
+            {
+              "content": "old",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "historic",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "antique",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "modern",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "We should ____ care of the environment.",
+          "difficulty": 3,
+          "explanation": "take care of = chăm sóc.",
+          "options": [
+            {
+              "content": "take",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "make",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "do",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "get",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "He ____ a great effort to pass the exam.",
+          "difficulty": 3,
+          "explanation": "make an effort.",
+          "options": [
+            {
+              "content": "did",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "made",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "took",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "gave",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Don't forget to ____ off the lights before leaving.",
+          "difficulty": 3,
+          "explanation": "turn off = tắt.",
+          "options": [
+            {
+              "content": "take",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "put down",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "turn",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "give",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "The meeting was ____ off because of the storm.",
+          "difficulty": 3,
+          "explanation": "call off = hủy.",
+          "options": [
+            {
+              "content": "taken",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "given",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "looked",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "called",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "She looks ____ her younger brother while their parents work.",
+          "difficulty": 3,
+          "explanation": "look after = chăm sóc.",
+          "options": [
+            {
+              "content": "after",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "for",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "up",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "into",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Solar energy is a ____ source of power.",
+          "difficulty": 3,
+          "explanation": "Cần tính từ trước danh từ.",
+          "options": [
+            {
+              "content": "renew",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "renewable",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "renewal",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "renewably",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "His ____ surprised everyone.",
+          "difficulty": 3,
+          "explanation": "Cần danh từ sau tính từ sở hữu.",
+          "options": [
+            {
+              "content": "decide",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "decisive",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "decision",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "decisively",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "She sings very ____.",
+          "difficulty": 3,
+          "explanation": "Cần trạng từ bổ nghĩa cho động từ.",
+          "options": [
+            {
+              "content": "beautiful",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "beauty",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "beautify",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "beautifully",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "COMMUNICATION",
+      "name": "Giao tiếp và đọc hiểu",
+      "questions": [
+        {
+          "content": "'Thank you for your help.' - '____'",
+          "difficulty": 3,
+          "explanation": "Đáp lại lời cảm ơn.",
+          "options": [
+            {
+              "content": "You're welcome.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "Yes, please.",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "Good idea.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "Never mind me.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "'Would you like some tea?' - '____'",
+          "difficulty": 3,
+          "explanation": "Đáp lại lời mời.",
+          "options": [
+            {
+              "content": "I do.",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "Yes, please.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "Not at all, thanks you.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "You're welcome.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "'I passed my driving test!' - '____'",
+          "difficulty": 3,
+          "explanation": "Chúc mừng.",
+          "options": [
+            {
+              "content": "What a pity!",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "I'm sorry.",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "Congratulations!",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "Take care.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "'How long does it take to get there?' - '____'",
+          "difficulty": 3,
+          "explanation": "Hỏi về thời lượng.",
+          "options": [
+            {
+              "content": "Twice a week.",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "Ten kilometres.",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "By bus.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "About twenty minutes.",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "'Do you mind if I open the window?' - '____'",
+          "difficulty": 3,
+          "explanation": "Đồng ý cho phép.",
+          "options": [
+            {
+              "content": "Not at all.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "Yes, you're welcome.",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "I'd love to.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "Same to you.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Read: 'Tom gets up at six and jogs for half an hour.' When does Tom finish jogging if he starts at once?",
+          "difficulty": 3,
+          "explanation": "Chạy nửa tiếng từ 6 giờ.",
+          "options": [
+            {
+              "content": "At 6:00",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "At 6:30",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "At 7:00",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "At 5:30",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Read: 'The library is closed on Sundays.' Which statement is true?",
+          "difficulty": 3,
+          "explanation": "Thư viện đóng cửa Chủ nhật.",
+          "options": [
+            {
+              "content": "It opens only on Sunday.",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "It is closed all week.",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "You cannot visit it on Sunday.",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "It never closes.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Read: 'Lan prefers tea to coffee.' Which drink does Lan like more?",
+          "difficulty": 3,
+          "explanation": "prefer A to B.",
+          "options": [
+            {
+              "content": "Coffee",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "Both equally",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "Neither",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "Tea",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PRONUNCIATION",
+      "name": "Trọng âm",
+      "questions": [
+        {
+          "content": "Which word is stressed on the second syllable?",
+          "difficulty": 3,
+          "explanation": "be'gin.",
+          "options": [
+            {
+              "content": "begin",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "happy",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "open",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "water",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Which of these has the stress on the first syllable: 'table, relax, enjoy, decide'?",
+          "difficulty": 3,
+          "explanation": "'table.",
+          "options": [
+            {
+              "content": "relax",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "table",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "enjoy",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "decide",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Which word differs in stress: 'teacher, student, doctor, advice'?",
+          "difficulty": 3,
+          "explanation": "ad'vice nhấn âm 2.",
+          "options": [
+            {
+              "content": "teacher",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "student",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "advice",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "doctor",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Which word differs in stress: 'prefer, visit, listen, answer'?",
+          "difficulty": 3,
+          "explanation": "pre'fer nhấn âm 2.",
+          "options": [
+            {
+              "content": "visit",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "listen",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "answer",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "prefer",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

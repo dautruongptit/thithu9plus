@@ -36,6 +36,13 @@ public interface QuestionRepository extends JpaRepository<Question, Long> {
                                           @Param("levels") List<Integer> levels,
                                           @Param("count") int count);
 
+    /** Random draw of one question type across a whole subject (one part of the exam). */
+    @Query(value = "SELECT q.* FROM questions q JOIN topics t ON q.topic_id = t.id "
+            + "WHERE t.subject_id = :subjectId AND q.type = :type ORDER BY RAND() LIMIT :count", nativeQuery = true)
+    List<Question> drawBySubjectAndType(@Param("subjectId") Long subjectId,
+                                        @Param("type") String type,
+                                        @Param("count") int count);
+
     /** Existing question contents in a topic (used by the seeder for idempotency). */
     @Query("select q.content from Question q where q.topicId = :topicId")
     List<String> findContentsByTopicId(@Param("topicId") Long topicId);

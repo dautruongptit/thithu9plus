@@ -52,28 +52,36 @@ public class ExamService {
     public SessionResponse generate(long userId, GenerateRequest req) {
         List<Integer> levels = resolveLevels(req);
         boolean hasTopics = req.topics() != null && !req.topics().isEmpty();
-        boolean subjectMode = req.subjectId() != null && req.count() != null && req.count() > 0 && !hasTopics;
-
-        DrawCommand command;
-        if (subjectMode) {
-            command = new DrawCommand(List.of(), levels, req.subjectId(), req.count());
-        } else if (hasTopics) {
+        ExamBlueprint blueprint = null;
+        List<DrawnQuestion> drawn = new ArrayList<>();
+        if (hasTopics) {
             List<DrawCommand.TopicCount> topics = req.topics().stream()
                     .map(t -> new DrawCommand.TopicCount(t.topicId(), t.count()))
                     .toList();
-            command = new DrawCommand(topics, levels, null, null);
+            drawn.addAll(questionClient.draw(new DrawCommand(topics, levels, null, null, null)));
+        } else if (req.subjectId() != null) {
+            // Official paper: Phần I, II, III in order, sized by the subject's rules.
+            blueprint = ExamBlueprint.forSubject(questionClient.subjectCode(req.subjectId()));
+            if (blueprint == null) {
+                throw new BusinessException(400, "UNSUPPORTED_SUBJECT", "Môn này chưa mở thi thử");
+            }
+            for (String type : List.of("MULTIPLE_CHOICE", "TRUE_FALSE", "SHORT_ANSWER")) {
+                int count = blueprint.countOf(type);
+                if (count > 0) {
+                    drawn.addAll(questionClient.draw(
+                            new DrawCommand(List.of(), levels, req.subjectId(), count, type)));
+                }
+            }
         } else {
-            throw new BusinessException(400, "INVALID_CONFIG",
-                    "Cần chọn môn (subjectId + count) hoặc danh sách chủ đề");
+            throw new BusinessException(400, "INVALID_CONFIG", "Cần chọn môn thi hoặc danh sách chủ đề");
         }
-
-        List<DrawnQuestion> drawn = questionClient.draw(command);
         if (drawn.isEmpty()) {
             throw new BusinessException(400, "NO_QUESTIONS", "Không bốc được câu hỏi nào cho cấu hình này");
         }
 
         int total = drawn.size();
-        int durationSeconds = req.durationSeconds() != null ? req.durationSeconds() : total * DEFAULT_SECONDS_PER_QUESTION;
+        int durationSeconds = blueprint != null ? blueprint.minutes() * 60
+                : req.durationSeconds() != null ? req.durationSeconds() : total * DEFAULT_SECONDS_PER_QUESTION;
 
         ExamSession session = new ExamSession();
         session.setUserId(userId);
@@ -100,6 +108,7 @@ public class ExamService {
             sq.setExplanation(q.explanation());
             sq.setOptions(snapshot);
             sq.setAcceptedAnswers(q.acceptedAnswers());
+            sq.setPoints(blueprint == null ? 1.0 : blueprint.pointsOf(sq.getType()));
             sq.setPosition(i);
             questionRepository.save(sq);
         }
@@ -147,7 +156,8 @@ public class ExamService {
         }
 
         int total = stored.size();
-        double sumRatio = 0.0;
+        double earned = 0.0;
+        double possible = 0.0;
         int correctCount = 0;
         for (SessionQuestion sq : stored) {
             SubmitRequest.AnswerInput a = byQuestion.get(sq.getQuestionId());
@@ -155,12 +165,13 @@ public class ExamService {
                     a == null || a.selectedOptionIds() == null ? Set.of() : new HashSet<>(a.selectedOptionIds()),
                     a == null || a.falseOptionIds() == null ? Set.of() : new HashSet<>(a.falseOptionIds()),
                     a == null ? null : a.textAnswer());
-            sumRatio += g.ratio();
+            earned += g.ratio() * sq.getPoints();
+            possible += sq.getPoints();
             if (g.correct()) {
                 correctCount++;
             }
         }
-        double score = total > 0 ? Math.round(sumRatio / total * 1000.0) / 100.0 : 0.0;
+        double score = scaledScore(earned, possible);
 
         int updated = sessionRepository.markSubmitted(sessionId, score, correctCount, Instant.now());
         if (updated == 0) {
@@ -195,7 +206,7 @@ public class ExamService {
             Graded g = gradeQuestion(sq, new HashSet<>(selected), new HashSet<>(falseIds), text);
             questions.add(new ResultResponse.ResultQuestion(sq.getQuestionId(), sq.getType(), sq.getContent(),
                     sq.getExplanation(), sq.getPosition(), options, accepted, selected, falseIds, text,
-                    g.ratio(), g.correct()));
+                    g.ratio(), sq.getPoints(), g.correct()));
         }
 
         return new ResultResponse(session.getId(),
@@ -273,6 +284,11 @@ public class ExamService {
         }
     }
 
+    /** Score out of 10, two decimals. A full official paper is already worth 10 points. */
+    static double scaledScore(double earned, double possible) {
+        return possible > 0 ? Math.round(earned / possible * 1000.0) / 100.0 : 0.0;
+    }
+
     /** True/False points per câu: official 4-ý biểu điểm, else linear partial credit. */
     static double tfRatio(int correctYs, int n) {
         if (n == 4) {
@@ -288,6 +304,11 @@ public class ExamService {
     }
 
     static String normalizeAnswer(String s) {
-        return s == null ? "" : s.trim().toLowerCase().replaceAll("\\s+", " ");
+        if (s == null) {
+            return "";
+        }
+        String t = s.trim().toLowerCase().replaceAll("\\s+", " ");
+        // Vietnamese decimal comma: "0,1" and "0.1" are the same answer.
+        return t.matches("[+-]?\\d+,\\d+") ? t.replace(',', '.') : t;
     }
 }

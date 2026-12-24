@@ -7,6 +7,7 @@ import org.springframework.web.client.RestClient;
 import vn.thithu9plus.common.exception.BusinessException;
 import vn.thithu9plus.exam.client.dto.DrawCommand;
 import vn.thithu9plus.exam.client.dto.DrawnQuestion;
+import vn.thithu9plus.exam.client.dto.SubjectInfo;
 
 import java.util.List;
 
@@ -20,6 +21,10 @@ public class QuestionClient {
             new ParameterizedTypeReference<>() {
             };
 
+    private static final ParameterizedTypeReference<List<SubjectInfo>> SUBJECT_LIST =
+            new ParameterizedTypeReference<>() {
+            };
+
     private final RestClient client;
     private final String internalToken;
 
@@ -27,6 +32,21 @@ public class QuestionClient {
                           @Value("${app.internal-token:}") String internalToken) {
         this.client = RestClient.builder().baseUrl(questionUrl).build();
         this.internalToken = internalToken;
+    }
+
+    /** Subject code (e.g. TOAN) for an id; the exam rules are keyed by code. */
+    public String subjectCode(long subjectId) {
+        List<SubjectInfo> subjects;
+        try {
+            subjects = client.get().uri("/api/questions/subjects").retrieve().body(SUBJECT_LIST);
+        } catch (Exception e) {
+            throw new BusinessException(502, "QUESTION_SERVICE_UNAVAILABLE", "Không lấy được danh sách môn");
+        }
+        return subjects.stream()
+                .filter(s -> s.id() == subjectId)
+                .map(SubjectInfo::code)
+                .findFirst()
+                .orElseThrow(() -> new BusinessException(404, "SUBJECT_NOT_FOUND", "Không tìm thấy môn thi"));
     }
 
     public List<DrawnQuestion> draw(DrawCommand command) {

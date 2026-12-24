@@ -49,6 +49,10 @@ public class SessionQuestion {
     @Column(name = "answers_json")
     private List<String> acceptedAnswers;
 
+    /** Points this question is worth. */
+    @Column(nullable = false)
+    private Double points = 1.0;
+
     @Column(nullable = false)
     private int position;
 
@@ -58,6 +62,8 @@ public class SessionQuestion {
     public void setSessionId(Long sessionId) { this.sessionId = sessionId; }
     public Long getQuestionId() { return questionId; }
     public void setQuestionId(Long questionId) { this.questionId = questionId; }
+    public Double getPoints() { return points; }
+    public void setPoints(Double points) { this.points = points; }
     public String getType() { return type; }
     public void setType(String type) { this.type = type; }
     public List<String> getAcceptedAnswers() { return acceptedAnswers; }

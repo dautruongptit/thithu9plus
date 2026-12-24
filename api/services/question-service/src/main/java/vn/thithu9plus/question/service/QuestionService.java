@@ -69,7 +69,9 @@ public class QuestionService {
         List<QuestionDto> drawn = new ArrayList<>();
 
         if (request.subjectId() != null && request.count() != null && request.count() > 0) {
-            List<Question> questions = hasLevels
+            List<Question> questions = request.type() != null
+                    ? questionRepository.drawBySubjectAndType(request.subjectId(), request.type(), request.count())
+                    : hasLevels
                     ? questionRepository.drawBySubjectAndLevels(request.subjectId(), request.levels(), request.count())
                     : questionRepository.drawBySubject(request.subjectId(), request.count());
             for (Question q : questions) {

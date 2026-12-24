@@ -1,0 +1,800 @@
+{
+  "code": "SINH",
+  "name": "Sinh học",
+  "topics": [
+    {
+      "code": "DITRUYEN",
+      "name": "Di truyền học",
+      "questions": [
+        {
+          "content": "Đơn phân cấu tạo nên ADN là",
+          "difficulty": 3,
+          "explanation": "ADN là đa phân của các nuclêôtit.",
+          "options": [
+            {
+              "content": "nuclêôtit",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "axit amin",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "glucôzơ",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "axit béo",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Loại bazơ nitơ nào không có trong ADN?",
+          "difficulty": 3,
+          "explanation": "Uraxin chỉ có trong ARN.",
+          "options": [
+            {
+              "content": "Ađênin",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "Uraxin",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "Timin",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "Guanin",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Quá trình tổng hợp ARN trên khuôn ADN gọi là",
+          "difficulty": 3,
+          "explanation": "Phiên mã tạo ARN từ mạch khuôn ADN.",
+          "options": [
+            {
+              "content": "dịch mã",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "nhân đôi ADN",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "phiên mã",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "đột biến",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Quá trình dịch mã diễn ra ở",
+          "difficulty": 3,
+          "explanation": "Ribôxôm là nơi tổng hợp prôtêin.",
+          "options": [
+            {
+              "content": "lizôxôm",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "trung thể",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "không bào",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "ribôxôm",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Côđon mở đầu trên mARN là",
+          "difficulty": 3,
+          "explanation": "AUG mở đầu; ba côđon còn lại là kết thúc.",
+          "options": [
+            {
+              "content": "5'AUG3'",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "5'UAA3'",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "5'UAG3'",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "5'UGA3'",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Enzim nối các đoạn Okazaki là",
+          "difficulty": 3,
+          "explanation": "Ligaza nối các đoạn mạch mới.",
+          "options": [
+            {
+              "content": "ARN pôlimeraza",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "ligaza",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "amilaza",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "restrictaza",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Bộ nhiễm sắc thể lưỡng bội của người có số lượng là",
+          "difficulty": 3,
+          "explanation": "2n = 46.",
+          "options": [
+            {
+              "content": "23",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "44",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "46",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "48",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Hội chứng Đao ở người do",
+          "difficulty": 3,
+          "explanation": "Thể ba ở cặp 21.",
+          "options": [
+            {
+              "content": "mất đoạn nhiễm sắc thể số 5",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "có 3 nhiễm sắc thể giới tính",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "thiếu 1 nhiễm sắc thể X",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "có 3 nhiễm sắc thể số 21",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Phép lai Aa × Aa (trội hoàn toàn) cho tỉ lệ kiểu hình trội : lặn là",
+          "difficulty": 3,
+          "explanation": "Kiểu gen 1AA : 2Aa : 1aa.",
+          "options": [
+            {
+              "content": "3 : 1",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "1 : 1",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "1 : 2 : 1",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "9 : 7",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Phép lai phân tích là phép lai giữa cơ thể cần kiểm tra với cơ thể",
+          "difficulty": 3,
+          "explanation": "Dùng cá thể mang tính trạng lặn.",
+          "options": [
+            {
+              "content": "đồng hợp trội",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "đồng hợp lặn",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "dị hợp",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "bất kì",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Cơ thể AaBb giảm phân bình thường, phân li độc lập cho tối đa số loại giao tử là",
+          "difficulty": 3,
+          "explanation": "AB, Ab, aB, ab.",
+          "options": [
+            {
+              "content": "2",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "8",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "4",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "16",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SINHHOCTEBAO",
+      "name": "Sinh học tế bào và cơ thể",
+      "questions": [
+        {
+          "content": "Bào quan thực hiện quang hợp ở thực vật là",
+          "difficulty": 3,
+          "explanation": "Lục lạp chứa diệp lục.",
+          "options": [
+            {
+              "content": "lục lạp",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "ti thể",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "ribôxôm",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "bộ máy Gôngi",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Chất khí được giải phóng trong quang hợp là",
+          "difficulty": 3,
+          "explanation": "O₂ sinh ra từ quang phân li nước.",
+          "options": [
+            {
+              "content": "CO₂",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "O₂",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "N₂",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "H₂",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Phần lớn ATP của hô hấp tế bào được tạo ra ở",
+          "difficulty": 3,
+          "explanation": "Chuỗi truyền êlectron ở màng trong ti thể.",
+          "options": [
+            {
+              "content": "nhân",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "lưới nội chất",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "ti thể",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "không bào",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Hoocmôn insulin ở người được tiết ra từ",
+          "difficulty": 3,
+          "explanation": "Tế bào beta đảo tụy.",
+          "options": [
+            {
+              "content": "tuyến giáp",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "gan",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "thận",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "tuyến tụy",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Máu giàu O₂ từ phổi trở về tim đổ vào",
+          "difficulty": 3,
+          "explanation": "Tĩnh mạch phổi đổ vào tâm nhĩ trái.",
+          "options": [
+            {
+              "content": "tâm nhĩ trái",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "tâm nhĩ phải",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "tâm thất trái",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "tâm thất phải",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TIENHOA_SINHTHAI",
+      "name": "Tiến hóa và sinh thái",
+      "questions": [
+        {
+          "content": "Nhân tố tiến hóa làm thay đổi tần số alen theo một hướng xác định là",
+          "difficulty": 3,
+          "explanation": "Chọn lọc tự nhiên định hướng tiến hóa.",
+          "options": [
+            {
+              "content": "chọn lọc tự nhiên",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "đột biến",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "phiêu bạt di truyền",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "giao phối ngẫu nhiên",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Nhân tố tạo ra alen mới cho quần thể là",
+          "difficulty": 3,
+          "explanation": "Đột biến là nguồn biến dị sơ cấp.",
+          "options": [
+            {
+              "content": "chọn lọc tự nhiên",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "đột biến",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "giao phối không ngẫu nhiên",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "cách li địa lí",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Trong hệ sinh thái, sinh vật sản xuất chủ yếu là",
+          "difficulty": 3,
+          "explanation": "Thực vật tổng hợp chất hữu cơ.",
+          "options": [
+            {
+              "content": "động vật ăn thịt",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "nấm",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "thực vật",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "động vật ăn cỏ",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Quan hệ giữa hai loài cùng có lợi và bắt buộc phải có nhau là",
+          "difficulty": 3,
+          "explanation": "Cộng sinh là quan hệ hỗ trợ chặt chẽ.",
+          "options": [
+            {
+              "content": "hội sinh",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "kí sinh",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "cạnh tranh",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "cộng sinh",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Tập hợp cá thể cùng loài, sống trong một không gian, thời gian xác định và có khả năng sinh sản là",
+          "difficulty": 3,
+          "explanation": "Định nghĩa quần thể.",
+          "options": [
+            {
+              "content": "quần thể",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "quần xã",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "hệ sinh thái",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "sinh quyển",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TONGHOP",
+      "name": "Tổng hợp (Đúng/Sai & Trả lời ngắn)",
+      "questions": [
+        {
+          "type": "TRUE_FALSE",
+          "content": "Xét quá trình nhân đôi ADN ở sinh vật nhân thực:",
+          "difficulty": 4,
+          "explanation": "Một mạch tổng hợp liên tục, mạch kia gián đoạn.",
+          "options": [
+            {
+              "content": "Diễn ra theo nguyên tắc bổ sung và bán bảo toàn.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "ADN pôlimeraza kéo dài mạch mới theo chiều 5' → 3'.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "Cả hai mạch mới đều được tổng hợp liên tục.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "Diễn ra ở pha S của chu kì tế bào.",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "type": "TRUE_FALSE",
+          "content": "Xét phép lai Aa × Aa, alen A trội hoàn toàn:",
+          "difficulty": 4,
+          "explanation": "Đời con 1AA : 2Aa : 1aa.",
+          "options": [
+            {
+              "content": "Đời con có 3 loại kiểu gen.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "Kiểu gen aa chiếm 25%.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "Kiểu hình trội chiếm 50%.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "Mỗi bên bố mẹ cho 2 loại giao tử.",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "type": "TRUE_FALSE",
+          "content": "Xét chuỗi thức ăn: Cỏ → Châu chấu → Ếch → Rắn.",
+          "difficulty": 4,
+          "explanation": "Rắn thuộc bậc dinh dưỡng cấp 4; năng lượng giảm dần qua các bậc.",
+          "options": [
+            {
+              "content": "Cỏ là sinh vật sản xuất.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "Ếch là sinh vật tiêu thụ bậc 2.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "Rắn thuộc bậc dinh dưỡng cấp 3.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "Năng lượng tăng dần qua các bậc dinh dưỡng.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "type": "TRUE_FALSE",
+          "content": "Xét quá trình quang hợp ở thực vật:",
+          "difficulty": 4,
+          "explanation": "Pha sáng ở tilacôit, pha tối ở chất nền; O₂ có nguồn gốc từ nước.",
+          "options": [
+            {
+              "content": "Pha sáng diễn ra ở màng tilacôit.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "O₂ giải phóng có nguồn gốc từ nước.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "Pha tối diễn ra ở chất nền lục lạp.",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "Quang hợp không cần ánh sáng ở bất kì giai đoạn nào.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "type": "TRUE_FALSE",
+          "content": "Xét chọn lọc tự nhiên theo quan niệm hiện đại:",
+          "difficulty": 4,
+          "explanation": "Chọn lọc tự nhiên không tạo alen mới.",
+          "options": [
+            {
+              "content": "Tác động trực tiếp lên kiểu hình.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "Quy định chiều hướng tiến hóa.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "Tạo ra alen mới cho quần thể.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "Làm thay đổi tần số alen của quần thể.",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Một phân tử ADN nhân đôi liên tiếp 3 lần tạo ra bao nhiêu phân tử ADN con?",
+          "difficulty": 4,
+          "explanation": "2³ = 8.",
+          "answers": [
+            "8"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Gen có 3000 nuclêôtit, trong đó A chiếm 20%. Số nuclêôtit loại G là bao nhiêu?",
+          "difficulty": 4,
+          "explanation": "G = 30% × 3000 = 900.",
+          "answers": [
+            "900"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Gen có A = 600 và G = 900. Gen có bao nhiêu liên kết hiđrô?",
+          "difficulty": 4,
+          "explanation": "2·600 + 3·900 = 3900.",
+          "answers": [
+            "3900"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Tế bào 2n = 24 nguyên phân. Mỗi tế bào con có bao nhiêu nhiễm sắc thể?",
+          "difficulty": 4,
+          "explanation": "Nguyên phân giữ nguyên bộ 2n.",
+          "answers": [
+            "24"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Loài có 2n = 8. Mỗi giao tử bình thường có bao nhiêu nhiễm sắc thể?",
+          "difficulty": 4,
+          "explanation": "n = 4.",
+          "answers": [
+            "4"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Trong 64 bộ ba, có bao nhiêu bộ ba mã hóa axit amin?",
+          "difficulty": 4,
+          "explanation": "64 - 3 bộ ba kết thúc.",
+          "answers": [
+            "61"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Phép lai AaBb × aabb (phân li độc lập) cho đời con bao nhiêu loại kiểu gen?",
+          "difficulty": 4,
+          "explanation": "AaBb, Aabb, aaBb, aabb.",
+          "answers": [
+            "4"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -6,8 +6,10 @@ import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 
 import java.io.InputStream;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -36,8 +38,8 @@ class SeedDataValidationTest {
         assertFalse(files.isEmpty(), "Expected at least one seed file under data/seed/");
 
         Set<String> subjectCodes = new HashSet<>();
-        int totalTopics = 0;
-        int totalQuestions = 0;
+        // subject code -> question type -> count (a subject may span several files)
+        Map<String, Map<String, Integer>> bank = new HashMap<>();
 
         for (Resource file : files) {
             SeedData.Subject subject;
@@ -48,8 +50,7 @@ class SeedDataValidationTest {
             assertNotNull(subject, "null subject in " + where);
             assertHasText(subject.code(), "subject.code in " + where);
             assertHasText(subject.name(), "subject.name in " + where);
-            assertTrue(subjectCodes.add(subject.code()),
-                    "Duplicate subject code '" + subject.code() + "' across files");
+            subjectCodes.add(subject.code());
 
             assertNotNull(subject.topics(), "topics null in " + where);
             assertFalse(subject.topics().isEmpty(), "no topics in " + where);
@@ -61,7 +62,6 @@ class SeedDataValidationTest {
                 assertHasText(topic.name(), "topic.name in " + tWhere);
                 assertTrue(topicCodes.add(topic.code()),
                         "Duplicate topic code '" + topic.code() + "' in subject " + subject.code());
-                totalTopics++;
 
                 assertNotNull(topic.questions(), "questions null in " + tWhere);
                 assertFalse(topic.questions().isEmpty(), "no questions in " + tWhere);
@@ -93,21 +93,33 @@ class SeedDataValidationTest {
                                     "Duplicate option position " + o.position() + " in " + qWhere);
                         }
                         if ("TRUE_FALSE".equals(type)) {
+                            assertEquals(4, q.options().size(), "true/false needs exactly 4 ý in " + qWhere);
                             assertTrue(correct >= 1 && correct <= q.options().size(),
                                     "true/false needs 1..n correct ý in " + qWhere);
                         } else {
                             assertEquals(1, correct, "exactly one correct option required in " + qWhere);
                         }
                     }
-                    totalQuestions++;
+                    bank.computeIfAbsent(subject.code(), k -> new HashMap<>()).merge(type, 1, Integer::sum);
                 }
             }
         }
 
-        // Project target: 3 subjects, 25 topics (22 + 3 "Tổng hợp" Đúng/Sai & Trả lời ngắn).
-        assertEquals(3, subjectCodes.size(), "Expected 3 subjects");
-        assertEquals(25, totalTopics, "Expected 25 topics");
-        assertTrue(totalQuestions >= 22, "Expected a non-trivial question sample");
+        // Every subject must be able to fill an official paper (Phần I / II / III).
+        assertEquals(Set.of("TOAN", "VATLI", "HOA", "SINH", "ANH"), subjectCodes);
+        Map<String, int[]> required = Map.of(
+                "TOAN", new int[]{12, 4, 6},
+                "VATLI", new int[]{18, 4, 6},
+                "HOA", new int[]{18, 4, 6},
+                "SINH", new int[]{18, 4, 6},
+                "ANH", new int[]{40, 0, 0});
+        String[] types = {"MULTIPLE_CHOICE", "TRUE_FALSE", "SHORT_ANSWER"};
+        required.forEach((code, need) -> {
+            for (int i = 0; i < types.length; i++) {
+                int have = bank.get(code).getOrDefault(types[i], 0);
+                assertTrue(have >= need[i], code + " needs " + need[i] + " " + types[i] + ", has " + have);
+            }
+        });
     }
 
     private static void assertHasText(String value, String what) {

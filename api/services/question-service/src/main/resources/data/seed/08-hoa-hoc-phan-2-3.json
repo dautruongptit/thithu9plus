@@ -1,0 +1,178 @@
+{
+  "code": "HOA",
+  "name": "Hóa học",
+  "topics": [
+    {
+      "code": "TONGHOP",
+      "name": "Tổng hợp (Đúng/Sai & Trả lời ngắn)",
+      "questions": [
+        {
+          "type": "TRUE_FALSE",
+          "content": "Xét este etyl axetat CH₃COOC₂H₅:",
+          "difficulty": 4,
+          "explanation": "Công thức C₄H₈O₂; xà phòng hóa cho CH₃COONa và C₂H₅OH.",
+          "options": [
+            {
+              "content": "Là hợp chất thuộc loại este.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "Có công thức phân tử C₄H₈O₂.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "Thủy phân trong NaOH thu được CH₃COONa và C₂H₅OH.",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "Tham gia phản ứng tráng bạc.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "type": "TRUE_FALSE",
+          "content": "Xét glucozơ:",
+          "difficulty": 4,
+          "explanation": "Glucozơ là monosaccarit C₆H₁₂O₆ có nhóm -CHO, không bị thủy phân.",
+          "options": [
+            {
+              "content": "Có công thức phân tử C₆H₁₂O₆.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "Là monosaccarit.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "Tham gia phản ứng tráng bạc.",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "Bị thủy phân trong môi trường axit.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "type": "TRUE_FALSE",
+          "content": "Xét kim loại nhôm và hợp chất:",
+          "difficulty": 4,
+          "explanation": "Al thuộc nhóm IIIA; Al và Al₂O₃ tan trong kiềm; Al thụ động trong HNO₃ đặc nguội.",
+          "options": [
+            {
+              "content": "Al tan được trong dung dịch NaOH.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "Al bị thụ động hóa trong HNO₃ đặc, nguội.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "Al là kim loại kiềm thổ.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "Al₂O₃ là oxit lưỡng tính.",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "type": "TRUE_FALSE",
+          "content": "Xét dung dịch HCl 0,1 M:",
+          "difficulty": 4,
+          "explanation": "HCl là axit mạnh, pH = 1; Cu đứng sau H nên không phản ứng.",
+          "options": [
+            {
+              "content": "Dung dịch có pH = 1.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "Dung dịch làm quỳ tím hóa đỏ.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "HCl là chất điện li yếu.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "Dung dịch hòa tan Cu và giải phóng H₂.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Số mol có trong 5,6 gam Fe (M = 56 g/mol) bằng bao nhiêu?",
+          "difficulty": 4,
+          "explanation": "n = 5,6/56 = 0,1 mol.",
+          "answers": [
+            "0,1"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Phân tử khối của CH₃COOH bằng bao nhiêu? (C = 12, H = 1, O = 16)",
+          "difficulty": 4,
+          "explanation": "2·12 + 4·1 + 2·16 = 60.",
+          "answers": [
+            "60"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Nguyên tử Cl (Z = 17) có bao nhiêu electron ở lớp ngoài cùng?",
+          "difficulty": 4,
+          "explanation": "Cấu hình 2/8/7.",
+          "answers": [
+            "7"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Cần bao nhiêu gam NaOH (M = 40) để pha 500 mL dung dịch NaOH 1 M?",
+          "difficulty": 4,
+          "explanation": "n = 0,5 mol, m = 20 g.",
+          "answers": [
+            "20"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Có bao nhiêu đồng phân este ứng với công thức C₃H₆O₂?",
+          "difficulty": 4,
+          "explanation": "HCOOC₂H₅ và CH₃COOCH₃.",
+          "answers": [
+            "2"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "pH của dung dịch NaOH 0,01 M ở 25 °C bằng bao nhiêu?",
+          "difficulty": 4,
+          "explanation": "[OH⁻] = 10⁻², pOH = 2, pH = 12.",
+          "answers": [
+            "12"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -92,7 +92,7 @@ export type Session = { id: number; startTime: string; durationSeconds: number; 
 export type ResultOption = { id: number; content: string; correct: boolean; position: number };
 // TF: selectedOptionIds = ý marked Đúng, falseOptionIds = ý marked Sai; an option.correct=true means that ý's answer is "Đúng".
 // SA: acceptedAnswers = accepted answers, textAnswer = the student's text. pointsRatio in [0,1] = fraction of the question's points earned.
-export type ResultQuestion = { questionId: number; type: QuestionType; content: string; explanation: string | null; position: number; options: ResultOption[]; acceptedAnswers: string[]; selectedOptionIds: number[]; falseOptionIds: number[]; textAnswer: string | null; pointsRatio: number; correct: boolean };
+export type ResultQuestion = { questionId: number; type: QuestionType; content: string; explanation: string | null; position: number; options: ResultOption[]; acceptedAnswers: string[]; selectedOptionIds: number[]; falseOptionIds: number[]; textAnswer: string | null; pointsRatio: number; points: number; correct: boolean };
 export type ExamResult = { id: number; score: number; correctCount: number; totalQuestions: number; durationSeconds: number; startTime: string; submittedAt: string | null; status: string; questions: ResultQuestion[] };
 export type HistoryItem = { id: number; score: number; correctCount: number; totalQuestions: number; status: string; startTime: string; submittedAt: string | null };
 

@@ -27,6 +27,7 @@ public record ResultResponse(
             List<Long> falseOptionIds,
             String textAnswer,
             double pointsRatio,
+            double points,
             boolean correct
     ) {
     }

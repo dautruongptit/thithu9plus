@@ -51,7 +51,7 @@ class QuestionServiceTest {
                         new DrawRequest.TopicCount(20L, 1),
                         new DrawRequest.TopicCount(30L, 0) // skipped
                 ),
-                levels, null, null);
+                levels, null, null, null);
 
         List<QuestionDto> result = service.draw(req);
 
@@ -63,7 +63,7 @@ class QuestionServiceTest {
     @Test
     void draw_subjectMode_drawsAcrossSubject() {
         when(questionRepository.drawBySubject(eq(2L), eq(18))).thenReturn(List.of(q(1, 10), q(2, 11)));
-        DrawRequest req = new DrawRequest(null, null, 2L, 18);
+        DrawRequest req = new DrawRequest(null, null, 2L, 18, null);
 
         List<QuestionDto> result = service.draw(req);
 
