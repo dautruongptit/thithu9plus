@@ -182,7 +182,7 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
 
   const left = Math.max(0, session.durationSeconds - Math.floor((now - startMs) / 1000));
 
-  useEffect(() => { document.title = "Đang thi | LuyenThi24"; window.scrollTo(0, 0); }, []);
+  useEffect(() => { document.title = "Đang thi | Sĩ Tử 9+"; window.scrollTo(0, 0); }, []);
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
@@ -251,7 +251,10 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
           <button onClick={() => window.confirm("Thoát phòng thi? Bài làm sẽ không được nộp.") && onExit()} aria-label="Thoát phòng thi" className={`grid size-10 shrink-0 place-items-center rounded-xl border ${D ? "border-slate-600" : "border-line"}`}><Icon n="left" /></button>
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-sm font-extrabold md:text-base">Phiên thi #{session.id}</h1>
-            <p className="text-xs font-bold text-mint">{TOTAL} câu · {Math.round(session.durationSeconds / 60)} phút</p>
+            <p className="flex items-center gap-1.5 text-xs font-bold text-mint">
+              <span className="size-1.5 rounded-full bg-mint" />Lưu nháp tự động
+              <span className="font-normal text-slate-400">· {TOTAL} câu · {Math.round(session.durationSeconds / 60)} phút</span>
+            </p>
           </div>
           <div role="timer" aria-label="Thời gian còn lại" className={`rounded-2xl px-3 py-2 font-mono text-xl font-bold md:px-5 md:text-3xl ${urgent ? "animate-pulse bg-coral text-white" : D ? "bg-slate-800 text-mint" : "bg-ink text-mint"}`}>{pad(Math.floor(left / 3600))}:{pad(Math.floor((left % 3600) / 60))}:{pad(left % 60)}</div>
           <button onClick={() => setDark(!D)} aria-label="Đổi giao diện sáng/tối" className={`grid size-10 shrink-0 place-items-center rounded-xl border ${D ? "border-slate-600" : "border-line"}`}><Icon n={D ? "sun" : "moon"} /></button>
@@ -284,8 +287,8 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
             <button disabled={cur === TOTAL - 1} onClick={() => setCur(cur + 1)} className="ml-auto flex items-center gap-1.5 rounded-2xl bg-indigo-brand px-5 py-3 text-sm font-bold text-white disabled:opacity-40">Câu tiếp theo<Icon n="right" className="size-4" /></button>
           </div>
         </section>
-        <aside className={`hidden h-fit space-y-6 rounded-3xl border p-6 lg:sticky lg:top-24 lg:block ${card}`} aria-label="Bảng câu hỏi">
-          <h2 className="text-lg">Danh sách câu hỏi</h2>{Progress}{Matrix}
+        <aside className={`hidden h-fit space-y-6 rounded-3xl border p-6 lg:sticky lg:top-24 lg:block ${card}`} aria-label="Phiếu trả lời">
+          <div className="flex items-center justify-between"><h2 className="text-lg">Phiếu trả lời</h2><span className="font-mono text-sm font-bold text-slate-400">{done}/{TOTAL}</span></div>{Progress}{Matrix}
         </aside>
       </main>
 
@@ -304,7 +307,7 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
           <div className="absolute inset-0 bg-ink/50" onClick={() => setSheet(false)} />
           <div className={`sheet-enter absolute inset-x-0 bottom-0 max-h-[80vh] space-y-5 overflow-auto rounded-t-3xl p-5 ${D ? "bg-slate-900" : "bg-white"}`}>
             <button onClick={() => setSheet(false)} aria-label="Đóng" className="mx-auto block h-1.5 w-12 rounded-full bg-slate-300" />
-            <h2 className="text-lg">Danh sách câu hỏi</h2>{Progress}{Matrix}
+            <h2 className="text-lg">Phiếu trả lời</h2>{Progress}{Matrix}
           </div>
         </div>
       )}
@@ -351,7 +354,7 @@ function Results({ result, onRetry }: { result: ExamResult; onRetry: () => void 
   const segs = [[ok, "#10B981"], [bad, "#FF6B6B"], [skip, "#CBD5E1"]] as const;
   let off = 0;
   const color = { ok: "bg-mint text-white", bad: "bg-coral text-white", skip: "bg-slate-200 text-slate-600" } as const;
-  useEffect(() => { document.title = "Kết quả thi thử | LuyenThi24"; }, []);
+  useEffect(() => { document.title = "Kết quả thi thử | Sĩ Tử 9+"; }, []);
 
   return (
     <Page title="Kết quả thi thử">

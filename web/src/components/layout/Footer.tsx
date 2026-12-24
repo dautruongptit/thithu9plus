@@ -1,27 +1,26 @@
-import { Icon } from "@/components/common";
+import { Icon, Logo } from "@/components/common";
+import { ROUTES } from "@/routes/routeConfig";
 
 const COLS: [string, [string, string][]][] = [
-  ["Đề thi theo môn", [["Đề thi thử Toán", "/thi-thu"], ["Đề thi thử Vật lý", "/thi-thu"], ["Đề thi thử Hóa học", "/thi-thu"], ["Đề thi thử Tiếng Anh", "/thi-thu"], ["Đề thi theo tỉnh thành", "/thi-thu"]]],
-  ["Tài liệu lớp 10-12", [["Tài liệu Toán 12", "/tai-lieu"], ["Tài liệu Lý 11", "/tai-lieu"], ["Tài liệu Hóa 10", "/tai-lieu"], ["Đóng góp tài liệu", "/tai-lieu"]]],
-  ["Tra cứu điểm chuẩn", [["Điểm chuẩn ĐH 2027", "/tra-cuu"], ["So sánh trường", "/tra-cuu"], ["Học phí các trường", "/tra-cuu"], ["Lịch học & nhắc nhở", "/lich-hoc"]]],
-  ["Blog kinh nghiệm thi", [["Cách học Toán 9+", "/hoi-dap"], ["Chọn ngành, chọn trường", "/hoi-dap"], ["Quản lý thời gian ôn thi", "/lich-hoc"], ["Gói thành viên", "/goi-thanh-vien"]]],
+  ["Đề thi theo năm", [["Đề thi 2026 (Mới)", ROUTES.exam], ["Đề chính thức 2025", ROUTES.exam], ["Đề thi 2024 - 2023", ROUTES.exam], ["Đề thi 2022 - 2021", ROUTES.exam]]],
+  ["Môn & Tỉnh thành", [["Toán • Lý • Hóa • Sinh", ROUTES.exam], ["Ngữ Văn • Tiếng Anh", ROUTES.exam], ["Đề Sở GD&ĐT Hà Nội", ROUTES.exam], ["Đề Sở TP.HCM & Chuyên", ROUTES.exam]]],
+  ["Tài nguyên & Tra cứu", [["Kho PDF Lớp 10-12", ROUTES.docs], ["Bảng xếp hạng sĩ tử", ROUTES.leaderboard], ["Tra cứu điểm chuẩn ĐH", ROUTES.universities], ["Cộng đồng Q&A", ROUTES.qa], ["Gói thành viên", ROUTES.pricing]]],
 ];
+
+const TAGS = ["#THPT2026", "#Toan12", "#DGNL"];
 
 export default function Footer() {
   return (
     <footer className="mt-16 bg-ink text-slate-300" aria-label="Sơ đồ trang web">
       <div className="mx-auto grid max-w-[1320px] gap-10 px-4 py-14 md:px-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <p className="text-xl font-extrabold text-white">LuyenThi<span className="text-mint">24</span></p>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">Nhận đề thi thử mới và mẹo ôn thi mỗi tuần. Không spam, huỷ bất cứ lúc nào.</p>
+          <Logo onDark />
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">Nền tảng luyện thi THPT Quốc Gia & ĐGNL chuẩn Gen Z. Nhận đề thi thử mới mỗi tuần qua email:</p>
           <form className="mt-4 flex gap-2" onSubmit={(e) => e.preventDefault()}>
             <label className="sr-only" htmlFor="nl">Email</label>
-            <input id="nl" type="email" placeholder="email@cuaban.com" className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-sm text-white outline-none focus:border-mint" />
+            <input id="nl" type="email" placeholder="Email của bạn..." className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-sm text-white outline-none focus:border-mint" />
             <button className="rounded-xl bg-mint px-4 text-sm font-extrabold text-ink"><Icon n="mail" className="size-5 sm:hidden" /><span className="hidden sm:inline">Đăng ký</span></button>
           </form>
-          <div className="mt-5 flex gap-2">
-            {["TikTok", "Discord", "Facebook"].map((s) => <a key={s} href="#/" className="rounded-xl border border-slate-700 px-3 py-2 text-xs font-bold hover:border-mint hover:text-mint">{s}</a>)}
-          </div>
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
           {COLS.map(([t, ls]) => (
@@ -30,9 +29,18 @@ export default function Footer() {
               <ul className="mt-3 space-y-2 text-sm">{ls.map(([l, h]) => <li key={l}><a href={"#" + h} className="hover:text-white">{l}</a></li>)}</ul>
             </div>
           ))}
+          <div>
+            <h3 className="text-sm font-bold tracking-normal text-white">Tag SEO & Cộng đồng</h3>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {TAGS.map((t) => <span key={t} className="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300">{t}</span>)}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-3 text-sm font-bold">
+              {["TikTok", "Discord", "Facebook"].map((s) => <a key={s} href="#/" className="hover:text-mint">{s}</a>)}
+            </div>
+          </div>
         </div>
       </div>
-      <div className="border-t border-slate-800 py-5 text-center text-xs text-slate-500">© 2027 LuyenThi24. Luyện thi THPT Quốc gia thông minh.</div>
+      <div className="border-t border-slate-800 py-5 text-center text-xs text-slate-500">© 2026 Sĩ Tử 9+. Luyện thi THPT Quốc gia thông minh.</div>
     </footer>
   );
 }

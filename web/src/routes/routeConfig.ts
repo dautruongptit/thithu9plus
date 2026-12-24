@@ -4,6 +4,7 @@ export const ROUTES = {
   exam: "/thi-thu",
   docs: "/tai-lieu",
   universities: "/tra-cuu",
+  leaderboard: "/bang-xep-hang",
   qa: "/hoi-dap",
   pricing: "/goi-thanh-vien",
   calendar: "/lich-hoc",
@@ -12,11 +13,11 @@ export const ROUTES = {
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
 
-/** Header navigation items: [label, hash path]. */
+/** Header navigation items: [label, hash path]. Matches the "Sĩ Tử 9+" design. */
 export const NAV: [string, string][] = [
-  ["Thi thử Online", ROUTES.exam],
-  ["Kho tài liệu PDF", ROUTES.docs],
-  ["Tra cứu & So sánh trường", ROUTES.universities],
-  ["Cộng đồng Q&A", ROUTES.qa],
-  ["Gói thành viên", ROUTES.pricing],
+  ["Thi thử", ROUTES.exam],
+  ["Tài liệu", ROUTES.docs],
+  ["Tra cứu điểm chuẩn", ROUTES.universities],
+  ["Bảng xếp hạng", ROUTES.leaderboard],
+  ["Q&A", ROUTES.qa],
 ];

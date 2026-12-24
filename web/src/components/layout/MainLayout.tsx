@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Icon, btnPrimary, btnGhost } from "@/components/common";
+import { Icon, Logo, btnPrimary, btnGhost } from "@/components/common";
 import { NAV, ROUTES } from "@/routes/routeConfig";
 import { useAuth } from "@/lib/auth";
 import Footer from "./Footer";
@@ -28,17 +28,16 @@ export default function MainLayout({ route, children }: { route: string; childre
       <a href="#main" onClick={(e) => { e.preventDefault(); document.querySelector("main")?.scrollIntoView(); }} className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-white focus:p-3">Bỏ qua đến nội dung</a>
       <header className="sticky top-0 z-50 border-b border-line bg-white/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1320px] items-center gap-3 px-4 md:px-8">
-          <a href="#/" className="flex items-center gap-2 font-extrabold tracking-tight" aria-label="LuyenThi24 - Trang chủ">
-            <span className="grid size-9 place-items-center rounded-xl bg-indigo-brand text-mint"><Icon n="cap" /></span>
-            <span className="text-lg">LuyenThi<span className="text-indigo-brand">24</span></span>
-          </a>
+          <a href="#/" aria-label="Sĩ Tử 9+ - Trang chủ"><Logo /></a>
           <nav aria-label="Điều hướng chính" className="ml-4 hidden items-center gap-1 xl:flex">
-            {NAV.map(([l, h], i) => (
-              <a key={h} href={"#" + h} className={`whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-bold transition ${route === h ? "bg-indigo-50 text-indigo-brand" : "text-slate-600 hover:bg-slate-100"} ${i === 0 ? "ring-1 ring-indigo-200" : ""}`}>
-                {l}
-                {i === 0 && <span className="ml-1.5 rounded-full bg-mint px-1.5 py-0.5 text-[9px] font-extrabold text-ink">CORE</span>}
-              </a>
-            ))}
+            {NAV.map(([l, h]) => {
+              const active = route === h || (h !== "/" && route.startsWith(h));
+              return (
+                <a key={h} href={"#" + h} className={`whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-bold transition ${active ? "bg-indigo-50 text-indigo-brand" : "text-slate-600 hover:bg-slate-100"}`}>
+                  {l}
+                </a>
+              );
+            })}
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <label className="relative hidden md:block">
@@ -63,6 +62,9 @@ export default function MainLayout({ route, children }: { route: string; childre
             </div>
             {user ? (
               <>
+                <span className="hidden items-center gap-1 rounded-full bg-mint px-2.5 py-1.5 text-xs font-extrabold text-ink sm:inline-flex" title="Điểm kinh nghiệm">
+                  <Icon n="sparkle" className="size-3.5" />+340 XP
+                </span>
                 <a href={"#" + ROUTES.login} title={user.name} className="hidden max-w-[11rem] items-center gap-2 rounded-xl px-2 py-1.5 text-sm font-bold text-ink hover:bg-slate-100 sm:inline-flex">
                   <span className="grid size-8 shrink-0 place-items-center rounded-full bg-mint text-xs font-extrabold text-ink">{initials(user.name)}</span>
                   <span className="truncate">{user.name}</span>
