@@ -80,18 +80,13 @@ jobs:
       && needs.check-java.result != 'cancelled'
     runs-on: [self-hosted, linux]   # adjust to your runner's labels
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Write .env from secrets
+      # Deploy on the server's canonical clone, which already holds .env and the
+      # named volumes. Do NOT use actions/checkout here (that clones into the
+      # runner's ephemeral workspace and would collide with the running stack).
+      - name: Deploy (sync code, backup DB, build, up, health-check, auto-rollback)
         run: |
-          cat > .env <<EOF
-          PROJECT_NAME=thithu9plus
-          PROJECT_CODE=87
-          GATEWAY_PORT=${GATEWAY_PORT:-8700}
-          DB_ROOT_PASSWORD=${{ secrets.DB_ROOT_PASSWORD }}
-          JWT_SECRET=${{ secrets.JWT_SECRET }}
-          INTERNAL_TOKEN=${{ secrets.INTERNAL_TOKEN }}
-          EOF
-
-      - name: Deploy (backup DB, build, up, health-check, auto-rollback)
-        run: bash infrastructure/scripts/deploy-server.sh
+          set -e
+          cd "${DEPLOY_DIR:-/media/mos/Data2/Projects/applications/thithu9plus}"
+          git fetch --all --prune
+          git reset --hard "origin/${GITHUB_REF_NAME:-main}"
+          bash infrastructure/scripts/deploy-server.sh
