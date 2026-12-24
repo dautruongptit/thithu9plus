@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Card, Chip, Icon, Page } from "@/components/common";
-import { api, ApiError, type School } from "@/lib/api";
+import { api, ApiError, type Major, type SchoolDetail } from "@/lib/api";
 
 /** Reads the school code from the hash: #/tra-cuu/BKA -> "BKA". */
 function useCodeFromHash(): string {
@@ -14,9 +14,21 @@ function useCodeFromHash(): string {
   return code;
 }
 
-const SAMPLE = (
+const SampleBadge = () => (
   <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-700">DỮ LIỆU MẪU</span>
 );
+
+const fmt = (n: number | null) => (n == null ? "—" : n.toFixed(1).replace(".", ","));
+
+function Delta({ d }: { d: number | null }) {
+  if (d == null || d === 0) return <span className="font-semibold text-slate-400">Ổn định</span>;
+  const up = d > 0;
+  return (
+    <span className={`inline-flex items-center gap-0.5 font-mono font-bold ${up ? "text-emerald-600" : "text-coral"}`}>
+      {up ? "+" : "−"}{Math.abs(d).toFixed(1).replace(".", ",")}
+    </span>
+  );
+}
 
 function Stat({ icon, label, value }: { icon: string; label: string; value: string }) {
   return (
@@ -30,30 +42,39 @@ function Stat({ icon, label, value }: { icon: string; label: string; value: stri
   );
 }
 
+function webHref(url: string): string {
+  return /^https?:\/\//i.test(url) ? url : `https://${url}`;
+}
+
 export default function UniversityDetailPage() {
   const code = useCodeFromHash();
-  const [school, setSchool] = useState<School | null | undefined>(undefined); // undefined=loading, null=not found
+  const [school, setSchool] = useState<SchoolDetail | null | undefined>(undefined); // undefined=loading, null=not found
   const [error, setError] = useState<string | null>(null);
   const [fav, setFav] = useState(false);
-  const [tab, setTab] = useState<"thpt" | "tsa">("thpt");
+  const [tab, setTab] = useState<"THPT" | "TSA">("THPT");
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     let active = true;
     setSchool(undefined);
     setError(null);
-    api.schools.list({ q: code || undefined })
-      .then((list) => {
+    api.schools.detail(code)
+      .then((d) => { if (active) setSchool(d); })
+      .catch((e) => {
         if (!active) return;
-        const found = list.find((s) => s.code.toLowerCase() === code.toLowerCase()) ?? null;
-        setSchool(found);
-      })
-      .catch((e) => { if (active) { setSchool(null); setError(e instanceof ApiError ? e.message : "Không tải được dữ liệu trường."); } });
+        if (e instanceof ApiError && e.status === 404) setSchool(null);
+        else { setSchool(null); setError(e instanceof ApiError ? e.message : "Không tải được dữ liệu trường."); }
+      });
     return () => { active = false; };
   }, [code]);
 
-  const scores = school?.scores ?? [];
-  const highest = scores.length ? Math.max(...scores).toFixed(1).replace(".", ",") : "—";
-  const popular = scores.length ? `${Math.min(...scores).toFixed(1).replace(".", ",")} – ${Math.max(...scores).toFixed(1).replace(".", ",")}` : "—";
+  const majors = useMemo(() => {
+    const list = school?.majors ?? [];
+    const q = query.trim().toLowerCase();
+    return list
+      .filter((m) => m.method === tab)
+      .filter((m) => !q || m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q));
+  }, [school, tab, query]);
 
   return (
     <Page title={school ? `Chi tiết ${school.name}` : "Chi tiết trường"}>
@@ -61,7 +82,7 @@ export default function UniversityDetailPage() {
         <a href="#/tra-cuu" className="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-4 py-2 text-sm font-bold hover:bg-slate-50">
           <Icon n="left" className="size-4" />Danh sách trường
         </a>
-        {SAMPLE}
+        <SampleBadge />
       </div>
 
       {school === undefined ? (
@@ -70,7 +91,7 @@ export default function UniversityDetailPage() {
         <Card className="mt-6 flex flex-col items-center gap-3 p-12 text-center">
           <span className="grid size-14 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n="cap" /></span>
           <h1 className="text-xl">Chưa có dữ liệu cho trường {code ? `"${code}"` : "này"}</h1>
-          <p className="max-w-md text-sm text-slate-500">{error ?? "Dữ liệu điểm chuẩn các trường sẽ sớm được cập nhật. Quay lại danh sách để xem các trường khác."}</p>
+          <p className="max-w-md text-sm text-slate-500">{error ?? "Không tìm thấy trường. Quay lại danh sách để xem các trường khác."}</p>
         </Card>
       ) : (
         <>
@@ -80,9 +101,16 @@ export default function UniversityDetailPage() {
               <div className="flex gap-4">
                 <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n="cap" /></span>
                 <div>
-                  <Chip tone="indigo">{school.code}</Chip>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Chip tone="indigo">{school.code}</Chip>
+                    {school.type && <Chip>{school.type}</Chip>}
+                  </div>
                   <h1 className="mt-2 text-2xl md:text-3xl">{school.name}</h1>
-                  {school.region && <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500"><Icon n="pin" className="size-4" />{school.region}</p>}
+                  <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
+                    {school.address && <span className="flex items-center gap-1.5"><Icon n="pin" className="size-4" />{school.address}</span>}
+                    {!school.address && school.region && <span className="flex items-center gap-1.5"><Icon n="pin" className="size-4" />{school.region}</span>}
+                    {school.website && <a href={webHref(school.website)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 font-semibold text-indigo-brand hover:underline"><Icon n="trend" className="size-4" />{school.website}</a>}
+                  </div>
                 </div>
               </div>
               <div className="flex gap-2">
@@ -98,35 +126,68 @@ export default function UniversityDetailPage() {
             {school.description && <p className="mt-4 text-sm text-slate-600">{school.description}</p>}
           </Card>
 
-          {/* Stat boxes (from real scores where available) */}
+          {/* Headline stats (THPT only, from the API) */}
           <div className="mt-4 grid gap-4 md:grid-cols-3">
-            <Stat icon="trend" label="Điểm chuẩn cao nhất" value={highest} />
-            <Stat icon="cal" label="Mức điểm phổ biến" value={popular} />
-            <Stat icon="filter" label="Tổ hợp xét tuyển chính" value="—" />
+            <Stat icon="trend" label="Điểm chuẩn cao nhất (2025)" value={fmt(school.highestScore2025)} />
+            <Stat icon="cal" label="Mức điểm phổ biến"
+              value={school.popularMin != null && school.popularMax != null ? `${fmt(school.popularMin)} – ${fmt(school.popularMax)}` : "—"} />
+            <Stat icon="filter" label="Tổ hợp xét tuyển chính" value={school.topCombos.length ? school.topCombos.join(", ") : "—"} />
           </div>
 
-          {/* Per-major benchmark table — not in the API yet -> empty state */}
+          {/* Per-major benchmark table */}
           <Card className="mt-6 p-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <h2 className="flex items-center gap-2 text-xl">Bảng điểm chuẩn các ngành {SAMPLE}</h2>
+                <h2 className="text-xl">Bảng điểm chuẩn các ngành</h2>
                 <p className="mt-1 text-sm text-slate-500">Tra cứu theo tên ngành, mã ngành hoặc phương thức xét tuyển.</p>
               </div>
               <div className="inline-flex rounded-xl border border-line bg-slate-50 p-1">
-                <button type="button" aria-pressed={tab === "thpt"} onClick={() => setTab("thpt")} className={`rounded-lg px-3 py-1.5 text-sm font-bold ${tab === "thpt" ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Điểm thi THPT</button>
-                <button type="button" aria-pressed={tab === "tsa"} onClick={() => setTab("tsa")} className={`rounded-lg px-3 py-1.5 text-sm font-bold ${tab === "tsa" ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Đánh giá tư duy (TSA)</button>
+                <button type="button" aria-pressed={tab === "THPT"} onClick={() => setTab("THPT")} className={`rounded-lg px-3 py-1.5 text-sm font-bold ${tab === "THPT" ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Điểm thi THPT</button>
+                <button type="button" aria-pressed={tab === "TSA"} onClick={() => setTab("TSA")} className={`rounded-lg px-3 py-1.5 text-sm font-bold ${tab === "TSA" ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Đánh giá tư duy (TSA)</button>
               </div>
             </div>
             <label className="relative mt-4 block max-w-sm">
               <span className="sr-only">Tìm ngành</span>
               <Icon n="search" className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
-              <input disabled placeholder="Tìm tên ngành hoặc mã ngành (IT1, EE2...)" className="h-11 w-full rounded-xl border border-line bg-slate-50 pl-9 pr-3 text-sm outline-none" />
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Tìm tên ngành hoặc mã ngành (IT1, EE2...)"
+                className="h-11 w-full rounded-xl border border-line bg-slate-50 pl-9 pr-3 text-sm outline-none focus:border-indigo-brand focus:bg-white" />
             </label>
-            <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line py-12 text-center">
-              <span className="grid size-12 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n="file" /></span>
-              <p className="text-base font-bold">Chưa có dữ liệu điểm chuẩn theo ngành</p>
-              <p className="max-w-sm text-sm text-slate-500">Bảng điểm chuẩn từng ngành ({tab === "thpt" ? "Điểm thi THPT" : "Đánh giá tư duy"}) sẽ được cập nhật khi có nguồn dữ liệu chính thức.</p>
-            </div>
+
+            {majors.length === 0 ? (
+              <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line py-12 text-center">
+                <span className="grid size-12 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n="file" /></span>
+                <p className="text-base font-bold">Không có ngành phù hợp</p>
+                <p className="max-w-sm text-sm text-slate-500">{query.trim() ? "Thử từ khóa khác." : `Chưa có ngành xét tuyển theo ${tab === "THPT" ? "điểm thi THPT" : "đánh giá tư duy"}.`}</p>
+              </div>
+            ) : (
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full min-w-[640px] border-collapse text-left">
+                  <caption className="sr-only">Bảng điểm chuẩn các ngành</caption>
+                  <thead>
+                    <tr className="border-b border-line text-sm text-slate-500">
+                      <th scope="col" className="p-3">Mã ngành</th>
+                      <th scope="col" className="p-3">Tên ngành đào tạo</th>
+                      <th scope="col" className="p-3">Tổ hợp</th>
+                      <th scope="col" className="p-3 text-right">Điểm 2024</th>
+                      <th scope="col" className="p-3 text-right">Điểm 2025</th>
+                      <th scope="col" className="p-3 text-right">So với 2024</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {majors.map((m: Major) => (
+                      <tr key={m.code} className="border-b border-line last:border-0">
+                        <td className="p-3 font-mono text-sm font-bold text-indigo-brand">{m.code}</td>
+                        <td className="p-3 font-semibold">{m.name}</td>
+                        <td className="p-3"><div className="flex flex-wrap gap-1">{m.combos.map((c) => <Chip key={c}>{c}</Chip>)}</div></td>
+                        <td className="p-3 text-right font-mono">{fmt(m.score2024)}</td>
+                        <td className="p-3 text-right font-mono font-bold">{fmt(m.score2025)}</td>
+                        <td className="p-3 text-right"><Delta d={m.delta} /></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </Card>
         </>
       )}
