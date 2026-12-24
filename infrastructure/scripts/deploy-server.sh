@@ -29,6 +29,30 @@ IMAGES=(auth question exam support document school web gateway)   # built image 
 log() { echo "[deploy $(date +%H:%M:%S)] $*"; }
 compose() { docker compose "$@"; }
 
+# ---- Telegram notification (optional; set TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID in .env) ----
+notify() {
+  [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${TELEGRAM_CHAT_ID:-}" ] || return 0
+  curl -s --max-time 10 "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+    --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+    --data-urlencode "text=$1" \
+    --data-urlencode "parse_mode=HTML" >/dev/null 2>&1 || true
+}
+
+SHA="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
+DEPLOY_OK=0
+finish() {
+  rc=$?
+  if [ "$DEPLOY_OK" = 1 ]; then
+    notify "✅ <b>${PROJECT_NAME}</b> deploy OK
+commit <code>${SHA}</code> · $(hostname)"
+  else
+    notify "❌ <b>${PROJECT_NAME}</b> deploy FAILED (exit ${rc})
+commit <code>${SHA}</code> · $(hostname)
+DB backup: ${BACKUP_FILE:-none}"
+  fi
+}
+trap finish EXIT
+
 # ---- single-run lock ----
 exec 9>"/tmp/${PROJECT_NAME}-deploy.lock"
 if ! flock -n 9; then log "Another deploy is in progress. Abort."; exit 1; fi
@@ -119,4 +143,5 @@ fi
 
 log "Deploy OK. Pruning dangling images only (never -a, never --volumes)."
 docker image prune -f >/dev/null 2>&1 || true
+DEPLOY_OK=1
 log "Done."
