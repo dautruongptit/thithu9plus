@@ -51,18 +51,23 @@ người thi **không được chọn** thời gian.
 - **Thi thử Online** mở 5 môn trắc nghiệm theo yêu cầu: **Toán, Vật lý, Sinh học, Hóa học, Ngoại ngữ**.
 - Người thi **chỉ chọn môn**; **không chọn chủ đề**, **không chọn thời gian** (thời gian theo bảng trên).
 - Đề được **bốc ngẫu nhiên từ toàn bộ ngân hàng câu hỏi của môn** (không theo chủ đề).
-- **Giới hạn hiện tại:** ngân hàng câu hỏi và bộ sinh đề **mới hỗ trợ Phần I (trắc nghiệm nhiều lựa chọn)**.
-  Phần II (Đúng/Sai) và Phần III (Trả lời ngắn) **chưa sinh/chấm tự động** — số câu đề thử hiện lấy theo
-  **Phần I** (Toán 12, Lý/Hóa/Sinh 18, Ngoại ngữ 40). Cần nâng cấp model câu hỏi + chấm điểm để hỗ trợ đủ 3 dạng.
-- Ngân hàng câu hỏi hiện mới có **Toán, Vật lí, Hóa học**; **Sinh học, Ngoại ngữ** hiển thị "Sắp có"
-  cho tới khi được cập nhật dữ liệu.
+- **Đã hỗ trợ ĐỦ 3 dạng câu hỏi:** Phần I (Nhiều lựa chọn), Phần II (Đúng/Sai — mỗi câu 4 ý, chấm theo
+  biểu điểm Bộ: 1 ý 0,1 – 2 ý 0,25 – 3 ý 0,5 – 4 ý 1,0), Phần III (Trả lời ngắn — chuẩn hóa đáp án khi chấm).
+  Phòng thi render riêng từng dạng; kết quả hiện đúng/sai từng ý (Đúng/Sai) và đáp án đúng (Trả lời ngắn).
+- **Cách tính điểm hiện tại:** mỗi câu cho một `pointsRatio` trong [0,1] (MC được-trọn/không; Đúng/Sai theo
+  biểu điểm trên; Trả lời ngắn đúng/sai), rồi **điểm = Σ(pointsRatio)/tổng_câu × 10** (các câu trọng số bằng nhau).
+  Đây KHÔNG phải phân bổ điểm chính thức từng phần của Bộ (vd Toán Phần III 0,5đ/câu) — phù hợp cho đề thử
+  trộn số câu; nếu cần đúng tuyệt đối thì gán trọng số điểm theo đúng cấu trúc từng môn/năm.
+- Ngân hàng câu hỏi hiện mới có **Toán, Vật lí, Hóa học** (mỗi môn đã có vài câu Đúng/Sai + Trả lời ngắn mẫu);
+  **Sinh học, Ngoại ngữ** hiển thị "Sắp có" cho tới khi được cập nhật dữ liệu.
 
-## 6. Việc cần làm tiếp (nếu muốn đề thử đúng 100% cấu trúc)
+## 6. Việc cần làm tiếp
 
-1. Mở rộng model câu hỏi: thêm dạng **Đúng/Sai (4 ý)** và **Trả lời ngắn** (ngoài nhiều lựa chọn hiện có).
-2. Bổ sung **chấm điểm theo biểu điểm Bộ** cho Phần II/III (đặc biệt Toán Phần III 0,5đ/câu).
-3. Cập nhật **ngân hàng câu hỏi** cho đủ số câu từng phần, từng môn (gồm Sinh học, Ngoại ngữ).
-4. Cho phép **cấu hình theo năm thi** (số câu/điểm có thể đổi theo văn bản mỗi năm).
+- ✅ Đã xong: 3 dạng câu hỏi (Nhiều lựa chọn / Đúng-Sai / Trả lời ngắn) + chấm điểm từng dạng (biểu điểm Bộ cho Đúng/Sai).
+- ⏳ Còn lại:
+  1. Cập nhật **ngân hàng câu hỏi** đủ số câu từng phần, từng môn (gồm **Sinh học, Ngoại ngữ** đang "Sắp có").
+  2. Nếu cần điểm **đúng tuyệt đối theo Bộ**: gán trọng số điểm theo đúng cấu trúc từng môn (vd Toán Phần III 0,5đ/câu) thay cho cách Σ(pointsRatio)/tổng×10 hiện tại.
+  3. Cho phép **cấu hình theo năm thi** (số câu/điểm có thể đổi theo văn bản mỗi năm).
 
 ## Nguồn tham khảo
 
