@@ -3,6 +3,31 @@
   "name": "Vật lí",
   "topics": [
     {
+      "code": "TONGHOP",
+      "name": "Tổng hợp (Đúng/Sai & Trả lời ngắn)",
+      "questions": [
+        {
+          "type": "TRUE_FALSE",
+          "content": "Một vật dao động điều hòa với phương trình x = 5cos(2πt) (cm, s). Xét các mệnh đề:",
+          "difficulty": 3,
+          "explanation": "Biên độ A = 5 cm; tần số góc ω = 2π rad/s ⇒ chu kỳ T = 2π/ω = 1 s; pha ban đầu φ = 0.",
+          "options": [
+            {"content": "a) Biên độ dao động là 5 cm.", "correct": true, "position": 1},
+            {"content": "b) Chu kỳ dao động là 1 s.", "correct": true, "position": 2},
+            {"content": "c) Tần số góc là π rad/s.", "correct": false, "position": 3},
+            {"content": "d) Pha ban đầu là π/2 rad.", "correct": false, "position": 4}
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Một vật khối lượng 2 kg chịu lực không đổi 10 N. Tính gia tốc của vật (m/s^2, nhập một số).",
+          "difficulty": 2,
+          "explanation": "Theo định luật II Newton: a = F/m = 10/2 = 5 m/s^2.",
+          "answers": ["5"]
+        }
+      ]
+    },
+    {
       "code": "DAODONGCO",
       "name": "Dao động cơ",
       "questions": [

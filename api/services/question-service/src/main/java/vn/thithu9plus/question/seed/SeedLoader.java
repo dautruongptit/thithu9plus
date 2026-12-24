@@ -81,9 +81,13 @@ public class SeedLoader {
                 }
                 Question question = new Question();
                 question.setTopicId(savedTopic.getId());
+                question.setType(q.typeOrDefault());
                 question.setContent(content);
                 question.setDifficulty(clampDifficulty(q.difficulty()));
                 question.setExplanation(q.explanation());
+                if (q.answers() != null && !q.answers().isEmpty()) {
+                    question.setAcceptedAnswers(q.answers());
+                }
 
                 List<SeedData.Option> opts = q.options() == null ? List.of() : q.options();
                 for (SeedData.Option o : opts) {

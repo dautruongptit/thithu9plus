@@ -17,11 +17,16 @@ public record ResultResponse(
 ) {
     public record ResultQuestion(
             Long questionId,
+            String type,
             String content,
             String explanation,
             int position,
             List<ResultOption> options,
+            List<String> acceptedAnswers,
             List<Long> selectedOptionIds,
+            List<Long> falseOptionIds,
+            String textAnswer,
+            double pointsRatio,
             boolean correct
     ) {
     }

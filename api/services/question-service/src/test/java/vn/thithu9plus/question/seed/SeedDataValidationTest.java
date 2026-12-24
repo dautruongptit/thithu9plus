@@ -75,28 +75,38 @@ class SeedDataValidationTest {
                     assertTrue(q.difficulty() >= 1 && q.difficulty() <= 10,
                             "difficulty out of 1..10 in " + qWhere);
 
-                    assertNotNull(q.options(), "options null in " + qWhere);
-                    assertTrue(q.options().size() >= 2, "need >= 2 options in " + qWhere);
-
-                    int correct = 0;
-                    Set<Integer> positions = new HashSet<>();
-                    for (SeedData.Option o : q.options()) {
-                        assertHasText(o.content(), "option.content in " + qWhere);
-                        if (o.correct()) {
-                            correct++;
+                    String type = q.typeOrDefault();
+                    if ("SHORT_ANSWER".equals(type)) {
+                        assertNotNull(q.answers(), "short-answer needs answers in " + qWhere);
+                        assertFalse(q.answers().isEmpty(), "short-answer needs >= 1 accepted answer in " + qWhere);
+                    } else {
+                        assertNotNull(q.options(), "options null in " + qWhere);
+                        assertTrue(q.options().size() >= 2, "need >= 2 options in " + qWhere);
+                        int correct = 0;
+                        Set<Integer> positions = new HashSet<>();
+                        for (SeedData.Option o : q.options()) {
+                            assertHasText(o.content(), "option.content in " + qWhere);
+                            if (o.correct()) {
+                                correct++;
+                            }
+                            assertTrue(positions.add(o.position()),
+                                    "Duplicate option position " + o.position() + " in " + qWhere);
                         }
-                        assertTrue(positions.add(o.position()),
-                                "Duplicate option position " + o.position() + " in " + qWhere);
+                        if ("TRUE_FALSE".equals(type)) {
+                            assertTrue(correct >= 1 && correct <= q.options().size(),
+                                    "true/false needs 1..n correct ý in " + qWhere);
+                        } else {
+                            assertEquals(1, correct, "exactly one correct option required in " + qWhere);
+                        }
                     }
-                    assertEquals(1, correct, "exactly one correct option required in " + qWhere);
                     totalQuestions++;
                 }
             }
         }
 
-        // Project target: 3 subjects, 22 topics (quality sample of questions for now).
+        // Project target: 3 subjects, 25 topics (22 + 3 "Tổng hợp" Đúng/Sai & Trả lời ngắn).
         assertEquals(3, subjectCodes.size(), "Expected 3 subjects");
-        assertEquals(22, totalTopics, "Expected 22 topics");
+        assertEquals(25, totalTopics, "Expected 25 topics");
         assertTrue(totalQuestions >= 22, "Expected a non-trivial question sample");
     }
 

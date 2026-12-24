@@ -109,8 +109,8 @@ public class QuestionService {
         List<OptionDto> options = q.getOptions().stream()
                 .map(QuestionService::toDto)
                 .toList();
-        return new QuestionDto(q.getId(), q.getTopicId(), q.getContent(), q.getDifficulty(),
-                q.getExplanation(), options);
+        return new QuestionDto(q.getId(), q.getTopicId(), q.getType(), q.getContent(), q.getDifficulty(),
+                q.getExplanation(), q.getAcceptedAnswers(), options);
     }
 
     private static OptionDto toDto(QuestionOption o) {

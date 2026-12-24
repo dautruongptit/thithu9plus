@@ -30,6 +30,15 @@ public class UserAnswer {
     @Column(name = "selected_json")
     private List<Long> selectedOptionIds;
 
+    /** TRUE_FALSE: ý the student marked "Sai". */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "false_json")
+    private List<Long> falseOptionIds;
+
+    /** SHORT_ANSWER: the student's typed answer. */
+    @Column(name = "text_answer", length = 500)
+    private String textAnswer;
+
     @Column(name = "created_at", updatable = false)
     private Instant createdAt = Instant.now();
 
@@ -41,6 +50,10 @@ public class UserAnswer {
     public void setQuestionId(Long questionId) { this.questionId = questionId; }
     public List<Long> getSelectedOptionIds() { return selectedOptionIds; }
     public void setSelectedOptionIds(List<Long> selectedOptionIds) { this.selectedOptionIds = selectedOptionIds; }
+    public List<Long> getFalseOptionIds() { return falseOptionIds; }
+    public void setFalseOptionIds(List<Long> falseOptionIds) { this.falseOptionIds = falseOptionIds; }
+    public String getTextAnswer() { return textAnswer; }
+    public void setTextAnswer(String textAnswer) { this.textAnswer = textAnswer; }
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
 }

@@ -6,9 +6,11 @@ import java.util.List;
 public record DrawnQuestion(
         Long id,
         Long topicId,
+        String type,
         String content,
         int difficulty,
         String explanation,
+        List<String> acceptedAnswers,
         List<DrawnOption> options
 ) {
     public record DrawnOption(Long id, String content, boolean correct, int position) {

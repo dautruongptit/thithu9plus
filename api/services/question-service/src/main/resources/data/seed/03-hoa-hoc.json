@@ -3,6 +3,31 @@
   "name": "Hóa học",
   "topics": [
     {
+      "code": "TONGHOP",
+      "name": "Tổng hợp (Đúng/Sai & Trả lời ngắn)",
+      "questions": [
+        {
+          "type": "TRUE_FALSE",
+          "content": "Về nguyên tử natri (Na, Z = 11) ở trạng thái cơ bản, xét các mệnh đề:",
+          "difficulty": 2,
+          "explanation": "Na có Z = 11 ⇒ 11 proton và 11 electron; cấu hình 1s²2s²2p⁶3s¹ ⇒ thuộc chu kỳ 3, nhóm IA (kim loại kiềm).",
+          "options": [
+            {"content": "a) Nguyên tử natri có 11 proton.", "correct": true, "position": 1},
+            {"content": "b) Nguyên tử natri có 11 electron.", "correct": true, "position": 2},
+            {"content": "c) Natri thuộc chu kỳ 2 trong bảng tuần hoàn.", "correct": false, "position": 3},
+            {"content": "d) Natri là kim loại kiềm.", "correct": true, "position": 4}
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Số oxi hóa của lưu huỳnh (S) trong phân tử H₂SO₄ là bao nhiêu? (nhập dạng +6 hoặc 6)",
+          "difficulty": 2,
+          "explanation": "H là +1, O là -2: 2(+1) + x + 4(-2) = 0 ⇒ x = +6.",
+          "answers": ["+6", "6"]
+        }
+      ]
+    },
+    {
       "code": "ESTE",
       "name": "Este – Lipit",
       "questions": [

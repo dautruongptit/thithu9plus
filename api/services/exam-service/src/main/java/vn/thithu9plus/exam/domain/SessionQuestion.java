@@ -25,6 +25,9 @@ public class SessionQuestion {
     @Column(name = "question_id", nullable = false)
     private Long questionId;
 
+    @Column(nullable = false, length = 30)
+    private String type = "MULTIPLE_CHOICE";
+
     @Column(name = "topic_id")
     private Long topicId;
 
@@ -41,6 +44,11 @@ public class SessionQuestion {
     @Column(name = "options_json", nullable = false)
     private List<OptionSnapshot> options;
 
+    /** Accepted answers snapshot for SHORT_ANSWER (server-side grading); hidden from the room. */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "answers_json")
+    private List<String> acceptedAnswers;
+
     @Column(nullable = false)
     private int position;
 
@@ -50,6 +58,10 @@ public class SessionQuestion {
     public void setSessionId(Long sessionId) { this.sessionId = sessionId; }
     public Long getQuestionId() { return questionId; }
     public void setQuestionId(Long questionId) { this.questionId = questionId; }
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
+    public List<String> getAcceptedAnswers() { return acceptedAnswers; }
+    public void setAcceptedAnswers(List<String> acceptedAnswers) { this.acceptedAnswers = acceptedAnswers; }
     public Long getTopicId() { return topicId; }
     public void setTopicId(Long topicId) { this.topicId = topicId; }
     public int getDifficulty() { return difficulty; }

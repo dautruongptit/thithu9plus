@@ -15,6 +15,7 @@ public record SessionResponse(
     public record RoomQuestion(
             Long questionId,
             Long topicId,
+            String type,
             String content,
             int difficulty,
             int position,

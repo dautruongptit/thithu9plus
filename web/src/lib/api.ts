@@ -84,11 +84,15 @@ export type SchoolDetail = {
   highestScore2025: number | null; popularMin: number | null; popularMax: number | null;
   topCombos: string[]; majors: Major[];
 };
+export type QuestionType = "MULTIPLE_CHOICE" | "TRUE_FALSE" | "SHORT_ANSWER";
 export type RoomOption = { id: number; content: string; position: number };
-export type RoomQuestion = { questionId: number; topicId: number; content: string; difficulty: number; position: number; options: RoomOption[] };
+// TRUE_FALSE: each option is one ý (statement). SHORT_ANSWER: options is empty (show a text box).
+export type RoomQuestion = { questionId: number; topicId: number; type: QuestionType; content: string; difficulty: number; position: number; options: RoomOption[] };
 export type Session = { id: number; startTime: string; durationSeconds: number; totalQuestions: number; status: string; questions: RoomQuestion[] };
 export type ResultOption = { id: number; content: string; correct: boolean; position: number };
-export type ResultQuestion = { questionId: number; content: string; explanation: string | null; position: number; options: ResultOption[]; selectedOptionIds: number[]; correct: boolean };
+// TF: selectedOptionIds = ý marked Đúng, falseOptionIds = ý marked Sai; an option.correct=true means that ý's answer is "Đúng".
+// SA: acceptedAnswers = accepted answers, textAnswer = the student's text. pointsRatio in [0,1] = fraction of the question's points earned.
+export type ResultQuestion = { questionId: number; type: QuestionType; content: string; explanation: string | null; position: number; options: ResultOption[]; acceptedAnswers: string[]; selectedOptionIds: number[]; falseOptionIds: number[]; textAnswer: string | null; pointsRatio: number; correct: boolean };
 export type ExamResult = { id: number; score: number; correctCount: number; totalQuestions: number; durationSeconds: number; startTime: string; submittedAt: string | null; status: string; questions: ResultQuestion[] };
 export type HistoryItem = { id: number; score: number; correctCount: number; totalQuestions: number; status: string; startTime: string; submittedAt: string | null };
 
@@ -108,7 +112,7 @@ export const api = {
     generate: (b: { subjectId?: number; topics?: { topicId: number; count: number }[]; level?: number; levels?: number[]; count?: number; durationSeconds?: number }) =>
       request<Session>("/exams/generate", { method: "POST", body: b }),
     session: (id: number) => request<Session>(`/exams/sessions/${id}`),
-    submit: (id: number, b: { answers: { questionId: number; selectedOptionIds: number[] }[] }) =>
+    submit: (id: number, b: { answers: { questionId: number; selectedOptionIds?: number[]; falseOptionIds?: number[]; textAnswer?: string }[] }) =>
       request<ExamResult>(`/exams/sessions/${id}/submit`, { method: "POST", body: b }),
     result: (id: number) => request<ExamResult>(`/exams/sessions/${id}/result`),
     history: () => request<HistoryItem[]>("/exams/sessions"),

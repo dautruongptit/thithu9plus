@@ -10,6 +10,8 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.BatchSize;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,6 +27,10 @@ public class Question {
     @Column(name = "topic_id", nullable = false)
     private Long topicId;
 
+    /** MULTIPLE_CHOICE | TRUE_FALSE | SHORT_ANSWER. */
+    @Column(nullable = false, length = 30)
+    private String type = "MULTIPLE_CHOICE";
+
     @Column(columnDefinition = "TEXT", nullable = false)
     private String content;
 
@@ -33,6 +39,11 @@ public class Question {
 
     @Column(columnDefinition = "TEXT")
     private String explanation;
+
+    /** Accepted answers for SHORT_ANSWER (normalized on compare); null otherwise. */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "answer_json")
+    private List<String> acceptedAnswers;
 
     @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("position")
@@ -48,6 +59,10 @@ public class Question {
     public void setId(Long id) { this.id = id; }
     public Long getTopicId() { return topicId; }
     public void setTopicId(Long topicId) { this.topicId = topicId; }
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
+    public List<String> getAcceptedAnswers() { return acceptedAnswers; }
+    public void setAcceptedAnswers(List<String> acceptedAnswers) { this.acceptedAnswers = acceptedAnswers; }
     public String getContent() { return content; }
     public void setContent(String content) { this.content = content; }
     public int getDifficulty() { return difficulty; }

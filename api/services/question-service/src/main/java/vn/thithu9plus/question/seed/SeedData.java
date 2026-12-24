@@ -26,7 +26,12 @@ public final class SeedData {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public record Question(String content, int difficulty, String explanation, List<Option> options) {
+    public record Question(String type, String content, int difficulty, String explanation,
+                           List<String> answers, List<Option> options) {
+        /** Defaults to MULTIPLE_CHOICE when a seed entry omits "type". */
+        public String typeOrDefault() {
+            return (type == null || type.isBlank()) ? "MULTIPLE_CHOICE" : type;
+        }
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)

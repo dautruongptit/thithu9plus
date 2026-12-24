@@ -19,6 +19,17 @@ const EXAM_SUBJECTS: ExamSubject[] = [
   { code: "ANH", name: "Ngoại ngữ", minutes: 50, count: 40, p1: 40, p2: 0, p3: 0 },
 ];
 
+const TYPE_LABEL: Record<string, string> = {
+  MULTIPLE_CHOICE: "Phần I · Nhiều lựa chọn",
+  TRUE_FALSE: "Phần II · Đúng/Sai",
+  SHORT_ANSWER: "Phần III · Trả lời ngắn",
+};
+const TYPE_HINT: Record<string, string> = {
+  MULTIPLE_CHOICE: "Chọn một đáp án đúng.",
+  TRUE_FALSE: "Chọn Đúng hoặc Sai cho từng ý.",
+  SHORT_ANSWER: "Nhập đáp án ngắn (số hoặc chuỗi).",
+};
+
 type Stage =
   | { s: "select" }
   | { s: "room"; session: Session }
@@ -187,7 +198,9 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
 
   const [now, setNow] = useState(Date.now());
   const [cur, setCur] = useState(0);
-  const [ans, setAns] = useState<Record<number, number[]>>({});
+  const [ans, setAns] = useState<Record<number, number[]>>({}); // MCQ chosen / TF ý "Đúng"
+  const [fal, setFal] = useState<Record<number, number[]>>({}); // TF ý "Sai"
+  const [txt, setTxt] = useState<Record<number, string>>({});   // SHORT_ANSWER text
   const [flag, setFlag] = useState<Set<number>>(new Set());
   const [dark, setDark] = useState(false);
   const [sheet, setSheet] = useState(false);
@@ -209,6 +222,8 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
       const answers = questions.map((q) => ({
         questionId: q.questionId,
         selectedOptionIds: ans[q.questionId] ?? [],
+        falseOptionIds: fal[q.questionId] ?? [],
+        textAnswer: txt[q.questionId] ?? "",
       }));
       const result = await api.exams.submit(session.id, { answers });
       onFinish(result);
@@ -222,15 +237,24 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
   useEffect(() => { if (left === 0) doSubmit(); /* auto-submit on timeout */ }, [left]);
 
   const q = questions[cur];
-  const pick = (optionId: number) => {
-    setAns((a) => {
-      const set = new Set(a[q.questionId] ?? []);
-      if (set.has(optionId)) set.delete(optionId); else set.add(optionId);
-      return { ...a, [q.questionId]: [...set] };
-    });
+  // MULTIPLE_CHOICE: single choice (official Phần I chọn 1 đáp án).
+  const pick = (optionId: number) => setAns((a) => ({ ...a, [q.questionId]: [optionId] }));
+  // TRUE_FALSE: mark one ý Đúng ("T") or Sai ("F"); re-clicking the same mark clears it.
+  const markTF = (optionId: number, value: "T" | "F") => {
+    const qid = q.questionId;
+    const isT = (ans[qid] ?? []).includes(optionId);
+    const isF = (fal[qid] ?? []).includes(optionId);
+    const already = (value === "T" && isT) || (value === "F" && isF);
+    setAns((a) => ({ ...a, [qid]: (a[qid] ?? []).filter((x) => x !== optionId).concat(value === "T" && !already ? [optionId] : []) }));
+    setFal((f) => ({ ...f, [qid]: (f[qid] ?? []).filter((x) => x !== optionId).concat(value === "F" && !already ? [optionId] : []) }));
+  };
+  const isAnswered = (qq: Session["questions"][number]) => {
+    if (qq.type === "SHORT_ANSWER") return (txt[qq.questionId] ?? "").trim() !== "";
+    if (qq.type === "TRUE_FALSE") return (ans[qq.questionId]?.length ?? 0) + (fal[qq.questionId]?.length ?? 0) > 0;
+    return (ans[qq.questionId]?.length ?? 0) > 0;
   };
   const toggleFlag = () => { const n = new Set(flag); n.has(cur) ? n.delete(cur) : n.add(cur); setFlag(n); };
-  const done = questions.filter((qq) => (ans[qq.questionId]?.length ?? 0) > 0).length;
+  const done = questions.filter(isAnswered).length;
   const urgent = left < 300;
   const D = dark;
   const card = D ? "border-slate-700 bg-slate-800/60" : "border-line bg-white";
@@ -239,7 +263,7 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
     <div>
       <div className="grid grid-cols-5 gap-2 sm:grid-cols-10 lg:grid-cols-5">
         {questions.map((qq, i) => {
-          const f = flag.has(i), a = (ans[qq.questionId]?.length ?? 0) > 0, c = i === cur;
+          const f = flag.has(i), a = isAnswered(qq), c = i === cur;
           const cls = f ? "bg-coral text-white border-coral" : a ? "bg-indigo-brand text-white border-indigo-brand" : D ? "border-slate-600 text-slate-300" : "border-line bg-white text-slate-600";
           return <button key={qq.questionId} onClick={() => { setCur(i); setSheet(false); }} aria-label={`Câu ${i + 1}`} aria-current={c} className={`grid aspect-square place-items-center rounded-xl border font-mono text-sm font-bold transition ${cls} ${c ? "ring-2 ring-mint ring-offset-2 " + (D ? "ring-offset-ink" : "ring-offset-white") : ""}`}>{i + 1}</button>;
         })}
@@ -282,19 +306,51 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
             <h2 className="text-xl">Câu {cur + 1} <span className="text-slate-400">/ {TOTAL}</span></h2>
             {flag.has(cur) && <span className="rounded-full bg-coral/15 px-3 py-1 text-xs font-bold text-coral">Đã đánh dấu</span>}
           </div>
-          <p className="mt-5 whitespace-pre-line text-lg font-medium leading-relaxed">{q.content}</p>
-          <p className="mt-2 text-xs font-semibold text-slate-400">Có thể chọn nhiều đáp án.</p>
-          <div role="group" className="mt-5 grid gap-3 sm:grid-cols-2">
-            {q.options.map((o, i) => {
-              const on = (ans[q.questionId] ?? []).includes(o.id);
-              return (
-                <button key={o.id} aria-pressed={on} onClick={() => pick(o.id)} className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold transition active:scale-[.99] ${on ? "border-indigo-brand bg-indigo-brand/10" : D ? "border-slate-700 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>
-                  <span className={`grid size-9 shrink-0 place-items-center rounded-xl font-mono font-bold ${on ? "bg-indigo-brand text-white" : D ? "bg-slate-700" : "bg-slate-100"}`}>{"ABCDEF"[i]}</span>
-                  <span>{o.content}</span>
-                </button>
-              );
-            })}
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-extrabold text-indigo-brand">{TYPE_LABEL[q.type] ?? "Trắc nghiệm"}</span>
+            <span className="text-xs font-semibold text-slate-400">{TYPE_HINT[q.type]}</span>
           </div>
+          <p className="mt-4 whitespace-pre-line text-lg font-medium leading-relaxed">{q.content}</p>
+
+          {q.type === "SHORT_ANSWER" ? (
+            <div className="mt-5">
+              <label htmlFor="sa" className="mb-1.5 block text-sm font-bold">Đáp án của bạn</label>
+              <input id="sa" value={txt[q.questionId] ?? ""} onChange={(e) => setTxt((t) => ({ ...t, [q.questionId]: e.target.value }))}
+                placeholder="Nhập đáp án…" autoComplete="off"
+                className={`h-12 w-full max-w-sm rounded-2xl border-2 px-4 text-base font-semibold outline-none transition ${D ? "border-slate-700 bg-slate-800 focus:border-mint" : "border-line bg-white focus:border-indigo-brand"}`} />
+            </div>
+          ) : q.type === "TRUE_FALSE" ? (
+            <div role="group" className="mt-5 space-y-3">
+              {q.options.map((o, i) => {
+                const isT = (ans[q.questionId] ?? []).includes(o.id);
+                const isF = (fal[q.questionId] ?? []).includes(o.id);
+                return (
+                  <div key={o.id} className={`rounded-2xl border-2 p-4 ${D ? "border-slate-700" : "border-line"}`}>
+                    <div className="flex items-start gap-3">
+                      <span className={`grid size-8 shrink-0 place-items-center rounded-lg font-mono font-bold ${D ? "bg-slate-700" : "bg-slate-100"}`}>{"abcd"[i] ?? i + 1}</span>
+                      <span className="flex-1 font-semibold">{o.content}</span>
+                    </div>
+                    <div className="mt-3 flex gap-2 pl-11">
+                      <button onClick={() => markTF(o.id, "T")} aria-pressed={isT} className={`rounded-xl border-2 px-6 py-1.5 text-sm font-bold transition ${isT ? "border-mint bg-mint text-ink" : D ? "border-slate-600 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>Đúng</button>
+                      <button onClick={() => markTF(o.id, "F")} aria-pressed={isF} className={`rounded-xl border-2 px-6 py-1.5 text-sm font-bold transition ${isF ? "border-coral bg-coral text-white" : D ? "border-slate-600 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>Sai</button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div role="group" className="mt-5 grid gap-3 sm:grid-cols-2">
+              {q.options.map((o, i) => {
+                const on = (ans[q.questionId] ?? []).includes(o.id);
+                return (
+                  <button key={o.id} aria-pressed={on} onClick={() => pick(o.id)} className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold transition active:scale-[.99] ${on ? "border-indigo-brand bg-indigo-brand/10" : D ? "border-slate-700 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>
+                    <span className={`grid size-9 shrink-0 place-items-center rounded-xl font-mono font-bold ${on ? "bg-indigo-brand text-white" : D ? "bg-slate-700" : "bg-slate-100"}`}>{"ABCDEF"[i]}</span>
+                    <span>{o.content}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
           <div className="mt-7 flex flex-wrap items-center gap-2 md:gap-3">
             <button disabled={cur === 0} onClick={() => setCur(cur - 1)} className={`flex items-center gap-1.5 rounded-2xl border px-4 py-3 text-sm font-bold disabled:opacity-40 ${D ? "border-slate-600" : "border-line"}`}><Icon n="left" className="size-4" />Câu trước</button>
             <button onClick={toggleFlag} className={`flex items-center gap-1.5 rounded-2xl border px-4 py-3 text-sm font-bold ${flag.has(cur) ? "border-coral bg-coral text-white" : "border-coral text-coral"}`}><Icon n="flag" className="size-4" />Đánh dấu xem lại</button>
@@ -351,9 +407,14 @@ function Results({ result, onRetry }: { result: ExamResult; onRetry: () => void 
   const [open, setOpen] = useState<number | null>(null);
   const qs = result.questions;
   const total = result.totalQuestions || qs.length;
+  const answeredR = (q: ExamResult["questions"][number]) => {
+    if (q.type === "SHORT_ANSWER") return !!(q.textAnswer && q.textAnswer.trim());
+    if (q.type === "TRUE_FALSE") return (q.selectedOptionIds?.length ?? 0) + (q.falseOptionIds?.length ?? 0) > 0;
+    return (q.selectedOptionIds?.length ?? 0) > 0;
+  };
   const status = (i: number): "ok" | "bad" | "skip" => {
     const q = qs[i];
-    if (!q.selectedOptionIds || q.selectedOptionIds.length === 0) return "skip";
+    if (!answeredR(q)) return "skip";
     return q.correct ? "ok" : "bad";
   };
   const all = qs.map((_, i) => status(i));
@@ -414,6 +475,7 @@ function Results({ result, onRetry }: { result: ExamResult; onRetry: () => void 
 function Drawer({ qs, i, setOpen }: { qs: ExamResult["questions"]; i: number; setOpen: (n: number | null) => void }) {
   const q = qs[i];
   const selected = new Set(q.selectedOptionIds ?? []);
+  const falseSet = new Set(q.falseOptionIds ?? []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
     addEventListener("keydown", k);
@@ -427,20 +489,55 @@ function Drawer({ qs, i, setOpen }: { qs: ExamResult["questions"]; i: number; se
           <h2 className="text-2xl">Câu {i + 1} {q.correct ? <Chip tone="mint">Đúng</Chip> : <Chip tone="coral">Chưa đúng</Chip>}</h2>
           <button onClick={() => setOpen(null)} aria-label="Đóng" className="grid size-10 place-items-center rounded-xl border border-line"><Icon n="x" /></button>
         </div>
-        <p className="mt-4 whitespace-pre-line font-medium leading-relaxed">{q.content}</p>
+        <div className="mt-2 flex items-center gap-2">
+          <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-extrabold text-indigo-brand">{TYPE_LABEL[q.type] ?? "Trắc nghiệm"}</span>
+          {!q.correct && q.pointsRatio > 0 && <span className="text-xs font-bold text-amber-600">Đạt {Math.round(q.pointsRatio * 100)}% điểm câu này</span>}
+        </div>
+        <p className="mt-3 whitespace-pre-line font-medium leading-relaxed">{q.content}</p>
         <div className="mt-4 space-y-2">
-          {q.options.map((o, k) => {
-            const right = o.correct, wrong = selected.has(o.id) && !o.correct;
-            return (
-              <div key={o.id} className={`flex items-center gap-3 rounded-2xl border-2 p-3 font-semibold ${right ? "border-mint bg-emerald-50" : wrong ? "border-coral bg-red-50" : "border-line"}`}>
-                <span className={`grid size-8 place-items-center rounded-lg font-mono font-bold ${right ? "bg-mint text-white" : wrong ? "bg-coral text-white" : "bg-slate-100"}`}>{"ABCDEF"[k]}</span>
-                <span className="flex-1">{o.content}</span>
-                {right && <span className="text-xs font-bold text-emerald-700">Đáp án đúng</span>}
-                {wrong && <span className="text-xs font-bold text-red-600">Bạn chọn</span>}
+          {q.type === "SHORT_ANSWER" ? (
+            <>
+              <div className={`rounded-2xl border-2 p-3 ${q.correct ? "border-mint bg-emerald-50" : "border-coral bg-red-50"}`}>
+                <span className="text-xs font-bold text-slate-500">Bạn trả lời</span>
+                <p className="mt-0.5 font-semibold">{q.textAnswer && q.textAnswer.trim() ? q.textAnswer : <span className="font-normal text-slate-400">(chưa trả lời)</span>}</p>
               </div>
-            );
-          })}
-          {selected.size === 0 && <p className="text-sm font-semibold text-slate-500">Bạn chưa trả lời câu này.</p>}
+              <div className="rounded-2xl border-2 border-mint bg-emerald-50 p-3">
+                <span className="text-xs font-bold text-emerald-700">Đáp án đúng</span>
+                <p className="mt-0.5 font-semibold">{(q.acceptedAnswers ?? []).join("  /  ") || "—"}</p>
+              </div>
+            </>
+          ) : q.type === "TRUE_FALSE" ? (
+            q.options.map((o, k) => {
+              const markedT = selected.has(o.id), markedF = falseSet.has(o.id);
+              const answered = markedT || markedF;
+              const yCorrect = (markedT && o.correct) || (markedF && !o.correct);
+              return (
+                <div key={o.id} className={`rounded-2xl border-2 p-3 ${!answered ? "border-line" : yCorrect ? "border-mint bg-emerald-50" : "border-coral bg-red-50"}`}>
+                  <div className="flex items-start gap-3">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-slate-100 font-mono text-sm font-bold">{"abcd"[k] ?? k + 1}</span>
+                    <span className="flex-1 font-semibold">{o.content}</span>
+                    <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${o.correct ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}`}>Đáp án: {o.correct ? "Đúng" : "Sai"}</span>
+                  </div>
+                  <p className="mt-1 pl-10 text-xs font-semibold text-slate-500">Bạn chọn: {markedT ? "Đúng" : markedF ? "Sai" : "—"}</p>
+                </div>
+              );
+            })
+          ) : (
+            <>
+              {q.options.map((o, k) => {
+                const right = o.correct, wrong = selected.has(o.id) && !o.correct;
+                return (
+                  <div key={o.id} className={`flex items-center gap-3 rounded-2xl border-2 p-3 font-semibold ${right ? "border-mint bg-emerald-50" : wrong ? "border-coral bg-red-50" : "border-line"}`}>
+                    <span className={`grid size-8 place-items-center rounded-lg font-mono font-bold ${right ? "bg-mint text-white" : wrong ? "bg-coral text-white" : "bg-slate-100"}`}>{"ABCDEF"[k]}</span>
+                    <span className="flex-1">{o.content}</span>
+                    {right && <span className="text-xs font-bold text-emerald-700">Đáp án đúng</span>}
+                    {wrong && <span className="text-xs font-bold text-red-600">Bạn chọn</span>}
+                  </div>
+                );
+              })}
+              {selected.size === 0 && <p className="text-sm font-semibold text-slate-500">Bạn chưa trả lời câu này.</p>}
+            </>
+          )}
         </div>
         {q.explanation && (
           <>

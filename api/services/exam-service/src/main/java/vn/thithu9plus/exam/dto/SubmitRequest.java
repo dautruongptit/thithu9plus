@@ -9,7 +9,9 @@ public record SubmitRequest(
 ) {
     public record AnswerInput(
             @NotNull Long questionId,
-            List<Long> selectedOptionIds
+            List<Long> selectedOptionIds,
+            List<Long> falseOptionIds,
+            String textAnswer
     ) {
     }
 }

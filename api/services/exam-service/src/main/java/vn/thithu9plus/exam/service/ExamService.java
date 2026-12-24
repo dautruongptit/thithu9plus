@@ -93,11 +93,13 @@ public class ExamService {
             SessionQuestion sq = new SessionQuestion();
             sq.setSessionId(saved.getId());
             sq.setQuestionId(q.id());
+            sq.setType(q.type() == null ? "MULTIPLE_CHOICE" : q.type());
             sq.setTopicId(q.topicId());
             sq.setDifficulty(q.difficulty());
             sq.setContent(q.content());
             sq.setExplanation(q.explanation());
             sq.setOptions(snapshot);
+            sq.setAcceptedAnswers(q.acceptedAnswers());
             sq.setPosition(i);
             questionRepository.save(sq);
         }
@@ -114,8 +116,8 @@ public class ExamService {
             for (OptionSnapshot o : sq.getOptions()) {
                 options.add(new SessionResponse.RoomOption(o.id(), o.content(), o.position()));
             }
-            questions.add(new SessionResponse.RoomQuestion(sq.getQuestionId(), sq.getTopicId(), sq.getContent(),
-                    sq.getDifficulty(), sq.getPosition(), options));
+            questions.add(new SessionResponse.RoomQuestion(sq.getQuestionId(), sq.getTopicId(), sq.getType(),
+                    sq.getContent(), sq.getDifficulty(), sq.getPosition(), options));
         }
         return new SessionResponse(session.getId(), session.getStartTime(), session.getDurationSeconds(),
                 session.getTotalQuestions(), session.getStatus(), questions);
@@ -129,33 +131,36 @@ public class ExamService {
         }
 
         List<SessionQuestion> stored = questionRepository.findBySessionIdOrderByPosition(sessionId);
-        Map<Long, Set<Long>> correctByQuestion = new HashMap<>();
-        for (SessionQuestion sq : stored) {
-            Set<Long> correct = new HashSet<>();
-            for (OptionSnapshot o : sq.getOptions()) {
-                if (o.correct()) {
-                    correct.add(o.id());
-                }
-            }
-            correctByQuestion.put(sq.getQuestionId(), correct);
-        }
 
-        Map<Long, Set<Long>> selectedByQuestion = new HashMap<>();
+        Map<Long, SubmitRequest.AnswerInput> byQuestion = new HashMap<>();
         if (req.answers() != null) {
             for (SubmitRequest.AnswerInput a : req.answers()) {
-                List<Long> selected = a.selectedOptionIds() == null ? List.of() : a.selectedOptionIds();
-                selectedByQuestion.put(a.questionId(), new HashSet<>(selected));
+                byQuestion.put(a.questionId(), a);
                 UserAnswer answer = new UserAnswer();
                 answer.setSessionId(sessionId);
                 answer.setQuestionId(a.questionId());
-                answer.setSelectedOptionIds(selected);
+                answer.setSelectedOptionIds(a.selectedOptionIds() == null ? List.of() : a.selectedOptionIds());
+                answer.setFalseOptionIds(a.falseOptionIds() == null ? List.of() : a.falseOptionIds());
+                answer.setTextAnswer(a.textAnswer());
                 answerRepository.save(answer);
             }
         }
 
         int total = stored.size();
-        int correctCount = countCorrect(correctByQuestion, selectedByQuestion);
-        double score = total > 0 ? Math.round(correctCount * 1000.0 / total) / 100.0 : 0.0;
+        double sumRatio = 0.0;
+        int correctCount = 0;
+        for (SessionQuestion sq : stored) {
+            SubmitRequest.AnswerInput a = byQuestion.get(sq.getQuestionId());
+            Graded g = gradeQuestion(sq,
+                    a == null || a.selectedOptionIds() == null ? Set.of() : new HashSet<>(a.selectedOptionIds()),
+                    a == null || a.falseOptionIds() == null ? Set.of() : new HashSet<>(a.falseOptionIds()),
+                    a == null ? null : a.textAnswer());
+            sumRatio += g.ratio();
+            if (g.correct()) {
+                correctCount++;
+            }
+        }
+        double score = total > 0 ? Math.round(sumRatio / total * 1000.0) / 100.0 : 0.0;
 
         int updated = sessionRepository.markSubmitted(sessionId, score, correctCount, Instant.now());
         if (updated == 0) {
@@ -171,26 +176,26 @@ public class ExamService {
             throw new BusinessException(409, "NOT_SUBMITTED", "Bài thi chưa nộp");
         }
 
-        Map<Long, List<Long>> selectedByQuestion = new HashMap<>();
+        Map<Long, UserAnswer> ansByQuestion = new HashMap<>();
         for (UserAnswer a : answerRepository.findBySessionId(sessionId)) {
-            selectedByQuestion.put(a.getQuestionId(),
-                    a.getSelectedOptionIds() == null ? List.of() : a.getSelectedOptionIds());
+            ansByQuestion.put(a.getQuestionId(), a);
         }
 
         List<ResultResponse.ResultQuestion> questions = new ArrayList<>();
         for (SessionQuestion sq : questionRepository.findBySessionIdOrderByPosition(sessionId)) {
             List<ResultResponse.ResultOption> options = new ArrayList<>();
-            Set<Long> correctIds = new HashSet<>();
             for (OptionSnapshot o : sq.getOptions()) {
                 options.add(new ResultResponse.ResultOption(o.id(), o.content(), o.correct(), o.position()));
-                if (o.correct()) {
-                    correctIds.add(o.id());
-                }
             }
-            List<Long> selected = selectedByQuestion.getOrDefault(sq.getQuestionId(), List.of());
-            boolean correct = correctIds.equals(new HashSet<>(selected));
-            questions.add(new ResultResponse.ResultQuestion(sq.getQuestionId(), sq.getContent(), sq.getExplanation(),
-                    sq.getPosition(), options, selected, correct));
+            UserAnswer a = ansByQuestion.get(sq.getQuestionId());
+            List<Long> selected = a == null || a.getSelectedOptionIds() == null ? List.of() : a.getSelectedOptionIds();
+            List<Long> falseIds = a == null || a.getFalseOptionIds() == null ? List.of() : a.getFalseOptionIds();
+            String text = a == null ? null : a.getTextAnswer();
+            List<String> accepted = sq.getAcceptedAnswers() == null ? List.of() : sq.getAcceptedAnswers();
+            Graded g = gradeQuestion(sq, new HashSet<>(selected), new HashSet<>(falseIds), text);
+            questions.add(new ResultResponse.ResultQuestion(sq.getQuestionId(), sq.getType(), sq.getContent(),
+                    sq.getExplanation(), sq.getPosition(), options, accepted, selected, falseIds, text,
+                    g.ratio(), g.correct()));
         }
 
         return new ResultResponse(session.getId(),
@@ -219,15 +224,70 @@ public class ExamService {
         return null;
     }
 
-    /** Grades by comparing the SET of selected option ids to the SET of correct ids. */
-    static int countCorrect(Map<Long, Set<Long>> correctByQuestion, Map<Long, Set<Long>> selectedByQuestion) {
-        int count = 0;
-        for (Map.Entry<Long, Set<Long>> e : correctByQuestion.entrySet()) {
-            Set<Long> selected = selectedByQuestion.getOrDefault(e.getKey(), Set.of());
-            if (e.getValue().equals(selected)) {
-                count++;
+    /** Per-question grade: ratio in [0,1] of the question's points, and whether fully correct. */
+    record Graded(double ratio, boolean correct) {
+    }
+
+    /**
+     * Grades one question by type.
+     * MULTIPLE_CHOICE: all-or-nothing (selected set == correct set).
+     * TRUE_FALSE: per-ý correct when the student's mark (Đúng∈selected / Sai∈falseSet) matches
+     *   option.correct; an unmarked ý is wrong. Ratio from {@link #tfRatio}.
+     * SHORT_ANSWER: normalized text ∈ accepted answers.
+     */
+    static Graded gradeQuestion(SessionQuestion sq, Set<Long> selected, Set<Long> falseSet, String text) {
+        String type = sq.getType() == null ? "MULTIPLE_CHOICE" : sq.getType();
+        List<OptionSnapshot> opts = sq.getOptions() == null ? List.of() : sq.getOptions();
+        switch (type) {
+            case "TRUE_FALSE" -> {
+                int n = opts.size();
+                if (n == 0) {
+                    return new Graded(0.0, false);
+                }
+                int correctYs = 0;
+                for (OptionSnapshot o : opts) {
+                    boolean markedTrue = selected.contains(o.id());
+                    boolean markedFalse = falseSet.contains(o.id());
+                    if ((markedTrue || markedFalse) && (markedTrue == o.correct())) {
+                        correctYs++;
+                    }
+                }
+                return new Graded(tfRatio(correctYs, n), correctYs == n);
+            }
+            case "SHORT_ANSWER" -> {
+                List<String> accepted = sq.getAcceptedAnswers() == null ? List.of() : sq.getAcceptedAnswers();
+                String norm = normalizeAnswer(text);
+                boolean ok = !norm.isEmpty() && accepted.stream().anyMatch(ac -> normalizeAnswer(ac).equals(norm));
+                return new Graded(ok ? 1.0 : 0.0, ok);
+            }
+            default -> {
+                Set<Long> correct = new HashSet<>();
+                for (OptionSnapshot o : opts) {
+                    if (o.correct()) {
+                        correct.add(o.id());
+                    }
+                }
+                boolean ok = !correct.isEmpty() && correct.equals(selected);
+                return new Graded(ok ? 1.0 : 0.0, ok);
             }
         }
-        return count;
+    }
+
+    /** True/False points per câu: official 4-ý biểu điểm, else linear partial credit. */
+    static double tfRatio(int correctYs, int n) {
+        if (n == 4) {
+            return switch (correctYs) {
+                case 1 -> 0.1;
+                case 2 -> 0.25;
+                case 3 -> 0.5;
+                case 4 -> 1.0;
+                default -> 0.0;
+            };
+        }
+        return n > 0 ? (double) correctYs / n : 0.0;
+    }
+
+    static String normalizeAnswer(String s) {
+        return s == null ? "" : s.trim().toLowerCase().replaceAll("\\s+", " ");
     }
 }
