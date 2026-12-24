@@ -1,175 +1,230 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { Card, Chip, Crumbs, Icon, Page } from "@/components/common";
+import { useEffect, useMemo, useState } from "react";
+import { Card, Chip, Icon, Page } from "@/components/common";
 import { api, ApiError, type School } from "@/lib/api";
 
 const REGIONS = ["Tất cả", "Miền Bắc", "Miền Trung", "Miền Nam"];
+const SCORE_BANDS = ["Mọi mức", "≥ 28", "25 - 28", "< 25"];
+// Illustrative-only filters (no API support yet) — kept per design, non-functional.
+const MAJORS = ["Tất cả", "Kỹ thuật", "Kinh tế", "CNTT", "Y Dược", "Sư phạm"];
+const METHODS = ["Tất cả", "Điểm thi THPT", "Đánh giá tư duy (TSA)", "Đánh giá năng lực (ĐGNL)", "Học bạ"];
 
-/** Small line chart of benchmark scores; scales to the data it is given. */
-function Spark({ p }: { p: number[] }) {
-  if (!p || p.length === 0) return <p className="text-sm text-slate-400">—</p>;
-  const min = Math.min(...p) - 0.5;
-  const max = Math.max(...p) + 0.5;
-  const span = max - min || 1;
-  const step = p.length > 1 ? 100 / (p.length - 1) : 0;
-  const xy = (v: number, i: number) => [10 + i * step, 50 - ((v - min) / span) * 40] as const;
-  const pts = p.map((v, i) => xy(v, i).join(",")).join(" ");
-  return (
-    <svg viewBox="0 0 120 60" className="mx-auto h-16 w-32" role="img" aria-label={`Điểm chuẩn: ${p.join(", ")}`}>
-      <polyline points={pts} fill="none" stroke="#4F46E5" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      {p.map((v, i) => {
-        const [cx, cy] = xy(v, i);
-        return <circle key={i} cx={cx} cy={cy} r="3.5" fill={i === p.length - 1 ? "#10b981" : "#4F46E5"} stroke="#4F46E5" strokeWidth="2" />;
-      })}
-    </svg>
-  );
+const fmtScore = (n: number) => n.toFixed(1).replace(".", ",");
+const maxScore = (s: School) => (s.scores.length ? Math.max(...s.scores) : null);
+
+function inBand(s: School, band: string): boolean {
+  if (band === "Mọi mức") return true;
+  const m = maxScore(s);
+  if (m == null) return false;
+  if (band === "≥ 28") return m >= 28;
+  if (band === "25 - 28") return m >= 25 && m < 28;
+  if (band === "< 25") return m < 25;
+  return true;
 }
 
+const SampleBadge = () => (
+  <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-700">DỮ LIỆU MẪU</span>
+);
+
 export default function UniversitiesPage() {
-  const [region, setRegion] = useState("Tất cả");
-  const [q, setQ] = useState("");
   const [schools, setSchools] = useState<School[] | null>(null); // null = loading
   const [listError, setListError] = useState<string | null>(null);
+
+  const [region, setRegion] = useState("Tất cả");
+  const [q, setQ] = useState("");
+  const [band, setBand] = useState("Mọi mức");
+  const [major, setMajor] = useState("Tất cả"); // visual only
+  const [method, setMethod] = useState("Tất cả"); // visual only
+
+  const [favs, setFavs] = useState<Set<string>>(new Set());
+  const [favOnly, setFavOnly] = useState(false);
   const [selIds, setSelIds] = useState<number[]>([]);
+  const [mode, setMode] = useState<"list" | "compare">("list");
   const [compared, setCompared] = useState<School[]>([]);
 
-  // Load the list; reconcile the current selection (default to first 3).
+  // Load list (region + q are server-side).
   useEffect(() => {
     let active = true;
     const timer = setTimeout(() => {
       setSchools(null);
       setListError(null);
-      api.schools
-        .list({ region: region !== "Tất cả" ? region : undefined, q: q.trim() || undefined })
+      api.schools.list({ region: region !== "Tất cả" ? region : undefined, q: q.trim() || undefined })
         .then((d) => {
           if (!active) return;
           setSchools(d);
-          const ids = d.map((s) => s.id);
-          setSelIds((prev) => {
-            const keep = prev.filter((id) => ids.includes(id));
-            return keep.length ? keep : d.slice(0, 3).map((s) => s.id);
-          });
+          const ids = new Set(d.map((s) => s.id));
+          setSelIds((prev) => prev.filter((id) => ids.has(id)));
         })
-        .catch((e) => {
-          if (!active) return;
-          setSchools([]);
-          setListError(e instanceof ApiError ? e.message : "Không tải được danh sách trường.");
-        });
+        .catch((e) => { if (active) { setSchools([]); setListError(e instanceof ApiError ? e.message : "Không tải được danh sách trường."); } });
     }, 250);
     return () => { active = false; clearTimeout(timer); };
   }, [region, q]);
 
-  // Fetch the comparison via the dedicated endpoint whenever selection changes.
+  // Comparison data via the dedicated endpoint.
   useEffect(() => {
     let active = true;
-    if (selIds.length === 0) {
-      setCompared([]);
-      return;
-    }
-    api.schools.compare(selIds)
-      .then((d) => { if (active) setCompared(d); })
-      .catch(() => { if (active) setCompared([]); });
+    if (mode !== "compare" || selIds.length === 0) { setCompared([]); return; }
+    api.schools.compare(selIds).then((d) => { if (active) setCompared(d); }).catch(() => { if (active) setCompared([]); });
     return () => { active = false; };
-  }, [selIds]);
+  }, [mode, selIds]);
 
-  const tog = (id: number) =>
-    setSelIds(selIds.includes(id) ? selIds.filter((x) => x !== id) : selIds.length < 3 ? [...selIds, id] : selIds);
+  const displayed = useMemo(() => {
+    const list = schools ?? [];
+    return list.filter((s) => inBand(s, band) && (!favOnly || favs.has(s.code)));
+  }, [schools, band, favOnly, favs]);
 
-  const rows: [string, (u: School) => ReactNode][] = [
-    ["Điểm chuẩn các năm", (u) => <>
-      <Spark p={u.scores} />
-      {u.scores.length > 0 && <p className="font-mono font-bold">{u.scores.join(" → ")}</p>}
-    </>],
-    ["Học phí", (u) => <span className="font-semibold">{u.tuition ?? "—"}</span>],
-    ["Tỉ lệ có việc làm", (u) => u.employmentRate != null ? <>
-      <span className="font-mono text-2xl font-bold text-mint">{u.employmentRate}%</span>
-      <div className="mx-auto mt-2 h-2 w-24 rounded-full bg-slate-100"><div className="h-full rounded-full bg-mint" style={{ width: `${u.employmentRate}%` }} /></div>
-    </> : <span className="text-slate-400">—</span>],
-    ["Đánh giá sinh viên", (u) => <>
-      <p className="font-bold">★ {u.rating != null ? `${u.rating}/5` : "—"}</p>
-      {u.review && <p className="mx-auto mt-1 max-w-48 text-sm text-slate-500">"{u.review}"</p>}
-    </>],
-  ];
+  const toggleFav = (code: string) => setFavs((prev) => { const n = new Set(prev); n.has(code) ? n.delete(code) : n.add(code); return n; });
+  const toggleSel = (id: number) => setSelIds((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : prev.length < 3 ? [...prev, id] : prev);
+  const resetFilters = () => { setRegion("Tất cả"); setQ(""); setBand("Mọi mức"); setMajor("Tất cả"); setMethod("Tất cả"); setFavOnly(false); };
 
+  const total = schools?.length ?? 0;
+  const byId = (id: number) => (schools ?? []).find((s) => s.id === id);
+
+  /* ---------- Compare mode (design 6b) ---------- */
+  if (mode === "compare") {
+    const slots = selIds.length ? selIds : [];
+    const options = schools ?? [];
+    return (
+      <Page title="So sánh các trường Đại học">
+        <button type="button" onClick={() => setMode("list")} className="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-4 py-2 text-sm font-bold hover:bg-slate-50">
+          <Icon n="left" className="size-4" />Danh sách trường
+        </button>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {slots.map((id, slot) => {
+            const s = compared.find((c) => c.id === id) ?? byId(id);
+            if (!s) return null;
+            const m = maxScore(s);
+            return (
+              <Card as="article" key={id} className="flex flex-col p-6">
+                <label className="relative mb-4 block">
+                  <span className="sr-only">Tìm & đổi trường</span>
+                  <Icon n="search" className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+                  <select value={id} onChange={(e) => { const nid = Number(e.target.value); setSelIds((prev) => prev.map((x, i) => (i === slot ? nid : x))); }}
+                    className="h-11 w-full appearance-none rounded-xl border border-line bg-slate-50 pl-9 pr-8 text-sm font-semibold outline-none focus:border-indigo-brand">
+                    {options.map((o) => <option key={o.id} value={o.id} disabled={o.id !== id && selIds.includes(o.id)}>{o.code} — {o.name}</option>)}
+                  </select>
+                </label>
+                <div className="flex items-center justify-between">
+                  <span className="grid size-11 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n="cap" /></span>
+                  <Chip tone="indigo">{s.code}</Chip>
+                </div>
+                <h2 className="mt-3 text-lg leading-snug">{s.name}</h2>
+                <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500"><Icon n="pin" className="size-4" />{s.region ?? "—"} · {s.code}</p>
+                <hr className="my-4 border-line" />
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Ngành minh họa</p>
+                <p className="font-semibold text-slate-400">Đang cập nhật</p>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-400">Điểm mẫu 2025</p>
+                <p className="font-mono text-4xl font-bold text-indigo-brand">{m != null ? fmtScore(m) : "—"}</p>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-400">Phương thức</p>
+                <p className="font-semibold text-slate-400">Đang cập nhật</p>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-400">Tổ hợp</p>
+                <p className="font-semibold text-slate-400">Đang cập nhật</p>
+              </Card>
+            );
+          })}
+        </div>
+        <p className="mt-4 text-xs text-slate-400">Một số trường dữ liệu (ngành, phương thức, tổ hợp) là minh họa và sẽ được cập nhật khi có API.</p>
+      </Page>
+    );
+  }
+
+  /* ---------- List mode (design 6a) ---------- */
   return (
     <Page title="Tra cứu điểm chuẩn & so sánh trường Đại học">
-      <Crumbs items={[["Trang chủ", "#/"], ["Tra cứu & So sánh trường"]]} />
-      <h1 className="text-3xl md:text-5xl">Tra cứu & So sánh trường Đại học</h1>
-      <Card className="mt-6 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-5">
-        <label className="relative lg:col-span-2">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl md:text-5xl">Tra cứu điểm chuẩn Đại học</h1>
+        <SampleBadge />
+      </div>
+
+      {/* Search + favorites */}
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+        <label className="relative flex-1">
           <span className="sr-only">Tìm trường</span>
           <Icon n="search" className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm trường hoặc mã trường..."
-            className="h-12 w-full rounded-xl border border-line pl-10 pr-3 outline-none focus:border-indigo-brand" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm tên trường, mã trường (BKA, QHI...) hoặc ngành..."
+            className="h-12 w-full rounded-xl border border-line bg-slate-50 pl-10 pr-3 text-sm outline-none focus:border-indigo-brand focus:bg-white" />
         </label>
-        <label>
-          <span className="sr-only">Khu vực</span>
-          <select aria-label="Khu vực" value={region} onChange={(e) => setRegion(e.target.value)}
-            className="h-12 w-full rounded-xl border border-line bg-white px-3 font-semibold outline-none focus:border-indigo-brand">
-            {REGIONS.map((r) => <option key={r} value={r}>{r === "Tất cả" ? "Khu vực" : r}</option>)}
-          </select>
-        </label>
-        {[["Khối thi", ["A00", "A01", "B00", "D01"]], ["Điểm chuẩn", ["≥ 28", "25 - 28", "< 25"]]].map(([l, o]) => (
-          <label key={l as string}>
-            <span className="sr-only">{l as string}</span>
-            <select aria-label={l as string} className="h-12 w-full rounded-xl border border-line bg-white px-3 font-semibold outline-none focus:border-indigo-brand">
-              <option>{l as string}</option>{(o as string[]).map((x) => <option key={x}>{x}</option>)}
-            </select>
-          </label>
-        ))}
-      </Card>
+        <button type="button" onClick={() => setFavOnly((v) => !v)} aria-pressed={favOnly}
+          className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold ${favOnly ? "border-coral bg-red-50 text-coral" : "border-line bg-white hover:bg-slate-50"}`}>
+          <Icon n="bookmark" className="size-4" fill={favOnly} />Trường yêu thích
+        </button>
+      </div>
 
+      {/* Filters */}
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <Select label="Khu vực" value={region} onChange={setRegion} options={REGIONS} />
+        <Select label="Ngành" value={major} onChange={setMajor} options={MAJORS} />
+        <Select label="Phương thức" value={method} onChange={setMethod} options={METHODS} />
+        <Select label="Mức điểm" value={band} onChange={setBand} options={SCORE_BANDS} />
+        <span className="ml-auto text-sm text-slate-500">Hiển thị {displayed.length}/{total} trường</span>
+        <button type="button" onClick={resetFilters} className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-brand hover:underline"><Icon n="trend" className="size-4" />Đặt lại</button>
+      </div>
+
+      {/* Grid / states */}
       {schools === null ? (
-        <Card className="mt-4 p-10 text-center text-slate-500">Đang tải danh sách trường…</Card>
-      ) : schools.length === 0 ? (
-        <Card className="mt-4 flex flex-col items-center gap-3 p-12 text-center">
+        <Card className="mt-6 p-10 text-center text-slate-500">Đang tải danh sách trường…</Card>
+      ) : displayed.length === 0 ? (
+        <Card className="mt-6 flex flex-col items-center gap-3 p-12 text-center">
           <span className="grid size-14 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n="cap" /></span>
           <h2 className="text-xl">Chưa có dữ liệu trường</h2>
           <p className="max-w-sm text-sm text-slate-500">
-            {listError ? listError : (region !== "Tất cả" || q.trim()) ? "Không tìm thấy trường phù hợp. Thử bỏ bớt điều kiện lọc." : "Dữ liệu trường đại học sẽ sớm được cập nhật."}
+            {listError ? listError : (region !== "Tất cả" || q.trim() || band !== "Mọi mức" || favOnly) ? "Không tìm thấy trường phù hợp. Thử bỏ bớt điều kiện lọc." : "Dữ liệu điểm chuẩn trường đại học sẽ sớm được cập nhật."}
           </p>
         </Card>
       ) : (
-        <>
-          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Chọn trường so sánh (tối đa 3)">
-            {schools.map((u) => (
-              <button key={u.id} aria-pressed={selIds.includes(u.id)} onClick={() => tog(u.id)}
-                className={`rounded-full border px-4 py-2 text-sm font-bold ${selIds.includes(u.id) ? "border-indigo-brand bg-indigo-brand text-white" : "border-line bg-white"}`}>
-                {u.code}
-              </button>
-            ))}
-            <span className="self-center text-xs text-slate-500">Tối đa 3 trường</span>
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {displayed.map((s) => {
+            const m = maxScore(s);
+            const selected = selIds.includes(s.id);
+            return (
+              <Card as="article" key={s.id} className="flex flex-col p-6 transition hover:border-indigo-brand">
+                <div className="flex items-start justify-between">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n="cap" /></span>
+                  <button type="button" onClick={() => toggleFav(s.code)} aria-pressed={favs.has(s.code)} aria-label="Yêu thích"
+                    className={`grid size-9 place-items-center rounded-xl border border-line ${favs.has(s.code) ? "bg-red-50 text-coral" : "text-slate-400 hover:bg-slate-50"}`}>
+                    <Icon n="bookmark" className="size-4" fill={favs.has(s.code)} />
+                  </button>
+                </div>
+                <h3 className="mt-4 text-xl leading-snug">{s.name}</h3>
+                <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500"><Icon n="pin" className="size-4" />{s.region ?? "—"} · <span className="font-bold text-ink">{s.code}</span></p>
+                <p className="mt-3 text-sm text-slate-600"><span className="text-slate-400">Điểm mẫu:</span> <span className="font-mono text-lg font-bold text-ink">{m != null ? fmtScore(m) : "—"}</span></p>
+                <div className="mt-5 flex gap-2">
+                  <a href={`#/tra-cuu/${encodeURIComponent(s.code)}`} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-indigo-brand py-2.5 text-sm font-bold text-white hover:bg-indigo-700">Chi tiết <Icon n="right" className="size-4" /></a>
+                  <button type="button" onClick={() => toggleSel(s.id)} aria-pressed={selected} disabled={!selected && selIds.length >= 3}
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50 ${selected ? "border-indigo-brand bg-indigo-50 text-indigo-brand" : "border-line bg-white hover:bg-slate-50"}`}>
+                    <Icon n={selected ? "check" : "plus"} className="size-4" />So sánh
+                  </button>
+                </div>
+              </Card>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Compare bar */}
+      {selIds.length > 0 && (
+        <Card className="sticky bottom-4 mt-6 flex flex-wrap items-center gap-3 p-4 shadow-lg">
+          <span className="text-sm font-bold">Đã chọn {selIds.length}/3 trường:</span>
+          <div className="flex flex-wrap gap-1.5">
+            {selIds.map((id) => <Chip key={id} tone="indigo">{byId(id)?.code ?? id}</Chip>)}
           </div>
-          {compared.length === 0 ? (
-            <Card className="mt-4 p-10 text-center text-slate-500">Chọn ít nhất một trường để so sánh.</Card>
-          ) : (
-            <Card className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[720px] border-collapse text-center">
-                <caption className="sr-only">Bảng so sánh trường Đại học</caption>
-                <thead>
-                  <tr className="border-b border-line">
-                    <th scope="col" className="w-44 p-4 text-left text-sm text-slate-500">Tiêu chí</th>
-                    {compared.map((u) => (
-                      <th key={u.id} scope="col" className="p-4">
-                        <span className="mx-auto mb-2 grid size-14 place-items-center rounded-2xl bg-indigo-brand font-extrabold text-mint">{u.code}</span>
-                        <span className="block text-base">{u.name}</span>
-                        {u.region && <Chip>{u.region}</Chip>}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map(([l, f]) => (
-                    <tr key={l} className="border-b border-line last:border-0">
-                      <th scope="row" className="p-4 text-left text-sm font-bold text-slate-600">{l}</th>
-                      {compared.map((u) => <td key={u.id} className="p-4 align-top">{f(u)}</td>)}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </Card>
-          )}
-        </>
+          <div className="ml-auto flex gap-2">
+            <button type="button" onClick={() => setSelIds([])} className="rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-bold hover:bg-slate-50">Bỏ chọn</button>
+            <button type="button" onClick={() => setMode("compare")} className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"><Icon n="trend" className="size-4" />So sánh trường</button>
+          </div>
+        </Card>
       )}
     </Page>
+  );
+}
+
+function Select({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: string[] }) {
+  return (
+    <label className="inline-flex">
+      <span className="sr-only">{label}</span>
+      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}
+        className="h-10 rounded-xl border border-line bg-white px-3 text-sm font-semibold outline-none focus:border-indigo-brand">
+        {options.map((o) => <option key={o} value={o}>{label}: {o}</option>)}
+      </select>
+    </label>
   );
 }
