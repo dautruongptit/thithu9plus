@@ -47,6 +47,13 @@ services:
       <<: *common-env
       SERVER_PORT: 8701
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/auth_db
+      # Password reset emails: off until MAIL_HOST, MAIL_FROM and APP_PUBLIC_URL are set.
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      APP_PUBLIC_URL: ${APP_PUBLIC_URL:-}
 
   question-service:
     <<: *service-base

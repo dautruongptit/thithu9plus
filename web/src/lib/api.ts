@@ -19,6 +19,19 @@ type Options = {
   _retried?: boolean;
 };
 
+// One refresh at a time, across calls and across tabs: the server accepts each refresh token once.
+let refreshing: Promise<boolean> | null = null;
+const callRefresh = () =>
+  fetch("/api/auth/refresh", { method: "POST", credentials: "include" }).then((r) => r.ok, () => false);
+
+function refreshSession(): Promise<boolean> {
+  if (!refreshing) {
+    const run = async () => (navigator.locks ? await navigator.locks.request("st9-refresh", callRefresh) : callRefresh());
+    refreshing = run().finally(() => { refreshing = null; });
+  }
+  return refreshing;
+}
+
 async function request<T>(path: string, opts: Options = {}): Promise<T> {
   const init: RequestInit = {
     method: opts.method ?? "GET",
@@ -32,10 +45,10 @@ async function request<T>(path: string, opts: Options = {}): Promise<T> {
 
   const res = await fetch(`/api${path}`, init);
 
-  // Try a one-time silent refresh on 401 for non-auth endpoints.
-  if (res.status === 401 && !opts._retried && !path.startsWith("/auth/")) {
-    const refreshed = await fetch("/api/auth/refresh", { method: "POST", credentials: "include" });
-    if (refreshed.ok) {
+  // The access token lasts 15 minutes: renew it once and replay. /auth/me needs this too,
+  // or reloading the page during an exam looks like being signed out.
+  if (res.status === 401 && !opts._retried && (path === "/auth/me" || !path.startsWith("/auth/"))) {
+    if (await refreshSession()) {
       return request<T>(path, { ...opts, _retried: true });
     }
   }
@@ -103,6 +116,10 @@ export const api = {
     login: (b: { email: string; password: string }) => request<User>("/auth/login", { method: "POST", body: b }),
     logout: () => request<{ message: string }>("/auth/logout", { method: "POST" }),
     me: () => request<User>("/auth/me"),
+    forgotPassword: (b: { email: string }) => request<{ message: string }>("/auth/forgot-password", { method: "POST", body: b }),
+    resetPassword: (b: { token: string; password: string }) => request<{ message: string }>("/auth/reset-password", { method: "POST", body: b }),
+    /** Administrators only: a one-time link to pass on to a student. Returns a path starting with "/#/". */
+    resetLink: (b: { email: string }) => request<{ path: string }>("/auth/admin/reset-link", { method: "POST", body: b }),
   },
   questions: {
     subjects: () => request<Subject[]>("/questions/subjects"),

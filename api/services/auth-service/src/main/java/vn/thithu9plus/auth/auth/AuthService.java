@@ -9,17 +9,15 @@ import vn.thithu9plus.auth.auth.dto.RegisterRequest;
 import vn.thithu9plus.auth.auth.dto.UserResponse;
 import vn.thithu9plus.auth.token.RefreshToken;
 import vn.thithu9plus.auth.token.RefreshTokenRepository;
+import vn.thithu9plus.auth.token.TokenCodec;
+import vn.thithu9plus.auth.user.PasswordRules;
 import vn.thithu9plus.auth.user.Role;
 import vn.thithu9plus.auth.user.User;
 import vn.thithu9plus.auth.user.UserRepository;
 import vn.thithu9plus.common.exception.BusinessException;
 import vn.thithu9plus.common.security.JwtUtil;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.SecureRandom;
 import java.time.Instant;
-import java.util.Base64;
 import java.util.Map;
 
 /**
@@ -29,8 +27,6 @@ import java.util.Map;
  */
 @Service
 public class AuthService {
-
-    private static final SecureRandom RANDOM = new SecureRandom();
 
     private final UserRepository userRepository;
     private final RefreshTokenRepository refreshTokenRepository;
@@ -59,6 +55,7 @@ public class AuthService {
 
     @Transactional
     public UserResponse register(RegisterRequest req) {
+        PasswordRules.check(req.password());
         if (userRepository.existsByEmail(req.email())) {
             throw new BusinessException(409, "EMAIL_EXISTS", "Email đã được đăng ký");
         }
@@ -86,7 +83,7 @@ public class AuthService {
         if (rawRefreshToken == null || rawRefreshToken.isBlank()) {
             throw new BusinessException(401, "NO_REFRESH_TOKEN", "Thiếu refresh token");
         }
-        RefreshToken stored = refreshTokenRepository.findByTokenHash(sha256(rawRefreshToken))
+        RefreshToken stored = refreshTokenRepository.findByTokenHash(TokenCodec.sha256(rawRefreshToken))
                 .orElseThrow(() -> new BusinessException(401, "INVALID_REFRESH_TOKEN", "Refresh token không hợp lệ"));
         if (stored.isRevoked() || stored.getExpiresAt().isBefore(Instant.now())) {
             throw new BusinessException(401, "INVALID_REFRESH_TOKEN", "Refresh token hết hạn hoặc đã thu hồi");
@@ -105,7 +102,7 @@ public class AuthService {
         if (rawRefreshToken == null || rawRefreshToken.isBlank()) {
             return;
         }
-        refreshTokenRepository.findByTokenHash(sha256(rawRefreshToken)).ifPresent(rt -> {
+        refreshTokenRepository.findByTokenHash(TokenCodec.sha256(rawRefreshToken)).ifPresent(rt -> {
             rt.setRevoked(true);
             refreshTokenRepository.save(rt);
         });
@@ -120,10 +117,10 @@ public class AuthService {
         );
         String accessToken = jwtUtil.issue(claims, accessTtlMs);
 
-        String rawRefresh = randomToken();
+        String rawRefresh = TokenCodec.randomToken();
         RefreshToken rt = new RefreshToken();
         rt.setUserId(user.getId());
-        rt.setTokenHash(sha256(rawRefresh));
+        rt.setTokenHash(TokenCodec.sha256(rawRefresh));
         rt.setExpiresAt(Instant.now().plusMillis(refreshTtlMs));
         rt.setRevoked(false);
         refreshTokenRepository.save(rt);
@@ -133,21 +130,5 @@ public class AuthService {
 
     private static UserResponse toResponse(User u) {
         return new UserResponse(u.getId(), u.getEmail(), u.getName(), u.getRole().name());
-    }
-
-    private static String randomToken() {
-        byte[] bytes = new byte[32];
-        RANDOM.nextBytes(bytes);
-        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
-    }
-
-    private static String sha256(String value) {
-        try {
-            MessageDigest md = MessageDigest.getInstance("SHA-256");
-            byte[] digest = md.digest(value.getBytes(StandardCharsets.UTF_8));
-            return Base64.getUrlEncoder().withoutPadding().encodeToString(digest);
-        } catch (Exception e) {
-            throw new IllegalStateException("SHA-256 not available", e);
-        }
     }
 }

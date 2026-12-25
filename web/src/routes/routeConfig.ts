@@ -8,6 +8,8 @@ export const ROUTES = {
   pricing: "/goi-thanh-vien",
   calendar: "/lich-hoc",
   login: "/dang-nhap",
+  resetPassword: "/dat-lai-mat-khau",
+  search: "/tim-kiem",
 } as const;
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];

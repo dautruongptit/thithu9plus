@@ -1,26 +1,14 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Card, Icon, btnGhost, btnPrimary } from "@/components/common";
+import { Icon, btnGhost, btnPrimary } from "@/components/common";
 import { ROUTES } from "@/routes/routeConfig";
 import { useAuth } from "@/lib/auth";
-import { ApiError } from "@/lib/api";
-import authBg from "@/assets/auth-bg.webp";
+import { api, ApiError } from "@/lib/api";
+import AuthShell from "../components/AuthShell";
+import { FormMessage, PasswordField, inputCls } from "../components/fields";
 
-type Mode = "login" | "register";
+type Mode = "login" | "register" | "forgot";
 
 const REMEMBER_KEY = "st9_remember_email";
-
-const inputCls =
-  "h-12 w-full rounded-xl border border-line bg-slate-50 px-3.5 text-sm outline-none transition focus:border-indigo-brand focus:bg-white";
-
-const Brand = () => (
-  <div className="flex items-center justify-between">
-    <span className="flex items-center gap-2 font-extrabold tracking-tight">
-      <span className="grid size-9 place-items-center rounded-xl bg-indigo-brand text-sm font-extrabold text-white">9+</span>
-      <span className="text-lg">Sĩ Tử <span className="text-indigo-brand">9+</span></span>
-    </span>
-    <span className="rounded-full bg-mint/15 px-3 py-1 text-xs font-bold text-emerald-700">Luyện thi THPT 2027</span>
-  </div>
-);
 
 /** Social provider button (display only until OAuth is wired). */
 function Social({ label, letter, color, onClick }: { label: string; letter: string; color: string; onClick: () => void }) {
@@ -39,7 +27,6 @@ export default function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
-  const [showPw, setShowPw] = useState(false);
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
@@ -60,6 +47,7 @@ export default function AuthPage() {
     const invalid =
       mode === "register" && !name.trim() ? "Vui lòng nhập họ và tên."
       : !/^\S+@\S+$/.test(email.trim()) ? "Vui lòng nhập email hợp lệ."
+      : mode === "forgot" ? null
       : !password.trim() ? "Vui lòng nhập mật khẩu."
       : mode === "register" && password.length < 6 ? "Mật khẩu cần ít nhất 6 ký tự."
       : null;
@@ -67,6 +55,10 @@ export default function AuthPage() {
     if (invalid) return;
     setBusy(true);
     try {
+      if (mode === "forgot") {
+        setInfo((await api.auth.forgotPassword({ email: email.trim() })).message);
+        return;
+      }
       if (mode === "login") {
         await login(email.trim(), password);
       } else {
@@ -83,16 +75,11 @@ export default function AuthPage() {
   };
 
   const isLogin = mode === "login";
+  const isForgot = mode === "forgot";
+  const show = (m: Mode) => { setMode(m); setError(null); setInfo(null); };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden p-4">
-      <img src={authBg} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_28%]" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/75 via-white/45 to-white/70" />
-
-      <div className="relative z-10 w-full max-w-md">
-        <Card className="p-7 shadow-xl md:p-8">
-          <Brand />
-
+    <AuthShell>
           {user ? (
             <div className="mt-6 text-center">
               <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n="users" /></div>
@@ -105,20 +92,21 @@ export default function AuthPage() {
             </div>
           ) : (
             <>
-              <div className="mt-6 inline-flex w-full rounded-2xl border border-line bg-slate-50 p-1" role="group" aria-label="Chọn đăng nhập hoặc đăng ký">
-                <button type="button" aria-pressed={isLogin} onClick={() => { setMode("login"); setError(null); setInfo(null); }}
+              {!isForgot && <div className="mt-6 inline-flex w-full rounded-2xl border border-line bg-slate-50 p-1" role="group" aria-label="Chọn đăng nhập hoặc đăng ký">
+                <button type="button" aria-pressed={isLogin} onClick={() => show("login")}
                   className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition ${isLogin ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Đăng nhập</button>
-                <button type="button" aria-pressed={!isLogin} onClick={() => { setMode("register"); setError(null); setInfo(null); }}
+                <button type="button" aria-pressed={mode === "register"} onClick={() => show("register")}
                   className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition ${!isLogin ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Tạo tài khoản</button>
-              </div>
+              </div>}
 
-              <h1 className="mt-6 text-2xl">{isLogin ? "Chào mừng trở lại!" : "Tạo tài khoản mới"}</h1>
+              <h1 className="mt-6 text-2xl">{isForgot ? "Quên mật khẩu" : isLogin ? "Chào mừng trở lại!" : "Tạo tài khoản mới"}</h1>
               <p className="mt-1 text-sm text-slate-500">
-                {isLogin ? "Đăng nhập để tiếp tục hành trình chinh phục điểm 9+." : "Bắt đầu hành trình luyện thi cùng Sĩ Tử 9+."}
+                {isForgot ? "Nhập email của tài khoản, chúng tôi sẽ gửi liên kết để đặt mật khẩu mới."
+                  : isLogin ? "Đăng nhập để tiếp tục hành trình chinh phục điểm 9+." : "Bắt đầu hành trình luyện thi cùng Sĩ Tử 9+."}
               </p>
 
               <form className="mt-5 grid gap-4" onSubmit={onSubmit} noValidate>
-                {!isLogin && (
+                {mode === "register" && (
                   <div>
                     <label htmlFor="name" className="mb-1.5 block text-sm font-bold">Họ và tên</label>
                     <input id="name" className={inputCls} value={name} onChange={(e) => setName(e.target.value)}
@@ -126,22 +114,17 @@ export default function AuthPage() {
                   </div>
                 )}
                 <div>
-                  <label htmlFor="email" className="mb-1.5 block text-sm font-bold">Email hoặc tên đăng nhập</label>
+                  <label htmlFor="email" className="mb-1.5 block text-sm font-bold">Email</label>
                   <div className="relative">
                     <Icon n="mail" className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
                     <input id="email" type="email" className={inputCls + " pl-9"} value={email}
                       onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="email@example.com" />
                   </div>
                 </div>
-                <div>
-                  <label htmlFor="password" className="mb-1.5 block text-sm font-bold">Mật khẩu</label>
-                  <div className="relative">
-                    <input id="password" type={showPw ? "text" : "password"} className={inputCls + " pr-10"} value={password}
-                      onChange={(e) => setPassword(e.target.value)} autoComplete={isLogin ? "current-password" : "new-password"} placeholder="Nhập mật khẩu" />
-                    <button type="button" onClick={() => setShowPw((s) => !s)} aria-label={showPw ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-                      className="absolute right-2.5 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600"><Icon n="eye" className="size-4" /></button>
-                  </div>
-                </div>
+                {!isForgot && (
+                  <PasswordField id="password" label="Mật khẩu" value={password} onChange={setPassword}
+                    autoComplete={isLogin ? "current-password" : "new-password"} placeholder="Nhập mật khẩu" />
+                )}
 
                 {isLogin && (
                   <div className="flex items-center justify-between text-sm">
@@ -149,18 +132,21 @@ export default function AuthPage() {
                       <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="size-4 rounded border-line accent-indigo-brand" />
                       Ghi nhớ đăng nhập
                     </label>
-                    <button type="button" onClick={() => soon("Khôi phục mật khẩu")} className="font-bold text-indigo-brand hover:underline">Quên mật khẩu?</button>
+                    <button type="button" onClick={() => show("forgot")} className="font-bold text-indigo-brand hover:underline">Quên mật khẩu?</button>
                   </div>
                 )}
 
-                {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-semibold text-red-600">{error}</p>}
-                {info && <p role="status" className="rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2.5 text-sm font-semibold text-indigo-700">{info}</p>}
+                <FormMessage error={error} info={info} />
 
                 <button type="submit" disabled={busy} className={btnPrimary + " mt-1 w-full disabled:cursor-not-allowed disabled:opacity-60"}>
-                  {busy ? "Đang xử lý…" : isLogin ? "Đăng nhập" : "Tạo tài khoản"}
+                  {busy ? "Đang xử lý…" : isForgot ? "Gửi liên kết đặt lại" : isLogin ? "Đăng nhập" : "Tạo tài khoản"}
                 </button>
               </form>
 
+              {isForgot ? (
+                <button type="button" onClick={() => show("login")} className="mt-5 w-full text-center text-sm font-bold text-indigo-brand hover:underline">Quay lại đăng nhập</button>
+              ) : (
+                <>
               <div className="my-5 flex items-center gap-3 text-xs font-semibold text-slate-400">
                 <span className="h-px flex-1 bg-line" />Hoặc tiếp tục với<span className="h-px flex-1 bg-line" />
               </div>
@@ -168,6 +154,8 @@ export default function AuthPage() {
                 <Social label="Google" letter="G" color="#ea4335" onClick={() => soon("Đăng nhập bằng Google")} />
                 <Social label="Facebook" letter="f" color="#1877f2" onClick={() => soon("Đăng nhập bằng Facebook")} />
               </div>
+                </>
+              )}
 
               <div className="mt-5 flex justify-center gap-4 text-xs font-semibold text-slate-400">
                 <button type="button" onClick={() => soon("Trang Điều khoản sử dụng")} className="hover:text-slate-600">Điều khoản sử dụng</button>
@@ -176,11 +164,6 @@ export default function AuthPage() {
               </div>
             </>
           )}
-        </Card>
-        <p className="mt-4 text-center text-sm">
-          <a href="#/" className="font-semibold text-slate-500 hover:text-indigo-brand">← Về trang chủ</a>
-        </p>
-      </div>
-    </div>
+    </AuthShell>
   );
 }

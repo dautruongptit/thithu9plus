@@ -24,6 +24,11 @@ Mục có dấu [x] là đã kiểm trên bản thật.
 - Vắng mặt tới khi hết giờ (quá khoảng 30 đến 90 giây) thì bài không nộp được, hệ thống sẽ báo rõ.
 - Phần II: tô 1 trong 4 ý đã tính là "đã làm" câu đó.
 
+### Tài khoản và tìm kiếm
+- [ ] Ô tìm kiếm trên thanh đầu trang: ra môn thi, tài liệu, trường; gõ không dấu vẫn tìm được.
+- [ ] Đang đăng nhập quá 15 phút rồi tải lại trang: vẫn còn đăng nhập (trước đây bị coi là đã đăng xuất, kể cả khi đang thi).
+- [ ] Đăng ký xong là đăng nhập luôn (trước đây phải đăng nhập lại mới thi được).
+
 ## B. Hạ tầng và lỗi đã sửa
 - [x] Thi thật một đề trên bản deploy: tải lại giữa chừng, đổi phần, nộp bài.
 - [x] Thư mục tải lên ghi được: trước đây `document-service` và `support-service` **không ghi được file**
@@ -46,10 +51,13 @@ Mục có dấu [x] là đã kiểm trên bản thật.
 ## D. Còn thiếu hoặc chưa có thật
 - [ ] Ảnh nền Đăng nhập: đang cắt từ ảnh thiết kế nên mờ, cần file ảnh gốc.
 - [ ] Hỏi đáp Q&A, Gói thành viên, Lịch học: vẫn là nội dung mẫu, chưa có backend.
-- [ ] Đăng nhập Google/Facebook và Quên mật khẩu: nút chỉ báo "sắp có".
-- [ ] Ô tìm kiếm trên thanh đầu trang và ô đăng ký email ở chân trang: chưa hoạt động.
+- [ ] Đăng nhập Google/Facebook: nút chỉ báo "sắp có".
+- [ ] Quên mật khẩu: chức năng đã có nhưng **chưa gửi được email** cho tới khi điền `MAIL_HOST`, `MAIL_USERNAME`,
+      `MAIL_PASSWORD`, `MAIL_FROM`, `APP_PUBLIC_URL` vào `.env` trên server (mẫu trong `.env.example`).
+      Khi chưa điền, trang báo học sinh liên hệ quản trị viên.
+- [ ] Ô đăng ký email ở chân trang: chưa hoạt động.
 - [ ] Nút đánh dấu lưu tài liệu chỉ đổi màu, tải lại trang là mất.
 - [ ] Xoá một tài liệu có sẵn thì lần khởi động sau nó tự tạo lại (tài liệu quản trị tải lên thì không).
 - [ ] Chưa thử tải lên và xoá tài liệu bằng tài khoản quản trị.
-- [ ] Chưa có cách tạo tài khoản quản trị để tải tài liệu, thêm trường.
+- [ ] Tạo tài khoản quản trị: chạy `bash infrastructure/scripts/create-admin.sh` trên server (lệnh hỏi email và mật khẩu).
 - [ ] Tài khoản thử `qa_...@test.local` còn trên server, cần dọn.

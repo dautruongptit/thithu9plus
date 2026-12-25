@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Icon, Logo, btnPrimary, btnGhost } from "@/components/common";
 import { NAV, ROUTES } from "@/routes/routeConfig";
 import { useAuth } from "@/lib/auth";
@@ -23,6 +23,15 @@ export default function MainLayout({ route, children }: { route: string; childre
     return () => removeEventListener("keydown", k);
   }, []);
 
+  const onSearch = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const input = e.currentTarget.elements.namedItem("q") as HTMLInputElement;
+    const q = input.value.trim();
+    if (!q) return;
+    input.value = "";
+    location.hash = `${ROUTES.search}?q=${encodeURIComponent(q)}`;
+  };
+
   return (
     <div className="min-h-screen bg-paper">
       <a href="#main" onClick={(e) => { e.preventDefault(); document.querySelector("main")?.scrollIntoView(); }} className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-white focus:p-3">Bỏ qua đến nội dung</a>
@@ -40,12 +49,12 @@ export default function MainLayout({ route, children }: { route: string; childre
             })}
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <label className="relative hidden md:block">
-              <span className="sr-only">Tìm kiếm</span>
+            <form role="search" onSubmit={onSearch} className="relative hidden md:block">
+              <label htmlFor="gsearch" className="sr-only">Tìm kiếm</label>
               <Icon n="search" className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
-              <input id="gsearch" placeholder="Tìm đề, tài liệu..." className="h-10 w-48 rounded-xl border border-line bg-slate-50 pl-9 pr-14 text-sm outline-none focus:border-indigo-brand lg:w-56" />
+              <input id="gsearch" name="q" placeholder="Tìm đề, tài liệu..." className="h-10 w-48 rounded-xl border border-line bg-slate-50 pl-9 pr-14 text-sm outline-none focus:border-indigo-brand lg:w-56" />
               <kbd className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-line bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-500">⌘K</kbd>
-            </label>
+            </form>
             <div className="relative">
               <button onClick={() => setBell(!bell)} aria-label="Nhắc nhở học tập" className="relative grid size-10 place-items-center rounded-xl border border-line bg-white hover:bg-slate-50">
                 <Icon n="bell" />
@@ -80,6 +89,7 @@ export default function MainLayout({ route, children }: { route: string; childre
           <nav aria-label="Menu di động" className="border-t border-line bg-white p-4 xl:hidden">
             <div className="grid gap-1">
               {NAV.map(([l, h]) => <a key={h} href={"#" + h} className="rounded-xl px-3 py-3 font-bold hover:bg-slate-100">{l}</a>)}
+              <a href={"#" + ROUTES.search} className="rounded-xl px-3 py-3 font-bold hover:bg-slate-100 md:hidden">Tìm kiếm</a>
               <a href="#/lich-hoc" className="rounded-xl px-3 py-3 font-bold hover:bg-slate-100">Lịch học & Nhắc nhở</a>
               {user ? (
                 <button type="button" onClick={() => logout()} className="rounded-xl px-3 py-3 text-left font-bold text-coral hover:bg-slate-100">Đăng xuất ({user.name})</button>

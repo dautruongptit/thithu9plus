@@ -8,7 +8,8 @@ import QaPage from "@/features/qa";
 import UniversitiesPage, { UniversityDetailPage } from "@/features/universities";
 import CalendarPage from "@/features/calendar";
 import PricingPage from "@/features/pricing";
-import AuthPage from "@/features/auth";
+import AuthPage, { ResetPasswordPage } from "@/features/auth";
+import SearchPage from "@/features/search";
 
 function useHashRoute() {
   const get = () => location.hash.replace(/^#/, "") || "/";
@@ -26,10 +27,12 @@ export default function AppRoutes() {
   // Full-screen routes control their own layout (no site header/footer).
   if (route === ROUTES.exam) return <ExamPage Shell={MainLayout} />;
   if (route === ROUTES.login) return <AuthPage />;
+  if (route.split("?")[0] === ROUTES.resetPassword) return <ResetPasswordPage />;
   // School detail lives at /tra-cuu/<code>, inside the normal shell.
   if (route.startsWith(ROUTES.universities + "/")) {
     return <MainLayout route={route}><UniversityDetailPage /></MainLayout>;
   }
+  if (route.split("?")[0] === ROUTES.search) return <MainLayout route={route}><SearchPage route={route} /></MainLayout>;
   const page = {
     [ROUTES.home]: <HomePage />,
     [ROUTES.docs]: <DocsPage />,

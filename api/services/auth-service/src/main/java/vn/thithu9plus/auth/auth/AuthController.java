@@ -14,9 +14,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import vn.thithu9plus.auth.auth.AuthService.AuthTokens;
+import vn.thithu9plus.auth.auth.dto.ForgotPasswordRequest;
 import vn.thithu9plus.auth.auth.dto.LoginRequest;
 import vn.thithu9plus.auth.auth.dto.RegisterRequest;
+import vn.thithu9plus.auth.auth.dto.ResetPasswordRequest;
 import vn.thithu9plus.auth.auth.dto.UserResponse;
+import vn.thithu9plus.auth.reset.PasswordResetService;
+import vn.thithu9plus.auth.user.Role;
 import vn.thithu9plus.common.exception.BusinessException;
 import vn.thithu9plus.common.security.JwtUtil;
 
@@ -31,17 +35,20 @@ public class AuthController {
     private static final String REFRESH_COOKIE = "refresh_token";
 
     private final AuthService authService;
+    private final PasswordResetService passwordResetService;
     private final JwtUtil jwtUtil;
     private final boolean cookieSecure;
     private final long accessTtlMs;
     private final long refreshTtlMs;
 
     public AuthController(AuthService authService,
+                         PasswordResetService passwordResetService,
                          JwtUtil jwtUtil,
                          @Value("${app.cookie.secure:false}") boolean cookieSecure,
                          @Value("${app.jwt.access-ttl-ms}") long accessTtlMs,
                          @Value("${app.jwt.refresh-ttl-ms}") long refreshTtlMs) {
         this.authService = authService;
+        this.passwordResetService = passwordResetService;
         this.jwtUtil = jwtUtil;
         this.cookieSecure = cookieSecure;
         this.accessTtlMs = accessTtlMs;
@@ -50,17 +57,42 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterRequest req) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(authService.register(req));
+        authService.register(req);
+        // Registering also signs in, so the next request is not rejected.
+        return withAuthCookies(HttpStatus.CREATED, authService.login(new LoginRequest(req.email(), req.password())));
+    }
+
+    /** Same answer whether or not the address has an account. */
+    @PostMapping("/forgot-password")
+    public Map<String, String> forgotPassword(@Valid @RequestBody ForgotPasswordRequest req) {
+        passwordResetService.requestByEmail(req.email().trim());
+        return Map.of("message", "Nếu email này có tài khoản, liên kết đặt lại mật khẩu sẽ được gửi trong vài phút.");
+    }
+
+    @PostMapping("/reset-password")
+    public Map<String, String> resetPassword(@Valid @RequestBody ResetPasswordRequest req) {
+        passwordResetService.reset(req.token(), req.password());
+        return Map.of("message", "Đã đổi mật khẩu. Hãy đăng nhập bằng mật khẩu mới.");
+    }
+
+    /** For students who cannot receive email: the administrator passes the link on. */
+    @PostMapping("/admin/reset-link")
+    public Map<String, String> resetLink(@Valid @RequestBody ForgotPasswordRequest req,
+                                         @CookieValue(name = ACCESS_COOKIE, required = false) String accessToken) {
+        if (!Role.ADMIN.name().equals(verify(accessToken).get("role"))) {
+            throw new BusinessException(403, "FORBIDDEN", "Chỉ quản trị viên");
+        }
+        return Map.of("path", passwordResetService.createLink(req.email().trim()));
     }
 
     @PostMapping("/login")
     public ResponseEntity<UserResponse> login(@Valid @RequestBody LoginRequest req) {
-        return withAuthCookies(authService.login(req));
+        return withAuthCookies(HttpStatus.OK, authService.login(req));
     }
 
     @PostMapping("/refresh")
     public ResponseEntity<UserResponse> refresh(@CookieValue(name = REFRESH_COOKIE, required = false) String refreshToken) {
-        return withAuthCookies(authService.refresh(refreshToken));
+        return withAuthCookies(HttpStatus.OK, authService.refresh(refreshToken));
     }
 
     @PostMapping("/logout")
@@ -74,15 +106,7 @@ public class AuthController {
 
     @GetMapping("/me")
     public ResponseEntity<UserResponse> me(@CookieValue(name = ACCESS_COOKIE, required = false) String accessToken) {
-        if (accessToken == null || accessToken.isBlank()) {
-            throw new BusinessException(401, "UNAUTHENTICATED", "Chưa đăng nhập");
-        }
-        final Claims claims;
-        try {
-            claims = jwtUtil.verify(accessToken);
-        } catch (Exception e) {
-            throw new BusinessException(401, "INVALID_TOKEN", "Phiên đăng nhập không hợp lệ");
-        }
+        Claims claims = verify(accessToken);
         Long id = ((Number) claims.get("id")).longValue();
         return ResponseEntity.ok(new UserResponse(
                 id,
@@ -92,8 +116,19 @@ public class AuthController {
         ));
     }
 
-    private ResponseEntity<UserResponse> withAuthCookies(AuthTokens tokens) {
-        return ResponseEntity.ok()
+    private Claims verify(String accessToken) {
+        if (accessToken == null || accessToken.isBlank()) {
+            throw new BusinessException(401, "UNAUTHENTICATED", "Chưa đăng nhập");
+        }
+        try {
+            return jwtUtil.verify(accessToken);
+        } catch (Exception e) {
+            throw new BusinessException(401, "INVALID_TOKEN", "Phiên đăng nhập không hợp lệ");
+        }
+    }
+
+    private ResponseEntity<UserResponse> withAuthCookies(HttpStatus status, AuthTokens tokens) {
+        return ResponseEntity.status(status)
                 .header(HttpHeaders.SET_COOKIE, buildCookie(ACCESS_COOKIE, tokens.accessToken(), accessTtlMs).toString())
                 .header(HttpHeaders.SET_COOKIE, buildCookie(REFRESH_COOKIE, tokens.refreshToken(), refreshTtlMs).toString())
                 .body(tokens.user());
