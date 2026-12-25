@@ -49,22 +49,17 @@ export default function MainLayout({ route, children }: { route: string; childre
             <div className="relative">
               <button onClick={() => setBell(!bell)} aria-label="Nhắc nhở học tập" className="relative grid size-10 place-items-center rounded-xl border border-line bg-white hover:bg-slate-50">
                 <Icon n="bell" />
-                <span className="absolute right-2 top-2 size-2 rounded-full bg-coral" />
               </button>
               {bell && (
                 <div className="absolute right-0 top-12 w-72 rounded-2xl border border-line bg-white p-4 text-sm">
-                  <p className="font-bold">Nhắc nhở hôm nay</p>
-                  <p className="mt-2 text-slate-600">19:30 - Thi thử Toán đề số 12</p>
-                  <p className="mt-1 text-slate-600">21:00 - Ôn 15 câu sai môn Hóa</p>
+                  <p className="font-bold">Nhắc nhở</p>
+                  <p className="mt-2 text-slate-500">Chưa có nhắc nhở nào.</p>
                   <a href="#/lich-hoc" onClick={() => setBell(false)} className="mt-3 block font-bold text-indigo-brand">Mở lịch học →</a>
                 </div>
               )}
             </div>
             {user ? (
               <>
-                <span className="hidden items-center gap-1 rounded-full bg-mint px-2.5 py-1.5 text-xs font-extrabold text-ink sm:inline-flex" title="Điểm kinh nghiệm">
-                  <Icon n="sparkle" className="size-3.5" />+340 XP
-                </span>
                 <a href={"#" + ROUTES.login} title={user.name} className="hidden max-w-[11rem] items-center gap-2 rounded-xl px-2 py-1.5 text-sm font-bold text-ink hover:bg-slate-100 sm:inline-flex">
                   <span className="grid size-8 shrink-0 place-items-center rounded-full bg-mint text-xs font-extrabold text-ink">{initials(user.name)}</span>
                   <span className="truncate">{user.name}</span>

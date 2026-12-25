@@ -3,6 +3,7 @@ import { Card, Icon, btnGhost, btnPrimary } from "@/components/common";
 import { ROUTES } from "@/routes/routeConfig";
 import { useAuth } from "@/lib/auth";
 import { ApiError } from "@/lib/api";
+import authBg from "@/assets/auth-bg.webp";
 
 type Mode = "login" | "register";
 
@@ -85,8 +86,8 @@ export default function AuthPage() {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden p-4">
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-indigo-100 via-white to-emerald-50" />
-      <div className="dotgrid pointer-events-none absolute inset-0 opacity-40" />
+      <img src={authBg} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_28%]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/75 via-white/45 to-white/70" />
 
       <div className="relative z-10 w-full max-w-md">
         <Card className="p-7 shadow-xl md:p-8">
