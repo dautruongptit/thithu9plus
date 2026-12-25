@@ -7,8 +7,11 @@ import org.springframework.transaction.annotation.Transactional;
 import vn.thithu9plus.exam.domain.ReviewAnswer;
 
 import java.time.Instant;
+import java.util.List;
 
 public interface ReviewAnswerRepository extends JpaRepository<ReviewAnswer, Long> {
+
+    List<ReviewAnswer> findByUserIdAndCorrectTrue(Long userId);
 
     /** Returns rows affected: 0 when the student has not reviewed this question yet. */
     @Transactional

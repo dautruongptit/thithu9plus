@@ -133,6 +133,17 @@ export type ResultQuestion = { questionId: number; type: QuestionType; content: 
 export type ExamResult = { id: number; score: number; correctCount: number; totalQuestions: number; durationSeconds: number; startTime: string; submittedAt: string | null; status: string; questions: ResultQuestion[] };
 export type HistoryItem = { id: number; subject: Subject | null; score: number; correctCount: number; totalQuestions: number; status: string; startTime: string; submittedAt: string | null };
 
+/** Bookmarks: document ids and school codes, newest first. */
+export type SavedItems = { documents: number[]; schools: string[] };
+export type TopicProgress = { id: number; name: string; correct: number; total: number };
+/** scores: oldest first, at most the last ten. topics: weakest first. */
+export type SubjectProgress = { subject: Subject; papers: number; average: number | null; best: number | null; scores: { id: number; score: number; submittedAt: string | null }[]; toReview: number; topics: TopicProgress[] };
+/** Papers handed in blank are left out. */
+export type Progress = { papers: number; subjects: SubjectProgress[] };
+/** Without the solution: it comes back from answerReview. */
+export type ReviewQuestion = { questionId: number; topic: string; type: QuestionType; content: string; wrongCount: number; options: RoomOption[] };
+export type AnswerInput = { selectedOptionIds?: number[]; falseOptionIds?: number[]; textAnswer?: string };
+
 /* ---------- Endpoints ---------- */
 export const api = {
   auth: {
@@ -147,6 +158,11 @@ export const api = {
     /** Administrators only: a one-time link to pass on to a student. Returns a path starting with "/#/". */
     resetLink: (b: { email: string }) => request<{ path: string }>("/auth/admin/reset-link", { method: "POST", body: b }),
   },
+  saved: {
+    list: () => request<SavedItems>("/auth/saved"),
+    set: (kind: keyof SavedItems, key: number | string, on: boolean) =>
+      request<void>(`/auth/saved/${kind}/${encodeURIComponent(key)}`, { method: on ? "PUT" : "DELETE" }),
+  },
   questions: {
     subjects: () => request<Subject[]>("/questions/subjects"),
     topics: (subjectId?: number) => request<Topic[]>(`/questions/topics${subjectId != null ? `?subjectId=${subjectId}` : ""}`),
@@ -155,10 +171,13 @@ export const api = {
     generate: (b: { subjectId?: number; topics?: { topicId: number; count: number }[]; level?: number; levels?: number[]; count?: number; durationSeconds?: number }) =>
       request<Session>("/exams/generate", { method: "POST", body: b }),
     session: (id: number) => request<Session>(`/exams/sessions/${id}`),
-    submit: (id: number, b: { answers: { questionId: number; selectedOptionIds?: number[]; falseOptionIds?: number[]; textAnswer?: string }[] }) =>
+    submit: (id: number, b: { answers: ({ questionId: number } & AnswerInput)[] }) =>
       request<ExamResult>(`/exams/sessions/${id}/submit`, { method: "POST", body: b }),
     result: (id: number) => request<ExamResult>(`/exams/sessions/${id}/result`),
     history: () => request<HistoryItem[]>("/exams/sessions"),
+    progress: () => request<Progress>("/exams/progress"),
+    review: (subjectId: number) => request<{ total: number; questions: ReviewQuestion[] }>(`/exams/review?subjectId=${subjectId}`),
+    answerReview: (questionId: number, b: AnswerInput) => request<ResultQuestion>(`/exams/review/${questionId}`, { method: "POST", body: b }),
   },
   documents: {
     list: (params?: { subject?: string; q?: string }) => {

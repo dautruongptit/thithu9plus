@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { Card, Chip, Crumbs, Icon, Page } from "@/components/common";
 import { pad } from "@/utils/format";
 import { type ExamResult } from "@/lib/api";
-import { PART_FILL, PART_KIND, PART_NAME, partNo, partsOf, stripLabel } from "./parts";
+import { ROUTES } from "@/routes/routeConfig";
+import { PART_FILL, PART_KIND, PART_NAME, partNo, partsOf } from "./parts";
+import Solution from "./Solution";
 
 const fmtPoints = (n: number) => n.toLocaleString("vi-VN", { maximumFractionDigits: 2 });
 
@@ -58,7 +60,8 @@ export default function Results({ result, onRetry }: { result: ExamResult; onRet
           </div>
           <div className="grid grid-cols-2 gap-3">
             {([["Thời gian làm", `${pad(Math.floor(elapsed / 60))}:${pad(elapsed % 60)}`, `/ ${Math.round(result.durationSeconds / 60)} phút`], ["Số câu đúng", `${ok}/${total}`, `${total ? Math.round((ok / total) * 100) : 0}%`]] as const).map(([l, v, s]) => <div key={l} className="rounded-2xl border border-slate-700 bg-slate-800/60 p-4"><p className="text-xs font-bold text-slate-400">{l}</p><p className="mt-1 font-mono text-2xl font-bold">{v}</p><p className="text-xs text-slate-400">{s}</p></div>)}
-            <button onClick={onRetry} className="col-span-2 rounded-2xl bg-mint py-3.5 font-extrabold text-ink hover:brightness-95">Làm đề khác</button>
+            <button onClick={onRetry} className="rounded-2xl bg-mint py-3.5 font-extrabold text-ink hover:brightness-95">Làm đề khác</button>
+            <a href={"#" + ROUTES.review} className="rounded-2xl border border-slate-600 py-3.5 text-center font-extrabold hover:bg-slate-800">Ôn lại câu sai</a>
           </div>
         </div>
       </section>
@@ -94,8 +97,6 @@ export default function Results({ result, onRetry }: { result: ExamResult; onRet
 
 function Drawer({ qs, i, setOpen }: { qs: ExamResult["questions"]; i: number; setOpen: (n: number | null) => void }) {
   const q = qs[i];
-  const selected = new Set(q.selectedOptionIds ?? []);
-  const falseSet = new Set(q.falseOptionIds ?? []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
     addEventListener("keydown", k);
@@ -114,57 +115,7 @@ function Drawer({ qs, i, setOpen }: { qs: ExamResult["questions"]; i: number; se
           <span className="text-xs font-bold text-slate-500">Đạt {fmtPoints(q.pointsRatio * q.points)} / {fmtPoints(q.points)} điểm</span>
         </div>
         <p className="mt-3 whitespace-pre-line font-medium leading-relaxed">{q.content}</p>
-        <div className="mt-4 space-y-2">
-          {q.type === "SHORT_ANSWER" ? (
-            <>
-              <div className={`rounded-2xl border-2 p-3 ${q.correct ? "border-mint bg-emerald-50" : "border-coral bg-red-50"}`}>
-                <span className="text-xs font-bold text-slate-500">Bạn trả lời</span>
-                <p className="mt-0.5 font-semibold">{q.textAnswer && q.textAnswer.trim() ? q.textAnswer : <span className="font-normal text-slate-400">(chưa trả lời)</span>}</p>
-              </div>
-              <div className="rounded-2xl border-2 border-mint bg-emerald-50 p-3">
-                <span className="text-xs font-bold text-emerald-700">Đáp án đúng</span>
-                <p className="mt-0.5 font-semibold">{(q.acceptedAnswers ?? []).join("  /  ") || "—"}</p>
-              </div>
-            </>
-          ) : q.type === "TRUE_FALSE" ? (
-            q.options.map((o, k) => {
-              const markedT = selected.has(o.id), markedF = falseSet.has(o.id);
-              const answered = markedT || markedF;
-              const yCorrect = (markedT && o.correct) || (markedF && !o.correct);
-              return (
-                <div key={o.id} className={`rounded-2xl border-2 p-3 ${!answered ? "border-line" : yCorrect ? "border-mint bg-emerald-50" : "border-coral bg-red-50"}`}>
-                  <div className="flex items-start gap-3">
-                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-slate-100 font-mono text-sm font-bold">{"abcd"[k] ?? k + 1}</span>
-                    <span className="flex-1 font-semibold">{stripLabel(o.content)}</span>
-                    <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${o.correct ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}`}>Đáp án: {o.correct ? "Đúng" : "Sai"}</span>
-                  </div>
-                  <p className="mt-1 pl-10 text-xs font-semibold text-slate-500">Bạn chọn: {markedT ? "Đúng" : markedF ? "Sai" : "—"}</p>
-                </div>
-              );
-            })
-          ) : (
-            <>
-              {q.options.map((o, k) => {
-                const right = o.correct, wrong = selected.has(o.id) && !o.correct;
-                return (
-                  <div key={o.id} className={`flex items-center gap-3 rounded-2xl border-2 p-3 font-semibold ${right ? "border-mint bg-emerald-50" : wrong ? "border-coral bg-red-50" : "border-line"}`}>
-                    <span className={`grid size-8 place-items-center rounded-lg font-mono font-bold ${right ? "bg-mint text-white" : wrong ? "bg-coral text-white" : "bg-slate-100"}`}>{"ABCDEF"[k]}</span>
-                    <span className="flex-1">{o.content}</span>
-                    {right && <span className="text-xs font-bold text-emerald-700">Đáp án đúng</span>}
-                    {wrong && <span className="text-xs font-bold text-red-600">Bạn chọn</span>}
-                  </div>
-                );
-              })}
-              {selected.size === 0 && <p className="text-sm font-semibold text-slate-500">Bạn chưa trả lời câu này.</p>}
-            </>
-          )}
-        </div>
-        {q.explanation && (
-          <>
-            <h3 className="mt-7 text-lg">Lời giải</h3>
-            <p className="mt-2 whitespace-pre-line rounded-2xl bg-slate-50 p-4 text-sm leading-relaxed">{q.explanation}</p>
-          </>
-        )}
+        <Solution q={q} />
         <div className="mt-7 flex gap-3">
           <button disabled={i === 0} onClick={() => setOpen(i - 1)} className="flex-1 rounded-2xl border border-line py-3 font-bold disabled:opacity-40">Câu trước</button>
           <button disabled={i === qs.length - 1} onClick={() => setOpen(i + 1)} className="flex-1 rounded-2xl bg-indigo-brand py-3 font-bold text-white disabled:opacity-40">Câu tiếp</button>

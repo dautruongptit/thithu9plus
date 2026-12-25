@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import MainLayout from "@/components/layout/MainLayout";
 import { ROUTES } from "./routeConfig";
 import HomePage from "@/features/home";
-import ExamPage, { ExamResultPage } from "@/features/exam";
+import ExamPage, { ExamResultPage, ReviewPage } from "@/features/exam";
 import DocsPage from "@/features/docs";
 import QaPage from "@/features/qa";
 import UniversitiesPage, { UniversityDetailPage } from "@/features/universities";
@@ -39,6 +39,7 @@ export default function AppRoutes() {
   if (route.startsWith(ROUTES.universities + "/")) {
     return <MainLayout route={route}><UniversityDetailPage /></MainLayout>;
   }
+  if (route.split("?")[0] === ROUTES.review) return <MainLayout route={route}><ReviewPage route={route} /></MainLayout>;
   if (route.split("?")[0] === ROUTES.search) return <MainLayout route={route}><SearchPage route={route} /></MainLayout>;
   const page = {
     [ROUTES.home]: <HomePage />,

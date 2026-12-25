@@ -5,6 +5,7 @@ import { clearDraft, loadDraft, secondsLeft, type Draft } from "../draft";
 import LoginPrompt from "../LoginPrompt";
 import Results from "../Results";
 import { useAuth } from "@/lib/auth";
+import { ROUTES } from "@/routes/routeConfig";
 import { ApiError, api, type ExamResult, type Session, type Subject } from "@/lib/api";
 
 /**
@@ -145,6 +146,8 @@ function Select({ draft, notice, onResume, onStart }: SelectProps) {
       <Crumbs items={[["Trang chủ", "#/"], ["Thi thử Online"]]} />
       <h1 className="text-3xl md:text-5xl">Chọn môn & vào phòng thi thử</h1>
       <p className="mt-2 text-slate-600">Thi thử THPT Quốc gia — đề bốc ngẫu nhiên từ ngân hàng, thời gian theo quy định của Bộ GD&ĐT cho từng môn.</p>
+
+      <a href={"#" + ROUTES.review} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold hover:bg-slate-50"><Icon n="flag" className="size-4 text-coral" />Ôn lại câu sai<Icon n="right" className="size-4" /></a>
 
       {notice && <p role="status" className="mt-5 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm font-semibold text-amber-900">{notice}</p>}
       {draft && (

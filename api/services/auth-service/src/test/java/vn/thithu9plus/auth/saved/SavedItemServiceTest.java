@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import vn.thithu9plus.auth.user.User;
 import vn.thithu9plus.auth.user.UserRepository;
 import vn.thithu9plus.common.exception.BusinessException;
@@ -24,13 +26,20 @@ import java.util.concurrent.Future;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-/** Bookmarks with the real migrations on an in-memory database. */
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
-        "spring.datasource.url=jdbc:h2:mem:saved;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE",
-        "spring.datasource.username=sa",
-        "spring.datasource.password="
-})
+/** Bookmarks with the real migrations. */
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class SavedItemServiceTest {
+
+    /** H2 on a developer's machine; a real MySQL in CI, where TEST_MYSQL is its "host:port". */
+    @DynamicPropertySource
+    static void database(DynamicPropertyRegistry properties) {
+        String mysql = System.getenv("TEST_MYSQL");
+        properties.add("spring.datasource.url", () -> mysql == null
+                ? "jdbc:h2:mem:saved;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE"
+                : "jdbc:mysql://" + mysql + "/saved_test?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false");
+        properties.add("spring.datasource.username", () -> mysql == null ? "sa" : "root");
+        properties.add("spring.datasource.password", () -> mysql == null ? "" : System.getenv("TEST_MYSQL_PASSWORD"));
+    }
 
     @Autowired
     private SavedItemService service;

@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import vn.thithu9plus.common.exception.BusinessException;
 import vn.thithu9plus.common.security.JwtUtil;
@@ -40,17 +42,24 @@ import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.when;
 
 /**
- * Progress and wrong-answer review on an in-memory database; question-service is a mock.
- * The tables come from the entities, because H2 cannot run the MySQL-only syntax of V2.
+ * Progress and wrong-answer review against a database; question-service is a mock.
  */
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
-        "spring.datasource.url=jdbc:h2:mem:exam;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE",
-        "spring.datasource.username=sa",
-        "spring.datasource.password=",
-        "spring.flyway.enabled=false",
-        "spring.jpa.hibernate.ddl-auto=create"
-})
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class ReviewFlowTest {
+
+    /** H2 on a developer's machine; a real MySQL in CI, where TEST_MYSQL is its "host:port". */
+    @DynamicPropertySource
+    static void database(DynamicPropertyRegistry properties) {
+        String mysql = System.getenv("TEST_MYSQL");
+        properties.add("spring.datasource.url", () -> mysql == null
+                ? "jdbc:h2:mem:exam;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE"
+                : "jdbc:mysql://" + mysql + "/exam_test?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false");
+        properties.add("spring.datasource.username", () -> mysql == null ? "sa" : "root");
+        properties.add("spring.datasource.password", () -> mysql == null ? "" : System.getenv("TEST_MYSQL_PASSWORD"));
+        // H2 cannot run the MySQL-only syntax of V2, so there the tables come from the entities.
+        properties.add("spring.flyway.enabled", () -> mysql != null);
+        properties.add("spring.jpa.hibernate.ddl-auto", () -> mysql == null ? "create" : "none");
+    }
 
     private static final SubjectInfo TOAN = new SubjectInfo(1L, "TOAN", "Toán");
     private static final SubjectInfo HOA = new SubjectInfo(2L, "HOA", "Hóa học");
@@ -119,8 +128,8 @@ class ReviewFlowTest {
 
     /** Moves everything so far into the past, because timestamps have whole seconds. */
     private void anHourPasses() {
-        jdbc.update("update exam_sessions set submitted_at = dateadd(hour, -1, submitted_at) where user_id = ? and submitted_at is not null", user);
-        jdbc.update("update review_answers set answered_at = dateadd(hour, -1, answered_at) where user_id = ?", user);
+        jdbc.update("update exam_sessions set submitted_at = submitted_at - interval '1' hour where user_id = ? and submitted_at is not null", user);
+        jdbc.update("update review_answers set answered_at = answered_at - interval '1' hour where user_id = ?", user);
     }
 
     @Test

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Card, Chip, Icon, Page } from "@/components/common";
 import { api, ApiError, type School } from "@/lib/api";
+import { useSaved } from "@/lib/saved";
 
 const SCORE_BANDS = ["Mọi mức", "≥ 28", "25 - 28", "< 25"];
 const METHODS = ["Tất cả", "Điểm thi THPT", "Đánh giá tư duy (TSA)"];
@@ -39,8 +40,9 @@ export default function UniversitiesPage() {
   const [major, setMajor] = useState("Tất cả");
   const [method, setMethod] = useState("Tất cả");
 
-  const [favs, setFavs] = useState<Set<string>>(new Set());
-  const [favOnly, setFavOnly] = useState(false);
+  const { items, isSaved, toggle } = useSaved();
+  const [wantFavs, setFavOnly] = useState(false);
+  const favOnly = wantFavs && items !== null; // signing out turns the filter off
   const [selIds, setSelIds] = useState<number[]>([]);
   const [mode, setMode] = useState<"list" | "compare">("list");
   const [compared, setCompared] = useState<School[]>([]);
@@ -81,12 +83,11 @@ export default function UniversitiesPage() {
     const mv = methodValue(method);
     return (schools ?? []).filter((s) =>
       inBand(s, band)
-      && (!favOnly || favs.has(s.code))
+      && (!favOnly || isSaved("schools", s.code))
       && (major === "Tất cả" || s.highlightMajor === major)
       && (mv === "" || s.highlightMethod === mv));
-  }, [schools, band, favOnly, favs, major, method]);
+  }, [schools, band, favOnly, items, major, method]);
 
-  const toggleFav = (code: string) => setFavs((prev) => { const n = new Set(prev); n.has(code) ? n.delete(code) : n.add(code); return n; });
   const toggleSel = (id: number) => setSelIds((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : prev.length < 3 ? [...prev, id] : prev);
   const resetFilters = () => { setRegion("Tất cả"); setQ(""); setBand("Mọi mức"); setMajor("Tất cả"); setMethod("Tất cả"); setFavOnly(false); };
 
@@ -153,10 +154,12 @@ export default function UniversitiesPage() {
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm tên trường, mã trường (BKA, QHI...) hoặc ngành..."
             className="h-12 w-full rounded-xl border border-line bg-slate-50 pl-10 pr-3 text-sm outline-none focus:border-indigo-brand focus:bg-white" />
         </label>
-        <button type="button" onClick={() => setFavOnly((v) => !v)} aria-pressed={favOnly}
-          className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold ${favOnly ? "border-coral bg-red-50 text-coral" : "border-line bg-white hover:bg-slate-50"}`}>
-          <Icon n="bookmark" className="size-4" fill={favOnly} />Trường yêu thích
-        </button>
+        {items && (
+          <button type="button" onClick={() => setFavOnly((v) => !v)} aria-pressed={favOnly}
+            className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold ${favOnly ? "border-coral bg-red-50 text-coral" : "border-line bg-white hover:bg-slate-50"}`}>
+            <Icon n="bookmark" className="size-4" fill={favOnly} />Trường yêu thích ({items.schools.length})
+          </button>
+        )}
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -173,9 +176,9 @@ export default function UniversitiesPage() {
       ) : displayed.length === 0 ? (
         <Card className="mt-6 flex flex-col items-center gap-3 p-12 text-center">
           <span className="grid size-14 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n="cap" /></span>
-          <h2 className="text-xl">Chưa có dữ liệu trường</h2>
+          <h2 className="text-xl">{favOnly && !listError && !items.schools.length ? "Chưa có trường yêu thích" : "Chưa có dữ liệu trường"}</h2>
           <p className="max-w-sm text-sm text-slate-500">
-            {listError ? listError : (region !== "Tất cả" || q.trim() || band !== "Mọi mức" || major !== "Tất cả" || method !== "Tất cả" || favOnly) ? "Không tìm thấy trường phù hợp. Thử bỏ bớt điều kiện lọc." : "Dữ liệu điểm chuẩn trường đại học sẽ sớm được cập nhật."}
+            {listError ? listError : favOnly && !items.schools.length ? "Bấm biểu tượng đánh dấu ở mỗi trường để theo dõi." : (region !== "Tất cả" || q.trim() || band !== "Mọi mức" || major !== "Tất cả" || method !== "Tất cả" || favOnly) ? "Không tìm thấy trường phù hợp. Thử bỏ bớt điều kiện lọc." : "Dữ liệu điểm chuẩn trường đại học sẽ sớm được cập nhật."}
           </p>
         </Card>
       ) : (
@@ -186,9 +189,9 @@ export default function UniversitiesPage() {
               <Card as="article" key={s.id} className="flex flex-col p-6 transition hover:border-indigo-brand">
                 <div className="flex items-start justify-between">
                   <span className="grid size-12 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n="cap" /></span>
-                  <button type="button" onClick={() => toggleFav(s.code)} aria-pressed={favs.has(s.code)} aria-label="Yêu thích"
-                    className={`grid size-9 place-items-center rounded-xl border border-line ${favs.has(s.code) ? "bg-red-50 text-coral" : "text-slate-400 hover:bg-slate-50"}`}>
-                    <Icon n="bookmark" className="size-4" fill={favs.has(s.code)} />
+                  <button type="button" onClick={() => void toggle("schools", s.code)} aria-pressed={isSaved("schools", s.code)} aria-label={`Yêu thích ${s.name}`}
+                    className={`grid size-11 place-items-center rounded-xl border border-line ${isSaved("schools", s.code) ? "bg-red-50 text-coral" : "text-slate-400 hover:bg-slate-50"}`}>
+                    <Icon n="bookmark" className="size-4" fill={isSaved("schools", s.code)} />
                   </button>
                 </div>
                 <h3 className="mt-4 text-xl leading-snug">{s.name}</h3>

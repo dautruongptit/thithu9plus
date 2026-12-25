@@ -39,4 +39,7 @@ public class ReviewAnswer {
         this.correct = correct;
         this.answeredAt = answeredAt;
     }
+
+    public Long getQuestionId() { return questionId; }
+    public Instant getAnsweredAt() { return answeredAt; }
 }

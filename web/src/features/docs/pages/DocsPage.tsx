@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Card, Chip, Crumbs, Icon, Page } from "@/components/common";
 import { api, ApiError, type DocumentItem } from "@/lib/api";
+import { useSaved } from "@/lib/saved";
 import { DOC_SUBJECTS } from "../subjects";
 
 const fmtCount = (n: number) => (n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(n));
@@ -22,7 +23,8 @@ export default function DocsPage() {
   const [q, setQ] = useState("");
   const [docs, setDocs] = useState<DocumentItem[] | null>(null); // null = loading
   const [error, setError] = useState<string | null>(null);
-  const [saved, setSaved] = useState<Set<number>>(new Set());
+  const { items, isSaved, toggle } = useSaved();
+  const [savedOnly, setSavedOnly] = useState(false);
   const [fo, setFo] = useState(false);
 
   useEffect(() => {
@@ -41,6 +43,9 @@ export default function DocsPage() {
     }, 250); // debounce the search box
     return () => { active = false; clearTimeout(timer); };
   }, [subject, q]);
+
+  const onlySaved = savedOnly && items !== null; // signing out turns the filter off
+  const shown = onlySaved ? (docs ?? []).filter((d) => isSaved("documents", d.id)) : docs ?? [];
 
   const Filters = (
     <div className="space-y-6">
@@ -71,6 +76,12 @@ export default function DocsPage() {
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm theo tên tài liệu..."
             className="h-11 w-full rounded-xl border border-line bg-slate-50 pl-9 pr-3 text-sm outline-none focus:border-indigo-brand focus:bg-white" />
         </label>
+        {items && (
+          <button type="button" onClick={() => setSavedOnly((v) => !v)} aria-pressed={onlySaved}
+            className={`inline-flex h-11 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-bold ${onlySaved ? "border-indigo-brand bg-indigo-50 text-indigo-brand" : "border-line bg-white hover:bg-slate-50"}`}>
+            <Icon n="bookmark" className="size-4" fill={onlySaved} />Đã lưu ({items.documents.length})
+          </button>
+        )}
         <button onClick={() => setFo(!fo)} className="flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-bold lg:hidden">
           <Icon n="filter" className="size-4" />Bộ lọc{subject ? " (1)" : ""}
         </button>
@@ -84,17 +95,17 @@ export default function DocsPage() {
         <section className="lg:col-span-9" aria-label="Danh sách tài liệu">
           {docs === null ? (
             <Card className="p-10 text-center text-slate-500">Đang tải tài liệu…</Card>
-          ) : docs.length === 0 ? (
+          ) : shown.length === 0 ? (
             <Card className="flex flex-col items-center gap-3 p-12 text-center">
               <span className="grid size-14 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n="file" /></span>
-              <h2 className="text-xl">Chưa có tài liệu nào</h2>
+              <h2 className="text-xl">{onlySaved && !error ? "Chưa có tài liệu đã lưu" : "Chưa có tài liệu nào"}</h2>
               <p className="max-w-sm text-sm text-slate-500">
-                {error ? error : (subject || q.trim()) ? "Không tìm thấy tài liệu phù hợp với bộ lọc. Thử bỏ bớt điều kiện." : "Kho tài liệu sẽ sớm được cập nhật. Quay lại sau nhé!"}
+                {error ? error : onlySaved && !subject && !q.trim() ? "Bấm biểu tượng đánh dấu ở mỗi tài liệu để lưu lại và mở nhanh lần sau." : (subject || q.trim()) ? "Không tìm thấy tài liệu phù hợp với bộ lọc. Thử bỏ bớt điều kiện." : "Kho tài liệu sẽ sớm được cập nhật. Quay lại sau nhé!"}
               </p>
             </Card>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {docs.map((doc) => (
+              {shown.map((doc) => (
                 <Card as="article" key={doc.id} className="group flex flex-col p-4 transition hover:border-indigo-brand">
                   <div className="relative aspect-[1/1.2] overflow-hidden rounded-xl border border-line bg-white p-4">
                     <div className="space-y-1.5">
@@ -114,10 +125,10 @@ export default function DocsPage() {
                   <div className="mt-3 flex items-center gap-4 text-xs text-slate-500">
                     <span className="flex items-center gap-1"><Icon n="down" className="size-4" />{fmtCount(doc.downloads)}</span>
                     <span className="flex items-center gap-1"><Icon n="file" className="size-4" />{fmtSize(doc.fileSize)}</span>
-                    <button onClick={() => { const n = new Set(saved); n.has(doc.id) ? n.delete(doc.id) : n.add(doc.id); setSaved(n); }}
-                      aria-pressed={saved.has(doc.id)} aria-label="Lưu tài liệu"
-                      className={`ml-auto grid size-9 place-items-center rounded-xl border border-line ${saved.has(doc.id) ? "bg-indigo-brand text-white" : ""}`}>
-                      <Icon n="bookmark" className="size-4" fill={saved.has(doc.id)} />
+                    <button type="button" onClick={() => void toggle("documents", doc.id)}
+                      aria-pressed={isSaved("documents", doc.id)} aria-label={`Lưu tài liệu ${doc.title}`}
+                      className={`ml-auto grid size-11 place-items-center rounded-xl border border-line ${isSaved("documents", doc.id) ? "bg-indigo-brand text-white" : "hover:bg-slate-50"}`}>
+                      <Icon n="bookmark" className="size-4" fill={isSaved("documents", doc.id)} />
                     </button>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-2">

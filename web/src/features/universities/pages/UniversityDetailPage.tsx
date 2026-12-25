@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Card, Chip, Icon, Page } from "@/components/common";
 import { api, ApiError, type Major, type SchoolDetail } from "@/lib/api";
+import { useSaved } from "@/lib/saved";
 
 /** Reads the school code from the hash: #/tra-cuu/BKA -> "BKA". */
 function useCodeFromHash(): string {
@@ -50,7 +51,7 @@ export default function UniversityDetailPage() {
   const code = useCodeFromHash();
   const [school, setSchool] = useState<SchoolDetail | null | undefined>(undefined); // undefined=loading, null=not found
   const [error, setError] = useState<string | null>(null);
-  const [fav, setFav] = useState(false);
+  const { isSaved, toggle } = useSaved();
   const [tab, setTab] = useState<"THPT" | "TSA">("THPT");
   const [query, setQuery] = useState("");
 
@@ -75,6 +76,8 @@ export default function UniversityDetailPage() {
       .filter((m) => m.method === tab)
       .filter((m) => !q || m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q));
   }, [school, tab, query]);
+
+  const fav = !!school && isSaved("schools", school.code);
 
   return (
     <Page title={school ? `Chi tiết ${school.name}` : "Chi tiết trường"}>
@@ -114,7 +117,7 @@ export default function UniversityDetailPage() {
                 </div>
               </div>
               <div className="flex gap-2">
-                <button type="button" onClick={() => setFav((f) => !f)} aria-pressed={fav}
+                <button type="button" onClick={() => void toggle("schools", school.code)} aria-pressed={fav}
                   className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold ${fav ? "border-coral bg-red-50 text-coral" : "border-line bg-white hover:bg-slate-50"}`}>
                   <Icon n="bookmark" className="size-4" fill={fav} />Yêu thích
                 </button>

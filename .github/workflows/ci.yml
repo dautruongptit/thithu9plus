@@ -56,6 +56,17 @@ jobs:
     needs: changes
     if: needs.changes.outputs.api == 'true'
     runs-on: ubuntu-latest
+    # Same version as docker-compose.yml, so migrations and queries are tried on the real database.
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only
+        ports: ['3306:3306']
+        options: --health-cmd "mysqladmin ping -h 127.0.0.1 -pci-only" --health-interval 5s --health-retries 24
+    env:
+      TEST_MYSQL: 127.0.0.1:3306
+      TEST_MYSQL_PASSWORD: ci-only
     defaults:
       run:
         working-directory: api

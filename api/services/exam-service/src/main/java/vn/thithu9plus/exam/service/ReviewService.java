@@ -1,6 +1,7 @@
 package vn.thithu9plus.exam.service;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Limit;
 import org.springframework.stereotype.Service;
 import vn.thithu9plus.common.exception.BusinessException;
 import vn.thithu9plus.exam.client.QuestionClient;
@@ -20,8 +21,7 @@ import vn.thithu9plus.exam.dto.SessionResponse;
 import vn.thithu9plus.exam.repository.ExamSessionRepository;
 import vn.thithu9plus.exam.repository.ReviewAnswerRepository;
 import vn.thithu9plus.exam.repository.SessionQuestionRepository;
-import vn.thithu9plus.exam.repository.SessionQuestionRepository.TopicTally;
-import vn.thithu9plus.exam.repository.SessionQuestionRepository.WrongQuestion;
+import vn.thithu9plus.exam.repository.SessionQuestionRepository.MarkedQuestion;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -40,6 +40,10 @@ import java.util.stream.Collectors;
  */
 @Service
 public class ReviewService {
+
+    /** {@code sessionQuestionId}: the latest copy of the question. */
+    private record WrongQuestion(Long sessionQuestionId, Long topicId, long wrongCount) {
+    }
 
     static final int ROUND = 20;
     private static final int SCORES_SHOWN = 10;
@@ -62,8 +66,9 @@ public class ReviewService {
         if (papers.isEmpty()) {
             return new ProgressResponse(0, List.of());
         }
-        List<TopicTally> tallies = questionRepository.tallyByTopic(userId);
-        List<WrongQuestion> wrong = questionRepository.findToReview(userId);
+        List<MarkedQuestion> marked = questionRepository.findMarked(userId);
+        Map<Long, List<MarkedQuestion>> markedByTopic = marked.stream().collect(Collectors.groupingBy(MarkedQuestion::getTopicId));
+        List<WrongQuestion> wrong = stillWrong(userId, marked);
         Map<Long, TopicInfo> topics = topicsById();
 
         List<SubjectProgress> subjects = new ArrayList<>();
@@ -72,16 +77,17 @@ public class ReviewService {
                     .filter(p -> Objects.equals(ExamHistoryService.subjectId(p), subject.id()))
                     .map(p -> new PaperScore(p.getId(), p.getScore() == null ? 0.0 : p.getScore(), p.getSubmittedAt()))
                     .toList();
-            List<TopicProgress> byTopic = tallies.stream()
-                    .filter(t -> belongsTo(topics, t.getTopicId(), subject.id()))
-                    .map(t -> new TopicProgress(t.getTopicId(), topics.get(t.getTopicId()).name(), t.getCorrect(), t.getTotal()))
+            List<TopicProgress> byTopic = markedByTopic.entrySet().stream()
+                    .filter(t -> belongsTo(topics, t.getKey(), subject.id()))
+                    .map(t -> new TopicProgress(t.getKey(), topics.get(t.getKey()).name(),
+                            (int) t.getValue().stream().filter(MarkedQuestion::getCorrect).count(), t.getValue().size()))
                     .sorted(Comparator.comparingDouble((TopicProgress t) -> (double) t.correct() / t.total())
                             .thenComparing(TopicProgress::total, Comparator.reverseOrder()))
                     .toList();
             if (scores.isEmpty() && byTopic.isEmpty()) {
                 continue;
             }
-            int toReview = (int) wrong.stream().filter(w -> belongsTo(topics, w.getTopicId(), subject.id())).count();
+            int toReview = (int) wrong.stream().filter(w -> belongsTo(topics, w.topicId(), subject.id())).count();
             subjects.add(new SubjectProgress(subject, scores.size(),
                     scores.isEmpty() ? null : round(scores.stream().mapToDouble(PaperScore::score).average().orElse(0)),
                     scores.isEmpty() ? null : scores.stream().mapToDouble(PaperScore::score).max().orElse(0),
@@ -92,31 +98,31 @@ public class ReviewService {
 
     /** The next round of one subject: the most often missed first, then the ones waiting longest. */
     public ReviewResponse toReview(long userId, long subjectId) {
-        List<WrongQuestion> wrong = questionRepository.findToReview(userId);
+        List<WrongQuestion> wrong = stillWrong(userId, questionRepository.findMarked(userId));
         if (wrong.isEmpty()) {
             return new ReviewResponse(0, List.of());
         }
         Map<Long, TopicInfo> topics = topicsById();
         List<WrongQuestion> mine = wrong.stream()
-                .filter(w -> belongsTo(topics, w.getTopicId(), subjectId))
-                .sorted(Comparator.comparing(WrongQuestion::getWrongCount).reversed()
-                        .thenComparing(WrongQuestion::getSessionQuestionId))
+                .filter(w -> belongsTo(topics, w.topicId(), subjectId))
+                .sorted(Comparator.comparing(WrongQuestion::wrongCount).reversed()
+                        .thenComparing(WrongQuestion::sessionQuestionId))
                 .toList();
         List<WrongQuestion> round = mine.subList(0, Math.min(ROUND, mine.size()));
         Map<Long, SessionQuestion> byId = questionRepository
-                .findAllById(round.stream().map(WrongQuestion::getSessionQuestionId).toList()).stream()
+                .findAllById(round.stream().map(WrongQuestion::sessionQuestionId).toList()).stream()
                 .collect(Collectors.toMap(SessionQuestion::getId, Function.identity()));
         return new ReviewResponse(mine.size(), round.stream().map(w -> {
-            SessionQuestion q = byId.get(w.getSessionQuestionId());
-            return new ReviewResponse.ReviewQuestion(q.getQuestionId(), topics.get(w.getTopicId()).name(), q.getType(),
-                    q.getContent(), w.getWrongCount(), q.getOptions().stream()
+            SessionQuestion q = byId.get(w.sessionQuestionId());
+            return new ReviewResponse.ReviewQuestion(q.getQuestionId(), topics.get(w.topicId()).name(), q.getType(),
+                    q.getContent(), w.wrongCount(), q.getOptions().stream()
                     .map(o -> new SessionResponse.RoomOption(o.id(), o.content(), o.position())).toList());
         }).toList());
     }
 
     /** Marks one answer. Only questions from the student's own handed-in papers, because the reply has the solution. */
     public ResultResponse.ResultQuestion answer(long userId, long questionId, ReviewAnswerRequest req) {
-        SessionQuestion question = questionRepository.findSeen(userId, questionId).stream().findFirst()
+        SessionQuestion question = questionRepository.findSeen(userId, questionId, Limit.of(1)).stream().findFirst()
                 .orElseThrow(() -> new BusinessException(404, "QUESTION_NOT_FOUND", "Không tìm thấy câu hỏi trong các bài bạn đã nộp"));
         ResultResponse.ResultQuestion result = ExamService.mark(question,
                 req.selectedOptionIds(), req.falseOptionIds(), req.textAnswer());
@@ -129,6 +135,21 @@ public class ReviewService {
             }
         }
         return result;
+    }
+
+    private List<WrongQuestion> stillWrong(long userId, List<MarkedQuestion> marked) {
+        Map<Long, Instant> learned = reviewRepository.findByUserIdAndCorrectTrue(userId).stream()
+                .collect(Collectors.toMap(ReviewAnswer::getQuestionId, ReviewAnswer::getAnsweredAt));
+        List<WrongQuestion> wrong = new ArrayList<>();
+        marked.stream().collect(Collectors.groupingBy(MarkedQuestion::getQuestionId)).forEach((questionId, answers) -> {
+            MarkedQuestion latest = answers.get(answers.size() - 1); // oldest first
+            Instant learnedAt = learned.get(questionId);
+            if (!latest.getCorrect() && (learnedAt == null || learnedAt.isBefore(latest.getSubmittedAt()))) {
+                wrong.add(new WrongQuestion(latest.getId(), latest.getTopicId(),
+                        answers.stream().filter(a -> !a.getCorrect()).count()));
+            }
+        });
+        return wrong;
     }
 
     private Map<Long, TopicInfo> topicsById() {
