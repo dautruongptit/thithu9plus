@@ -22,7 +22,7 @@ export default function PartTabs({ parts, active, count, onSelect, dark = false 
             <span className="flex items-baseline justify-between gap-1">
               <span className="text-sm font-extrabold">{PART_NAME[p]}</span>
               <span className="flex items-center gap-1 font-mono text-xs font-bold">
-                {flagged > 0 && <span className="flex items-center text-amber-400" aria-label={`${flagged} câu xem lại`}><Icon n="flag" className="size-3" />{flagged}</span>}
+                {flagged > 0 && <span className={`flex items-center ${on ? "" : "text-coral"}`} aria-label={`${flagged} câu xem lại`}><Icon n="flag" className="size-3" />{flagged}</span>}
                 {done}/{total}
               </span>
             </span>

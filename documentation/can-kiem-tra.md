@@ -9,6 +9,7 @@ Lưu ý: chạy trên máy không có backend nên phần thi cần dữ liệu 
 
 ### Phòng thi
 - [ ] Ba tab Phần I / II / III: chuyển qua lại không mất đáp án, mỗi phần một màu, đánh số câu riêng.
+- [ ] Khung Phiếu trả lời giữ như cũ: hiện cả ba phần cùng lúc, có thanh tiến độ.
 - [ ] Phiếu tô đáp án: chọn phần ngay trên phiếu, đáp án khớp với phần làm bài.
 - [ ] Đang làm thì tải lại trang: vào lại đúng bài, đủ đáp án, đồng hồ chạy tiếp.
 - [ ] Bấm X thoát ra: trang chọn môn hiện "Bài thi ... đang làm dở" và nút Làm tiếp.

@@ -117,30 +117,39 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
   const clock = `${left >= 3600 ? pad(Math.floor(left / 3600)) + ":" : ""}${pad(Math.floor((left % 3600) / 60))}:${pad(left % 60)}`;
   const tabs = <PartTabs parts={parts} active={q.type} count={count} onSelect={goPart} dark={D} />;
 
+  // Answer sheet panel: every part at once, whichever part is open.
   const Matrix = (
     <div>
-      <p className="mb-2 text-sm font-bold">{PART_NAME[q.type]} · {PART_KIND[q.type]}</p>
-      <div className="grid grid-cols-6 gap-2 sm:grid-cols-10 lg:grid-cols-5">
-        {questions.map((x, i) => {
-          if (x.type !== q.type) return null;
-          const cls = flags.includes(i) ? "border-amber-400 bg-amber-400 text-ink" : isAnswered(x, answers) ? PART_FILL[x.type] : D ? "border-slate-600 text-slate-300" : "border-line bg-white text-slate-600";
-          return (
-            <button key={x.questionId} type="button" onClick={() => go(i)} aria-label={`${PART_NAME[x.type]} câu ${partNo(questions, i)}`} aria-current={i === cur}
-              className={`grid h-11 place-items-center rounded-xl border font-mono text-sm font-bold transition ${cls} ${i === cur ? "ring-2 ring-mint ring-offset-2 " + (D ? "ring-offset-ink" : "ring-offset-white") : ""}`}>
-              {partNo(questions, i)}
-            </button>
-          );
-        })}
+      <div className="mb-1.5 flex justify-between text-sm font-bold"><span>Tiến độ</span><span className="font-mono">{done}/{TOTAL}</span></div>
+      <div className={`mb-5 h-3 overflow-hidden rounded-full ${D ? "bg-slate-700" : "bg-slate-200"}`} role="progressbar" aria-label="Tiến độ" aria-valuenow={done} aria-valuemax={TOTAL}>
+        <div className="h-full rounded-full bg-mint transition-all" style={{ width: `${TOTAL ? (done / TOTAL) * 100 : 0}%` }} />
       </div>
+      {parts.map((p) => (
+        <div key={p} className="mb-3">
+          <p className="mb-1.5 text-xs font-bold text-slate-400">{PART_NAME[p]}</p>
+          <div className="grid grid-cols-5 gap-2 sm:grid-cols-10 lg:grid-cols-5">
+            {questions.map((x, i) => {
+              if (x.type !== p) return null;
+              const cls = flags.includes(i) ? "border-coral bg-coral text-white" : isAnswered(x, answers) ? "border-indigo-brand bg-indigo-brand text-white" : D ? "border-slate-600 text-slate-300" : "border-line bg-white text-slate-600";
+              return (
+                <button key={x.questionId} type="button" onClick={() => go(i)} aria-label={`${PART_NAME[p]} câu ${partNo(questions, i)}`} aria-current={i === cur}
+                  className={`grid aspect-square place-items-center rounded-xl border font-mono text-sm font-bold transition ${cls} ${i === cur ? "ring-2 ring-mint ring-offset-2 " + (D ? "ring-offset-ink" : "ring-offset-white") : ""}`}>
+                  {partNo(questions, i)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+      <button type="button" onClick={() => { setPaper(true); setSheet(false); }}
+        className={`w-full rounded-2xl border-2 border-indigo-brand px-4 py-2.5 text-sm font-bold ${D ? "text-indigo-400" : "text-indigo-brand"}`}>
+        Phiếu tô đáp án
+      </button>
       <ul className={`mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold ${D ? "text-slate-400" : "text-slate-500"}`}>
-        <li className="flex items-center gap-1.5"><i className={`size-3 rounded border ${PART_FILL[q.type]}`} />Đã làm</li>
-        <li className="flex items-center gap-1.5"><i className="size-3 rounded bg-amber-400" />Xem lại</li>
+        <li className="flex items-center gap-1.5"><i className="size-3 rounded bg-indigo-brand" />Đã làm</li>
+        <li className="flex items-center gap-1.5"><i className="size-3 rounded bg-coral" />Xem lại</li>
         <li className="flex items-center gap-1.5"><i className="size-3 rounded border border-slate-400" />Chưa làm</li>
       </ul>
-      <button type="button" onClick={() => { setPaper(true); setSheet(false); }}
-        className={`mt-4 w-full rounded-2xl border-2 px-4 py-2.5 text-sm font-bold ${D ? "border-slate-500 text-slate-100 hover:border-slate-300" : "border-indigo-brand text-indigo-brand"}`}>
-        Mở phiếu tô đáp án
-      </button>
     </div>
   );
 
@@ -168,7 +177,7 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
           <section aria-label={`${PART_NAME[q.type]} câu ${partNo(questions, cur)}`} className={`rounded-3xl border p-4 md:p-8 ${card}`}>
             <div className="flex items-center justify-between gap-3">
               <h2 className={`rounded-full border px-3.5 py-1.5 font-mono text-sm font-bold ${PART_FILL[q.type]}`}>Câu {partNo(questions, cur)} / {count(q.type).total}</h2>
-              <button type="button" onClick={toggleFlag} aria-pressed={flagged} className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold ${flagged ? "border-amber-400 bg-amber-400 text-ink" : "border-amber-400 text-amber-500"}`}>
+              <button type="button" onClick={toggleFlag} aria-pressed={flagged} className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold ${flagged ? "border-coral bg-coral text-white" : "border-coral text-coral"}`}>
                 <Icon n="flag" className="size-3.5" />{flagged ? "Đã đánh dấu" : "Xem lại"}
               </button>
             </div>
@@ -249,7 +258,6 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
                 <button type="button" onClick={() => setSheet(false)} aria-label="Đóng" className={`grid size-10 place-items-center rounded-full border ${edge}`}><Icon n="x" className="size-4" /></button>
               </span>
             </div>
-            <PartTabs parts={parts} active={q.type} count={count} dark={D} onSelect={(p) => { goPart(p); setSheet(true); }} />
             {Matrix}
           </div>
         </div>
