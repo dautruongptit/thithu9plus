@@ -6,6 +6,7 @@ import vn.thithu9plus.school.domain.School;
 import vn.thithu9plus.school.domain.SchoolMajor;
 import vn.thithu9plus.school.dto.SchoolDetailResponse;
 
+import vn.thithu9plus.school.repository.RetiredSchoolCodeRepository;
 import vn.thithu9plus.school.repository.SchoolRepository;
 
 import java.math.BigDecimal;
@@ -20,7 +21,7 @@ import static org.mockito.Mockito.when;
 class SchoolServiceTest {
 
     private final SchoolRepository repository = mock(SchoolRepository.class);
-    private final SchoolService service = new SchoolService(repository);
+    private final SchoolService service = new SchoolService(repository, mock(RetiredSchoolCodeRepository.class));
 
     private School school(long id, String code, String name, String region, List<Double> scores,
                           String tuition, Integer emp, Double rating, String review) {

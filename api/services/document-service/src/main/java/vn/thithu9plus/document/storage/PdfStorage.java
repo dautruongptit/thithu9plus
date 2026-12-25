@@ -6,6 +6,8 @@ import org.springframework.web.multipart.MultipartFile;
 import vn.thithu9plus.common.exception.BusinessException;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -19,6 +21,8 @@ import java.util.UUID;
 @Component
 public class PdfStorage {
 
+    private static final byte[] PDF_MAGIC = "%PDF-".getBytes(StandardCharsets.US_ASCII);
+
     private final Path dir;
 
     public PdfStorage(@Value("${app.document.dir:documents}") String dir) {
@@ -27,16 +31,13 @@ public class PdfStorage {
 
     public String store(MultipartFile file) {
         if (file == null || file.isEmpty()) {
-            throw new BusinessException(400, "EMPTY_FILE", "Tệp rỗng");
-        }
-        String contentType = file.getContentType();
-        boolean pdfByType = "application/pdf".equalsIgnoreCase(contentType);
-        boolean pdfByName = file.getOriginalFilename() != null
-                && file.getOriginalFilename().toLowerCase().endsWith(".pdf");
-        if (!pdfByType && !pdfByName) {
-            throw new BusinessException(400, "NOT_PDF", "Chỉ chấp nhận tệp PDF");
+            throw new BusinessException(400, "EMPTY_FILE", "Bạn chưa chọn tệp, hoặc tệp rỗng");
         }
         try {
+            // The name and the declared type come from the client; only the content counts.
+            if (!startsLikePdf(file)) {
+                throw new BusinessException(400, "NOT_PDF", "Tệp này không phải PDF. Hãy chọn một tệp PDF thật.");
+            }
             Files.createDirectories(dir);
             String name = UUID.randomUUID().toString().replace("-", "") + ".pdf";
             Path target = dir.resolve(name).normalize();
@@ -47,6 +48,12 @@ public class PdfStorage {
             return name;
         } catch (IOException e) {
             throw new BusinessException(500, "UPLOAD_FAILED", "Lưu tài liệu thất bại");
+        }
+    }
+
+    private static boolean startsLikePdf(MultipartFile file) throws IOException {
+        try (InputStream in = file.getInputStream()) {
+            return Arrays.equals(in.readNBytes(PDF_MAGIC.length), PDF_MAGIC);
         }
     }
 

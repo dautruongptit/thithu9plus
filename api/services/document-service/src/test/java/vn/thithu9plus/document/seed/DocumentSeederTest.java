@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import vn.thithu9plus.document.domain.Document;
+import vn.thithu9plus.document.repository.DeletedSeedRepository;
 import vn.thithu9plus.document.repository.DocumentRepository;
 import vn.thithu9plus.document.storage.PdfStorage;
 
@@ -40,6 +41,7 @@ class DocumentSeederTest {
 
     private Path dir;
     private final DocumentRepository repository = mock(DocumentRepository.class);
+    private final DeletedSeedRepository deletedSeeds = mock(DeletedSeedRepository.class);
     /** Records by file path, in insertion order: a tiny stand-in for the table. */
     private final Map<String, Document> table = new LinkedHashMap<>();
 
@@ -57,12 +59,12 @@ class DocumentSeederTest {
     }
 
     private void seed() {
-        new DocumentSeeder(repository, new PdfStorage(dir.toString()), true).run();
+        new DocumentSeeder(repository, deletedSeeds, new PdfStorage(dir.toString()), true).run();
     }
 
     @Test
     void disabled_doesNothing() {
-        new DocumentSeeder(repository, new PdfStorage(dir.toString()), false).run();
+        new DocumentSeeder(repository, deletedSeeds, new PdfStorage(dir.toString()), false).run();
         verifyNoInteractions(repository);
         assertTrue(Files.notExists(dir));
     }
@@ -123,6 +125,14 @@ class DocumentSeederTest {
         verify(repository, times(1)).updateFileSize(anyLong(), anyLong());
         verify(repository, times(COUNT)).save(any());
         assertEquals(7, doc.getDownloads());
+    }
+
+    @Test
+    void documentDeletedByAdmin_staysDeleted() {
+        when(deletedSeeds.existsById(FIRST.storedName())).thenReturn(true);
+        seed();
+        assertEquals(COUNT - 1, table.size());
+        assertTrue(Files.notExists(dir.resolve(FIRST.storedName())));
     }
 
     @Test

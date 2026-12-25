@@ -3,28 +3,35 @@ package vn.thithu9plus.school.service;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.thithu9plus.common.exception.BusinessException;
+import vn.thithu9plus.school.domain.RetiredSchoolCode;
 import vn.thithu9plus.school.domain.School;
 import vn.thithu9plus.school.domain.SchoolMajor;
+import vn.thithu9plus.school.dto.MajorRequest;
 import vn.thithu9plus.school.dto.MajorResponse;
 import vn.thithu9plus.school.dto.SchoolDetailResponse;
 import vn.thithu9plus.school.dto.SchoolRequest;
 import vn.thithu9plus.school.dto.SchoolResponse;
+import vn.thithu9plus.school.repository.RetiredSchoolCodeRepository;
 import vn.thithu9plus.school.repository.SchoolRepository;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Optional;
+import java.util.Locale;
+import java.util.Map;
 
 @Service
 public class SchoolService {
 
     private final SchoolRepository repository;
+    private final RetiredSchoolCodeRepository retiredCodes;
 
-    public SchoolService(SchoolRepository repository) {
+    public SchoolService(SchoolRepository repository, RetiredSchoolCodeRepository retiredCodes) {
         this.repository = repository;
+        this.retiredCodes = retiredCodes;
     }
 
     @Transactional(readOnly = true)
@@ -65,23 +72,37 @@ public class SchoolService {
 
     @Transactional
     public SchoolResponse create(SchoolRequest req) {
-        School school = apply(new School(), req);
-        return toResponse(repository.save(school));
+        SchoolRequest clean = SchoolValidator.check(req);
+        requireFreeCode(clean.code(), null);
+        // Flush here so a code taken a moment ago still surfaces as 409 (see SchoolErrorHandler).
+        return toResponse(repository.saveAndFlush(apply(new School(), clean)));
     }
 
     @Transactional
     public SchoolResponse update(long id, SchoolRequest req) {
+        SchoolRequest clean = SchoolValidator.check(req);
         School school = repository.findById(id).orElseThrow(SchoolService::notFound);
-        apply(school, req);
-        return toResponse(repository.save(school));
+        requireFreeCode(clean.code(), id);
+        String oldCode = school.getCode();
+        apply(school, clean);
+        if (!oldCode.equalsIgnoreCase(clean.code())) {
+            retiredCodes.save(new RetiredSchoolCode(oldCode));
+        }
+        return toResponse(repository.saveAndFlush(school));
     }
 
     @Transactional
     public void delete(long id) {
-        if (!repository.existsById(id)) {
-            throw notFound();
-        }
-        repository.deleteById(id);
+        School school = repository.findById(id).orElseThrow(SchoolService::notFound);
+        repository.delete(school);
+        retiredCodes.save(new RetiredSchoolCode(school.getCode()));
+    }
+
+    /** @param ownId the school being edited, or null when creating */
+    private void requireFreeCode(String code, Long ownId) {
+        repository.findByCode(code).filter(s -> !s.getId().equals(ownId)).ifPresent(s -> {
+            throw new BusinessException(409, "DUPLICATE_CODE", "Mã trường " + code + " đã dùng cho " + s.getName());
+        });
     }
 
     private static BusinessException notFound() {
@@ -101,7 +122,43 @@ public class SchoolService {
         school.setRating(req.rating());
         school.setReview(req.review());
         school.setDescription(req.description());
+        if (req.majors() != null) {
+            applyMajors(school, req.majors());
+        }
         return school;
+    }
+
+    /**
+     * Matches rows by (code, method) and edits them in place. Clearing the list and adding
+     * new rows would break the unique key, because Hibernate inserts before it deletes.
+     */
+    private static void applyMajors(School school, List<MajorRequest> rows) {
+        Map<String, SchoolMajor> current = new HashMap<>();
+        for (SchoolMajor m : school.getMajors()) {
+            current.put(majorKey(m.getCode(), m.getMethod()), m);
+        }
+        List<SchoolMajor> kept = new ArrayList<>();
+        for (int i = 0; i < rows.size(); i++) {
+            MajorRequest row = rows.get(i);
+            SchoolMajor major = current.get(majorKey(row.code(), row.method()));
+            if (major == null) {
+                major = new SchoolMajor();
+                major.setCode(row.code());
+                major.setMethod(row.method());
+                school.addMajor(major);
+            }
+            major.setName(row.name());
+            major.setCombos(row.combos().isEmpty() ? null : String.join(",", row.combos()));
+            major.setScore2024(row.score2024());
+            major.setScore2025(row.score2025());
+            major.setPosition(i);
+            kept.add(major);
+        }
+        school.getMajors().removeIf(m -> kept.stream().noneMatch(k -> k == m));
+    }
+
+    private static String majorKey(String code, String method) {
+        return code.toUpperCase(Locale.ROOT) + "|" + method.toUpperCase(Locale.ROOT);
     }
 
     private static String blankToNull(String s) {
@@ -161,8 +218,15 @@ public class SchoolService {
                 m.getMethod(), m.getScore2024(), m.getScore2025(), delta);
     }
 
+    /** Sorted here because {@code @OrderBy} only applies on load, not after an edit. */
+    private static List<SchoolMajor> orderedMajors(School s) {
+        return s.getMajors() == null ? List.of() : s.getMajors().stream()
+                .sorted(Comparator.comparingInt(SchoolMajor::getPosition))
+                .toList();
+    }
+
     static SchoolResponse toResponse(School s) {
-        List<SchoolMajor> majors = s.getMajors() == null ? List.of() : s.getMajors();
+        List<SchoolMajor> majors = orderedMajors(s);
         SchoolMajor hi = majors.isEmpty() ? null : majors.get(0);
         return new SchoolResponse(
                 s.getId(), s.getCode(), s.getName(), s.getType(), s.getRegion(),
@@ -179,7 +243,7 @@ public class SchoolService {
     }
 
     static SchoolDetailResponse toDetail(School s) {
-        List<SchoolMajor> majors = s.getMajors() == null ? List.of() : s.getMajors();
+        List<SchoolMajor> majors = orderedMajors(s);
         // Headline stats over THPT only (TSA is a different scale, shown in its own tab).
         List<BigDecimal> primary2025 = primaryMajors(majors).stream()
                 .map(SchoolMajor::getScore2025)

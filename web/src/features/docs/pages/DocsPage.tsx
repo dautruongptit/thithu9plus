@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { Card, Chip, Crumbs, Icon, Page } from "@/components/common";
 import { api, ApiError, type DocumentItem } from "@/lib/api";
-
-// Must match documents.subject in the database exactly (the API filters by equality).
-const SUBJECTS = ["Toán", "Vật lí", "Hóa học", "Sinh học", "Tiếng Anh"];
+import { DOC_SUBJECTS } from "../subjects";
 
 const fmtCount = (n: number) => (n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(n));
 
@@ -49,7 +47,7 @@ export default function DocsPage() {
       <fieldset>
         <legend className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Môn</legend>
         <div className="flex flex-wrap gap-2">
-          {SUBJECTS.map((o) => (
+          {DOC_SUBJECTS.map((o) => (
             <button key={o} aria-pressed={subject === o} onClick={() => setSubject(subject === o ? null : o)}
               className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${subject === o ? "border-indigo-brand bg-indigo-brand text-white" : "border-line bg-white hover:border-indigo-300"}`}>
               {o}

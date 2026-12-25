@@ -7,9 +7,12 @@ import java.util.List;
  * Sources and the build script live in {@code tools/pdf}. They have not been
  * reviewed by a teacher, and each PDF says so.
  */
-final class DocumentSeedData {
+public final class DocumentSeedData {
 
     static final String RESOURCE_DIR = "data/documents/";
+
+    /** Uploads are stored as 32 hex characters, so this prefix can never clash with one. */
+    static final String STORED_PREFIX = "seed-";
 
     private static final String SUMMARY = "Tổng hợp kiến thức";
     private static final String PRACTICE = "Bài tập tự luyện";
@@ -21,10 +24,14 @@ final class DocumentSeedData {
     /** {@code file} is both the resource name and, prefixed with "seed-", the stored name. */
     record SeedDocument(String file, String title, String subject, String topic, String description) {
 
-        /** Uploads are stored as 32 hex characters, so this prefix can never clash with one. */
         String storedName() {
-            return "seed-" + file;
+            return STORED_PREFIX + file;
         }
+    }
+
+    /** Whether a stored file came from this list rather than from an admin upload. */
+    public static boolean isSeedFile(String filePath) {
+        return filePath != null && filePath.startsWith(STORED_PREFIX);
     }
 
     /** Display order. The list API sorts newest first, so the seeder inserts these in reverse. */

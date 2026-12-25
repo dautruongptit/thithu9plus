@@ -10,6 +10,7 @@ export const ROUTES = {
   login: "/dang-nhap",
   resetPassword: "/dat-lai-mat-khau",
   search: "/tim-kiem",
+  admin: "/quan-tri",
 } as const;
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
