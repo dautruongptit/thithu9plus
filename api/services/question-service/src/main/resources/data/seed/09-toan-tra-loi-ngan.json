@@ -1,0 +1,156 @@
+{
+  "code": "TOAN",
+  "name": "Toán",
+  "topics": [
+    {
+      "code": "LUYENTINH",
+      "name": "Luyện tính toán",
+      "questions": [
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Cho y = 3x² + 2x. Tính y'(2).",
+          "difficulty": 4,
+          "explanation": "y' = 6x + 2.",
+          "answers": [
+            "14"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Cho y = 2x² - 5x. Tính y'(3).",
+          "difficulty": 4,
+          "explanation": "y' = 4x - 5.",
+          "answers": [
+            "7"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Cho y = 5x² + 4x. Tính y'(1).",
+          "difficulty": 4,
+          "explanation": "y' = 10x + 4.",
+          "answers": [
+            "14"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Cho y = 4x² - 1x. Tính y'(2).",
+          "difficulty": 4,
+          "explanation": "y' = 8x - 1.",
+          "answers": [
+            "15"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Cấp số cộng có u₁ = 2, công sai d = 3. Tính tổng 10 số hạng đầu.",
+          "difficulty": 4,
+          "explanation": "Sₙ = n(2u₁ + (n-1)d)/2.",
+          "answers": [
+            "155"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Cấp số cộng có u₁ = 5, công sai d = 2. Tính tổng 12 số hạng đầu.",
+          "difficulty": 4,
+          "explanation": "Sₙ = n(2u₁ + (n-1)d)/2.",
+          "answers": [
+            "192"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Cấp số cộng có u₁ = 1, công sai d = 4. Tính tổng 15 số hạng đầu.",
+          "difficulty": 4,
+          "explanation": "Sₙ = n(2u₁ + (n-1)d)/2.",
+          "answers": [
+            "435"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Cấp số cộng có u₁ = 7, công sai d = 5. Tính tổng 8 số hạng đầu.",
+          "difficulty": 4,
+          "explanation": "Sₙ = n(2u₁ + (n-1)d)/2.",
+          "answers": [
+            "196"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Tính tích phân từ 0 đến 2 của hàm số f(x) = 3x.",
+          "difficulty": 4,
+          "explanation": "Bằng 3·2²/2.",
+          "answers": [
+            "6"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Tính tích phân từ 0 đến 4 của hàm số f(x) = 2x.",
+          "difficulty": 4,
+          "explanation": "Bằng 2·4²/2.",
+          "answers": [
+            "16"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Tính tích phân từ 0 đến 3 của hàm số f(x) = 4x.",
+          "difficulty": 4,
+          "explanation": "Bằng 4·3²/2.",
+          "answers": [
+            "18"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Tính tích phân từ 0 đến 2 của hàm số f(x) = 6x.",
+          "difficulty": 4,
+          "explanation": "Bằng 6·2²/2.",
+          "answers": [
+            "12"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Trong không gian Oxyz, tính độ dài vectơ (2; 3; 6).",
+          "difficulty": 4,
+          "explanation": "Căn bậc hai của tổng bình phương các tọa độ.",
+          "answers": [
+            "7"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Trong không gian Oxyz, tính độ dài vectơ (1; 2; 2).",
+          "difficulty": 4,
+          "explanation": "Căn bậc hai của tổng bình phương các tọa độ.",
+          "answers": [
+            "3"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Trong không gian Oxyz, tính độ dài vectơ (2; 6; 9).",
+          "difficulty": 4,
+          "explanation": "Căn bậc hai của tổng bình phương các tọa độ.",
+          "answers": [
+            "11"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Trong không gian Oxyz, tính độ dài vectơ (4; 4; 7).",
+          "difficulty": 4,
+          "explanation": "Căn bậc hai của tổng bình phương các tọa độ.",
+          "answers": [
+            "9"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "code": "HOA",
+  "name": "Hóa học",
+  "topics": [
+    {
+      "code": "LUYENTINH",
+      "name": "Luyện tính toán",
+      "questions": [
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Tính khối lượng (gam) của 0,2 mol NaOH (M = 40 g/mol).",
+          "difficulty": 4,
+          "explanation": "m = nM.",
+          "answers": [
+            "8"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "8 gam NaOH (M = 40 g/mol) ứng với bao nhiêu mol?",
+          "difficulty": 4,
+          "explanation": "n = m/M.",
+          "answers": [
+            "0,2"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Tính khối lượng (gam) của 0,3 mol CaCO₃ (M = 100 g/mol).",
+          "difficulty": 4,
+          "explanation": "m = nM.",
+          "answers": [
+            "30"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "30 gam CaCO₃ (M = 100 g/mol) ứng với bao nhiêu mol?",
+          "difficulty": 4,
+          "explanation": "n = m/M.",
+          "answers": [
+            "0,3"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Tính khối lượng (gam) của 0,5 mol H₂SO₄ (M = 98 g/mol).",
+          "difficulty": 4,
+          "explanation": "m = nM.",
+          "answers": [
+            "49"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "49 gam H₂SO₄ (M = 98 g/mol) ứng với bao nhiêu mol?",
+          "difficulty": 4,
+          "explanation": "n = m/M.",
+          "answers": [
+            "0,5"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Tính khối lượng (gam) của 0,1 mol glucozơ (M = 180 g/mol).",
+          "difficulty": 4,
+          "explanation": "m = nM.",
+          "answers": [
+            "18"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "18 gam C₆H₁₂O₆ (M = 180 g/mol) ứng với bao nhiêu mol?",
+          "difficulty": 4,
+          "explanation": "n = m/M.",
+          "answers": [
+            "0,1"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Hòa tan 0,5 mol chất tan thành 2 lít dung dịch. Tính nồng độ mol (M).",
+          "difficulty": 4,
+          "explanation": "C = n/V.",
+          "answers": [
+            "0,25"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Hòa tan 0,3 mol chất tan thành 0,5 lít dung dịch. Tính nồng độ mol (M).",
+          "difficulty": 4,
+          "explanation": "C = n/V.",
+          "answers": [
+            "0,6"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Hòa tan 0,2 mol chất tan thành 0,4 lít dung dịch. Tính nồng độ mol (M).",
+          "difficulty": 4,
+          "explanation": "C = n/V.",
+          "answers": [
+            "0,5"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Hòa tan 1,5 mol chất tan thành 3 lít dung dịch. Tính nồng độ mol (M).",
+          "difficulty": 4,
+          "explanation": "C = n/V.",
+          "answers": [
+            "0,5"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Ankan có 3 nguyên tử cacbon thì có bao nhiêu nguyên tử hiđro?",
+          "difficulty": 4,
+          "explanation": "Công thức chung CₙH₂ₙ₊₂.",
+          "answers": [
+            "8"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Ankan có 4 nguyên tử cacbon thì có bao nhiêu nguyên tử hiđro?",
+          "difficulty": 4,
+          "explanation": "Công thức chung CₙH₂ₙ₊₂.",
+          "answers": [
+            "10"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Ankan có 5 nguyên tử cacbon thì có bao nhiêu nguyên tử hiđro?",
+          "difficulty": 4,
+          "explanation": "Công thức chung CₙH₂ₙ₊₂.",
+          "answers": [
+            "12"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Ankan có 6 nguyên tử cacbon thì có bao nhiêu nguyên tử hiđro?",
+          "difficulty": 4,
+          "explanation": "Công thức chung CₙH₂ₙ₊₂.",
+          "answers": [
+            "14"
+          ]
+        }
+      ]
+    }
+  ]
+}

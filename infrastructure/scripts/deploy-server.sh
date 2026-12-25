@@ -19,7 +19,7 @@ PROJECT_NAME="${PROJECT_NAME:-thithu9plus}"
 GATEWAY_PORT="${GATEWAY_PORT:-8700}"
 BACKUP_DIR="${BACKUP_DIR:-$ROOT_DIR/backups}"
 KEEP_BACKUPS="${KEEP_BACKUPS:-10}"
-MIN_FREE_MB="${MIN_FREE_MB:-2048}"
+MIN_FREE_MB="${MIN_FREE_MB:-8192}"
 HEALTH_RETRIES="${HEALTH_RETRIES:-24}"
 HEALTH_DELAY="${HEALTH_DELAY:-5}"
 
@@ -58,11 +58,17 @@ exec 9>"/tmp/${PROJECT_NAME}-deploy.lock"
 if ! flock -n 9; then log "Another deploy is in progress. Abort."; exit 1; fi
 
 # ---- disk space guard (never let a build fill the disk) ----
-FREE_MB="$(df -Pm "$ROOT_DIR" | awk 'NR==2{print $4}')"
-if [ "${FREE_MB:-0}" -lt "$MIN_FREE_MB" ]; then
-  log "Low disk space: ${FREE_MB}MB < ${MIN_FREE_MB}MB required. Abort."; exit 1
-fi
-log "Disk free: ${FREE_MB}MB"
+# Images and build cache live in Docker's data dir, often on another filesystem than the repo.
+DOCKER_DIR="$(docker info --format '{{.DockerRootDir}}')"
+for DIR in "$DOCKER_DIR" "$ROOT_DIR"; do
+  # Docker's dir may not be readable by this user; its parent is on the same filesystem.
+  while [ ! -x "$DIR" ] || ! df -Pm "$DIR" >/dev/null 2>&1; do DIR="$(dirname "$DIR")"; done
+  FREE_MB="$(df -Pm "$DIR" | awk 'NR==2{print $4}')"
+  if [ "${FREE_MB:-0}" -lt "$MIN_FREE_MB" ]; then
+    log "Low disk space on $DIR: ${FREE_MB}MB < ${MIN_FREE_MB}MB required. Abort."; exit 1
+  fi
+  log "Disk free on $DIR: ${FREE_MB}MB"
+done
 
 BACKUP_FILE=""
 

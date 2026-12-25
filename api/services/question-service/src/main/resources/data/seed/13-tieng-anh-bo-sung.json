@@ -1,0 +1,1092 @@
+{
+  "code": "ANH",
+  "name": "Tiếng Anh",
+  "topics": [
+    {
+      "code": "BOSUNG",
+      "name": "Luyện tập bổ sung",
+      "questions": [
+        {
+          "content": "She has been working here ____ 2020.",
+          "difficulty": 3,
+          "explanation": "since + mốc thời gian.",
+          "options": [
+            {
+              "content": "since",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "for",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "from",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "at",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "My brother ____ TV when I came home.",
+          "difficulty": 3,
+          "explanation": "Quá khứ tiếp diễn.",
+          "options": [
+            {
+              "content": "watches",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "has watched",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "watch",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "was watching",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Look! The children ____ in the garden.",
+          "difficulty": 3,
+          "explanation": "Hiện tại tiếp diễn.",
+          "options": [
+            {
+              "content": "play",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "played",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "are playing",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "have play",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Water ____ at 100 degrees Celsius.",
+          "difficulty": 3,
+          "explanation": "Sự thật hiển nhiên.",
+          "options": [
+            {
+              "content": "is boil",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "boils",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "boiling",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "boil",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "I ____ him yesterday.",
+          "difficulty": 3,
+          "explanation": "Quá khứ đơn với yesterday.",
+          "options": [
+            {
+              "content": "have met",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "met",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "meet",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "was meet",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "If she had studied, she ____ the exam.",
+          "difficulty": 3,
+          "explanation": "Câu điều kiện loại 3.",
+          "options": [
+            {
+              "content": "would have passed",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "will pass",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "would pass",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "passed",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "The letter ____ tomorrow.",
+          "difficulty": 3,
+          "explanation": "Bị động tương lai.",
+          "options": [
+            {
+              "content": "will send",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "sends",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "is sending",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "will be sent",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "The house ____ roof is red belongs to my uncle.",
+          "difficulty": 3,
+          "explanation": "whose chỉ sở hữu.",
+          "options": [
+            {
+              "content": "which",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "who",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "whose",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "whom",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "He is used to ____ early.",
+          "difficulty": 3,
+          "explanation": "be used to + V-ing.",
+          "options": [
+            {
+              "content": "get up",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "got up",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "getting up",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "gets up",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "She decided ____ abroad.",
+          "difficulty": 3,
+          "explanation": "decide + to V.",
+          "options": [
+            {
+              "content": "studying",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "to study",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "study",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "studied",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "You had better ____ a doctor.",
+          "difficulty": 3,
+          "explanation": "had better + V.",
+          "options": [
+            {
+              "content": "see",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "to see",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "seeing",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "saw",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "The harder you work, ____ you become.",
+          "difficulty": 3,
+          "explanation": "So sánh kép.",
+          "options": [
+            {
+              "content": "more successful",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "the most successful",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "successful",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "the more successful",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "There isn't ____ milk left in the fridge.",
+          "difficulty": 3,
+          "explanation": "milk không đếm được.",
+          "options": [
+            {
+              "content": "many",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "a few",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "several",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "much",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Neither of the answers ____ correct.",
+          "difficulty": 3,
+          "explanation": "Neither of thường đi với động từ số ít.",
+          "options": [
+            {
+              "content": "are being",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "be",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "is",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "been",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "I wish I ____ more free time.",
+          "difficulty": 3,
+          "explanation": "Ước ở hiện tại.",
+          "options": [
+            {
+              "content": "have",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "had",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "will have",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "am having",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "He asked me ____ I could help him.",
+          "difficulty": 3,
+          "explanation": "Câu hỏi Yes/No tường thuật.",
+          "options": [
+            {
+              "content": "if",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "that",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "what",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "unless",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "She is interested ____ learning Japanese.",
+          "difficulty": 3,
+          "explanation": "interested in.",
+          "options": [
+            {
+              "content": "in",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "on",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "at",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "of",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "We arrived ____ the airport at noon.",
+          "difficulty": 3,
+          "explanation": "arrive at.",
+          "options": [
+            {
+              "content": "to",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "in to",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "on",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "at",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "It's too cold ____ swimming.",
+          "difficulty": 3,
+          "explanation": "too + adj + to V.",
+          "options": [
+            {
+              "content": "going",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "go",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "to go",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "for go",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Although he was tired, ____.",
+          "difficulty": 3,
+          "explanation": "Không dùng but sau although.",
+          "options": [
+            {
+              "content": "but he kept working",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "he kept working",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "so he kept working",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "because he kept working",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Choose the word closest in meaning to 'difficult'.",
+          "difficulty": 3,
+          "explanation": "hard = khó.",
+          "options": [
+            {
+              "content": "easy",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "hard",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "soft",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "simple",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Choose the word closest in meaning to 'purchase'.",
+          "difficulty": 3,
+          "explanation": "purchase = mua.",
+          "options": [
+            {
+              "content": "buy",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "sell",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "lend",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "borrow",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Choose the word closest in meaning to 'assist'.",
+          "difficulty": 3,
+          "explanation": "assist = giúp đỡ.",
+          "options": [
+            {
+              "content": "stop",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "follow",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "refuse",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "help",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Choose the word opposite in meaning to 'generous'.",
+          "difficulty": 3,
+          "explanation": "mean = keo kiệt.",
+          "options": [
+            {
+              "content": "kind",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "helpful",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "mean",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "friendly",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Choose the word opposite in meaning to 'accept'.",
+          "difficulty": 3,
+          "explanation": "refuse = từ chối.",
+          "options": [
+            {
+              "content": "receive",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "agree",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "refuse",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "allow",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Choose the word opposite in meaning to 'expensive'.",
+          "difficulty": 3,
+          "explanation": "cheap = rẻ.",
+          "options": [
+            {
+              "content": "costly",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "cheap",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "valuable",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "precious",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Protecting the ____ is everyone's duty.",
+          "difficulty": 3,
+          "explanation": "Cần danh từ.",
+          "options": [
+            {
+              "content": "environment",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "environmental",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "environmentally",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "environmentalist",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "The film was so ____ that I fell asleep.",
+          "difficulty": 3,
+          "explanation": "Tính từ -ing tả sự vật.",
+          "options": [
+            {
+              "content": "bored",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "boredom",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "bore",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "boring",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "He drives very ____.",
+          "difficulty": 3,
+          "explanation": "Trạng từ bổ nghĩa động từ.",
+          "options": [
+            {
+              "content": "careful",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "care",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "careless",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "carefully",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "She has a good ____ of English.",
+          "difficulty": 3,
+          "explanation": "a good command of.",
+          "options": [
+            {
+              "content": "order",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "control",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "command",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "demand",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "I can't ____ up with this noise any more.",
+          "difficulty": 3,
+          "explanation": "put up with = chịu đựng.",
+          "options": [
+            {
+              "content": "take",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "put",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "get",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "make",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "They have to ____ up smoking.",
+          "difficulty": 3,
+          "explanation": "give up = từ bỏ.",
+          "options": [
+            {
+              "content": "give",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "take",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "put",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "turn",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Can you ____ me a favour?",
+          "difficulty": 3,
+          "explanation": "do someone a favour.",
+          "options": [
+            {
+              "content": "do",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "make",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "give out",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "take",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "Students should ____ attention in class.",
+          "difficulty": 3,
+          "explanation": "pay attention.",
+          "options": [
+            {
+              "content": "make",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "give away",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "do",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "pay",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "'I'm sorry I'm late.' - '____'",
+          "difficulty": 3,
+          "explanation": "Đáp lại lời xin lỗi.",
+          "options": [
+            {
+              "content": "You're welcome to.",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "Congratulations.",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "That's all right.",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "Yes, I do.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "'Could you pass me the salt?' - '____'",
+          "difficulty": 3,
+          "explanation": "Đáp lại lời đề nghị.",
+          "options": [
+            {
+              "content": "No, I couldn't be.",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "Sure, here you are.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "Thank you.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "I'd rather not to.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "'What does your father do?' - '____'",
+          "difficulty": 3,
+          "explanation": "Hỏi nghề nghiệp.",
+          "options": [
+            {
+              "content": "He's fine.",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "He's an engineer.",
+              "correct": true,
+              "position": 2
+            },
+            {
+              "content": "He's reading.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "He's fifty.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "'Have a nice weekend!' - '____'",
+          "difficulty": 3,
+          "explanation": "Đáp lại lời chúc.",
+          "options": [
+            {
+              "content": "Thanks, you too.",
+              "correct": true,
+              "position": 1
+            },
+            {
+              "content": "Yes, I have.",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "Never mind.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "I agree.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "'How often do you exercise?' - '____'",
+          "difficulty": 3,
+          "explanation": "Hỏi tần suất.",
+          "options": [
+            {
+              "content": "For an hour.",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "At the gym.",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "Since May.",
+              "correct": false,
+              "position": 3
+            },
+            {
+              "content": "Three times a week.",
+              "correct": true,
+              "position": 4
+            }
+          ]
+        },
+        {
+          "content": "'I think English is important.' - '____'",
+          "difficulty": 3,
+          "explanation": "Đồng tình.",
+          "options": [
+            {
+              "content": "You're welcome.",
+              "correct": false,
+              "position": 1
+            },
+            {
+              "content": "Not at all, please.",
+              "correct": false,
+              "position": 2
+            },
+            {
+              "content": "I couldn't agree more.",
+              "correct": true,
+              "position": 3
+            },
+            {
+              "content": "Good luck.",
+              "correct": false,
+              "position": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

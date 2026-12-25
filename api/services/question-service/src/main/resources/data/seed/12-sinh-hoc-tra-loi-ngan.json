@@ -1,0 +1,156 @@
+{
+  "code": "SINH",
+  "name": "Sinh học",
+  "topics": [
+    {
+      "code": "LUYENTINH",
+      "name": "Luyện tính toán",
+      "questions": [
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Gen có 2400 nuclêôtit, A chiếm 30%. Số nuclêôtit loại G là bao nhiêu?",
+          "difficulty": 4,
+          "explanation": "G = 50% - 30% = 20%.",
+          "answers": [
+            "480"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Gen có 2400 nuclêôtit, A chiếm 30%. Gen có bao nhiêu liên kết hiđrô?",
+          "difficulty": 4,
+          "explanation": "H = 2A + 3G.",
+          "answers": [
+            "2880"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Gen có 3600 nuclêôtit, A chiếm 15%. Số nuclêôtit loại G là bao nhiêu?",
+          "difficulty": 4,
+          "explanation": "G = 50% - 15% = 35%.",
+          "answers": [
+            "1260"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Gen có 3600 nuclêôtit, A chiếm 15%. Gen có bao nhiêu liên kết hiđrô?",
+          "difficulty": 4,
+          "explanation": "H = 2A + 3G.",
+          "answers": [
+            "4860"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Gen có 1500 nuclêôtit, A chiếm 20%. Số nuclêôtit loại G là bao nhiêu?",
+          "difficulty": 4,
+          "explanation": "G = 50% - 20% = 30%.",
+          "answers": [
+            "450"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Gen có 1500 nuclêôtit, A chiếm 20%. Gen có bao nhiêu liên kết hiđrô?",
+          "difficulty": 4,
+          "explanation": "H = 2A + 3G.",
+          "answers": [
+            "1950"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Gen có 4200 nuclêôtit, A chiếm 35%. Số nuclêôtit loại G là bao nhiêu?",
+          "difficulty": 4,
+          "explanation": "G = 50% - 35% = 15%.",
+          "answers": [
+            "630"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Gen có 4200 nuclêôtit, A chiếm 35%. Gen có bao nhiêu liên kết hiđrô?",
+          "difficulty": 4,
+          "explanation": "H = 2A + 3G.",
+          "answers": [
+            "4830"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Một tế bào nguyên phân liên tiếp 4 lần tạo ra bao nhiêu tế bào con?",
+          "difficulty": 4,
+          "explanation": "2^4.",
+          "answers": [
+            "16"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Một tế bào nguyên phân liên tiếp 5 lần tạo ra bao nhiêu tế bào con?",
+          "difficulty": 4,
+          "explanation": "2^5.",
+          "answers": [
+            "32"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Một tế bào nguyên phân liên tiếp 6 lần tạo ra bao nhiêu tế bào con?",
+          "difficulty": 4,
+          "explanation": "2^6.",
+          "answers": [
+            "64"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Một tế bào nguyên phân liên tiếp 7 lần tạo ra bao nhiêu tế bào con?",
+          "difficulty": 4,
+          "explanation": "2^7.",
+          "answers": [
+            "128"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Gen có 1800 nuclêôtit dài bao nhiêu angstrom (Å)?",
+          "difficulty": 4,
+          "explanation": "L = (N/2)·3,4 Å.",
+          "answers": [
+            "3060"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Gen có 2700 nuclêôtit dài bao nhiêu angstrom (Å)?",
+          "difficulty": 4,
+          "explanation": "L = (N/2)·3,4 Å.",
+          "answers": [
+            "4590"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Gen có 3000 nuclêôtit dài bao nhiêu angstrom (Å)?",
+          "difficulty": 4,
+          "explanation": "L = (N/2)·3,4 Å.",
+          "answers": [
+            "5100"
+          ]
+        },
+        {
+          "type": "SHORT_ANSWER",
+          "content": "Gen có 6000 nuclêôtit dài bao nhiêu angstrom (Å)?",
+          "difficulty": 4,
+          "explanation": "L = (N/2)·3,4 Å.",
+          "answers": [
+            "10200"
+          ]
+        }
+      ]
+    }
+  ]
+}
