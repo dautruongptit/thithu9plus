@@ -143,11 +143,11 @@
         },
         {
           "type": "SHORT_ANSWER",
-          "content": "Gen có 6000 nuclêôtit dài bao nhiêu angstrom (Å)?",
+          "content": "Gen có 2400 nuclêôtit dài bao nhiêu angstrom (Å)?",
           "difficulty": 4,
           "explanation": "L = (N/2)·3,4 Å.",
           "answers": [
-            "10200"
+            "4080"
           ]
         }
       ]

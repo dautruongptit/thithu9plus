@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { Card, Chip, Crumbs, Icon, Page, btnPrimary } from "@/components/common";
 import { pad } from "@/utils/format";
+import AnswerSheet, { PART_NAME, SHORT_LENGTH, partNo } from "../AnswerSheet";
 import { useAuth } from "@/lib/auth";
 import { ApiError, api, type ExamResult, type Session, type Subject } from "@/lib/api";
 
@@ -25,7 +26,7 @@ const TYPE_LABEL: Record<string, string> = {
 const TYPE_HINT: Record<string, string> = {
   MULTIPLE_CHOICE: "Chọn một đáp án đúng.",
   TRUE_FALSE: "Chọn Đúng hoặc Sai cho từng ý.",
-  SHORT_ANSWER: "Nhập đáp án ngắn (số hoặc chuỗi).",
+  SHORT_ANSWER: "Tối đa 4 ký tự như trên phiếu: chữ số, dấu - và dấu phẩy.",
 };
 
 /** Ý of a Đúng/Sai question already gets an a/b/c/d badge, so drop a typed "a)" prefix. */
@@ -203,6 +204,7 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
   const [flag, setFlag] = useState<Set<number>>(new Set());
   const [dark, setDark] = useState(true); // design 2b: exam room is "Focus Dark Mode" by default (toggle to light)
   const [sheet, setSheet] = useState(false);
+  const [paper, setPaper] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const submitting = useRef(false);
 
@@ -222,7 +224,7 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
         questionId: q.questionId,
         selectedOptionIds: ans[q.questionId] ?? [],
         falseOptionIds: fal[q.questionId] ?? [],
-        textAnswer: txt[q.questionId] ?? "",
+        textAnswer: (txt[q.questionId] ?? "").replace(/\s/g, ""),
       }));
       const result = await api.exams.submit(session.id, { answers });
       onFinish(result);
@@ -237,10 +239,10 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
 
   const q = questions[cur];
   // MULTIPLE_CHOICE: single choice (official Phần I chọn 1 đáp án).
-  const pick = (optionId: number) => setAns((a) => ({ ...a, [q.questionId]: [optionId] }));
+  const pick = (qq: Session["questions"][number], optionId: number) => setAns((a) => ({ ...a, [qq.questionId]: [optionId] }));
   // TRUE_FALSE: mark one ý Đúng ("T") or Sai ("F"); re-clicking the same mark clears it.
-  const markTF = (optionId: number, value: "T" | "F") => {
-    const qid = q.questionId;
+  const markTF = (qq: Session["questions"][number], optionId: number, value: "T" | "F") => {
+    const qid = qq.questionId;
     const isT = (ans[qid] ?? []).includes(optionId);
     const isF = (fal[qid] ?? []).includes(optionId);
     const already = (value === "T" && isT) || (value === "F" && isF);
@@ -260,13 +262,20 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
 
   const Matrix = (
     <div>
+      {Object.keys(PART_NAME).filter((type) => questions.some((x) => x.type === type)).map((type) => (
+      <div key={type} className="mb-3">
+      <p className="mb-1.5 text-xs font-bold text-slate-400">{PART_NAME[type]}</p>
       <div className="grid grid-cols-5 gap-2 sm:grid-cols-10 lg:grid-cols-5">
         {questions.map((qq, i) => {
+          if (qq.type !== type) return null;
           const f = flag.has(i), a = isAnswered(qq), c = i === cur;
           const cls = f ? "bg-coral text-white border-coral" : a ? "bg-indigo-brand text-white border-indigo-brand" : D ? "border-slate-600 text-slate-300" : "border-line bg-white text-slate-600";
-          return <button key={qq.questionId} onClick={() => { setCur(i); setSheet(false); }} aria-label={`Câu ${i + 1}`} aria-current={c} className={`grid aspect-square place-items-center rounded-xl border font-mono text-sm font-bold transition ${cls} ${c ? "ring-2 ring-mint ring-offset-2 " + (D ? "ring-offset-ink" : "ring-offset-white") : ""}`}>{i + 1}</button>;
+          return <button key={qq.questionId} onClick={() => { setCur(i); setSheet(false); }} aria-label={`${PART_NAME[qq.type]} câu ${partNo(questions, i)}`} aria-current={c} className={`grid aspect-square place-items-center rounded-xl border font-mono text-sm font-bold transition ${cls} ${c ? "ring-2 ring-mint ring-offset-2 " + (D ? "ring-offset-ink" : "ring-offset-white") : ""}`}>{partNo(questions, i)}</button>;
         })}
       </div>
+      </div>
+      ))}
+      <button type="button" onClick={() => { setPaper(true); setSheet(false); }} className="w-full rounded-2xl border-2 border-indigo-brand px-4 py-2.5 text-sm font-bold text-indigo-400">Phiếu tô đáp án</button>
       <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-slate-500">
         <li className="flex items-center gap-1.5"><i className="size-3 rounded bg-indigo-brand" />Đã làm</li>
         <li className="flex items-center gap-1.5"><i className="size-3 rounded bg-coral" />Xem lại</li>
@@ -302,7 +311,7 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
       <main className="mx-auto grid max-w-[1320px] gap-5 px-3 py-5 pb-32 md:px-8 lg:grid-cols-[7fr_3fr] lg:pb-8">
         <section aria-label={`Câu hỏi ${cur + 1}`} className={`rounded-3xl border p-5 md:p-8 ${card}`}>
           <div className="flex items-center justify-between">
-            <h2 className="text-xl">Câu {cur + 1} <span className="text-slate-400">/ {TOTAL}</span></h2>
+            <h2 className="text-xl">Câu {partNo(questions, cur)} <span className="text-slate-400">/ {questions.filter((x) => x.type === q.type).length}</span></h2>
             {flag.has(cur) && <span className="rounded-full bg-coral/15 px-3 py-1 text-xs font-bold text-coral">Đã đánh dấu</span>}
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -314,7 +323,8 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
           {q.type === "SHORT_ANSWER" ? (
             <div className="mt-5">
               <label htmlFor="sa" className="mb-1.5 block text-sm font-bold">Đáp án của bạn</label>
-              <input id="sa" value={txt[q.questionId] ?? ""} onChange={(e) => setTxt((t) => ({ ...t, [q.questionId]: e.target.value }))}
+              <input id="sa" value={txt[q.questionId] ?? ""} maxLength={SHORT_LENGTH} inputMode="decimal"
+                onChange={(e) => setTxt((t) => ({ ...t, [q.questionId]: e.target.value.replace(/\./g, ",").replace(/[^0-9,-]/g, "") }))}
                 placeholder="Nhập đáp án…" autoComplete="off"
                 className={`h-12 w-full max-w-sm rounded-2xl border-2 px-4 text-base font-semibold outline-none transition ${D ? "border-slate-700 bg-slate-800 focus:border-mint" : "border-line bg-white focus:border-indigo-brand"}`} />
             </div>
@@ -330,8 +340,8 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
                       <span className="flex-1 font-semibold">{stripLabel(o.content)}</span>
                     </div>
                     <div className="mt-3 flex gap-2 pl-11">
-                      <button onClick={() => markTF(o.id, "T")} aria-pressed={isT} className={`rounded-xl border-2 px-6 py-1.5 text-sm font-bold transition ${isT ? "border-mint bg-mint text-ink" : D ? "border-slate-600 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>Đúng</button>
-                      <button onClick={() => markTF(o.id, "F")} aria-pressed={isF} className={`rounded-xl border-2 px-6 py-1.5 text-sm font-bold transition ${isF ? "border-coral bg-coral text-white" : D ? "border-slate-600 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>Sai</button>
+                      <button onClick={() => markTF(q, o.id, "T")} aria-pressed={isT} className={`rounded-xl border-2 px-6 py-1.5 text-sm font-bold transition ${isT ? "border-mint bg-mint text-ink" : D ? "border-slate-600 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>Đúng</button>
+                      <button onClick={() => markTF(q, o.id, "F")} aria-pressed={isF} className={`rounded-xl border-2 px-6 py-1.5 text-sm font-bold transition ${isF ? "border-coral bg-coral text-white" : D ? "border-slate-600 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>Sai</button>
                     </div>
                   </div>
                 );
@@ -342,7 +352,7 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
               {q.options.map((o, i) => {
                 const on = (ans[q.questionId] ?? []).includes(o.id);
                 return (
-                  <button key={o.id} aria-pressed={on} onClick={() => pick(o.id)} className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold transition active:scale-[.99] ${on ? "border-indigo-brand bg-indigo-brand/10" : D ? "border-slate-700 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>
+                  <button key={o.id} aria-pressed={on} onClick={() => pick(q, o.id)} className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold transition active:scale-[.99] ${on ? "border-indigo-brand bg-indigo-brand/10" : D ? "border-slate-700 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>
                     <span className={`grid size-9 shrink-0 place-items-center rounded-xl font-mono font-bold ${on ? "bg-indigo-brand text-white" : D ? "bg-slate-700" : "bg-slate-100"}`}>{"ABCDEF"[i]}</span>
                     <span>{o.content}</span>
                   </button>
@@ -377,6 +387,19 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
           <div className={`sheet-enter absolute inset-x-0 bottom-0 max-h-[80vh] space-y-5 overflow-auto rounded-t-3xl p-5 ${D ? "bg-slate-900" : "bg-white"}`}>
             <button onClick={() => setSheet(false)} aria-label="Đóng" className="mx-auto block h-1.5 w-12 rounded-full bg-slate-300" />
             <h2 className="text-lg">Phiếu trả lời</h2>{Progress}{Matrix}
+          </div>
+        </div>
+      )}
+      {paper && (
+        <div className="fixed inset-0 z-50 overflow-auto bg-ink/70 p-3 md:p-8" role="dialog" aria-modal="true" aria-label="Phiếu trả lời trắc nghiệm">
+          <div className="mx-auto max-w-[1100px] rounded-2xl bg-white p-4 text-ink md:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-lg">Phiếu trả lời trắc nghiệm · {done}/{TOTAL}</h2>
+              <button type="button" onClick={() => setPaper(false)} className="rounded-xl bg-indigo-brand px-4 py-2 text-sm font-bold text-white">Đóng phiếu</button>
+            </div>
+            <AnswerSheet questions={questions} chosen={ans} wrong={fal} text={txt} onPick={pick} onMark={markTF}
+              onText={(qq, value) => setTxt((t) => ({ ...t, [qq.questionId]: value }))}
+              onJump={(i) => { setCur(i); setPaper(false); }} />
           </div>
         </div>
       )}
@@ -462,7 +485,7 @@ function Results({ result, onRetry }: { result: ExamResult; onRetry: () => void 
         <h2 className="text-2xl">Ma trận đáp án</h2>
         <p className="mt-1 text-sm text-slate-600">Chọn một câu để xem đáp án & lời giải chi tiết.</p>
         <div className="mt-5 grid grid-cols-5 gap-2 sm:grid-cols-10 md:grid-cols-[repeat(25,minmax(0,1fr))]">
-          {all.map((s, i) => <button key={qs[i].questionId} onClick={() => setOpen(i)} aria-label={`Câu ${i + 1}: ${s === "ok" ? "đúng" : s === "bad" ? "sai" : "chưa làm"}`} className={`grid aspect-square place-items-center rounded-xl font-mono text-sm font-bold transition hover:scale-105 md:text-xs ${color[s]}`}>{i + 1}</button>)}
+          {all.map((s, i) => <button key={qs[i].questionId} onClick={() => setOpen(i)} aria-label={`${PART_NAME[qs[i].type]} câu ${partNo(qs, i)}: ${s === "ok" ? "đúng" : s === "bad" ? "sai" : "chưa làm"}`} className={`grid aspect-square place-items-center rounded-xl font-mono text-sm font-bold transition hover:scale-105 md:text-xs ${color[s]}`}>{partNo(qs, i)}</button>)}
         </div>
       </Card>
 
@@ -481,11 +504,11 @@ function Drawer({ qs, i, setOpen }: { qs: ExamResult["questions"]; i: number; se
     return () => removeEventListener("keydown", k);
   }, []);
   return (
-    <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={`Lời giải câu ${i + 1}`}>
+    <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={`Lời giải ${PART_NAME[q.type]} câu ${partNo(qs, i)}`}>
       <div className="absolute inset-0 bg-ink/50" onClick={() => setOpen(null)} />
       <div className="sheet-enter absolute inset-y-0 right-0 w-full max-w-xl overflow-y-auto border-l border-line bg-white p-5 md:p-8">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl">Câu {i + 1} {q.correct ? <Chip tone="mint">Đúng</Chip> : <Chip tone="coral">Chưa đúng</Chip>}</h2>
+          <h2 className="text-2xl">Câu {partNo(qs, i)} {q.correct ? <Chip tone="mint">Đúng</Chip> : <Chip tone="coral">Chưa đúng</Chip>}</h2>
           <button onClick={() => setOpen(null)} aria-label="Đóng" className="grid size-10 place-items-center rounded-xl border border-line"><Icon n="x" /></button>
         </div>
         <div className="mt-2 flex items-center gap-2">

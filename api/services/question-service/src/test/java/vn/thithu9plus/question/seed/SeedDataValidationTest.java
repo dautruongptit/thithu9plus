@@ -79,6 +79,9 @@ class SeedDataValidationTest {
                     if ("SHORT_ANSWER".equals(type)) {
                         assertNotNull(q.answers(), "short-answer needs answers in " + qWhere);
                         assertFalse(q.answers().isEmpty(), "short-answer needs >= 1 accepted answer in " + qWhere);
+                        // The answer sheet has 4 boxes for "-", "," and digits.
+                        assertTrue(q.answers().stream().anyMatch(x -> x.length() <= 4 && x.matches("-?\\d(,?\\d)*")),
+                                "no accepted answer fits the answer sheet in " + qWhere);
                     } else {
                         assertNotNull(q.options(), "options null in " + qWhere);
                         assertTrue(q.options().size() >= 2, "need >= 2 options in " + qWhere);
