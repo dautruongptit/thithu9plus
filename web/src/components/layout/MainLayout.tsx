@@ -14,8 +14,10 @@ function initials(name: string): string {
 
 export default function MainLayout({ route, children }: { route: string; children: ReactNode }) {
   const { user, logout } = useAuth();
+  const isAdmin = user?.role === "ADMIN"; // only hides the link; the server checks the role
   const [open, setOpen] = useState(false);
   const [bell, setBell] = useState(false);
+  const nav = isAdmin ? [...NAV, ["Quản trị", "/quan-tri"] as [string, string]] : NAV;
   useEffect(() => setOpen(false), [route]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key === "k") { e.preventDefault(); document.getElementById("gsearch")?.focus(); } };
@@ -39,7 +41,7 @@ export default function MainLayout({ route, children }: { route: string; childre
         <div className="mx-auto flex h-16 max-w-[1320px] items-center gap-3 px-4 md:px-8">
           <a href="#/" aria-label="Sĩ Tử 9+ - Trang chủ"><Logo /></a>
           <nav aria-label="Điều hướng chính" className="ml-4 hidden items-center gap-1 xl:flex">
-            {NAV.map(([l, h]) => {
+            {nav.map(([l, h]) => {
               const active = route === h || (h !== "/" && route.startsWith(h));
               return (
                 <a key={h} href={"#" + h} className={`whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-bold transition ${active ? "bg-indigo-50 text-indigo-brand" : "text-slate-600 hover:bg-slate-100"}`}>
@@ -88,7 +90,7 @@ export default function MainLayout({ route, children }: { route: string; childre
         {open && (
           <nav aria-label="Menu di động" className="border-t border-line bg-white p-4 xl:hidden">
             <div className="grid gap-1">
-              {NAV.map(([l, h]) => <a key={h} href={"#" + h} className="rounded-xl px-3 py-3 font-bold hover:bg-slate-100">{l}</a>)}
+              {nav.map(([l, h]) => <a key={h} href={"#" + h} className="rounded-xl px-3 py-3 font-bold hover:bg-slate-100">{l}</a>)}
               <a href={"#" + ROUTES.search} className="rounded-xl px-3 py-3 font-bold hover:bg-slate-100 md:hidden">Tìm kiếm</a>
               <a href="#/lich-hoc" className="rounded-xl px-3 py-3 font-bold hover:bg-slate-100">Lịch học & Nhắc nhở</a>
               {user ? (

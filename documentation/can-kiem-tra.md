@@ -25,8 +25,8 @@ Mục có dấu [x] là đã kiểm trên bản thật.
 - Phần II: tô 1 trong 4 ý đã tính là "đã làm" câu đó.
 
 ### Tài khoản và tìm kiếm
-- [ ] Ô tìm kiếm trên thanh đầu trang: ra môn thi, tài liệu, trường; gõ không dấu vẫn tìm được.
-- [ ] Đang đăng nhập quá 15 phút rồi tải lại trang: vẫn còn đăng nhập (trước đây bị coi là đã đăng xuất, kể cả khi đang thi).
+- [x] Ô tìm kiếm trên thanh đầu trang: ra môn thi, tài liệu, trường; gõ không dấu vẫn tìm được.
+- [x] Đang đăng nhập quá 15 phút rồi tải lại trang: vẫn còn đăng nhập (trước đây bị coi là đã đăng xuất, kể cả khi đang thi).
 - [ ] Đăng ký xong là đăng nhập luôn (trước đây phải đăng nhập lại mới thi được).
 
 ## B. Hạ tầng và lỗi đã sửa
