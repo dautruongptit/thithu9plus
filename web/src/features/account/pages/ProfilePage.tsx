@@ -1,6 +1,7 @@
 import { Card, Crumbs, Page, btnGhost } from "@/components/common";
 import { ROUTES } from "@/routes/routeConfig";
 import { useAuth } from "@/lib/auth";
+import ExamHistory from "../components/ExamHistory";
 import SignInFirst from "../components/SignInFirst";
 
 export default function ProfilePage() {
@@ -27,6 +28,7 @@ export default function ProfilePage() {
         </dl>
         <a href={"#" + ROUTES.settings} className={btnGhost + " mt-2"}>Đổi tên hoặc mật khẩu</a>
       </Card>
+      <div className="mt-5 max-w-2xl"><ExamHistory /></div>
     </Page>
   );
 }
