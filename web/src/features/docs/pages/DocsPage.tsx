@@ -54,7 +54,7 @@ export default function DocsPage() {
         <div className="flex flex-wrap gap-2">
           {DOC_SUBJECTS.map((o) => (
             <button key={o} aria-pressed={subject === o} onClick={() => setSubject(subject === o ? null : o)}
-              className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${subject === o ? "border-indigo-brand bg-indigo-brand text-white" : "border-line bg-white hover:border-indigo-300"}`}>
+              className={`min-h-11 rounded-full border px-3.5 py-1.5 text-sm font-semibold lg:min-h-9 transition ${subject === o ? "border-indigo-brand bg-indigo-brand text-white" : "border-line bg-white hover:border-indigo-300"}`}>
               {o}
             </button>
           ))}
@@ -82,7 +82,7 @@ export default function DocsPage() {
             <Icon n="bookmark" className="size-4" fill={onlySaved} />Đã lưu ({items.documents.length})
           </button>
         )}
-        <button onClick={() => setFo(!fo)} className="flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-bold lg:hidden">
+        <button onClick={() => setFo(!fo)} className="flex items-center justify-center gap-2 min-h-11 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-bold lg:hidden">
           <Icon n="filter" className="size-4" />Bộ lọc{subject ? " (1)" : ""}
         </button>
       </div>
@@ -107,7 +107,7 @@ export default function DocsPage() {
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {shown.map((doc) => (
                 <Card as="article" key={doc.id} className="group flex flex-col p-4 transition hover:border-indigo-brand">
-                  <div className="relative aspect-[1/1.2] overflow-hidden rounded-xl border border-line bg-white p-4">
+                  <div className="relative aspect-[1/1.2] max-sm:aspect-[1.5/1] overflow-hidden rounded-xl border border-line bg-white p-4">
                     <div className="space-y-1.5">
                       <div className="h-2 w-2/3 rounded bg-indigo-brand" />
                       {Array.from({ length: 9 }).map((_, k) => <div key={k} className="h-1 rounded bg-slate-200" style={{ width: `${95 - ((k * 17) % 40)}%` }} />)}
@@ -117,7 +117,7 @@ export default function DocsPage() {
                     <span className="absolute left-3 top-3 rounded bg-coral px-1.5 py-0.5 text-[9px] font-extrabold text-white">PDF</span>
                     {doc.subject && <span className="absolute right-3 top-3"><Chip tone="indigo">{doc.subject}</Chip></span>}
                   </div>
-                  <h3 className="mt-4 text-base leading-snug">{doc.title}</h3>
+                  <h3 className="mt-4 text-base leading-snug [overflow-wrap:anywhere]">{doc.title}</h3>
                   <p className="mt-1.5 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
                     {doc.topic && <span>{doc.topic}</span>}
                     {doc.createdAt && <span>· {fmtDate(doc.createdAt)}</span>}
@@ -133,9 +133,9 @@ export default function DocsPage() {
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-2">
                     <a href={api.documents.previewUrl(doc.id)} target="_blank" rel="noopener noreferrer"
-                      className="rounded-xl border border-line py-2.5 text-center text-sm font-bold hover:bg-slate-50">Xem trước</a>
+                      className="flex min-h-11 items-center justify-center rounded-xl border border-line py-2.5 text-center text-sm font-bold hover:bg-slate-50">Xem trước</a>
                     <a href={api.documents.downloadUrl(doc.id)}
-                      className="rounded-xl bg-indigo-brand py-2.5 text-center text-sm font-bold text-white hover:bg-indigo-700">Tải PDF</a>
+                      className="flex min-h-11 items-center justify-center rounded-xl bg-indigo-brand py-2.5 text-center text-sm font-bold text-white hover:bg-indigo-700">Tải PDF</a>
                   </div>
                 </Card>
               ))}
