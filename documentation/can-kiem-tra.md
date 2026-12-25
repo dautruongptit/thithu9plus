@@ -1,17 +1,15 @@
-# Danh sách cần kiểm tra trước khi deploy
+# Danh sách cần kiểm tra
 
-Cập nhật 25/12/2026. Các thay đổi dưới đây **mới commit trên máy, chưa push, chưa deploy**.
-Khi duyệt xong: `git push origin main` là CI/CD chạy lại như cũ.
+Cập nhật 25/12/2026. Bản `22a68c9` đã được duyệt và **đang chạy trên server**.
+Mục có dấu [x] là đã kiểm trên bản thật.
 
-## A. Bạn duyệt (xem trên máy: `cd web && pnpm dev`)
-
-Lưu ý: chạy trên máy không có backend nên phần thi cần dữ liệu thật chỉ xem đầy đủ sau khi deploy.
+## A. Tính năng mới
 
 ### Phòng thi
-- [ ] Chuyển giữa Phần I / II / III bằng khung Phiếu trả lời: không mất đáp án, mỗi phần đánh số câu riêng.
-- [ ] Khung Phiếu trả lời giữ như cũ: hiện cả ba phần cùng lúc, có thanh tiến độ.
+- [x] Chuyển giữa Phần I / II / III bằng khung Phiếu trả lời: không mất đáp án, mỗi phần đánh số câu riêng.
+- [x] Khung Phiếu trả lời giữ như cũ: hiện cả ba phần cùng lúc, có thanh tiến độ.
 - [ ] Phiếu tô đáp án: chọn phần ngay trên phiếu, đáp án khớp với phần làm bài.
-- [ ] Đang làm thì tải lại trang: vào lại đúng bài, đủ đáp án, đồng hồ chạy tiếp.
+- [x] Đang làm thì tải lại trang: vào lại đúng bài, đủ đáp án, đồng hồ chạy tiếp.
 - [ ] Bấm X thoát ra: trang chọn môn hiện "Bài thi ... đang làm dở" và nút Làm tiếp.
 - [ ] Điện thoại: bố cục theo ảnh `2b-M` (Nộp bài ở trên, Trước/Tiếp ở dưới).
 - [ ] Kết quả: câu và điểm tách theo từng phần.
@@ -26,18 +24,18 @@ Lưu ý: chạy trên máy không có backend nên phần thi cần dữ liệu 
 - Vắng mặt tới khi hết giờ (quá khoảng 30 đến 90 giây) thì bài không nộp được, hệ thống sẽ báo rõ.
 - Phần II: tô 1 trong 4 ý đã tính là "đã làm" câu đó.
 
-## B. Kiểm sau khi deploy
-- [ ] Thi thật một đề trên bản deploy: tải lại giữa chừng, đổi phần, nộp bài.
-- [ ] Thư mục tải lên ghi được: trước đây `document-service` và `support-service` **không ghi được file**
+## B. Hạ tầng và lỗi đã sửa
+- [x] Thi thật một đề trên bản deploy: tải lại giữa chừng, đổi phần, nộp bài.
+- [x] Thư mục tải lên ghi được: trước đây `document-service` và `support-service` **không ghi được file**
       (thư mục thuộc root) nên tải PDF và ảnh báo lỗi câu hỏi đều hỏng. Đã sửa trong `api/Dockerfile`.
       Lệnh kiểm: `docker exec thithu9plus-document sh -c 'test -w /app/documents && echo OK'`
       và tương tự với `thithu9plus-support`, `/app/uploads`.
-- [ ] Kho tài liệu hiện đủ 10 file. Nếu trống, xem log `document-service` dòng "Document seeding done":
+- [x] Kho tài liệu hiện đủ 10 file. Nếu trống, xem log `document-service` dòng "Document seeding done":
       "10 failed" nghĩa là thư mục vẫn chưa ghi được.
 - [ ] "Xem trước" trên điện thoại thật: vài trình duyệt Android không xem được PDF nên sẽ tải file về.
-- [ ] Thanh đầu trang trên điện thoại chỉ còn một nút tài khoản (trước đây bị lặp nút).
-- [ ] Tra cứu trường: lọc Khu vực ra đúng trường (trước đây chọn khu vực nào cũng ra 0).
-- [ ] Ổ `/` trên server còn trên 8 GB (script deploy tự dừng nếu thiếu).
+- [x] Thanh đầu trang trên điện thoại chỉ còn một nút tài khoản (trước đây bị lặp nút).
+- [x] Tra cứu trường: lọc Khu vực ra đúng trường (trước đây chọn khu vực nào cũng ra 0).
+- [x] Ổ `/` trên server còn trên 8 GB (script deploy tự dừng nếu thiếu).
 
 ## C. Nội dung cần người rà
 - [ ] Toàn bộ câu hỏi thi trong ngân hàng do AI soạn, chưa được giáo viên thẩm định.
