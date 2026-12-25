@@ -34,7 +34,7 @@ Mục có dấu [x] là đã kiểm trên bản thật.
 - [x] Đổi tên trong Cài đặt chung: tên trên thanh đầu trang đổi theo ngay.
 - [x] Đổi mật khẩu trong Cài đặt chung: đăng nhập lại được bằng mật khẩu mới, thiết bị khác bị đăng xuất.
 - [x] Lịch sử thi trong Thông tin của tôi: đủ môn, điểm; "Xem lại" mở đúng bài.
-- [ ] Đọc lại nội dung trang Trợ giúp. Chưa có kênh liên hệ (email, Zalo) vì chưa được cung cấp.
+- [ ] Đọc lại nội dung trang Trợ giúp. Kênh hỗ trợ: chờ mã QR nhóm Zalo hoặc Telegram.
 - [ ] Ngôn ngữ: mới chỉ có Tiếng Việt, English ghi "Chưa có".
 
 ### Trang Quản trị (`#/quan-tri`, chỉ tài khoản quản trị thấy)
@@ -70,5 +70,5 @@ Mục có dấu [x] là đã kiểm trên bản thật.
       Khi chưa điền, trang báo học sinh liên hệ quản trị viên.
 - [ ] Ô đăng ký email ở chân trang: chưa hoạt động.
 - [ ] Nút đánh dấu lưu tài liệu chỉ đổi màu, tải lại trang là mất.
-- [ ] Tạo tài khoản quản trị: chạy `bash infrastructure/scripts/create-admin.sh` trên server (lệnh hỏi email và mật khẩu).
+- [x] Tạo tài khoản quản trị (đã tạo 25/12/2026). Muốn đổi mật khẩu khi quên: chạy lại `bash infrastructure/scripts/create-admin.sh` trên server (lệnh hỏi email và mật khẩu).
 - [ ] Tài khoản thử `qa_...@test.local` còn trên server, cần dọn.

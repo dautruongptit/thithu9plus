@@ -1,8 +1,8 @@
 server:
   port: ${SERVER_PORT:8705}
   tomcat:
-    # Read an oversized upload to the end (the gateway caps it at 30 MB) so the client
-    # receives the 413 answer instead of a dropped connection.
+    # Read an oversized upload to the end, so a client that connects without the gateway
+    # receives the 413 answer instead of a dropped connection. The gateway refuses it earlier.
     max-swallow-size: 32MB
 
 spring:
