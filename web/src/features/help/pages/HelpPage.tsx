@@ -12,6 +12,11 @@ const TOPICS: [string, [string, string][]][] = [
     ["Phần II, đúng sai", "Mỗi câu có 4 ý. Đúng 1 ý được 0,1 điểm, 2 ý được 0,25 điểm, 3 ý được 0,5 điểm, cả 4 ý được 1 điểm."],
     ["Phần III, trả lời ngắn", "Mỗi câu đúng được 0,5 điểm với môn Toán và 0,25 điểm với các môn khác. Đáp án tối đa 4 ký tự gồm chữ số, dấu trừ ở đầu và dấu phẩy, ví dụ -2,5."],
   ]],
+  ["Ôn tập", [
+    ["Câu làm sai được gom ở đâu?", "Ở trang Thi thử, bấm Ôn lại câu sai. Ở đó có những câu bạn làm sai hoặc bỏ trống trong các bài đã nộp, trừ bài nộp trắng. Trả lời đúng thì câu đó ra khỏi danh sách, thi lại mà sai thì quay lại."],
+    ["Xem mình yếu phần nào ở đâu?", "Bấm vào ảnh đại diện rồi chọn Thông tin của tôi. Phần Tiến độ học tập có điểm các bài gần nhất và tỉ lệ câu đúng theo từng chuyên đề."],
+    ["Lưu tài liệu hoặc trường để xem lại thế nào?", "Đăng nhập rồi bấm biểu tượng đánh dấu ở tài liệu hoặc trường. Danh sách đi theo tài khoản nên máy khác cũng thấy."],
+  ]],
   ["Tài khoản", [
     ["Quên mật khẩu thì làm thế nào?", "Ở trang Đăng nhập, bấm Quên mật khẩu và nhập email của bạn. Nếu hệ thống báo chưa gửi được email, hãy nhờ quản trị viên tạo liên kết đặt lại cho bạn."],
     ["Đổi tên hoặc mật khẩu ở đâu?", "Bấm vào ảnh đại diện ở góc trên bên phải rồi chọn Cài đặt chung. Khi đổi mật khẩu, các thiết bị khác sẽ phải đăng nhập lại."],
