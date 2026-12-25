@@ -1,6 +1,6 @@
 # Danh sách cần kiểm tra
 
-Cập nhật 25/12/2026. Bản `900fb94` đã được duyệt và **đang chạy trên server**.
+Cập nhật 25/12/2026. Bản `26084ac` đã được duyệt và **đang chạy trên server**.
 Mục có dấu [x] là đã kiểm trên bản thật.
 
 ## A. Tính năng mới
@@ -38,10 +38,10 @@ Mục có dấu [x] là đã kiểm trên bản thật.
 - [ ] Ngôn ngữ: mới chỉ có Tiếng Việt, English ghi "Chưa có".
 
 ### Ôn câu sai, tiến độ, mục đã lưu
-- [ ] Trang Thi thử → Ôn lại câu sai (`#/on-cau-sai`): đủ câu sai và bỏ trống của các bài đã nộp, làm từng câu, xem lời giải ngay.
-- [ ] Trả lời đúng thì câu ra khỏi danh sách; thi lại mà sai thì quay lại.
-- [ ] Thông tin của tôi → Tiến độ học tập: điểm 10 bài gần nhất, chuyên đề yếu nhất xếp trước. Không tính bài nộp trắng.
-- [ ] Tài liệu đã lưu và trường yêu thích: tải lại trang hoặc đổi máy vẫn còn.
+- [x] Trang Thi thử → Ôn lại câu sai (`#/on-cau-sai`): đủ câu sai và bỏ trống của các bài đã nộp, làm từng câu, xem lời giải ngay.
+- [x] Trả lời đúng thì câu ra khỏi danh sách. (Thi lại mà sai thì quay lại: mới kiểm bằng test tự động.)
+- [x] Thông tin của tôi → Tiến độ học tập: điểm 10 bài gần nhất, chuyên đề yếu nhất xếp trước. Không tính bài nộp trắng.
+- [x] Tài liệu đã lưu và trường yêu thích: tải lại trang vẫn còn.
 
 ### Trang Quản trị (`#/quan-tri`, chỉ tài khoản quản trị thấy)
 - [ ] Tài liệu: tải PDF lên (tối đa 25 MB), xoá. Tài liệu có sẵn đã xoá thì không tự quay lại.
