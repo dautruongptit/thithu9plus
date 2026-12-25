@@ -4,9 +4,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.transaction.annotation.Transactional;
 import vn.thithu9plus.document.domain.Document;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Spring Data JPA repository for {@link Document}. Replaces the former
@@ -27,4 +29,12 @@ public interface DocumentRepository extends JpaRepository<Document, Long> {
     @Modifying
     @Query("UPDATE Document d SET d.downloads = d.downloads + 1 WHERE d.id = :id")
     void incrementDownloads(@Param("id") long id);
+
+    Optional<Document> findFirstByFilePath(String filePath);
+
+    /** Touches only the size, so a download counted at the same moment is not overwritten. */
+    @Transactional
+    @Modifying
+    @Query("UPDATE Document d SET d.fileSize = :size WHERE d.id = :id")
+    void updateFileSize(@Param("id") long id, @Param("size") long size);
 }

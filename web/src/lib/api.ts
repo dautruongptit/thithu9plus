@@ -126,6 +126,8 @@ export const api = {
       return request<DocumentItem[]>(`/documents${s ? `?${s}` : ""}`);
     },
     downloadUrl: (id: number) => `/api/documents/${id}/download`,
+    /** Opens in the browser and is not counted as a download. */
+    previewUrl: (id: number) => `/api/documents/${id}/download?inline=1`,
   },
   schools: {
     list: (params?: { region?: string; q?: string }) => {

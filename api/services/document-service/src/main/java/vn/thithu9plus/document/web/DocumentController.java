@@ -49,16 +49,23 @@ public class DocumentController {
         return documentService.get(id);
     }
 
+    /** {@code ?inline=1} shows the PDF in the browser and does not count as a download. */
     @GetMapping("/{id}/download")
-    public ResponseEntity<Resource> download(@PathVariable long id) {
-        DownloadFile file = documentService.download(id);
+    public ResponseEntity<Resource> download(@PathVariable long id,
+                                             @RequestParam(name = "inline", defaultValue = "false") boolean inline) {
+        DownloadFile file = inline ? documentService.preview(id) : documentService.download(id);
         Resource resource = new FileSystemResource(file.path());
         if (!resource.exists()) {
             throw new BusinessException(404, "FILE_MISSING", "Tệp không tồn tại");
         }
+        // Uploads keep the content type the client sent, so inline always answers as PDF:
+        // a mislabelled file must not be rendered as a web page on our own origin.
+        MediaType type = inline || file.contentType() == null
+                ? MediaType.APPLICATION_PDF
+                : MediaType.parseMediaType(file.contentType());
         return ResponseEntity.ok()
-                .contentType(MediaType.parseMediaType(file.contentType() == null ? "application/pdf" : file.contentType()))
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + file.downloadName() + "\"")
+                .contentType(type)
+                .header(HttpHeaders.CONTENT_DISPOSITION, (inline ? "inline" : "attachment") + "; filename=\"" + file.downloadName() + "\"")
                 .body(resource);
     }
 

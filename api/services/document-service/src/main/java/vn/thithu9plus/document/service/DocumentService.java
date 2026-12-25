@@ -35,10 +35,21 @@ public class DocumentService {
         return toResponse(require(id));
     }
 
+    /** The file as an attachment; counts as one download. */
     @Transactional
     public DownloadFile download(long id) {
         Document doc = require(id);
         repository.incrementDownloads(id);
+        return toFile(doc);
+    }
+
+    /** The same file for reading in the browser; does not count as a download. */
+    @Transactional(readOnly = true)
+    public DownloadFile preview(long id) {
+        return toFile(require(id));
+    }
+
+    private DownloadFile toFile(Document doc) {
         return new DownloadFile(storage.resolve(doc.getFilePath()), safeName(doc.getId(), doc.getTitle()),
                 doc.getContentType());
     }
@@ -84,7 +95,8 @@ public class DocumentService {
     }
 
     private static String safeName(Long id, String title) {
-        String base = title == null ? "document" : title;
+        // NFD does not decompose đ/Đ, so map them by hand ("có đáp án" -> "co-dap-an").
+        String base = title == null ? "document" : title.replace('đ', 'd').replace('Đ', 'D');
         String ascii = java.text.Normalizer.normalize(base, java.text.Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")
                 .replaceAll("[^a-zA-Z0-9-_]+", "-")
