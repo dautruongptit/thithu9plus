@@ -169,7 +169,7 @@ function Select({ draft, notice, onResume, onStart }: SelectProps) {
               const active = code === o.code;
               return (
                 <button key={o.code} aria-pressed={active} onClick={() => setCode(o.code)}
-                  className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-bold transition ${active ? "border-indigo-brand bg-indigo-brand text-white" : has ? "border-line bg-white hover:border-indigo-300" : "border-dashed border-line bg-slate-50 text-slate-400 hover:border-slate-300"}`}>
+                  className={`min-h-11 shrink-0 rounded-full border px-5 py-2.5 text-sm font-bold transition ${active ? "border-indigo-brand bg-indigo-brand text-white" : has ? "border-line bg-white hover:border-indigo-300" : "border-dashed border-line bg-slate-50 text-slate-400 hover:border-slate-300"}`}>
                   {o.name}
                   {!has && <span className={`ml-1.5 text-[10px] font-extrabold ${active ? "text-white/80" : "text-slate-400"}`}>• Sắp có</span>}
                 </button>

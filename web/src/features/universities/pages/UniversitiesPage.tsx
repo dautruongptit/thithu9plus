@@ -99,10 +99,10 @@ export default function UniversitiesPage() {
     const options = schools ?? [];
     return (
       <Page title="So sánh các trường Đại học">
-        <button type="button" onClick={() => setMode("list")} className="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-4 py-2 text-sm font-bold hover:bg-slate-50">
+        <button type="button" onClick={() => setMode("list")} className="inline-flex items-center gap-2 min-h-11 rounded-xl border border-line bg-white px-4 py-2 text-sm font-bold hover:bg-slate-50">
           <Icon n="left" className="size-4" />Danh sách trường
         </button>
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
+        <div className={`mt-6 grid gap-5 ${selIds.length < 3 ? "mx-auto max-w-4xl md:grid-cols-2" : "md:grid-cols-3"}`}>
           {selIds.map((id, slot) => {
             const s = compared.find((c) => c.id === id) ?? byId(id);
             if (!s) return null;
@@ -120,7 +120,7 @@ export default function UniversitiesPage() {
                   <span className="grid size-11 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n="cap" /></span>
                   <Chip tone="indigo">{s.code}</Chip>
                 </div>
-                <h2 className="mt-3 text-lg leading-snug">{s.name}</h2>
+                <h2 className="mt-3 text-lg leading-snug [overflow-wrap:anywhere]">{s.name}</h2>
                 <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500"><Icon n="pin" className="size-4" />{s.region ?? "—"} · {s.code}</p>
                 <hr className="my-4 border-line" />
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Ngành minh họa</p>
@@ -156,19 +156,19 @@ export default function UniversitiesPage() {
         </label>
         {items && (
           <button type="button" onClick={() => setFavOnly((v) => !v)} aria-pressed={favOnly}
-            className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold ${favOnly ? "border-coral bg-red-50 text-coral" : "border-line bg-white hover:bg-slate-50"}`}>
+            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold ${favOnly ? "border-coral bg-red-50 text-coral" : "border-line bg-white hover:bg-slate-50"}`}>
             <Icon n="bookmark" className="size-4" fill={favOnly} />Trường yêu thích ({items.schools.length})
           </button>
         )}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2">
+      <div className="mt-3 grid grid-cols-1 items-center gap-2 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap">
         <Select label="Khu vực" value={region} onChange={setRegion} options={["Tất cả", ...regions]} />
         <Select label="Ngành" value={major} onChange={setMajor} options={majorOptions} />
         <Select label="Phương thức" value={method} onChange={setMethod} options={METHODS} />
         <Select label="Mức điểm" value={band} onChange={setBand} options={SCORE_BANDS} />
-        <span className="ml-auto text-sm text-slate-500">Hiển thị {displayed.length}/{total} trường</span>
-        <button type="button" onClick={resetFilters} className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-brand hover:underline"><Icon n="trend" className="size-4" />Đặt lại</button>
+        <span className="text-sm text-slate-500 sm:ml-auto">Hiển thị {displayed.length}/{total} trường</span>
+        <button type="button" onClick={resetFilters} className="inline-flex min-h-11 items-center justify-end gap-1.5 text-sm font-bold text-indigo-brand hover:underline"><Icon n="trend" className="size-4" />Đặt lại</button>
       </div>
 
       {schools === null ? (
@@ -217,9 +217,9 @@ export default function UniversitiesPage() {
                 </div>
 
                 <div className="mt-5 flex gap-2">
-                  <a href={`#/tra-cuu/${encodeURIComponent(s.code)}`} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-indigo-brand py-2.5 text-sm font-bold text-white hover:bg-indigo-700">Chi tiết <Icon n="right" className="size-4" /></a>
+                  <a href={`#/tra-cuu/${encodeURIComponent(s.code)}`} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-indigo-brand py-2.5 text-sm font-bold text-white hover:bg-indigo-700">Chi tiết <Icon n="right" className="size-4" /></a>
                   <button type="button" onClick={() => toggleSel(s.id)} aria-pressed={selected} disabled={!selected && selIds.length >= 3}
-                    className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50 ${selected ? "border-indigo-brand bg-indigo-50 text-indigo-brand" : "border-line bg-white hover:bg-slate-50"}`}>
+                    className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50 ${selected ? "border-indigo-brand bg-indigo-50 text-indigo-brand" : "border-line bg-white hover:bg-slate-50"}`}>
                     <Icon n={selected ? "check" : "plus"} className="size-4" />So sánh
                   </button>
                 </div>
@@ -230,12 +230,12 @@ export default function UniversitiesPage() {
       )}
 
       {selIds.length > 0 && (
-        <Card className="sticky bottom-4 mt-6 flex flex-wrap items-center gap-3 p-4 shadow-lg">
+        <Card className="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] mt-6 flex flex-wrap items-center gap-2 p-3 shadow-lg sm:gap-3 sm:p-4">
           <span className="text-sm font-bold">Đã chọn {selIds.length}/3 trường:</span>
           <div className="flex flex-wrap gap-1.5">{selIds.map((id) => <Chip key={id} tone="indigo">{byId(id)?.code ?? id}</Chip>)}</div>
           <div className="ml-auto flex gap-2">
-            <button type="button" onClick={() => setSelIds([])} className="rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-bold hover:bg-slate-50">Bỏ chọn</button>
-            <button type="button" onClick={() => setMode("compare")} className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"><Icon n="trend" className="size-4" />So sánh trường</button>
+            <button type="button" onClick={() => setSelIds([])} className="min-h-11 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-bold hover:bg-slate-50">Bỏ chọn</button>
+            <button type="button" onClick={() => setMode("compare")} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-indigo-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"><Icon n="trend" className="size-4" />So sánh trường</button>
           </div>
         </Card>
       )}
@@ -245,10 +245,10 @@ export default function UniversitiesPage() {
 
 function Select({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: string[] }) {
   return (
-    <label className="inline-flex">
+    <label className="inline-flex min-w-0">
       <span className="sr-only">{label}</span>
       <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}
-        className="h-10 max-w-[13rem] truncate rounded-xl border border-line bg-white px-3 text-sm font-semibold outline-none focus:border-indigo-brand">
+        className="h-11 w-full truncate sm:max-w-[13rem] rounded-xl border border-line bg-white px-3 text-sm font-semibold outline-none focus:border-indigo-brand">
         {options.map((o) => <option key={o} value={o}>{label}: {o}</option>)}
       </select>
     </label>

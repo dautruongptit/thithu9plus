@@ -16,8 +16,8 @@ export default function PricingPage() {
         <h1 className="text-3xl md:text-5xl">Chọn gói học phù hợp với bạn</h1>
         <p className="mt-3 text-slate-600">Hủy bất cứ lúc nào. Hoàn tiền trong 7 ngày.</p>
         <div className="mx-auto mt-6 inline-flex rounded-2xl border border-line bg-white p-1" role="group" aria-label="Chu kỳ thanh toán">
-          <button aria-pressed={!yearly} onClick={() => setYearly(false)} className={`rounded-xl px-5 py-2.5 text-sm font-bold ${!yearly ? "bg-ink text-white" : ""}`}>Theo tháng</button>
-          <button aria-pressed={yearly} onClick={() => setYearly(true)} className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold ${yearly ? "bg-ink text-white" : ""}`}>Theo năm <span className="rounded-full bg-mint px-2 py-0.5 text-[10px] font-extrabold text-ink">-40%</span></button>
+          <button aria-pressed={!yearly} onClick={() => setYearly(false)} className={`min-h-11 rounded-xl px-5 py-2.5 text-sm font-bold ${!yearly ? "bg-ink text-white" : ""}`}>Theo tháng</button>
+          <button aria-pressed={yearly} onClick={() => setYearly(true)} className={`flex items-center gap-2 min-h-11 rounded-xl px-5 py-2.5 text-sm font-bold ${yearly ? "bg-ink text-white" : ""}`}>Theo năm <span className="rounded-full bg-mint px-2 py-0.5 text-[10px] font-extrabold text-ink">-40%</span></button>
         </div>
       </div>
       <div className="mt-10 grid items-stretch gap-5 md:grid-cols-3">

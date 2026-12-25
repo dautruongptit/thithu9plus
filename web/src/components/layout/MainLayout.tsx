@@ -31,8 +31,8 @@ export default function MainLayout({ route, children }: { route: string; childre
     <div className="min-h-screen bg-paper">
       <a href="#main" onClick={(e) => { e.preventDefault(); document.querySelector("main")?.scrollIntoView(); }} className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-white focus:p-3">Bỏ qua đến nội dung</a>
       <header className="sticky top-0 z-50 border-b border-line bg-white/70 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1320px] items-center gap-3 px-4 md:px-8">
-          <a href="#/" aria-label="Sĩ Tử 9+ - Trang chủ"><Logo /></a>
+        <div className="mx-auto flex h-16 max-w-[1320px] items-center gap-1.5 px-3 min-[400px]:gap-3 min-[400px]:px-4 md:px-8">
+          <a href="#/" aria-label="Sĩ Tử 9+ - Trang chủ" className="inline-flex min-h-11 items-center"><Logo /></a>
           <nav aria-label="Điều hướng chính" className="ml-4 hidden items-center gap-1 xl:flex">
             {nav.map(([l, h]) => {
               const active = route === h || (h !== "/" && route.startsWith(h));
@@ -43,22 +43,22 @@ export default function MainLayout({ route, children }: { route: string; childre
               );
             })}
           </nav>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-1.5 min-[400px]:gap-2">
             <form role="search" onSubmit={onSearch} className="relative hidden md:block">
               <label htmlFor="gsearch" className="sr-only">Tìm kiếm</label>
               <Icon n="search" className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
-              <input id="gsearch" name="q" placeholder="Tìm đề, tài liệu..." className="h-10 w-48 rounded-xl border border-line bg-slate-50 pl-9 pr-14 text-sm outline-none focus:border-indigo-brand lg:w-56" />
+              <input id="gsearch" name="q" placeholder="Tìm đề, tài liệu..." className="h-11 w-48 rounded-xl xl:h-10 border border-line bg-slate-50 pl-9 pr-14 text-sm outline-none focus:border-indigo-brand lg:w-56" />
               <kbd className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-line bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-500">⌘K</kbd>
             </form>
-            <div className="relative">
-              <button onClick={() => setBell(!bell)} aria-label="Nhắc nhở học tập" className="relative grid size-10 place-items-center rounded-xl border border-line bg-white hover:bg-slate-50">
+            <div className="sm:relative">
+              <button onClick={() => setBell(!bell)} aria-label="Nhắc nhở học tập" className="relative grid size-11 place-items-center rounded-xl border border-line bg-white hover:bg-slate-50">
                 <Icon n="bell" />
               </button>
               {bell && (
-                <div className="absolute right-0 top-12 w-72 rounded-2xl border border-line bg-white p-4 text-sm">
+                <div className="absolute inset-x-3 top-16 rounded-2xl sm:inset-x-auto sm:right-0 sm:top-12 sm:w-72 border border-line bg-white p-4 text-sm">
                   <p className="font-bold">Nhắc nhở</p>
                   <p className="mt-2 text-slate-500">Chưa có nhắc nhở nào.</p>
-                  <a href="#/lich-hoc" onClick={() => setBell(false)} className="mt-3 block font-bold text-indigo-brand">Mở lịch học →</a>
+                  <a href="#/lich-hoc" onClick={() => setBell(false)} className="mt-1 flex min-h-11 items-center font-bold text-indigo-brand">Mở lịch học →</a>
                 </div>
               )}
             </div>
@@ -67,14 +67,14 @@ export default function MainLayout({ route, children }: { route: string; childre
             ) : (
               <>
                 <a href={"#" + ROUTES.login} className={btnPrimary + " !hidden !py-2.5 sm:!inline-flex"}>Đăng nhập</a>
-                <a href={"#" + ROUTES.login} className="grid size-10 place-items-center rounded-full bg-mint text-ink sm:hidden" aria-label="Đăng nhập"><Icon n="users" className="size-5" /></a>
+                <a href={"#" + ROUTES.login} className="grid size-11 place-items-center rounded-full bg-mint text-ink sm:hidden" aria-label="Đăng nhập"><Icon n="users" className="size-5" /></a>
               </>
             )}
-            <button className="grid size-10 place-items-center rounded-xl border border-line xl:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Mở menu"><Icon n={open ? "x" : "menu"} /></button>
+            <button className="grid size-11 shrink-0 place-items-center rounded-xl border border-line xl:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Mở menu"><Icon n={open ? "x" : "menu"} /></button>
           </div>
         </div>
         {open && (
-          <nav aria-label="Menu di động" className="border-t border-line bg-white p-4 xl:hidden">
+          <nav aria-label="Menu di động" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-white p-4 xl:hidden">
             <div className="grid gap-1">
               {nav.map(([l, h]) => <a key={h} href={"#" + h} className="rounded-xl px-3 py-3 font-bold hover:bg-slate-100">{l}</a>)}
               <a href={"#" + ROUTES.search} className="rounded-xl px-3 py-3 font-bold hover:bg-slate-100 md:hidden">Tìm kiếm</a>

@@ -33,12 +33,12 @@ function Delta({ d }: { d: number | null }) {
 
 function Stat({ icon, label, value }: { icon: string; label: string; value: string }) {
   return (
-    <Card className="flex items-center justify-between p-5">
-      <div>
+    <Card className="flex items-center justify-between gap-3 p-5">
+      <div className="min-w-0 [overflow-wrap:anywhere]">
         <p className="text-sm text-slate-500">{label}</p>
-        <p className="mt-1 font-mono text-3xl font-bold">{value}</p>
+        <p className={`mt-1 font-mono font-bold ${value.length > 14 ? "text-xl" : "text-3xl"}`}>{value}</p>
       </div>
-      <span className="grid size-12 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n={icon} /></span>
+      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n={icon} /></span>
     </Card>
   );
 }
@@ -81,8 +81,8 @@ export default function UniversityDetailPage() {
 
   return (
     <Page title={school ? `Chi tiết ${school.name}` : "Chi tiết trường"}>
-      <div className="flex items-center justify-between">
-        <a href="#/tra-cuu" className="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-4 py-2 text-sm font-bold hover:bg-slate-50">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <a href="#/tra-cuu" className="inline-flex items-center gap-2 min-h-11 rounded-xl border border-line bg-white px-4 py-2 text-sm font-bold hover:bg-slate-50">
           <Icon n="left" className="size-4" />Danh sách trường
         </a>
         <SampleBadge />
@@ -101,9 +101,9 @@ export default function UniversityDetailPage() {
           {/* Header */}
           <Card className="mt-6 p-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-              <div className="flex gap-4">
+              <div className="flex min-w-0 flex-col gap-4 sm:flex-row">
                 <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n="cap" /></span>
-                <div>
+                <div className="min-w-0 [overflow-wrap:anywhere]">
                   <div className="flex flex-wrap items-center gap-2">
                     <Chip tone="indigo">{school.code}</Chip>
                     {school.type && <Chip>{school.type}</Chip>}
@@ -112,16 +112,16 @@ export default function UniversityDetailPage() {
                   <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
                     {school.address && <span className="flex items-center gap-1.5"><Icon n="pin" className="size-4" />{school.address}</span>}
                     {!school.address && school.region && <span className="flex items-center gap-1.5"><Icon n="pin" className="size-4" />{school.region}</span>}
-                    {school.website && <a href={webHref(school.website)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 font-semibold text-indigo-brand hover:underline"><Icon n="trend" className="size-4" />{school.website}</a>}
+                    {school.website && <a href={webHref(school.website)} target="_blank" rel="noopener noreferrer" className="flex min-h-11 min-w-0 items-center gap-1.5 break-all font-semibold text-indigo-brand hover:underline"><Icon n="trend" className="size-4" />{school.website}</a>}
                   </div>
                 </div>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => void toggle("schools", school.code)} aria-pressed={fav}
-                  className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold ${fav ? "border-coral bg-red-50 text-coral" : "border-line bg-white hover:bg-slate-50"}`}>
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold ${fav ? "border-coral bg-red-50 text-coral" : "border-line bg-white hover:bg-slate-50"}`}>
                   <Icon n="bookmark" className="size-4" fill={fav} />Yêu thích
                 </button>
-                <a href="#/tra-cuu" className="inline-flex items-center gap-2 rounded-xl bg-indigo-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700">
+                <a href="#/tra-cuu" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-indigo-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700">
                   <Icon n="trend" className="size-4" />So sánh trường
                 </a>
               </div>
@@ -144,9 +144,9 @@ export default function UniversityDetailPage() {
                 <h2 className="text-xl">Bảng điểm chuẩn các ngành</h2>
                 <p className="mt-1 text-sm text-slate-500">Tra cứu theo tên ngành, mã ngành hoặc phương thức xét tuyển.</p>
               </div>
-              <div className="inline-flex rounded-xl border border-line bg-slate-50 p-1">
-                <button type="button" aria-pressed={tab === "THPT"} onClick={() => setTab("THPT")} className={`rounded-lg px-3 py-1.5 text-sm font-bold ${tab === "THPT" ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Điểm thi THPT</button>
-                <button type="button" aria-pressed={tab === "TSA"} onClick={() => setTab("TSA")} className={`rounded-lg px-3 py-1.5 text-sm font-bold ${tab === "TSA" ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Đánh giá tư duy (TSA)</button>
+              <div className="inline-flex flex-wrap self-start rounded-xl border border-line bg-slate-50 p-1">
+                <button type="button" aria-pressed={tab === "THPT"} onClick={() => setTab("THPT")} className={`min-h-11 rounded-lg px-3 py-1.5 text-sm font-bold ${tab === "THPT" ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Điểm thi THPT</button>
+                <button type="button" aria-pressed={tab === "TSA"} onClick={() => setTab("TSA")} className={`min-h-11 rounded-lg px-3 py-1.5 text-sm font-bold ${tab === "TSA" ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Đánh giá tư duy (TSA)</button>
               </div>
             </div>
             <label className="relative mt-4 block max-w-sm">
@@ -163,7 +163,7 @@ export default function UniversityDetailPage() {
                 <p className="max-w-sm text-sm text-slate-500">{query.trim() ? "Thử từ khóa khác." : `Chưa có ngành xét tuyển theo ${tab === "THPT" ? "điểm thi THPT" : "đánh giá tư duy"}.`}</p>
               </div>
             ) : (
-              <div className="mt-4 overflow-x-auto">
+              <div className="relative mt-4 overflow-x-auto">
                 <table className="w-full min-w-[640px] border-collapse text-left">
                   <caption className="sr-only">Bảng điểm chuẩn các ngành</caption>
                   <thead>

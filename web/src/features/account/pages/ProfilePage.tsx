@@ -16,9 +16,10 @@ export default function ProfilePage() {
   ];
   return (
     <Page title="Thông tin của tôi">
+      <div className="mx-auto max-w-4xl">
       <Crumbs items={[["Trang chủ", "#/"], ["Thông tin của tôi"]]} />
       <h1 className="text-3xl md:text-4xl">Thông tin của tôi</h1>
-      <Card as="section" className="mt-5 max-w-4xl p-5 md:p-6">
+      <Card as="section" className="mt-5 p-5 md:p-6">
         <dl className="divide-y divide-line">
           {rows.map(([k, v]) => (
             <div key={k} className="grid gap-1 py-3 first:pt-0 sm:grid-cols-[10rem_1fr]">
@@ -29,7 +30,8 @@ export default function ProfilePage() {
         </dl>
         <a href={"#" + ROUTES.settings} className={btnGhost + " mt-2"}>Đổi tên hoặc mật khẩu</a>
       </Card>
-      <div className="mt-5 max-w-4xl space-y-5"><ProgressOverview /><ExamHistory /></div>
+      <div className="mt-5 space-y-5"><ProgressOverview /><ExamHistory /></div>
+      </div>
     </Page>
   );
 }

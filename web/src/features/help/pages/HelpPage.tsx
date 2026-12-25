@@ -30,25 +30,27 @@ const TOPICS: [string, [string, string][]][] = [
 export default function HelpPage() {
   return (
     <Page title="Trợ giúp">
-      <Crumbs items={[["Trang chủ", "#/"], ["Trợ giúp"]]} />
-      <h1 className="text-3xl md:text-4xl">Trợ giúp</h1>
-      <div className="mt-5 grid max-w-3xl gap-6">
-        {TOPICS.map(([topic, items]) => (
-          <section key={topic}>
-            <h2 className="text-xl">{topic}</h2>
-            <Card className="mt-3 divide-y divide-line overflow-hidden">
-              {items.map(([q, a]) => (
-                <details key={q} className="group">
-                  <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-4 font-bold hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
-                    <span className="min-w-0 flex-1">{q}</span>
-                    <Icon n="chevron" className="size-4 shrink-0 text-slate-400 transition group-open:rotate-180" />
-                  </summary>
-                  <p className="px-5 pb-4 leading-relaxed text-slate-600">{a}</p>
-                </details>
-              ))}
-            </Card>
-          </section>
-        ))}
+      <div className="mx-auto max-w-3xl">
+        <Crumbs items={[["Trang chủ", "#/"], ["Trợ giúp"]]} />
+        <h1 className="text-3xl md:text-4xl">Trợ giúp</h1>
+        <div className="mt-5 grid gap-6">
+          {TOPICS.map(([topic, items]) => (
+            <section key={topic}>
+              <h2 className="text-xl">{topic}</h2>
+              <Card className="mt-3 divide-y divide-line overflow-hidden">
+                {items.map(([q, a]) => (
+                  <details key={q} className="group">
+                    <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-4 font-bold hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
+                      <span className="min-w-0 flex-1">{q}</span>
+                      <Icon n="chevron" className="size-4 shrink-0 text-slate-400 transition group-open:rotate-180" />
+                    </summary>
+                    <p className="px-5 pb-4 leading-relaxed text-slate-600">{a}</p>
+                  </details>
+                ))}
+              </Card>
+            </section>
+          ))}
+        </div>
       </div>
     </Page>
   );
