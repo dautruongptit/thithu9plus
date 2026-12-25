@@ -2,6 +2,7 @@
 export const ROUTES = {
   home: "/",
   exam: "/thi-thu",
+  examResult: "/thi-thu/ket-qua",
   docs: "/tai-lieu",
   universities: "/tra-cuu",
   qa: "/hoi-dap",

@@ -34,15 +34,20 @@ public class QuestionClient {
         this.internalToken = internalToken;
     }
 
-    /** Subject code (e.g. TOAN) for an id; the exam rules are keyed by code. */
-    public String subjectCode(long subjectId) {
+    /** All subjects, in one call. */
+    public List<SubjectInfo> subjects() {
         List<SubjectInfo> subjects;
         try {
             subjects = client.get().uri("/api/questions/subjects").retrieve().body(SUBJECT_LIST);
         } catch (Exception e) {
             throw new BusinessException(502, "QUESTION_SERVICE_UNAVAILABLE", "Không lấy được danh sách môn");
         }
-        return subjects.stream()
+        return subjects == null ? List.of() : subjects;
+    }
+
+    /** Subject code (e.g. TOAN) for an id; the exam rules are keyed by code. */
+    public String subjectCode(long subjectId) {
+        return subjects().stream()
                 .filter(s -> s.id() == subjectId)
                 .map(SubjectInfo::code)
                 .findFirst()

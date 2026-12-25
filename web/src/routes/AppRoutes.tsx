@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import MainLayout from "@/components/layout/MainLayout";
 import { ROUTES } from "./routeConfig";
 import HomePage from "@/features/home";
-import ExamPage from "@/features/exam";
+import ExamPage, { ExamResultPage } from "@/features/exam";
 import DocsPage from "@/features/docs";
 import QaPage from "@/features/qa";
 import UniversitiesPage, { UniversityDetailPage } from "@/features/universities";
@@ -29,6 +29,10 @@ export default function AppRoutes() {
   const route = useHashRoute();
   // Full-screen routes control their own layout (no site header/footer).
   if (route === ROUTES.exam) return <ExamPage Shell={MainLayout} />;
+  if (route.startsWith(ROUTES.examResult + "/")) {
+    const id = route.slice(ROUTES.examResult.length + 1);
+    return <MainLayout route={route}><ExamResultPage key={id} id={id} /></MainLayout>;
+  }
   if (route === ROUTES.login) return <AuthPage />;
   if (route.split("?")[0] === ROUTES.resetPassword) return <ResetPasswordPage />;
   // School detail lives at /tra-cuu/<code>, inside the normal shell.
