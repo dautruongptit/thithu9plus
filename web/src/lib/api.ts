@@ -32,6 +32,9 @@ function refreshSession(): Promise<boolean> {
   return refreshing;
 }
 
+/** Used while signed out, so a 401 here is the answer and not an expired session. */
+const NO_RENEW = new Set(["/auth/login", "/auth/register", "/auth/logout", "/auth/forgot-password", "/auth/reset-password"]);
+
 async function request<T>(path: string, opts: Options = {}): Promise<T> {
   const init: RequestInit = {
     method: opts.method ?? "GET",
@@ -45,9 +48,9 @@ async function request<T>(path: string, opts: Options = {}): Promise<T> {
 
   const res = await fetch(`/api${path}`, init);
 
-  // The access token lasts 15 minutes: renew it once and replay. /auth/me needs this too,
+  // The access token lasts 15 minutes: renew it once and replay. This includes /auth/me,
   // or reloading the page during an exam looks like being signed out.
-  if (res.status === 401 && !opts._retried && (path === "/auth/me" || !path.startsWith("/auth/"))) {
+  if (res.status === 401 && !opts._retried && !NO_RENEW.has(path)) {
     if (await refreshSession()) {
       return request<T>(path, { ...opts, _retried: true });
     }

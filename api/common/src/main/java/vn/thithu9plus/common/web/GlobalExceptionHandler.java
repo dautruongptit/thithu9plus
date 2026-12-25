@@ -1,9 +1,13 @@
 package vn.thithu9plus.common.web;
 
 import jakarta.servlet.http.HttpServletRequest;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import vn.thithu9plus.common.exception.BusinessException;
 import vn.thithu9plus.common.response.ErrorResponse;
 
@@ -15,6 +19,8 @@ import java.time.Instant;
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ErrorResponse> handleBusiness(BusinessException ex, HttpServletRequest req) {
@@ -36,10 +42,32 @@ public class GlobalExceptionHandler {
                 .body(new ErrorResponse(Instant.now(), 400, "VALIDATION_ERROR", message, req.getRequestURI()));
     }
 
+    /** Malformed JSON, or a path/query value of the wrong type. */
+    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
+    public ResponseEntity<ErrorResponse> handleUnreadable(Exception ex, HttpServletRequest req) {
+        return badRequest(400, req);
+    }
+
+    /**
+     * Everything else. Spring's own 4xx errors (missing parameter, unknown path, wrong method) keep
+     * their status. The rest is a fault of ours: logged in full, but the client never sees the
+     * exception text, which can contain SQL or class names.
+     */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleUnexpected(Exception ex, HttpServletRequest req) {
+        if (ex instanceof org.springframework.web.ErrorResponse web && web.getStatusCode().is4xxClientError()) {
+            return badRequest(web.getStatusCode().value(), req);
+        }
+        log.error("Unexpected error on {} {}", req.getMethod(), req.getRequestURI(), ex);
         return ResponseEntity
                 .status(500)
-                .body(new ErrorResponse(Instant.now(), 500, "INTERNAL_ERROR", ex.getMessage(), req.getRequestURI()));
+                .body(new ErrorResponse(Instant.now(), 500, "INTERNAL_ERROR",
+                        "Hệ thống đang gặp lỗi, vui lòng thử lại sau", req.getRequestURI()));
+    }
+
+    private static ResponseEntity<ErrorResponse> badRequest(int status, HttpServletRequest req) {
+        return ResponseEntity
+                .status(status)
+                .body(new ErrorResponse(Instant.now(), status, "BAD_REQUEST", "Yêu cầu không hợp lệ", req.getRequestURI()));
     }
 }

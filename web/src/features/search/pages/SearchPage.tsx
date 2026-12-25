@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Card, Crumbs, Icon, Page } from "@/components/common";
 import { ROUTES } from "@/routes/routeConfig";
 import { api, type DocumentItem, type School, type Subject } from "@/lib/api";
-import { matches } from "@/utils/text";
+import { fold, matches } from "@/utils/text";
 
 type Data = { subjects: Subject[]; docs: DocumentItem[]; schools: School[]; failed: boolean };
 
@@ -40,7 +40,7 @@ export default function SearchPage({ route }: { route: string }) {
     return () => { active = false; };
   }, []);
 
-  const term = text.trim();
+  const term = fold(text) && text.trim(); // punctuation alone is not a search
   const subjects = term && data ? data.subjects.filter((s) => matches(term, "Thi thử đề thi môn", s.name)) : [];
   const docs = term && data ? data.docs.filter((d) => matches(term, "Tài liệu PDF", d.title, d.subject, d.topic, d.description)) : [];
   const schools = term && data ? data.schools.filter((s) => matches(term, "Trường", s.code, s.name, s.region, s.type, s.highlightMajor)) : [];
@@ -48,7 +48,7 @@ export default function SearchPage({ route }: { route: string }) {
 
   return (
     <Page title="Tìm kiếm">
-      <Crumbs items={[["Trang chủ", "/"], ["Tìm kiếm"]]} />
+      <Crumbs items={[["Trang chủ", "#/"], ["Tìm kiếm"]]} />
       <h1 className="text-3xl md:text-5xl">Tìm kiếm</h1>
       <form role="search" className="relative mt-5" onSubmit={(e) => { e.preventDefault(); location.hash = `${ROUTES.search}?q=${encodeURIComponent(term)}`; }}>
         <label htmlFor="q" className="sr-only">Từ khóa</label>

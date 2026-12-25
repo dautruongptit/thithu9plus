@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Card, Crumbs, Icon, Page, btnPrimary } from "@/components/common";
 import { useAuth } from "@/lib/auth";
+import AccountsTab from "../components/AccountsTab";
 import DocumentsTab from "../components/DocumentsTab";
 import SchoolsTab from "../components/SchoolsTab";
 
 const TABS = [
   { key: "docs", label: "Tài liệu", Panel: DocumentsTab },
   { key: "schools", label: "Trường", Panel: SchoolsTab },
+  { key: "accounts", label: "Tài khoản", Panel: AccountsTab },
 ];
 
 /** Hiding this page is only a convenience: every write is checked again by the server. */

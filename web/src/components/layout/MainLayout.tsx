@@ -17,7 +17,7 @@ export default function MainLayout({ route, children }: { route: string; childre
   const isAdmin = user?.role === "ADMIN"; // only hides the link; the server checks the role
   const [open, setOpen] = useState(false);
   const [bell, setBell] = useState(false);
-  const nav = isAdmin ? [...NAV, ["Quản trị", "/quan-tri"] as [string, string]] : NAV;
+  const nav = isAdmin ? [...NAV, ["Quản trị", ROUTES.admin] as [string, string]] : NAV;
   useEffect(() => setOpen(false), [route]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key === "k") { e.preventDefault(); document.getElementById("gsearch")?.focus(); } };

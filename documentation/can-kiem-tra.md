@@ -29,6 +29,11 @@ Mục có dấu [x] là đã kiểm trên bản thật.
 - [x] Đang đăng nhập quá 15 phút rồi tải lại trang: vẫn còn đăng nhập (trước đây bị coi là đã đăng xuất, kể cả khi đang thi).
 - [ ] Đăng ký xong là đăng nhập luôn (trước đây phải đăng nhập lại mới thi được).
 
+### Trang Quản trị (`#/quan-tri`, chỉ tài khoản quản trị thấy)
+- [ ] Tài liệu: tải PDF lên (tối đa 25 MB), xoá. Tài liệu có sẵn đã xoá thì không tự quay lại.
+- [ ] Trường: thêm, sửa, xoá, kèm bảng ngành và điểm chuẩn. Trường có sẵn đã xoá thì không tự quay lại.
+- [ ] Tài khoản: tạo liên kết đặt lại mật khẩu cho học sinh, dùng được cả khi chưa bật email.
+
 ## B. Hạ tầng và lỗi đã sửa
 - [x] Thi thật một đề trên bản deploy: tải lại giữa chừng, đổi phần, nộp bài.
 - [x] Thư mục tải lên ghi được: trước đây `document-service` và `support-service` **không ghi được file**
@@ -57,7 +62,5 @@ Mục có dấu [x] là đã kiểm trên bản thật.
       Khi chưa điền, trang báo học sinh liên hệ quản trị viên.
 - [ ] Ô đăng ký email ở chân trang: chưa hoạt động.
 - [ ] Nút đánh dấu lưu tài liệu chỉ đổi màu, tải lại trang là mất.
-- [ ] Xoá một tài liệu có sẵn thì lần khởi động sau nó tự tạo lại (tài liệu quản trị tải lên thì không).
-- [ ] Chưa thử tải lên và xoá tài liệu bằng tài khoản quản trị.
 - [ ] Tạo tài khoản quản trị: chạy `bash infrastructure/scripts/create-admin.sh` trên server (lệnh hỏi email và mật khẩu).
 - [ ] Tài khoản thử `qa_...@test.local` còn trên server, cần dọn.
