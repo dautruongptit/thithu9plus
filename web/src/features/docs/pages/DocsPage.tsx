@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Card, Chip, Crumbs, Icon, Page, btnLime } from "@/components/common";
+import { Card, Chip, Crumbs, Icon, Page } from "@/components/common";
 import { api, ApiError, type DocumentItem } from "@/lib/api";
 
-const SUBJECTS = ["Toán", "Vật lý", "Hóa học", "Tiếng Anh", "Ngữ văn", "Sinh học"];
+// Must match documents.subject in the database exactly (the API filters by equality).
+const SUBJECTS = ["Toán", "Vật lí", "Hóa học", "Sinh học", "Tiếng Anh"];
 
 const fmtCount = (n: number) => (n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(n));
 
@@ -63,7 +64,7 @@ export default function DocsPage() {
     <Page title="Kho tài liệu PDF">
       <Crumbs items={[["Trang chủ", "#/"], ["Kho tài liệu PDF"]]} />
       <h1 className="text-3xl md:text-5xl">Kho tài liệu PDF</h1>
-      <p className="mt-2 text-slate-600">Tài liệu ôn thi được kiểm duyệt bởi giáo viên và cộng đồng.</p>
+      <p className="mt-2 text-slate-600">Tổng hợp kiến thức và bài tập có đáp án cho 5 môn thi thử. Tài liệu tự soạn, chưa được giáo viên thẩm định.</p>
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
         <label className="relative flex-1">
@@ -101,7 +102,7 @@ export default function DocsPage() {
                     <div className="space-y-1.5">
                       <div className="h-2 w-2/3 rounded bg-indigo-brand" />
                       {Array.from({ length: 9 }).map((_, k) => <div key={k} className="h-1 rounded bg-slate-200" style={{ width: `${95 - ((k * 17) % 40)}%` }} />)}
-                      <div className="my-2 rounded bg-indigo-50 py-2 text-center font-mono text-[11px] text-indigo-800">∫ f(x)dx = F(x) + C</div>
+                      <div className="my-2 rounded bg-indigo-50 px-2 py-2 text-center text-[11px] font-bold text-indigo-800">{doc.topic ?? "Tài liệu PDF"}</div>
                       {Array.from({ length: 6 }).map((_, k) => <div key={k} className="h-1 rounded bg-slate-200" style={{ width: `${90 - ((k * 23) % 45)}%` }} />)}
                     </div>
                     <span className="absolute left-3 top-3 rounded bg-coral px-1.5 py-0.5 text-[9px] font-extrabold text-white">PDF</span>
@@ -122,7 +123,7 @@ export default function DocsPage() {
                     </button>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-2">
-                    <a href={api.documents.downloadUrl(doc.id)} target="_blank" rel="noopener noreferrer"
+                    <a href={api.documents.previewUrl(doc.id)} target="_blank" rel="noopener noreferrer"
                       className="rounded-xl border border-line py-2.5 text-center text-sm font-bold hover:bg-slate-50">Xem trước</a>
                     <a href={api.documents.downloadUrl(doc.id)}
                       className="rounded-xl bg-indigo-brand py-2.5 text-center text-sm font-bold text-white hover:bg-indigo-700">Tải PDF</a>
@@ -131,13 +132,6 @@ export default function DocsPage() {
               ))}
             </div>
           )}
-          <Card className="mt-6 flex flex-col items-start gap-4 !border-0 !bg-ink p-6 text-white md:flex-row md:items-center md:p-8">
-            <div className="flex-1">
-              <h2 className="text-2xl">Đóng góp tài liệu nhận điểm thưởng</h2>
-              <p className="mt-1 text-sm text-slate-300">Mỗi tài liệu được duyệt +50 XP, đổi được tháng Pro miễn phí.</p>
-            </div>
-            <button className={btnLime}><Icon n="plus" className="size-4" />Đóng góp ngay</button>
-          </Card>
         </section>
       </div>
     </Page>

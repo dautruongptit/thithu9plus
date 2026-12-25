@@ -101,6 +101,7 @@ services:
       SERVER_PORT: 8705
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/document_db
       DOCUMENT_DIR: /app/documents
+      SEED_ON_START: ${SEED_ON_START:-false}
     volumes:
       - documents:/app/documents
 

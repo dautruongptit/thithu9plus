@@ -1,0 +1,12 @@
+{
+  "name": "document-pdf-builder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "temml": "0.14.1"
+  }
+}

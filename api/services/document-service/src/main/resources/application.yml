@@ -29,6 +29,9 @@ app:
     secret: ${JWT_SECRET:change-me-in-prod-change-me-in-prod-please}
   document:
     dir: ${DOCUMENT_DIR:documents}
+  seed:
+    # Idempotently publish the bundled study PDFs on startup (SEED_ON_START=true).
+    on-start: ${SEED_ON_START:false}
 
 management:
   endpoints:
