@@ -19,18 +19,18 @@ export default function Footer() {
           <form className="mt-4 flex gap-2" onSubmit={(e) => e.preventDefault()}>
             <label className="sr-only" htmlFor="nl">Email</label>
             <input id="nl" type="email" placeholder="Email của bạn..." className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-sm text-white outline-none focus:border-mint" />
-            <button className="rounded-xl bg-mint px-4 text-sm font-extrabold text-ink"><Icon n="mail" className="size-5 sm:hidden" /><span className="hidden sm:inline">Đăng ký</span></button>
+            <button className="rounded-xl bg-lime-300 px-4 text-sm font-extrabold text-ink"><Icon n="mail" className="size-5 sm:hidden" /><span className="hidden sm:inline">Đăng ký</span></button>
           </form>
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
           {COLS.map(([t, ls]) => (
             <div key={t}>
-              <h3 className="text-sm font-bold tracking-normal text-white">{t}</h3>
+              <h3 className="text-sm font-bold tracking-normal text-lime-300">{t}</h3>
               <ul className="mt-3 space-y-2 text-sm">{ls.map(([l, h]) => <li key={l}><a href={"#" + h} className="hover:text-white">{l}</a></li>)}</ul>
             </div>
           ))}
           <div>
-            <h3 className="text-sm font-bold tracking-normal text-white">Tag SEO & Cộng đồng</h3>
+            <h3 className="text-sm font-bold tracking-normal text-lime-300">Tag SEO & Cộng đồng</h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {TAGS.map((t) => <span key={t} className="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300">{t}</span>)}
             </div>

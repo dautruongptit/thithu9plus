@@ -103,7 +103,7 @@ type SelectProps = {
 };
 function Select({ draft, notice, onResume, onStart }: SelectProps) {
   const [subjects, setSubjects] = useState<Subject[]>([]);
-  const [code, setCode] = useState<string>("TOAN");
+  const [code, setCode] = useState<string>(() => new URLSearchParams(location.hash.split("?")[1] ?? "").get("mon") ?? "TOAN");
   const [error, setError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
 

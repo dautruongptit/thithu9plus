@@ -28,7 +28,7 @@ function useHashRoute() {
 export default function AppRoutes() {
   const route = useHashRoute();
   // Full-screen routes control their own layout (no site header/footer).
-  if (route === ROUTES.exam) return <ExamPage Shell={MainLayout} />;
+  if (route.split("?")[0] === ROUTES.exam) return <ExamPage Shell={MainLayout} />;
   if (route.startsWith(ROUTES.examResult + "/")) {
     const id = route.slice(ROUTES.examResult.length + 1);
     return <MainLayout route={route}><ExamResultPage key={id} id={id} /></MainLayout>;

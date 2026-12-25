@@ -1,6 +1,10 @@
-import { Card, Chip, Icon, Page, btnPrimary, btnGhost } from "@/components/common";
+import { useEffect, useState, type ReactNode } from "react";
+import { Card, Icon, Page } from "@/components/common";
 import { pad } from "@/utils/format";
 import { useCountdown } from "@/hooks/useCountdown";
+import { useAuth } from "@/lib/auth";
+import { api, type DocumentItem, type Progress, type School } from "@/lib/api";
+import { ROUTES } from "@/routes/routeConfig";
 import heroStudy from "@/assets/hero-study.png";
 
 // Target: THPT 2027 exam day. The official date is not announced yet; the
@@ -10,81 +14,224 @@ const EXAM_DATE_LABEL = "11/06/2027";
 const EXAM_DATE = new Date("2027-06-11T07:30:00+07:00");
 const secondsUntilExam = () => Math.max(0, Math.floor((EXAM_DATE.getTime() - Date.now()) / 1000));
 
+/** The score out of 10 the "9+" goal aims for. */
+const GOAL = 9;
+const score = (v: number) => v.toFixed(1).replace(".", ",");
+const link = (path: string) => "#" + path;
+
+/** Minutes and question counts follow the official structure used on the exam page. */
+const EXAMS = [
+  { code: "TOAN", title: "Đề thi thử Toán THPT 2027", meta: "90 phút · 22 câu · 3 phần" },
+  { code: "VATLI", title: "Đề thi thử Vật lí THPT 2027", meta: "50 phút · 28 câu · 3 phần" },
+  { code: "ANH", title: "Đề thi thử Tiếng Anh THPT 2027", meta: "50 phút · 40 câu · trắc nghiệm" },
+];
+
+// Q&A and the study calendar have no backend yet: their pages show sample content, and so do these.
+const SAMPLE_QUESTIONS = [
+  { tag: "#Toan12", status: "Đã có lời giải", text: "Cách xác định số điểm cực trị của hàm hợp y = f(x² − 2x)?" },
+  { tag: "#ReviewNganh", status: "61 bình luận", text: "Review ngành Khoa học máy tính: học gì, ra làm gì?" },
+];
+
+const TAGS = ["#THPTQuocGia2027", "#DeChinhThuc2025", "#Toan12", "#SoHaNoi", "#CoLoiGiaiChiTiet", "#DGNL_HCM"];
+const BAR_COLORS = ["bg-indigo-brand", "bg-mint", "bg-sky-400"];
+
 function Countdown() {
   const s = useCountdown(secondsUntilExam());
   const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
-  const cells: [string, number, boolean][] = [["Ngày", d, true], ["Giờ", h, false], ["Phút", m, false], ["Giây", s % 60, false]];
+  const cells: [string, number, string][] = [["Ngày", d, "text-lime-300"], ["Giờ", h, "text-white"], ["Phút", m, "text-white"], ["Giây", s % 60, "text-sky-400"]];
   return (
     <div className="grid grid-cols-4 gap-2" role="timer" aria-label="Đếm ngược kỳ thi THPT 2027 (dự kiến)">
-      {cells.map(([l, v, hot]) => (
-        <div key={l} className="rounded-xl bg-white/10 py-2.5 text-center">
-          <div className={`font-mono text-2xl font-extrabold ${hot ? "text-mint" : "text-white"}`}>{pad(v)}</div>
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{l}</div>
+      {cells.map(([l, v, color]) => (
+        <div key={l} className="rounded-xl border border-white/10 bg-white/5 py-3 text-center">
+          <div className={`font-mono text-2xl font-extrabold ${color}`}>{pad(v)}</div>
+          <div className="text-xs font-semibold text-slate-400">{l}</div>
         </div>
       ))}
     </div>
   );
 }
 
-// Real features of the app — honest navigation, no fabricated stats.
-const FEATURES: { title: string; desc: string; href: string; icon: string }[] = [
-  { title: "Thi thử theo môn", desc: "5 môn Toán, Vật lí, Hóa học, Sinh học, Ngoại ngữ — đề bốc ngẫu nhiên từ ngân hàng, chấm điểm tự động kèm lời giải chi tiết.", href: "/thi-thu", icon: "play" },
-  { title: "Kho tài liệu PDF", desc: "Tài liệu ôn thi theo môn và chuyên đề — xem trước và tải về.", href: "/tai-lieu", icon: "file" },
-  { title: "Tra cứu điểm chuẩn", desc: "Điểm chuẩn đại học theo ngành, so sánh nhanh tối đa 3 trường.", href: "/tra-cuu", icon: "cap" },
-  { title: "Hỏi đáp Q&A", desc: "Đặt câu hỏi và nhận lời giải, trao đổi cùng cộng đồng sĩ tử.", href: "/hoi-dap", icon: "chat" },
-];
-
-const TAGS = ["#THPTQuocGia2027", "#DeChinhThuc2025", "#Toan12", "#SoHaNoi", "#CoLoiGiaiChiTiet", "#DGNL_HCM"];
+function Panel({ title, badge, badgeClass = "", children }: { title: string; badge: string; badgeClass?: string; children: ReactNode }) {
+  return (
+    <Card as="section" className="flex min-w-0 flex-col p-5 md:p-6">
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="text-lg md:text-xl">{title}</h3>
+        <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${badgeClass}`}>{badge}</span>
+      </div>
+      <div className="mt-4 flex flex-1 flex-col justify-end gap-2">{children}</div>
+    </Card>
+  );
+}
 
 export default function HomePage() {
+  const { user } = useAuth();
+  const [progress, setProgress] = useState<Progress | null>(null);
+  const [docs, setDocs] = useState<DocumentItem[]>([]);
+  const [schools, setSchools] = useState<School[]>([]);
+  const [term, setTerm] = useState("");
+
+  // Each block is optional: when its request fails the card keeps its link to the full page.
+  useEffect(() => {
+    api.documents.list().then((d) => setDocs(d.slice(0, 2))).catch(() => {});
+    api.schools.list().then((d) => setSchools(d.slice(0, 4))).catch(() => {});
+  }, []);
+  useEffect(() => {
+    if (!user) { setProgress(null); return; }
+    let active = true;
+    api.exams.progress().then((p) => { if (active) setProgress(p); }).catch(() => {});
+    return () => { active = false; };
+  }, [user?.id]);
+
+  const taken = (progress?.subjects ?? []).filter((s) => s.average !== null);
+  const papers = taken.reduce((n, s) => n + s.papers, 0);
+  const average = papers ? taken.reduce((n, s) => n + s.average! * s.papers, 0) / papers : null;
+  const weakest = taken
+    .filter((s) => s.toReview > 0)
+    .flatMap((s) => s.topics.map((t) => ({ ...t, code: s.subject.code, rate: t.total ? t.correct / t.total : 1 })))
+    .filter((t) => t.rate < 1)
+    .sort((a, b) => a.rate - b.rate)[0];
+
   return (
     <Page title="Luyện thi Đại học chuẩn Gen Z, bứt phá 9+">
       {/* Hero */}
-      <section className="grid gap-5 lg:grid-cols-12">
-        <div className="dotgrid relative overflow-hidden rounded-[28px] border border-line bg-gradient-to-br from-indigo-50 via-white to-white p-6 md:p-10 lg:col-span-7">
-          <Chip tone="mint"><Icon n="flame" className="size-3.5" />Luyện thi THPT 2027</Chip>
-          <h1 className="mt-5 text-[2.2rem] leading-[1.05] md:text-5xl">Luyện thi Đại học chuẩn Gen Z, cày đề mượt mà – bứt phá <span className="rounded-2xl bg-indigo-brand px-2 text-white">9+</span></h1>
-          <p className="mt-5 max-w-xl text-base text-slate-600">Phòng thi thử THPT Quốc Gia & ĐGNL, kho đề chuẩn Bộ GD&ĐT kèm lời giải chi tiết từng bước cho mọi môn.</p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <a href="#/thi-thu" className={btnPrimary + " !py-4 text-base"}><Icon n="play" className="size-4" fill />Vào phòng thi thử ngay</a>
-            <a href="#/tai-lieu" className={btnGhost + " !py-4 text-base"}><Icon n="file" />Kho tài liệu</a>
+      <section className="grid gap-6 rounded-3xl border border-line bg-gradient-to-br from-white via-indigo-50 to-violet-100 p-5 md:p-8 lg:grid-cols-12 lg:items-center">
+        <div className="min-w-0 lg:col-span-7">
+          <div className="flex flex-wrap gap-2 text-xs font-bold">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-lime-300 px-3 py-1.5"><Icon n="flame" className="size-3.5" />Luyện thi THPT 2027</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-emerald-800"><span className="size-2 rounded-full bg-mint" />5 môn thi thử</span>
+          </div>
+          <h1 className="mt-4 text-[2.1rem] leading-[1.1] md:text-5xl md:leading-[1.15]">
+            Luyện thi Đại học <br className="hidden sm:block" />chuẩn Gen Z, cày đề <br className="hidden sm:block" />mượt mà – bứt phá 9+
+          </h1>
+          <p className="mt-5 max-w-xl text-base text-slate-600">Phòng thi thử THPT Quốc Gia tính giờ thật, đề theo cấu trúc Bộ GD&ĐT kèm lời giải chi tiết từng câu và ôn lại câu làm sai.</p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a href={link(ROUTES.exam)} className="inline-flex items-center justify-center gap-2 rounded-full bg-indigo-brand px-6 py-4 text-sm font-bold text-white transition hover:bg-indigo-700"><Icon n="play" className="size-4" fill />Vào phòng thi thử ngay</a>
+            <a href={link(ROUTES.docs)} className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-6 py-4 text-sm font-bold transition hover:bg-slate-50"><Icon n="file" className="size-4" />Kho tài liệu</a>
           </div>
         </div>
-        <div className="flex flex-col gap-5 lg:col-span-5">
-          <div className="relative flex-1 overflow-hidden rounded-[28px] border border-line bg-gradient-to-br from-indigo-100 to-white">
-            <img src={heroStudy} alt="Học sinh ôn luyện cùng Sĩ Tử 9+" loading="lazy" className="h-full min-h-48 w-full object-contain p-2" />
-            <span className="absolute right-6 top-6"><Icon n="sparkle" className="size-6 text-mint" /></span>
-          </div>
-          <Card className="!border-0 !bg-ink p-6 text-white">
-            <div className="flex items-center justify-between text-xs font-bold">
-              <span className="text-slate-300">ĐẾM NGƯỢC KỲ THI THPT 2027</span>
-              <span className="font-mono text-slate-400">{EXAM_DATE_LABEL} · dự kiến</span>
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-5">
+          <img src={heroStudy} alt="Học sinh ôn luyện cùng Sĩ Tử 9+" className="aspect-[16/9] w-full rounded-2xl border border-line bg-indigo-100 object-cover object-[center_35%]" />
+          <div className="rounded-2xl bg-ink p-5 text-white md:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+              <span className="text-lime-300">ĐẾM NGƯỢC KỲ THI THPT 2027</span>
+              <span className="rounded-lg bg-white/10 px-2 py-1 font-mono text-slate-300">{EXAM_DATE_LABEL} · dự kiến</span>
             </div>
             <div className="mt-4"><Countdown /></div>
-          </Card>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 text-sm">
+              <span className="text-slate-300">Mục tiêu của bạn: <b className="text-white">{GOAL}+ mỗi môn</b></span>
+              {average !== null && <span className="font-mono text-xs font-bold text-mint">Trung bình {score(average)}</span>}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Bento Hub — real features only */}
-      <section aria-labelledby="hub" className="mt-14">
-        <h2 id="hub" className="text-2xl md:text-3xl">Bento Hub — Luyện thi toàn diện</h2>
+      {/* Bento Hub */}
+      <section aria-labelledby="hub" className="mt-12">
+        <h2 id="hub" className="text-2xl">Bento Hub — Luyện thi toàn diện</h2>
 
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map((f) => (
-            <Card as="article" key={f.href} className="group flex flex-col p-6 transition hover:border-indigo-brand">
-              <span className="grid size-12 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n={f.icon} /></span>
-              <h3 className="mt-4 text-lg">{f.title}</h3>
-              <p className="mt-1.5 flex-1 text-sm text-slate-600">{f.desc}</p>
-              <a href={"#" + f.href} className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-indigo-brand">Khám phá <Icon n="right" className="size-4" /></a>
-            </Card>
-          ))}
+        <div className="mt-5 grid gap-6 lg:grid-cols-12">
+          <Card as="section" className="min-w-0 p-5 md:p-6 lg:col-span-7">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-lg md:text-xl">Đề thi thử theo môn</h3>
+                <p className="mt-0.5 text-sm text-slate-600">Bấm vào làm ngay — chấm điểm tự động và xem lời giải chi tiết.</p>
+              </div>
+              <a href={link(ROUTES.exam)} className="shrink-0 py-1 text-sm font-bold text-indigo-brand">Xem tất cả →</a>
+            </div>
+            <ul className="mt-5 space-y-2">
+              {EXAMS.map((e) => (
+                <li key={e.code} className="flex items-center gap-3 rounded-2xl border border-line bg-slate-50 p-4">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-bold">{e.title}</p>
+                    <p className="mt-0.5 font-mono text-xs text-slate-500">{e.meta}</p>
+                  </div>
+                  <a href={`${link(ROUTES.exam)}?mon=${e.code}`} aria-label={`Thi ngay: ${e.title}`} className="shrink-0 rounded-full bg-indigo-brand px-4 py-2.5 text-xs font-bold text-white transition hover:bg-indigo-700">Thi Ngay</a>
+                </li>
+              ))}
+            </ul>
+          </Card>
+
+          <Card as="section" className="flex min-w-0 flex-col p-5 md:p-6 lg:col-span-5">
+            <div className="flex items-start justify-between gap-3">
+              <h3 className="text-lg md:text-xl">Tiến độ mục tiêu 9+</h3>
+              {average !== null && <span className="shrink-0 rounded-full border border-lime-300 bg-lime-50 px-3 py-1 font-mono text-xs font-bold">TB {score(average)} / {GOAL}</span>}
+            </div>
+            {taken.length > 0 ? (
+              <>
+                <ul className="mt-4 space-y-2">
+                  {taken.slice(0, 3).map((s, i) => (
+                    <li key={s.subject.id} className="rounded-2xl border border-line bg-slate-50 p-3.5">
+                      <div className="flex justify-between gap-2 text-sm">
+                        <span className="font-bold">{s.subject.name}</span>
+                        <span className="font-mono font-bold">{score(s.average!)} / {GOAL},0</span>
+                      </div>
+                      <div className="mt-2 h-2 rounded-full bg-slate-200" aria-hidden="true">
+                        <div className={`h-2 rounded-full ${BAR_COLORS[i]}`} style={{ width: `${Math.min(100, (s.average! / GOAL) * 100)}%` }} />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <a href={weakest ? `${link(ROUTES.review)}?mon=${weakest.code}` : link(ROUTES.profile)} className="mt-4 block rounded-full bg-indigo-50 px-4 py-3 text-center text-sm font-bold text-indigo-brand transition hover:bg-indigo-100">
+                  {weakest ? `Ôn ngay chuyên đề ${weakest.name} (${Math.round(weakest.rate * 100)}%) →` : "Xem tiến độ chi tiết →"}
+                </a>
+              </>
+            ) : (
+              <div className="mt-4 flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-slate-50 p-6 text-center">
+                <p className="text-sm font-semibold text-slate-600">{user ? "Làm một đề thi thử để thấy tiến độ từng môn." : "Đăng nhập để theo dõi điểm từng môn so với mục tiêu 9+."}</p>
+                <a href={link(user ? ROUTES.exam : ROUTES.login)} className="mt-4 rounded-full bg-indigo-brand px-5 py-2.5 text-sm font-bold text-white">{user ? "Làm đề đầu tiên" : "Đăng nhập"}</a>
+              </div>
+            )}
+          </Card>
+        </div>
+
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <Panel title="Tài liệu PDF nổi bật" badge="PDF Free" badgeClass="bg-sky-50 text-sky-700">
+            {docs.map((d) => (
+              <a key={d.id} href={api.documents.previewUrl(d.id)} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-2xl border border-line bg-slate-50 p-3 transition hover:border-indigo-300">
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-bold">{d.title}</span>
+                  <span className="block text-xs text-slate-500">{d.subject ?? "Tài liệu"} • {d.downloads} lượt tải</span>
+                </span>
+                <Icon n="down" className="size-5 shrink-0 text-indigo-brand" />
+              </a>
+            ))}
+            <a href={link(ROUTES.docs)} className="py-1 text-sm font-bold text-indigo-brand">Xem kho tài liệu →</a>
+          </Panel>
+
+          <Panel title="Hỏi đáp Q&A sôi nổi" badge="Nội dung mẫu" badgeClass="bg-emerald-50 text-emerald-700">
+            {SAMPLE_QUESTIONS.map((q) => (
+              <a key={q.text} href={link(ROUTES.qa)} className="block rounded-2xl border border-line bg-slate-50 p-3 transition hover:border-indigo-300">
+                <span className="flex gap-2 text-xs font-bold"><span className="text-emerald-700">{q.status}</span><span className="text-indigo-brand">{q.tag}</span></span>
+                <span className="mt-1 block text-sm">{q.text}</span>
+              </a>
+            ))}
+          </Panel>
+
+          <Panel title="Tra cứu trường & Lịch học" badge="Điểm chuẩn" badgeClass="bg-slate-100 text-slate-600">
+            <form role="search" className="flex items-center gap-2 rounded-xl border border-line bg-slate-50 px-3" onSubmit={(e) => { e.preventDefault(); location.hash = `${ROUTES.search}?q=${encodeURIComponent(term.trim())}`; }}>
+              <Icon n="cap" className="size-4 shrink-0 text-slate-500" />
+              <input value={term} onChange={(e) => setTerm(e.target.value)} aria-label="Tên trường hoặc mã trường" placeholder="Nhập tên trường hoặc mã trường..." className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none md:text-sm" />
+            </form>
+            <div className="flex flex-1 flex-wrap content-start gap-2 pt-1">
+              {schools.map((s) => (
+                <a key={s.id} href={`${link(ROUTES.universities)}/${s.code}`} title={s.name} className="rounded-full border border-line px-3 py-1.5 text-xs font-bold hover:border-indigo-300">{s.code}</a>
+              ))}
+            </div>
+            <div className="flex items-center gap-3 rounded-2xl border border-indigo-100 bg-indigo-50 p-3">
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-bold text-indigo-brand">LỊCH HỌC • MẪU</span>
+                <span className="block text-sm">Xếp lịch ôn và thi thử trong tuần</span>
+              </span>
+              <a href={link(ROUTES.calendar)} className="shrink-0 rounded-full bg-lime-300 px-4 py-2 text-xs font-bold">Xem lịch</a>
+            </div>
+          </Panel>
         </div>
 
         {/* Hot topic tags (navigation) */}
-        <Card className="mt-5 flex flex-wrap items-center gap-2 p-5">
+        <Card className="mt-6 flex flex-wrap items-center gap-2 p-5">
           <span className="text-sm font-bold text-slate-500">Chủ đề hot:</span>
           {TAGS.map((t, i) => (
-            <a key={t} href="#/thi-thu" className={`rounded-full px-3 py-1 text-xs font-bold transition ${i === 0 ? "bg-indigo-50 text-indigo-brand" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}>{t}</a>
+            <a key={t} href={link(ROUTES.exam)} className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${i === 0 ? "border-indigo-200 bg-indigo-50 text-indigo-brand" : "border-line bg-slate-50 text-slate-600 hover:bg-slate-100"}`}>{t}</a>
           ))}
         </Card>
       </section>
