@@ -1,6 +1,6 @@
 # Danh sách cần kiểm tra
 
-Cập nhật 25/12/2026. Bản `22a68c9` đã được duyệt và **đang chạy trên server**.
+Cập nhật 25/12/2026. Bản `900fb94` đã được duyệt và **đang chạy trên server**.
 Mục có dấu [x] là đã kiểm trên bản thật.
 
 ## A. Tính năng mới
@@ -32,8 +32,8 @@ Mục có dấu [x] là đã kiểm trên bản thật.
 ### Menu tài khoản
 - [x] Thanh đầu trang chỉ hiện avatar và tên cuối; bấm vào sổ ra Thông tin của tôi, Cài đặt chung, Ngôn ngữ, Trợ giúp, Đăng xuất.
 - [x] Đổi tên trong Cài đặt chung: tên trên thanh đầu trang đổi theo ngay.
-- [ ] Đổi mật khẩu trong Cài đặt chung: đăng nhập lại được bằng mật khẩu mới, thiết bị khác bị đăng xuất.
-- [ ] Lịch sử thi trong Thông tin của tôi: đủ môn, điểm; "Xem lại" mở đúng bài.
+- [x] Đổi mật khẩu trong Cài đặt chung: đăng nhập lại được bằng mật khẩu mới, thiết bị khác bị đăng xuất.
+- [x] Lịch sử thi trong Thông tin của tôi: đủ môn, điểm; "Xem lại" mở đúng bài.
 - [ ] Đọc lại nội dung trang Trợ giúp. Chưa có kênh liên hệ (email, Zalo) vì chưa được cung cấp.
 - [ ] Ngôn ngữ: mới chỉ có Tiếng Việt, English ghi "Chưa có".
 
