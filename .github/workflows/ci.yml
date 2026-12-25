@@ -2,7 +2,7 @@ name: CI/CD
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'feat/**']   # feature branches are only checked; deploy runs for main alone
   pull_request:
     branches: [main]
 
