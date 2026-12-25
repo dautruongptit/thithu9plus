@@ -17,7 +17,7 @@ const Brand = () => (
       <span className="grid size-9 place-items-center rounded-xl bg-indigo-brand text-sm font-extrabold text-white">9+</span>
       <span className="text-lg">Sĩ Tử <span className="text-indigo-brand">9+</span></span>
     </span>
-    <span className="rounded-full bg-mint/15 px-3 py-1 text-xs font-bold text-emerald-700">Luyện thi THPT 2026</span>
+    <span className="rounded-full bg-mint/15 px-3 py-1 text-xs font-bold text-emerald-700">Luyện thi THPT 2027</span>
   </div>
 );
 

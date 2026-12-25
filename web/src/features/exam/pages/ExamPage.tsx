@@ -201,7 +201,7 @@ function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: E
   const [fal, setFal] = useState<Record<number, number[]>>({}); // TF ý "Sai"
   const [txt, setTxt] = useState<Record<number, string>>({});   // SHORT_ANSWER text
   const [flag, setFlag] = useState<Set<number>>(new Set());
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true); // design 2b: exam room is "Focus Dark Mode" by default (toggle to light)
   const [sheet, setSheet] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const submitting = useRef(false);
