@@ -1,17 +1,21 @@
 import { Card, Chip, Icon, Page, btnPrimary, btnGhost } from "@/components/common";
 import { pad } from "@/utils/format";
 import { useCountdown } from "@/hooks/useCountdown";
+import heroStudy from "@/assets/hero-study.png";
 
-// Target: THPT 2026 exam day. UI-first; real values come from the API later.
-const EXAM_DATE = "26/06/2026";
-const EXAM_SECONDS = 184 * 86400 + 9 * 3600 + 42 * 60 + 18;
+// Target: THPT 2027 exam day. The official date is not announced yet; the
+// 2026–2027 school-year plan (QĐ 2308/QĐ-BGDĐT) pencils the exam in on
+// 11–12/06/2027, so it is shown as "dự kiến" and counts down to the real date.
+const EXAM_DATE_LABEL = "11/06/2027";
+const EXAM_DATE = new Date("2027-06-11T07:30:00+07:00");
+const secondsUntilExam = () => Math.max(0, Math.floor((EXAM_DATE.getTime() - Date.now()) / 1000));
 
 function Countdown() {
-  const s = useCountdown(EXAM_SECONDS);
+  const s = useCountdown(secondsUntilExam());
   const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
   const cells: [string, number, boolean][] = [["Ngày", d, true], ["Giờ", h, false], ["Phút", m, false], ["Giây", s % 60, false]];
   return (
-    <div className="grid grid-cols-4 gap-2" role="timer" aria-label="Đếm ngược kỳ thi THPT 2026">
+    <div className="grid grid-cols-4 gap-2" role="timer" aria-label="Đếm ngược kỳ thi THPT 2027 (dự kiến)">
       {cells.map(([l, v, hot]) => (
         <div key={l} className="rounded-xl bg-white/10 py-2.5 text-center">
           <div className={`font-mono text-2xl font-extrabold ${hot ? "text-mint" : "text-white"}`}>{pad(v)}</div>
@@ -63,14 +67,14 @@ export default function HomePage() {
           </div>
         </div>
         <div className="flex flex-col gap-5 lg:col-span-5">
-          <div className="relative grid flex-1 place-items-center overflow-hidden rounded-[28px] border border-line bg-gradient-to-br from-indigo-100 to-indigo-brand/20 p-6">
-            <Icon n="cap" className="size-20 text-indigo-brand/70" />
+          <div className="relative flex-1 overflow-hidden rounded-[28px] border border-line bg-gradient-to-br from-indigo-100 to-white">
+            <img src={heroStudy} alt="Học sinh ôn luyện cùng Sĩ Tử 9+" loading="lazy" className="h-full min-h-48 w-full object-contain p-2" />
             <span className="absolute right-6 top-6"><Icon n="sparkle" className="size-6 text-mint" /></span>
           </div>
           <Card className="!border-0 !bg-ink p-6 text-white">
             <div className="flex items-center justify-between text-xs font-bold">
-              <span className="text-slate-300">ĐẾM NGƯỢC KỲ THI THPT 2026</span>
-              <span className="font-mono text-slate-400">{EXAM_DATE}</span>
+              <span className="text-slate-300">ĐẾM NGƯỢC KỲ THI THPT 2027</span>
+              <span className="font-mono text-slate-400">{EXAM_DATE_LABEL} · dự kiến</span>
             </div>
             <div className="mt-4"><Countdown /></div>
             <div className="mt-4 flex items-center justify-between border-t border-slate-700 pt-3 text-sm">
