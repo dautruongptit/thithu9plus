@@ -19,14 +19,14 @@ export default function Footer() {
           <form className="mt-4 flex gap-2" onSubmit={(e) => e.preventDefault()}>
             <label className="sr-only" htmlFor="nl">Email</label>
             <input id="nl" type="email" placeholder="Email của bạn..." className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-sm text-white outline-none focus:border-mint" />
-            <button className="rounded-xl bg-lime-300 px-4 text-sm font-extrabold text-ink"><Icon n="mail" className="size-5 sm:hidden" /><span className="hidden sm:inline">Đăng ký</span></button>
+            <button className="min-h-11 min-w-11 rounded-xl bg-lime-300 px-4 text-sm font-extrabold text-ink"><Icon n="mail" className="size-5 sm:hidden" /><span className="hidden sm:inline">Đăng ký</span></button>
           </form>
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
           {COLS.map(([t, ls]) => (
             <div key={t}>
               <h3 className="text-sm font-bold tracking-normal text-lime-300">{t}</h3>
-              <ul className="mt-3 space-y-2 text-sm">{ls.map(([l, h]) => <li key={l}><a href={"#" + h} className="hover:text-white">{l}</a></li>)}</ul>
+              <ul className="mt-3 text-sm lg:space-y-2">{ls.map(([l, h]) => <li key={l}><a href={"#" + h} className="inline-flex min-h-11 items-center hover:text-white lg:min-h-0">{l}</a></li>)}</ul>
             </div>
           ))}
           <div>
@@ -35,7 +35,7 @@ export default function Footer() {
               {TAGS.map((t) => <span key={t} className="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300">{t}</span>)}
             </div>
             <div className="mt-4 flex flex-wrap gap-3 text-sm font-bold">
-              {["TikTok", "Discord", "Facebook"].map((s) => <a key={s} href="#/" className="hover:text-mint">{s}</a>)}
+              {["TikTok", "Discord", "Facebook"].map((s) => <a key={s} href="#/" className="inline-flex min-h-11 items-center hover:text-mint lg:min-h-0">{s}</a>)}
             </div>
           </div>
         </div>

@@ -15,7 +15,7 @@ function initials(name: string): string {
   return (w.length === 1 ? w[0].slice(0, 2) : w[0][0] + w[w.length - 1][0]).toUpperCase();
 }
 
-const rowCls = "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-slate-100";
+const rowCls = "flex w-full items-center min-h-11 gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-slate-100";
 
 const Avatar = ({ name }: { name: string }) => (
   <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-mint text-xs font-extrabold text-ink">{initials(name)}</span>
@@ -42,19 +42,19 @@ export default function AccountMenu({ user, route, onLogout }: { user: User; rou
   return (
     <div ref={box} className="relative">
       <button ref={button} type="button" onClick={() => (open ? close() : setOpen(true))} aria-expanded={open} aria-controls="account-menu" aria-label={`Tài khoản ${user.name}`}
-        className="flex items-center gap-2 rounded-full py-0.5 pl-0.5 pr-0.5 text-sm font-bold text-ink transition hover:bg-slate-100 min-[360px]:pr-1.5 sm:pr-2.5">
+        className="flex min-h-11 items-center gap-2 rounded-full py-0.5 pl-0.5 pr-0.5 text-sm font-bold text-ink transition hover:bg-slate-100 min-[360px]:pr-1.5 sm:pr-2.5">
         <Avatar name={user.name} />
         <span className="hidden max-w-14 truncate min-[360px]:block sm:max-w-28">{givenName(user.name)}</span>
         <Icon n="chevron" className={`hidden size-4 text-slate-400 transition sm:block ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open && (
-        <div id="account-menu" className="absolute right-0 top-12 z-10 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-line bg-white p-2 shadow-xl">
+        <div id="account-menu" className="absolute right-0 top-12 z-10 w-72 max-w-[calc(100vw-2rem)] overflow-y-auto max-h-[calc(100dvh-4.5rem)] rounded-2xl border border-line bg-white p-2 shadow-xl">
           <div className="flex items-center gap-3 px-3 py-2.5">
             <Avatar name={user.name} />
             <span className="min-w-0">
               <span className="block truncate text-sm font-bold">{user.name}</span>
-              <span className="block truncate text-xs text-slate-500">{user.email}</span>
+              <span className="block break-all text-xs text-slate-500">{user.email}</span>
             </span>
           </div>
           <div className="my-1 h-px bg-line" />
