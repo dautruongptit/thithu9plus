@@ -115,7 +115,6 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
   const card = D ? "border-slate-700 bg-slate-800/60" : "border-line bg-white";
   const edge = D ? "border-slate-600" : "border-line";
   const clock = `${left >= 3600 ? pad(Math.floor(left / 3600)) + ":" : ""}${pad(Math.floor((left % 3600) / 60))}:${pad(left % 60)}`;
-  const tabs = <PartTabs parts={parts} active={q.type} count={count} onSelect={goPart} dark={D} />;
 
   // Answer sheet panel: every part at once, whichever part is open.
   const Matrix = (
@@ -172,8 +171,7 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
       </header>
 
       <main className="mx-auto max-w-[1320px] px-3 py-4 pb-28 md:px-8 md:py-5 lg:pb-8">
-        {tabs}
-        <div className="mt-4 grid gap-5 lg:grid-cols-[7fr_3fr]">
+        <div className="grid gap-5 lg:grid-cols-[7fr_3fr]">
           <section aria-label={`${PART_NAME[q.type]} câu ${partNo(questions, cur)}`} className={`rounded-3xl border p-4 md:p-8 ${card}`}>
             <div className="flex items-center justify-between gap-3">
               <h2 className={`rounded-full border px-3.5 py-1.5 font-mono text-sm font-bold ${PART_FILL[q.type]}`}>Câu {partNo(questions, cur)} / {count(q.type).total}</h2>
@@ -181,7 +179,7 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
                 <Icon n="flag" className="size-3.5" />{flagged ? "Đã đánh dấu" : "Xem lại"}
               </button>
             </div>
-            <p className={`mt-3 text-xs font-semibold ${D ? "text-slate-400" : "text-slate-500"}`}>{PART_HINT[q.type]}</p>
+            <p className={`mt-3 text-xs font-semibold ${D ? "text-slate-400" : "text-slate-500"}`}><b className={D ? "text-slate-100" : "text-ink"}>{PART_NAME[q.type]} · {PART_KIND[q.type]}.</b> {PART_HINT[q.type]}</p>
             <p className="mt-3 whitespace-pre-line text-base font-medium leading-relaxed md:text-lg">{q.content}</p>
 
             {q.type === "SHORT_ANSWER" ? (

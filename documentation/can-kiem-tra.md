@@ -8,7 +8,7 @@ Khi duyệt xong: `git push origin main` là CI/CD chạy lại như cũ.
 Lưu ý: chạy trên máy không có backend nên phần thi cần dữ liệu thật chỉ xem đầy đủ sau khi deploy.
 
 ### Phòng thi
-- [ ] Ba tab Phần I / II / III: chuyển qua lại không mất đáp án, mỗi phần một màu, đánh số câu riêng.
+- [ ] Chuyển giữa Phần I / II / III bằng khung Phiếu trả lời: không mất đáp án, mỗi phần đánh số câu riêng.
 - [ ] Khung Phiếu trả lời giữ như cũ: hiện cả ba phần cùng lúc, có thanh tiến độ.
 - [ ] Phiếu tô đáp án: chọn phần ngay trên phiếu, đáp án khớp với phần làm bài.
 - [ ] Đang làm thì tải lại trang: vào lại đúng bài, đủ đáp án, đồng hồ chạy tiếp.
