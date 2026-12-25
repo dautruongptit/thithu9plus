@@ -37,7 +37,7 @@ export default function CalendarPage() {
           </div>
         </Card>
         <div className="space-y-5 lg:col-span-4">
-          <Card className="bg-ink p-6 text-white !border-ink" as="section">
+          <Card className="!bg-ink p-6 text-white !border-ink" as="section">
             <h2 className="text-lg">Pomodoro</h2>
             <p className="my-4 text-center font-mono text-6xl font-bold text-mint" role="timer">{pad(Math.floor(sec / 60))}:{pad(sec % 60)}</p>
             <div className="grid grid-cols-2 gap-2">

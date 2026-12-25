@@ -131,7 +131,7 @@ export default function DocsPage() {
               ))}
             </div>
           )}
-          <Card className="mt-6 flex flex-col items-start gap-4 !border-0 bg-ink p-6 text-white md:flex-row md:items-center md:p-8">
+          <Card className="mt-6 flex flex-col items-start gap-4 !border-0 !bg-ink p-6 text-white md:flex-row md:items-center md:p-8">
             <div className="flex-1">
               <h2 className="text-2xl">Đóng góp tài liệu nhận điểm thưởng</h2>
               <p className="mt-1 text-sm text-slate-300">Mỗi tài liệu được duyệt +50 XP, đổi được tháng Pro miễn phí.</p>
