@@ -13,7 +13,7 @@ const REMEMBER_KEY = "st9_remember_email";
 /** Social provider button (display only until OAuth is wired). */
 function Social({ label, letter, color, onClick }: { label: string; letter: string; color: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="flex items-center justify-center gap-2 rounded-xl border border-line bg-white py-2.5 text-sm font-bold text-ink transition hover:bg-slate-50">
+    <button type="button" onClick={onClick} className="flex items-center justify-center min-h-11 gap-2 rounded-xl border border-line bg-white py-2.5 text-sm font-bold text-ink transition hover:bg-slate-50">
       <span className="grid size-5 place-items-center rounded-full text-[11px] font-black text-white" style={{ background: color }}>{letter}</span>
       {label}
     </button>
@@ -94,9 +94,9 @@ export default function AuthPage() {
             <>
               {!isForgot && <div className="mt-6 inline-flex w-full rounded-2xl border border-line bg-slate-50 p-1" role="group" aria-label="Chọn đăng nhập hoặc đăng ký">
                 <button type="button" aria-pressed={isLogin} onClick={() => show("login")}
-                  className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition ${isLogin ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Đăng nhập</button>
+                  className={`min-h-11 flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition ${isLogin ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Đăng nhập</button>
                 <button type="button" aria-pressed={mode === "register"} onClick={() => show("register")}
-                  className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition ${!isLogin ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Tạo tài khoản</button>
+                  className={`min-h-11 flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition ${!isLogin ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Tạo tài khoản</button>
               </div>}
 
               <h1 className="mt-6 text-2xl">{isForgot ? "Quên mật khẩu" : isLogin ? "Chào mừng trở lại!" : "Tạo tài khoản mới"}</h1>
@@ -128,11 +128,11 @@ export default function AuthPage() {
 
                 {isLogin && (
                   <div className="flex items-center justify-between text-sm">
-                    <label className="flex cursor-pointer items-center gap-2 font-semibold text-slate-600">
+                    <label className="flex min-h-11 cursor-pointer items-center gap-2 font-semibold text-slate-600">
                       <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="size-4 rounded border-line accent-indigo-brand" />
                       Ghi nhớ đăng nhập
                     </label>
-                    <button type="button" onClick={() => show("forgot")} className="font-bold text-indigo-brand hover:underline">Quên mật khẩu?</button>
+                    <button type="button" onClick={() => show("forgot")} className="min-h-11 font-bold text-indigo-brand hover:underline">Quên mật khẩu?</button>
                   </div>
                 )}
 
@@ -144,7 +144,7 @@ export default function AuthPage() {
               </form>
 
               {isForgot ? (
-                <button type="button" onClick={() => show("login")} className="mt-5 w-full text-center text-sm font-bold text-indigo-brand hover:underline">Quay lại đăng nhập</button>
+                <button type="button" onClick={() => show("login")} className="mt-3 min-h-11 w-full text-center text-sm font-bold text-indigo-brand hover:underline">Quay lại đăng nhập</button>
               ) : (
                 <>
               <div className="my-5 flex items-center gap-3 text-xs font-semibold text-slate-400">
@@ -157,10 +157,10 @@ export default function AuthPage() {
                 </>
               )}
 
-              <div className="mt-5 flex justify-center gap-4 text-xs font-semibold text-slate-400">
-                <button type="button" onClick={() => soon("Trang Điều khoản sử dụng")} className="hover:text-slate-600">Điều khoản sử dụng</button>
-                <button type="button" onClick={() => soon("Trang Chính sách bảo mật")} className="hover:text-slate-600">Chính sách bảo mật</button>
-                <a href={"#" + ROUTES.help} className="hover:text-slate-600">Trợ giúp</a>
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 text-xs font-semibold text-slate-400">
+                <button type="button" onClick={() => soon("Trang Điều khoản sử dụng")} className="min-h-11 hover:text-slate-600">Điều khoản sử dụng</button>
+                <button type="button" onClick={() => soon("Trang Chính sách bảo mật")} className="min-h-11 hover:text-slate-600">Chính sách bảo mật</button>
+                <a href={"#" + ROUTES.help} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-600">Trợ giúp</a>
               </div>
             </>
           )}

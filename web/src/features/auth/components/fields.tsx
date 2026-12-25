@@ -12,10 +12,10 @@ export function PasswordField({ id, label, value, onChange, autoComplete, placeh
     <div>
       <label htmlFor={id} className="mb-1.5 block text-sm font-bold">{label}</label>
       <div className="relative">
-        <input id={id} type={show ? "text" : "password"} className={inputCls + " pr-10"} value={value}
+        <input id={id} type={show ? "text" : "password"} className={inputCls + " pr-12"} value={value}
           onChange={(e) => onChange(e.target.value)} autoComplete={autoComplete} placeholder={placeholder} />
         <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-          className="absolute right-2.5 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600"><Icon n="eye" className="size-4" /></button>
+          className="absolute right-0.5 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600"><Icon n="eye" className="size-4" /></button>
       </div>
     </div>
   );
