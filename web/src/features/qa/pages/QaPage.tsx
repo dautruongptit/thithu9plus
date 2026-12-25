@@ -16,8 +16,8 @@ export default function QaPage() {
   return (
     <Page title="Cộng đồng hỏi đáp học tập">
       <Crumbs items={[["Trang chủ", "#/"], ["Cộng đồng Q&A"]]} />
-      <h1 className="text-3xl md:text-5xl">Cộng đồng hỏi đáp</h1>
-      <div className="mt-4 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Chủ đề">
+      <h1 className="sr-only">Cộng đồng hỏi đáp</h1>
+      <div className="flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Chủ đề">
         {TAGS.map((t) => <button key={t} aria-pressed={tag === t} onClick={() => setTag(tag === t ? "" : t)} className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-bold ${tag === t ? "border-indigo-brand bg-indigo-brand text-white" : "border-line bg-white"}`}>{t}</button>)}
       </div>
       <div className="mt-4 grid gap-6 pb-20 lg:grid-cols-12">

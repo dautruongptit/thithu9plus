@@ -1,6 +1,6 @@
 export function Crumbs({ items }: { items: [string, string?][] }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-4 text-sm max-lg:-mt-2 max-lg:mb-1 text-slate-500">
+    <nav aria-label="Breadcrumb" className="mb-3 text-sm max-lg:-mt-2 max-lg:mb-1 text-slate-500">
       <ol className="flex flex-wrap items-center gap-1.5">
         {items.map(([l, h], i) => (
           <li key={l} className="flex items-center gap-1.5">

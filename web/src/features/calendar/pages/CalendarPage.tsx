@@ -21,8 +21,8 @@ export default function CalendarPage() {
   return (
     <Page title="Lịch học & nhắc nhở ôn thi">
       <Crumbs items={[["Trang chủ", "#/"], ["Lịch học & Nhắc nhở"]]} />
-      <h1 className="text-3xl md:text-5xl">Lịch học tuần này</h1>
-      <div className="mt-6 grid gap-5 lg:grid-cols-12">
+      <h1 className="sr-only">Lịch học tuần này</h1>
+      <div className="grid gap-5 lg:grid-cols-12">
         <Card as="section" className="overflow-x-auto p-5 lg:col-span-8">
           <div className="mb-4 flex flex-wrap gap-2">{(Object.keys(KIND) as K[]).map((k) => <span key={k} className={`rounded-full px-3 py-1 text-xs font-bold ${KIND[k][1]}`}>{KIND[k][0]}</span>)}</div>
           <div className="grid min-w-[560px] grid-cols-[56px_repeat(7,1fr)] gap-2">

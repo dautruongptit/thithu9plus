@@ -32,8 +32,8 @@ export default function HelpPage() {
     <Page title="Trợ giúp">
       <div className="mx-auto max-w-3xl">
         <Crumbs items={[["Trang chủ", "#/"], ["Trợ giúp"]]} />
-        <h1 className="text-3xl md:text-4xl">Trợ giúp</h1>
-        <div className="mt-5 grid gap-6">
+        <h1 className="sr-only">Trợ giúp</h1>
+        <div className="grid gap-6">
           {TOPICS.map(([topic, items]) => (
             <section key={topic}>
               <h2 className="text-xl">{topic}</h2>

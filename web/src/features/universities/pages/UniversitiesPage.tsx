@@ -143,11 +143,11 @@ export default function UniversitiesPage() {
   return (
     <Page title="Tra cứu điểm chuẩn & so sánh trường Đại học">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl md:text-5xl">Tra cứu điểm chuẩn Đại học</h1>
+        <h1 className="sr-only">Tra cứu điểm chuẩn Đại học</h1>
         <SampleBadge />
       </div>
 
-      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+      <div className="mt-2 flex flex-col gap-3 sm:flex-row">
         <label className="relative flex-1">
           <span className="sr-only">Tìm trường</span>
           <Icon n="search" className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />

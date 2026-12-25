@@ -94,13 +94,13 @@ export default function HomePage() {
   return (
     <Page title="Luyện thi Đại học chuẩn Gen Z, bứt phá 9+">
       {/* Hero */}
-      <section className="grid gap-6 rounded-3xl border border-line bg-gradient-to-br from-white via-indigo-50 to-violet-100 p-5 md:p-8 lg:grid-cols-12 lg:items-center">
+      <section className="grid gap-6 rounded-3xl border border-line bg-gradient-to-br from-white via-indigo-50 to-violet-100 p-5 md:p-6 lg:grid-cols-12 lg:items-center">
         <div className="min-w-0 lg:col-span-7">
           <div className="flex flex-wrap gap-2 text-xs font-bold">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-lime-300 px-3 py-1.5"><Icon n="flame" className="size-3.5" />Luyện thi THPT 2027</span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-emerald-800"><span className="size-2 rounded-full bg-mint" />5 môn thi thử</span>
           </div>
-          <h1 className="mt-4 text-[2.1rem] leading-[1.1] md:text-5xl md:leading-[1.15]">
+          <h1 className="mt-4 text-[2.1rem] leading-[1.1] md:text-4xl md:leading-[1.15]">
             Luyện thi Đại học <br className="hidden sm:block" />chuẩn Gen Z, cày đề <br className="hidden sm:block" />mượt mà – bứt phá 9+
           </h1>
           <p className="mt-5 max-w-xl text-base text-slate-600">Phòng thi thử THPT Quốc Gia tính giờ thật, đề theo cấu trúc Bộ GD&ĐT kèm lời giải chi tiết từng câu và ôn lại câu làm sai.</p>
@@ -110,7 +110,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="flex min-w-0 flex-col gap-4 lg:col-span-5">
-          <img src={heroStudy} alt="Học sinh ôn luyện cùng Sĩ Tử 9+" className="aspect-[16/9] w-full rounded-2xl border border-line bg-indigo-100 object-cover object-[center_35%]" />
+          <img src={heroStudy} alt="Học sinh ôn luyện cùng Sĩ Tử 9+" className="aspect-[16/9] lg:aspect-[2/1] w-full rounded-2xl border border-line bg-indigo-100 object-cover object-[center_35%]" />
           <div className="rounded-2xl bg-ink p-5 text-white md:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
               <span className="text-lime-300">ĐẾM NGƯỢC KỲ THI THPT 2027</span>
@@ -126,7 +126,7 @@ export default function HomePage() {
       </section>
 
       {/* Bento Hub */}
-      <section aria-labelledby="hub" className="mt-12">
+      <section aria-labelledby="hub" className="mt-6">
         <h2 id="hub" className="text-2xl">Bento Hub — Luyện thi toàn diện</h2>
 
         <div className="mt-5 grid gap-6 lg:grid-cols-12">

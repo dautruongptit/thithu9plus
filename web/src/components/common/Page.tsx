@@ -2,5 +2,5 @@ import { useEffect, type ReactNode } from "react";
 
 export function Page({ children, title }: { children: ReactNode; title: string }) {
   useEffect(() => { document.title = title + " | Sĩ Tử 9+"; window.scrollTo(0, 0); }, [title]);
-  return <main className="mx-auto w-full max-w-[1320px] px-4 py-6 md:px-8 md:py-10">{children}</main>;
+  return <main className="mx-auto w-full max-w-[1320px] px-4 py-3 md:px-8 md:py-4">{children}</main>;
 }

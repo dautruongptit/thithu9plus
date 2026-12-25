@@ -66,10 +66,9 @@ export default function DocsPage() {
   return (
     <Page title="Kho tài liệu PDF">
       <Crumbs items={[["Trang chủ", "#/"], ["Kho tài liệu PDF"]]} />
-      <h1 className="text-3xl md:text-5xl">Kho tài liệu PDF</h1>
-      <p className="mt-2 text-slate-600">Tổng hợp kiến thức và bài tập có đáp án cho 5 môn thi thử. Tài liệu tự soạn, chưa được giáo viên thẩm định.</p>
+      <h1 className="sr-only">Kho tài liệu PDF</h1>
 
-      <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <label className="relative flex-1">
           <span className="sr-only">Tìm tài liệu</span>
           <Icon n="search" className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />

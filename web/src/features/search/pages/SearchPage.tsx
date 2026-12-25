@@ -49,8 +49,8 @@ export default function SearchPage({ route }: { route: string }) {
   return (
     <Page title="Tìm kiếm">
       <Crumbs items={[["Trang chủ", "#/"], ["Tìm kiếm"]]} />
-      <h1 className="text-3xl md:text-5xl">Tìm kiếm</h1>
-      <form role="search" className="relative mt-5" onSubmit={(e) => { e.preventDefault(); location.hash = `${ROUTES.search}?q=${encodeURIComponent(term)}`; }}>
+      <h1 className="sr-only">Tìm kiếm</h1>
+      <form role="search" className="relative " onSubmit={(e) => { e.preventDefault(); location.hash = `${ROUTES.search}?q=${encodeURIComponent(term)}`; }}>
         <label htmlFor="q" className="sr-only">Từ khóa</label>
         <Icon n="search" className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
         <input id="q" type="search" value={text} onChange={(e) => setText(e.target.value)} autoFocus={!q} placeholder="Môn thi, tài liệu, trường đại học..."

@@ -37,6 +37,12 @@
 @keyframes sheet { from { transform: translateY(100%); } to { transform: none; } }
 .dotgrid { background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 22px 22px; }
 
+/* Mouse screens: everything is sized in rem, so this tightens text and spacing together.
+   Touch screens keep 16px so buttons stay easy to tap. */
+@media (min-width: 768px) and (pointer: fine) {
+  html { font-size: 14px; }
+}
+
 /* Outside any layer so it beats the text-sm utilities: under 16px iPhone zooms in on focus. */
 @media (max-width: 767px), (pointer: coarse) {
   input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px; }

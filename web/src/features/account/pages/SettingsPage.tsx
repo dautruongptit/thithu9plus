@@ -95,8 +95,8 @@ export default function SettingsPage() {
     <Page title="Cài đặt chung">
       <div className="mx-auto max-w-2xl">
         <Crumbs items={[["Trang chủ", "#/"], ["Cài đặt chung"]]} />
-        <h1 className="text-3xl md:text-4xl">Cài đặt chung</h1>
-        <div className="mt-5 grid gap-5">
+        <h1 className="sr-only">Cài đặt chung</h1>
+        <div className="grid gap-5">
           <Card as="section" className="p-5 md:p-6"><h2 className="text-xl">Tên hiển thị</h2><NameForm current={user.name} onSaved={refresh} /></Card>
           <Card as="section" className="p-5 md:p-6">
             <h2 className="text-xl">Nền phòng thi</h2>

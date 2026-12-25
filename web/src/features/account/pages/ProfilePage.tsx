@@ -18,8 +18,8 @@ export default function ProfilePage() {
     <Page title="Thông tin của tôi">
       <div className="mx-auto max-w-4xl">
       <Crumbs items={[["Trang chủ", "#/"], ["Thông tin của tôi"]]} />
-      <h1 className="text-3xl md:text-4xl">Thông tin của tôi</h1>
-      <Card as="section" className="mt-5 p-5 md:p-6">
+      <h1 className="sr-only">Thông tin của tôi</h1>
+      <Card as="section" className="p-5 md:p-6">
         <dl className="divide-y divide-line">
           {rows.map(([k, v]) => (
             <div key={k} className="grid gap-1 py-3 first:pt-0 sm:grid-cols-[10rem_1fr]">

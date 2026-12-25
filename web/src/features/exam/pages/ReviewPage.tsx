@@ -60,17 +60,16 @@ function Choose({ subjects }: { subjects: SubjectProgress[] }) {
   const some = subjects.some((s) => s.toReview > 0);
   return (
     <>
-      <h1 className="text-3xl md:text-5xl">Ôn lại câu sai</h1>
-      <p className="mt-2 max-w-2xl text-slate-600">Những câu bạn làm sai hoặc bỏ trống khi thi thử. Trả lời đúng thì câu đó ra khỏi danh sách, thi lại mà sai thì quay lại.</p>
+      <h1 className="sr-only">Ôn lại câu sai</h1>
       {!some ? (
-        <Card className="mt-6 flex flex-col items-center gap-3 p-10 text-center">
+        <Card className="flex flex-col items-center gap-3 p-10 text-center">
           <span className="grid size-14 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n={subjects.length ? "check" : "file"} /></span>
           <h2 className="text-xl">{subjects.length ? "Bạn đã ôn hết câu sai" : "Chưa có câu nào để ôn"}</h2>
           <p className="max-w-sm text-sm text-slate-500">{subjects.length ? "Làm thêm một đề để tìm chỗ còn yếu." : "Làm và nộp một bài thi thử, câu sai sẽ được gom về đây."}</p>
           <a href={"#" + ROUTES.exam} className={btnPrimary + " mt-1"}>Vào thi thử</a>
         </Card>
       ) : (
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {subjects.map((s) => (
             <li key={s.subject.id}>
               <Card className="flex h-full flex-col p-5">

@@ -11,8 +11,8 @@ const TAGS = ["#THPT2027", "#Toan12", "#DGNL"];
 
 export default function Footer() {
   return (
-    <footer className="mt-16 bg-ink text-slate-300" aria-label="Sơ đồ trang web">
-      <div className="mx-auto grid max-w-[1320px] gap-10 px-4 py-14 md:px-8 lg:grid-cols-12">
+    <footer className="mt-6 bg-ink text-slate-300" aria-label="Sơ đồ trang web">
+      <div className="mx-auto grid max-w-[1320px] gap-6 px-4 py-8 md:px-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Logo onDark />
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">Nền tảng luyện thi THPT Quốc Gia & ĐGNL chuẩn Gen Z. Nhận đề thi thử mới mỗi tuần qua email:</p>
