@@ -68,6 +68,23 @@ async function request<T>(path: string, opts: Options = {}): Promise<T> {
   return data as T;
 }
 
+/**
+ * Sends a multipart form. The browser sets the Content-Type (with its boundary) itself.
+ * Renews the session once on 401, like request(). The answer may not be JSON: the gateway
+ * replies with an HTML page when a file is over its own limit.
+ */
+async function requestForm<T>(path: string, form: FormData): Promise<T> {
+  const send = () => fetch(`/api${path}`, { method: "POST", credentials: "include", body: form });
+  let res = await send();
+  if (res.status === 401 && (await refreshSession())) res = await send();
+  const data = await res.json().catch(() => undefined);
+  if (!res.ok) {
+    const fallback = res.status === 413 ? "Tệp quá lớn." : "Máy chủ đang gặp sự cố. Hãy thử lại sau.";
+    throw new ApiError(res.status, data?.code ?? "ERROR", data?.message ?? fallback);
+  }
+  return data as T;
+}
+
 /* ---------- Types (mirror backend DTOs) ---------- */
 export type User = { id: number; email: string; name: string; role: string };
 export type Subject = { id: number; code: string; name: string };
@@ -97,6 +114,10 @@ export type SchoolDetail = {
   highestScore2025: number | null; popularMin: number | null; popularMax: number | null;
   topCombos: string[]; majors: Major[];
 };
+/** Admin create/replace. PUT replaces every field, so send back the ones the form does not show. */
+export type MajorInput = Omit<Major, "delta">;
+export type SchoolInput = Pick<SchoolDetail, "code" | "name" | "type" | "region" | "address" | "website"
+  | "scores" | "tuition" | "employmentRate" | "rating" | "review" | "description"> & { majors: MajorInput[] };
 export type QuestionType = "MULTIPLE_CHOICE" | "TRUE_FALSE" | "SHORT_ANSWER";
 export type RoomOption = { id: number; content: string; position: number };
 // TRUE_FALSE: each option is one ý (statement). SHORT_ANSWER: options is empty (show a text box).
@@ -145,6 +166,13 @@ export const api = {
     downloadUrl: (id: number) => `/api/documents/${id}/download`,
     /** Opens in the browser and is not counted as a download. */
     previewUrl: (id: number) => `/api/documents/${id}/download?inline=1`,
+    /** Admin only. */
+    upload: (b: { file: File; title: string; subject: string; topic: string; description: string }) => {
+      const form = new FormData();
+      Object.entries(b).forEach(([k, v]) => form.append(k, v));
+      return requestForm<DocumentItem>("/documents", form);
+    },
+    remove: (id: number) => request<void>(`/documents/${id}`, { method: "DELETE" }),
   },
   schools: {
     list: (params?: { region?: string; q?: string }) => {
@@ -156,5 +184,9 @@ export const api = {
     },
     compare: (ids: number[]) => request<School[]>(`/schools/compare?ids=${ids.join(",")}`),
     detail: (code: string) => request<SchoolDetail>(`/schools/code/${encodeURIComponent(code)}`),
+    /** Admin only. */
+    create: (b: SchoolInput) => request<School>("/schools", { method: "POST", body: b }),
+    update: (id: number, b: SchoolInput) => request<School>(`/schools/${id}`, { method: "PUT", body: b }),
+    remove: (id: number) => request<void>(`/schools/${id}`, { method: "DELETE" }),
   },
 };

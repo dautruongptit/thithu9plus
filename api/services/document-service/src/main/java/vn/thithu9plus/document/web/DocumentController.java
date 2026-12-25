@@ -71,8 +71,8 @@ public class DocumentController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public DocumentResponse upload(@RequestParam("file") MultipartFile file,
-                                   @RequestParam("title") String title,
+    public DocumentResponse upload(@RequestParam(name = "file", required = false) MultipartFile file,
+                                   @RequestParam(name = "title", required = false) String title,
                                    @RequestParam(name = "subject", required = false) String subject,
                                    @RequestParam(name = "topic", required = false) String topic,
                                    @RequestParam(name = "description", required = false) String description,

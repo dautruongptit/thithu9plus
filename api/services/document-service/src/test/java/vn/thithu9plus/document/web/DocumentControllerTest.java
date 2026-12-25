@@ -7,6 +7,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import vn.thithu9plus.document.auth.AuthSupport;
 import vn.thithu9plus.document.domain.Document;
+import vn.thithu9plus.document.repository.DeletedSeedRepository;
 import vn.thithu9plus.document.repository.DocumentRepository;
 import vn.thithu9plus.document.service.DocumentService;
 import vn.thithu9plus.document.storage.PdfStorage;
@@ -41,7 +42,7 @@ class DocumentControllerTest {
         doc.setTitle("Bài tập Toán (có đáp án)");
         doc.setFilePath("a.pdf");
         when(repository.findById(5L)).thenReturn(Optional.of(doc));
-        DocumentService service = new DocumentService(repository, new PdfStorage(dir.toString()));
+        DocumentService service = new DocumentService(repository, mock(DeletedSeedRepository.class), new PdfStorage(dir.toString()));
         mvc = MockMvcBuilders.standaloneSetup(new DocumentController(service, mock(AuthSupport.class))).build();
     }
 

@@ -1,6 +1,5 @@
 package vn.thithu9plus.school.web;
 
-import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CookieValue;
@@ -59,7 +58,7 @@ public class SchoolController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public SchoolResponse create(@Valid @RequestBody SchoolRequest req,
+    public SchoolResponse create(@RequestBody SchoolRequest req,
                                  @CookieValue(name = ACCESS_COOKIE, required = false) String token) {
         authSupport.requireAdmin(token);
         return schoolService.create(req);
@@ -67,7 +66,7 @@ public class SchoolController {
 
     @PutMapping("/{id}")
     public SchoolResponse update(@PathVariable long id,
-                                 @Valid @RequestBody SchoolRequest req,
+                                 @RequestBody SchoolRequest req,
                                  @CookieValue(name = ACCESS_COOKIE, required = false) String token) {
         authSupport.requireAdmin(token);
         return schoolService.update(id, req);
