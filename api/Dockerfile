@@ -7,17 +7,17 @@
 
 FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /build
-# Copy the whole reactor so `-am` can build `common` + the target module.
 COPY . .
-ARG MODULE
-RUN mvn -B -ntp -pl ${MODULE} -am -DskipTests package \
-    && cp ${MODULE}/target/*.jar /build/app.jar
+# Builds every service at once and does not mention MODULE, so the six images share this one
+# step instead of each running Maven. The dependencies live in a cache mount, not in the layer.
+RUN --mount=type=cache,target=/root/.m2,sharing=locked mvn -B -ntp -DskipTests package
 
 FROM eclipse-temurin:17-jre AS run
 WORKDIR /app
 # Run as a non-root user.
 RUN groupadd --system app && useradd --system --uid 1001 --gid app appuser
-COPY --from=build /build/app.jar /app/app.jar
+ARG MODULE
+COPY --from=build /build/${MODULE}/target/*.jar /app/app.jar
 # Mount points of the upload volumes: an empty named volume takes its owner from here,
 # otherwise it belongs to root and the services cannot write files.
 RUN mkdir -p /app/documents /app/uploads && chown appuser:app /app/documents /app/uploads

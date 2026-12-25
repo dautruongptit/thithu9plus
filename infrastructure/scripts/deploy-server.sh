@@ -149,5 +149,8 @@ fi
 
 log "Deploy OK. Pruning dangling images only (never -a, never --volumes)."
 docker image prune -f >/dev/null 2>&1 || true
+# Every deploy leaves build layers behind; drop the least recently used ones. Docker does not count
+# layers it calls "shared" towards this limit, so the total on disk stays a few GB above it.
+docker builder prune -af --max-used-space 2GB >/dev/null 2>&1 || log "Could not trim the build cache."
 DEPLOY_OK=1
 log "Done."
