@@ -105,10 +105,10 @@ function Drawer({ qs, i, setOpen }: { qs: ExamResult["questions"]; i: number; se
   return (
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={`Lời giải ${PART_NAME[q.type]} câu ${partNo(qs, i)}`}>
       <div className="absolute inset-0 bg-ink/50" onClick={() => setOpen(null)} />
-      <div className="sheet-enter absolute inset-y-0 right-0 w-full max-w-xl overflow-y-auto border-l border-line bg-white p-5 md:p-8">
-        <div className="flex items-center justify-between">
+      <div className="sheet-enter absolute inset-y-0 right-0 w-full max-w-xl overflow-y-auto border-l border-line bg-white px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] [overflow-wrap:anywhere] md:px-8 md:pb-8">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-white pb-2 pt-4">
           <h2 className="text-2xl">Câu {partNo(qs, i)} {q.correct ? <Chip tone="mint">Đúng</Chip> : <Chip tone="coral">Chưa đúng</Chip>}</h2>
-          <button onClick={() => setOpen(null)} aria-label="Đóng" className="grid size-10 place-items-center rounded-xl border border-line"><Icon n="x" /></button>
+          <button onClick={() => setOpen(null)} aria-label="Đóng" className="grid size-11 shrink-0 place-items-center rounded-xl border border-line"><Icon n="x" /></button>
         </div>
         <div className="mt-2 flex items-center gap-2">
           <span className={`rounded-full border px-2.5 py-1 text-[11px] font-extrabold ${PART_FILL[q.type]}`}>{PART_NAME[q.type]} · {PART_KIND[q.type]}</span>

@@ -166,7 +166,7 @@ function Round({ subject }: { subject: { id: number; name: string } }) {
   }));
 
   return (
-    <Card as="section" className="mx-auto mt-2 max-w-3xl p-5 md:p-8">
+    <Card as="section" className="mx-auto mt-2 max-w-3xl p-5 [overflow-wrap:anywhere] md:p-8">
       <div className="flex items-center justify-between gap-3">
         <h1 ref={heading} tabIndex={-1} className="text-xl outline-none md:text-2xl">Câu {i + 1}/{count}</h1>
         <span className="text-sm font-bold text-slate-500">Môn {subject.name} còn {round.total - right} câu</span>
@@ -205,12 +205,12 @@ function Round({ subject }: { subject: { id: number; name: string } }) {
                 <div key={o.id} role="group" aria-label={`Ý ${"abcd"[k] ?? k + 1}`} className="flex flex-col gap-3 rounded-2xl border-2 border-line p-3 sm:flex-row sm:items-center md:p-4">
                   <div className="flex flex-1 items-start gap-3">
                     <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-slate-100 font-mono font-bold">{"abcd"[k] ?? k + 1}</span>
-                    <span className="flex-1 pt-1 font-semibold">{stripLabel(o.content)}</span>
+                    <span className="min-w-0 flex-1 pt-1 font-semibold">{stripLabel(o.content)}</span>
                   </div>
                   <div className="flex gap-2 pl-11 sm:pl-0">
                     {([[true, "Đúng", "border-mint bg-mint text-ink"], [false, "Sai", "border-coral bg-coral text-white"]] as const).map(([value, label, on]) => {
                       const active = (value ? answer.selectedOptionIds : answer.falseOptionIds).includes(o.id);
-                      return <button key={label} type="button" onClick={() => mark(o.id, value)} aria-pressed={active} className={`min-h-11 rounded-xl border-2 px-5 text-sm font-bold transition ${active ? on : "border-line hover:border-slate-400"}`}>{label}</button>;
+                      return <button key={label} type="button" onClick={() => mark(o.id, value)} aria-pressed={active} className={`min-h-11 min-w-20 rounded-xl border-2 px-5 text-sm font-bold transition ${active ? on : "border-line hover:border-slate-400"}`}>{label}</button>;
                     })}
                   </div>
                 </div>
@@ -224,7 +224,7 @@ function Round({ subject }: { subject: { id: number; name: string } }) {
                   <button key={o.id} type="button" aria-pressed={on} onClick={() => setAnswer({ ...NO_ANSWER, selectedOptionIds: [o.id] })}
                     className={`flex items-center gap-3 rounded-2xl border-2 p-3 text-left font-semibold transition md:p-4 ${on ? "border-indigo-brand bg-indigo-brand/20" : "border-line hover:border-indigo-300"}`}>
                     <span className={`grid size-8 shrink-0 place-items-center rounded-full font-mono text-sm font-bold ${on ? "bg-indigo-brand text-white" : "bg-slate-100"}`}>{"ABCDEF"[k]}</span>
-                    <span>{o.content}</span>
+                    <span className="min-w-0">{o.content}</span>
                   </button>
                 );
               })}

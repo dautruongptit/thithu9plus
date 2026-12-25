@@ -143,7 +143,7 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
         </div>
       ))}
       <button type="button" onClick={() => { setPaper(true); setSheet(false); }}
-        className={`w-full rounded-2xl border-2 border-indigo-brand px-4 py-2.5 text-sm font-bold ${D ? "text-indigo-400" : "text-indigo-brand"}`}>
+        className={`min-h-11 w-full rounded-2xl border-2 border-indigo-brand px-4 py-2.5 text-sm font-bold ${D ? "text-indigo-400" : "text-indigo-brand"}`}>
         Phiếu tô đáp án
       </button>
       <ul className={`mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold ${D ? "text-slate-400" : "text-slate-500"}`}>
@@ -158,7 +158,7 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
     <div className={`min-h-screen transition-colors ${D ? "bg-ink text-slate-100" : "bg-paper text-ink"}`}>
       <header className={`sticky top-0 z-40 border-b backdrop-blur-xl ${D ? "border-slate-700 bg-ink/90" : "border-line bg-white/90"}`}>
         <div className="mx-auto flex h-14 max-w-[1320px] items-center gap-2 px-3 md:h-16 md:gap-4 md:px-8">
-          <button type="button" onClick={exit} aria-label="Thoát phòng thi" className={`grid size-9 shrink-0 place-items-center rounded-full border md:size-10 ${edge}`}><Icon n="x" className="size-4" /></button>
+          <button type="button" onClick={exit} aria-label="Thoát phòng thi" className={`grid size-11 shrink-0 place-items-center rounded-full border ${edge}`}><Icon n="x" className="size-4" /></button>
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-sm font-extrabold md:text-base">Thi thử {subject}</h1>
             <p className={`truncate text-[11px] font-bold md:text-xs ${saved ? "text-mint" : "text-coral"}`}>
@@ -167,17 +167,17 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
             </p>
           </div>
           <div role="timer" aria-label="Thời gian còn lại" className={`rounded-full px-3 py-1.5 font-mono text-sm font-bold md:px-5 md:py-2 md:text-xl ${left < 300 ? "animate-pulse bg-coral text-white" : D ? "bg-slate-800 text-mint" : "bg-ink text-mint"}`}>{clock}</div>
-          <button type="button" onClick={() => setDark(!D)} aria-label="Đổi giao diện sáng/tối" className={`hidden size-10 shrink-0 place-items-center rounded-full border md:grid ${edge}`}><Icon n={D ? "sun" : "moon"} /></button>
-          <button type="button" onClick={() => setConfirm(true)} className="shrink-0 rounded-full bg-mint px-4 py-2 text-sm font-extrabold text-ink hover:brightness-95 md:px-5 md:py-2.5">Nộp bài</button>
+          <button type="button" onClick={() => setDark(!D)} aria-label="Đổi giao diện sáng/tối" className={`hidden size-11 shrink-0 place-items-center rounded-full border md:grid ${edge}`}><Icon n={D ? "sun" : "moon"} /></button>
+          <button type="button" onClick={() => setConfirm(true)} className="min-h-11 shrink-0 rounded-full bg-mint px-4 py-2 text-sm font-extrabold text-ink hover:brightness-95 md:px-5 md:py-2.5">Nộp bài</button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1320px] px-3 py-4 pb-28 md:px-8 md:py-5 lg:pb-8">
+      <main className="mx-auto max-w-[1320px] px-3 py-4 pb-[calc(7rem+env(safe-area-inset-bottom))] md:px-8 md:py-5 lg:pb-8">
         <div className="grid gap-5 lg:grid-cols-[7fr_3fr]">
-          <section aria-label={`${PART_NAME[q.type]} câu ${partNo(questions, cur)}`} className={`rounded-3xl border p-4 md:p-8 ${card}`}>
+          <section aria-label={`${PART_NAME[q.type]} câu ${partNo(questions, cur)}`} className={`min-w-0 rounded-3xl border p-4 [overflow-wrap:anywhere] md:p-8 ${card}`}>
             <div className="flex items-center justify-between gap-3">
               <h2 className={`rounded-full border px-3.5 py-1.5 font-mono text-sm font-bold ${PART_FILL[q.type]}`}>Câu {partNo(questions, cur)} / {count(q.type).total}</h2>
-              <button type="button" onClick={toggleFlag} aria-pressed={flagged} className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold ${flagged ? "border-coral bg-coral text-white" : "border-coral text-coral"}`}>
+              <button type="button" onClick={toggleFlag} aria-pressed={flagged} className={`flex min-h-11 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold ${flagged ? "border-coral bg-coral text-white" : "border-coral text-coral"}`}>
                 <Icon n="flag" className="size-3.5" />{flagged ? "Đã đánh dấu" : "Xem lại"}
               </button>
             </div>
@@ -201,11 +201,11 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
                     <div key={o.id} className={`flex flex-col gap-3 rounded-2xl border-2 p-3 sm:flex-row sm:items-center md:p-4 ${D ? "border-slate-700" : "border-line"}`}>
                       <div className="flex flex-1 items-start gap-3">
                         <span className={`grid size-8 shrink-0 place-items-center rounded-lg font-mono font-bold ${D ? "bg-slate-700" : "bg-slate-100"}`}>{"abcd"[i] ?? i + 1}</span>
-                        <span className="flex-1 pt-1 font-semibold">{stripLabel(o.content)}</span>
+                        <span className="min-w-0 flex-1 pt-1 font-semibold">{stripLabel(o.content)}</span>
                       </div>
                       <div className="flex gap-2 pl-11 sm:pl-0">
-                        <button type="button" onClick={() => mark(q, o.id, "T")} aria-pressed={isT} className={`rounded-xl border-2 px-5 py-1.5 text-sm font-bold transition ${isT ? "border-mint bg-mint text-ink" : idle}`}>Đúng</button>
-                        <button type="button" onClick={() => mark(q, o.id, "F")} aria-pressed={isF} className={`rounded-xl border-2 px-5 py-1.5 text-sm font-bold transition ${isF ? "border-coral bg-coral text-white" : idle}`}>Sai</button>
+                        <button type="button" onClick={() => mark(q, o.id, "T")} aria-pressed={isT} className={`min-h-11 min-w-20 rounded-xl border-2 px-5 py-1.5 text-sm font-bold transition ${isT ? "border-mint bg-mint text-ink" : idle}`}>Đúng</button>
+                        <button type="button" onClick={() => mark(q, o.id, "F")} aria-pressed={isF} className={`min-h-11 min-w-20 rounded-xl border-2 px-5 py-1.5 text-sm font-bold transition ${isF ? "border-coral bg-coral text-white" : idle}`}>Sai</button>
                       </div>
                     </div>
                   );
@@ -218,7 +218,7 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
                   return (
                     <button key={o.id} type="button" aria-pressed={on} onClick={() => pick(q, o.id)} className={`flex items-center gap-3 rounded-2xl border-2 p-3 text-left font-semibold transition active:scale-[.99] md:p-4 ${on ? "border-indigo-brand bg-indigo-brand/20" : D ? "border-slate-700 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>
                       <span className={`grid size-8 shrink-0 place-items-center rounded-full font-mono text-sm font-bold md:size-9 ${on ? "bg-indigo-brand text-white" : D ? "bg-slate-700" : "bg-slate-100"}`}>{"ABCDEF"[i]}</span>
-                      <span>{o.content}</span>
+                      <span className="min-w-0">{o.content}</span>
                     </button>
                   );
                 })}
@@ -239,23 +239,23 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
       </main>
 
       {/* Phone and tablet: answer sheet handle + previous / next, as in design 2b-M */}
-      <div className={`fixed inset-x-0 bottom-0 z-40 rounded-t-3xl border-t px-4 pb-4 pt-2 lg:hidden ${D ? "border-slate-700 bg-slate-900" : "border-line bg-white"}`}>
-        <button type="button" onClick={() => setSheet(true)} aria-label="Mở phiếu trả lời" className="mx-auto block w-24 py-1.5"><span className="mx-auto block h-1 w-10 rounded-full bg-slate-400" /></button>
+      <div className={`fixed inset-x-0 bottom-0 z-40 rounded-t-3xl border-t px-[max(1rem,env(safe-area-inset-left))] pb-[max(0.5rem,env(safe-area-inset-bottom))] short:pt-2 lg:hidden ${D ? "border-slate-700 bg-slate-900" : "border-line bg-white"}`}>
+        <button type="button" onClick={() => setSheet(true)} aria-label="Mở phiếu trả lời" className="mx-auto flex h-11 w-24 items-center short:hidden"><span className="mx-auto block h-1 w-10 rounded-full bg-slate-400" /></button>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={() => setSheet(true)} className="flex-1 truncate py-2 text-left text-sm font-bold">Phiếu trả lời ({done}/{TOTAL})</button>
-          <button type="button" disabled={cur === 0} onClick={() => go(cur - 1)} className={`rounded-full border px-4 py-2 text-sm font-bold disabled:opacity-40 ${edge}`}>{step(cur - 1, "Về", "Trước")}</button>
-          <button type="button" disabled={cur === TOTAL - 1} onClick={() => go(cur + 1)} className="rounded-full bg-indigo-brand px-4 py-2 text-sm font-bold text-white disabled:opacity-40">{step(cur + 1, "Sang", "Tiếp")}</button>
+          <button type="button" onClick={() => setSheet(true)} className="min-h-11 min-w-0 flex-1 truncate py-2 text-left text-sm font-bold">Phiếu trả lời ({done}/{TOTAL})</button>
+          <button type="button" disabled={cur === 0} onClick={() => go(cur - 1)} className={`min-h-11 rounded-full border px-4 py-2 text-sm font-bold disabled:opacity-40 ${edge}`}>{step(cur - 1, "Về", "Trước")}</button>
+          <button type="button" disabled={cur === TOTAL - 1} onClick={() => go(cur + 1)} className="min-h-11 rounded-full bg-indigo-brand px-4 py-2 text-sm font-bold text-white disabled:opacity-40">{step(cur + 1, "Sang", "Tiếp")}</button>
         </div>
       </div>
       {sheet && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Phiếu trả lời">
           <div className="absolute inset-0 bg-ink/60" onClick={() => setSheet(false)} />
-          <div className={`sheet-enter absolute inset-x-0 bottom-0 max-h-[85vh] space-y-4 overflow-auto rounded-t-3xl p-5 ${D ? "bg-slate-900" : "bg-white"}`}>
-            <div className="flex items-center justify-between">
+          <div className={`sheet-enter absolute inset-x-0 bottom-0 max-h-[85dvh] space-y-4 overflow-auto rounded-t-3xl px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] short:max-h-dvh ${D ? "bg-slate-900" : "bg-white"}`}>
+            <div className={`sticky top-0 z-10 flex items-center justify-between py-3 ${D ? "bg-slate-900" : "bg-white"}`}>
               <h2 className="text-lg">Phiếu trả lời ({done}/{TOTAL})</h2>
               <span className="flex gap-2">
-                <button type="button" onClick={() => setDark(!D)} aria-label="Đổi giao diện sáng/tối" className={`grid size-10 place-items-center rounded-full border ${edge}`}><Icon n={D ? "sun" : "moon"} /></button>
-                <button type="button" onClick={() => setSheet(false)} aria-label="Đóng" className={`grid size-10 place-items-center rounded-full border ${edge}`}><Icon n="x" className="size-4" /></button>
+                <button type="button" onClick={() => setDark(!D)} aria-label="Đổi giao diện sáng/tối" className={`grid size-11 place-items-center rounded-full border ${edge}`}><Icon n={D ? "sun" : "moon"} /></button>
+                <button type="button" onClick={() => setSheet(false)} aria-label="Đóng" className={`grid size-11 place-items-center rounded-full border ${edge}`}><Icon n="x" className="size-4" /></button>
               </span>
             </div>
             {Matrix}
@@ -265,10 +265,10 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
 
       {paper && (
         <div className="fixed inset-0 z-50 overflow-auto bg-ink/70 p-3 md:p-8" role="dialog" aria-modal="true" aria-label="Phiếu trả lời trắc nghiệm">
-          <div className="mx-auto max-w-[1100px] rounded-2xl bg-white p-4 text-ink md:p-6">
-            <div className="mb-4 flex items-center justify-between gap-3">
+          <div className="mx-auto max-w-[1100px] rounded-2xl bg-white px-4 pb-4 text-ink md:px-6 md:pb-6">
+            <div className="sticky -top-3 z-10 mb-2 flex items-center justify-between gap-3 bg-white py-3 md:-top-8">
               <h2 className="text-lg">Phiếu tô đáp án</h2>
-              <button type="button" onClick={() => setPaper(false)} className="shrink-0 rounded-xl bg-indigo-brand px-4 py-2 text-sm font-bold text-white">Đóng phiếu</button>
+              <button type="button" onClick={() => setPaper(false)} className="min-h-11 shrink-0 rounded-xl bg-indigo-brand px-4 py-2 text-sm font-bold text-white">Đóng phiếu</button>
             </div>
             <PartTabs parts={parts} active={q.type} count={count} onSelect={goPart} />
             <AnswerSheet part={q.type} questions={questions} answers={answers} onPick={pick} onMark={mark} onText={setText}
@@ -280,7 +280,7 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
       {confirm && (
         <div className="fixed inset-0 z-[60] grid place-items-center p-4" role="dialog" aria-modal="true" aria-labelledby="cf">
           <div className="absolute inset-0 bg-ink/60 backdrop-blur-sm" onClick={() => !submitting && setConfirm(false)} />
-          <div className="relative w-full max-w-md rounded-3xl border border-line bg-white p-6 text-ink">
+          <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-line bg-white p-6 text-ink">
             <h2 id="cf" className="text-2xl">Nộp bài thi?</h2>
             <p className="mt-1 text-sm text-slate-600">{left > 0 ? `Còn ${clock}, bạn vẫn có thể nộp sớm.` : "Đã hết giờ làm bài."}</p>
             <ul className="mt-4 divide-y divide-line rounded-2xl bg-slate-50 px-4">
