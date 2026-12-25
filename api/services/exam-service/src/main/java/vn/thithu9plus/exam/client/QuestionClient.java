@@ -8,6 +8,7 @@ import vn.thithu9plus.common.exception.BusinessException;
 import vn.thithu9plus.exam.client.dto.DrawCommand;
 import vn.thithu9plus.exam.client.dto.DrawnQuestion;
 import vn.thithu9plus.exam.client.dto.SubjectInfo;
+import vn.thithu9plus.exam.client.dto.TopicInfo;
 
 import java.util.List;
 
@@ -22,6 +23,10 @@ public class QuestionClient {
             };
 
     private static final ParameterizedTypeReference<List<SubjectInfo>> SUBJECT_LIST =
+            new ParameterizedTypeReference<>() {
+            };
+
+    private static final ParameterizedTypeReference<List<TopicInfo>> TOPIC_LIST =
             new ParameterizedTypeReference<>() {
             };
 
@@ -43,6 +48,17 @@ public class QuestionClient {
             throw new BusinessException(502, "QUESTION_SERVICE_UNAVAILABLE", "Không lấy được danh sách môn");
         }
         return subjects == null ? List.of() : subjects;
+    }
+
+    /** Topics of every subject, in one call. */
+    public List<TopicInfo> topics() {
+        List<TopicInfo> topics;
+        try {
+            topics = client.get().uri("/api/questions/topics").retrieve().body(TOPIC_LIST);
+        } catch (Exception e) {
+            throw new BusinessException(502, "QUESTION_SERVICE_UNAVAILABLE", "Không lấy được danh sách chuyên đề");
+        }
+        return topics == null ? List.of() : topics;
     }
 
     /** Subject code (e.g. TOAN) for an id; the exam rules are keyed by code. */

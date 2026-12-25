@@ -25,7 +25,6 @@ import vn.thithu9plus.auth.auth.dto.UserResponse;
 import vn.thithu9plus.auth.reset.PasswordResetService;
 import vn.thithu9plus.auth.user.Role;
 import vn.thithu9plus.common.exception.BusinessException;
-import vn.thithu9plus.common.security.JwtUtil;
 
 import java.time.Duration;
 import java.util.Map;
@@ -34,25 +33,25 @@ import java.util.Map;
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    private static final String ACCESS_COOKIE = "auth_token";
+    private static final String ACCESS_COOKIE = AccessTokens.COOKIE;
     private static final String REFRESH_COOKIE = "refresh_token";
 
     private final AuthService authService;
     private final PasswordResetService passwordResetService;
-    private final JwtUtil jwtUtil;
+    private final AccessTokens accessTokens;
     private final boolean cookieSecure;
     private final long accessTtlMs;
     private final long refreshTtlMs;
 
     public AuthController(AuthService authService,
                          PasswordResetService passwordResetService,
-                         JwtUtil jwtUtil,
+                         AccessTokens accessTokens,
                          @Value("${app.cookie.secure:false}") boolean cookieSecure,
                          @Value("${app.jwt.access-ttl-ms}") long accessTtlMs,
                          @Value("${app.jwt.refresh-ttl-ms}") long refreshTtlMs) {
         this.authService = authService;
         this.passwordResetService = passwordResetService;
-        this.jwtUtil = jwtUtil;
+        this.accessTokens = accessTokens;
         this.cookieSecure = cookieSecure;
         this.accessTtlMs = accessTtlMs;
         this.refreshTtlMs = refreshTtlMs;
@@ -82,7 +81,7 @@ public class AuthController {
     @PostMapping("/admin/reset-link")
     public Map<String, String> resetLink(@Valid @RequestBody ForgotPasswordRequest req,
                                          @CookieValue(name = ACCESS_COOKIE, required = false) String accessToken) {
-        if (!Role.ADMIN.name().equals(verify(accessToken).get("role"))) {
+        if (!Role.ADMIN.name().equals(accessTokens.require(accessToken).get("role"))) {
             throw new BusinessException(403, "FORBIDDEN", "Chỉ quản trị viên");
         }
         return Map.of("path", passwordResetService.createLink(req.email().trim()));
@@ -109,9 +108,9 @@ public class AuthController {
 
     @GetMapping("/me")
     public ResponseEntity<UserResponse> me(@CookieValue(name = ACCESS_COOKIE, required = false) String accessToken) {
-        Claims claims = verify(accessToken);
+        Claims claims = accessTokens.require(accessToken);
         return ResponseEntity.ok(new UserResponse(
-                userId(claims),
+                AccessTokens.userId(claims),
                 (String) claims.get("email"),
                 (String) claims.get("name"),
                 (String) claims.get("role")
@@ -122,32 +121,17 @@ public class AuthController {
     public ResponseEntity<UserResponse> rename(@Valid @RequestBody UpdateProfileRequest req,
                                                @CookieValue(name = ACCESS_COOKIE, required = false) String accessToken,
                                                @CookieValue(name = REFRESH_COOKIE, required = false) String refreshToken) {
-        return withAuthCookies(HttpStatus.OK, authService.rename(userId(verify(accessToken)), req.name(), refreshToken));
+        return withAuthCookies(HttpStatus.OK, authService.rename(accessTokens.requireUserId(accessToken), req.name(), refreshToken));
     }
 
     /** Signs every device out, then signs this one in again with the new password. */
     @PostMapping("/change-password")
     public ResponseEntity<UserResponse> changePassword(@Valid @RequestBody ChangePasswordRequest req,
                                                        @CookieValue(name = ACCESS_COOKIE, required = false) String accessToken) {
-        Claims claims = verify(accessToken);
-        passwordResetService.changeOwn(userId(claims), req.currentPassword(), req.newPassword());
+        Claims claims = accessTokens.require(accessToken);
+        passwordResetService.changeOwn(AccessTokens.userId(claims), req.currentPassword(), req.newPassword());
         return withAuthCookies(HttpStatus.OK,
                 authService.login(new LoginRequest((String) claims.get("email"), req.newPassword())));
-    }
-
-    private static long userId(Claims claims) {
-        return ((Number) claims.get("id")).longValue();
-    }
-
-    private Claims verify(String accessToken) {
-        if (accessToken == null || accessToken.isBlank()) {
-            throw new BusinessException(401, "UNAUTHENTICATED", "Chưa đăng nhập");
-        }
-        try {
-            return jwtUtil.verify(accessToken);
-        } catch (Exception e) {
-            throw new BusinessException(401, "INVALID_TOKEN", "Phiên đăng nhập không hợp lệ");
-        }
     }
 
     private ResponseEntity<UserResponse> withAuthCookies(HttpStatus status, AuthTokens tokens) {

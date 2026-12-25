@@ -56,6 +56,10 @@ public class SessionQuestion {
     @Column(nullable = false)
     private int position;
 
+    /** Set when the paper is handed in. */
+    @Column
+    private Boolean correct;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public Long getSessionId() { return sessionId; }
@@ -80,4 +84,6 @@ public class SessionQuestion {
     public void setOptions(List<OptionSnapshot> options) { this.options = options; }
     public int getPosition() { return position; }
     public void setPosition(int position) { this.position = position; }
+    public Boolean getCorrect() { return correct; }
+    public void setCorrect(Boolean correct) { this.correct = correct; }
 }

@@ -45,6 +45,10 @@ public class ExamSession {
     @Column(name = "correct_count")
     private Integer correctCount;
 
+    /** How many questions were answered; null for papers whose questions are not marked one by one yet. */
+    @Column(name = "answered_count")
+    private Integer answeredCount;
+
     @Column(name = "submitted_at")
     private Instant submittedAt;
 
@@ -69,6 +73,8 @@ public class ExamSession {
     public void setScore(Double score) { this.score = score; }
     public Integer getCorrectCount() { return correctCount; }
     public void setCorrectCount(Integer correctCount) { this.correctCount = correctCount; }
+    public Integer getAnsweredCount() { return answeredCount; }
+    public void setAnsweredCount(Integer answeredCount) { this.answeredCount = answeredCount; }
     public Instant getSubmittedAt() { return submittedAt; }
     public void setSubmittedAt(Instant submittedAt) { this.submittedAt = submittedAt; }
     public Instant getCreatedAt() { return createdAt; }

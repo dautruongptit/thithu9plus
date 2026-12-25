@@ -52,7 +52,7 @@ public class ExamHistoryService {
     }
 
     /** The subject chosen when the paper was created; absent when it was built from topics. */
-    private static Long subjectId(ExamSession s) {
+    static Long subjectId(ExamSession s) {
         return s.getConfig() != null && s.getConfig().get("subjectId") instanceof Number n ? n.longValue() : null;
     }
 

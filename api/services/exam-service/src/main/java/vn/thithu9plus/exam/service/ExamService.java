@@ -159,21 +159,23 @@ public class ExamService {
         double earned = 0.0;
         double possible = 0.0;
         int correctCount = 0;
+        int answeredCount = 0;
         for (SessionQuestion sq : stored) {
             SubmitRequest.AnswerInput a = byQuestion.get(sq.getQuestionId());
-            Graded g = gradeQuestion(sq,
-                    a == null || a.selectedOptionIds() == null ? Set.of() : new HashSet<>(a.selectedOptionIds()),
-                    a == null || a.falseOptionIds() == null ? Set.of() : new HashSet<>(a.falseOptionIds()),
-                    a == null ? null : a.textAnswer());
-            earned += g.ratio() * sq.getPoints();
+            ResultResponse.ResultQuestion marked = a == null ? mark(sq, null, null, null)
+                    : mark(sq, a.selectedOptionIds(), a.falseOptionIds(), a.textAnswer());
+            earned += marked.pointsRatio() * sq.getPoints();
             possible += sq.getPoints();
-            if (g.correct()) {
+            if (marked.correct()) {
                 correctCount++;
+            }
+            if (storeOutcome(sq, marked)) {
+                answeredCount++;
             }
         }
         double score = scaledScore(earned, possible);
 
-        int updated = sessionRepository.markSubmitted(sessionId, score, correctCount, Instant.now());
+        int updated = sessionRepository.markSubmitted(sessionId, score, correctCount, answeredCount, Instant.now());
         if (updated == 0) {
             throw new BusinessException(409, "ALREADY_FINALIZED", "Bài thi đã được nộp");
         }
@@ -187,33 +189,62 @@ public class ExamService {
             throw new BusinessException(409, "NOT_SUBMITTED", "Bài thi chưa nộp");
         }
 
-        Map<Long, UserAnswer> ansByQuestion = new HashMap<>();
-        for (UserAnswer a : answerRepository.findBySessionId(sessionId)) {
-            ansByQuestion.put(a.getQuestionId(), a);
-        }
-
-        List<ResultResponse.ResultQuestion> questions = new ArrayList<>();
-        for (SessionQuestion sq : questionRepository.findBySessionIdOrderByPosition(sessionId)) {
-            List<ResultResponse.ResultOption> options = new ArrayList<>();
-            for (OptionSnapshot o : sq.getOptions()) {
-                options.add(new ResultResponse.ResultOption(o.id(), o.content(), o.correct(), o.position()));
-            }
-            UserAnswer a = ansByQuestion.get(sq.getQuestionId());
-            List<Long> selected = a == null || a.getSelectedOptionIds() == null ? List.of() : a.getSelectedOptionIds();
-            List<Long> falseIds = a == null || a.getFalseOptionIds() == null ? List.of() : a.getFalseOptionIds();
-            String text = a == null ? null : a.getTextAnswer();
-            List<String> accepted = sq.getAcceptedAnswers() == null ? List.of() : sq.getAcceptedAnswers();
-            Graded g = gradeQuestion(sq, new HashSet<>(selected), new HashSet<>(falseIds), text);
-            questions.add(new ResultResponse.ResultQuestion(sq.getQuestionId(), sq.getType(), sq.getContent(),
-                    sq.getExplanation(), sq.getPosition(), options, accepted, selected, falseIds, text,
-                    g.ratio(), sq.getPoints(), g.correct()));
-        }
+        List<ResultResponse.ResultQuestion> questions = markStored(sessionId,
+                questionRepository.findBySessionIdOrderByPosition(sessionId));
 
         return new ResultResponse(session.getId(),
                 session.getScore() == null ? 0.0 : session.getScore(),
                 session.getCorrectCount() == null ? 0 : session.getCorrectCount(),
                 session.getTotalQuestions(), session.getDurationSeconds(), session.getStartTime(),
                 session.getSubmittedAt(), session.getStatus(), questions);
+    }
+
+    /** For papers handed in before per-question results were stored. The score is left as it was. */
+    @Transactional
+    public void storeQuestionResults(long sessionId) {
+        ExamSession session = sessionRepository.findById(sessionId).orElseThrow();
+        List<SessionQuestion> stored = questionRepository.findBySessionIdOrderByPosition(sessionId);
+        List<ResultResponse.ResultQuestion> marked = markStored(sessionId, stored);
+        int answeredCount = 0;
+        for (int i = 0; i < stored.size(); i++) {
+            if (storeOutcome(stored.get(i), marked.get(i))) {
+                answeredCount++;
+            }
+        }
+        session.setAnsweredCount(answeredCount);
+    }
+
+    private List<ResultResponse.ResultQuestion> markStored(long sessionId, List<SessionQuestion> questions) {
+        Map<Long, UserAnswer> byQuestion = new HashMap<>();
+        for (UserAnswer a : answerRepository.findBySessionId(sessionId)) {
+            byQuestion.put(a.getQuestionId(), a);
+        }
+        return questions.stream().map(sq -> {
+            UserAnswer a = byQuestion.get(sq.getQuestionId());
+            return a == null ? mark(sq, null, null, null)
+                    : mark(sq, a.getSelectedOptionIds(), a.getFalseOptionIds(), a.getTextAnswer());
+        }).toList();
+    }
+
+    /** Returns whether the question was answered at all. */
+    private static boolean storeOutcome(SessionQuestion sq, ResultResponse.ResultQuestion marked) {
+        sq.setCorrect(marked.correct());
+        return !marked.selectedOptionIds().isEmpty() || !marked.falseOptionIds().isEmpty()
+                || !normalizeAnswer(marked.textAnswer()).isEmpty();
+    }
+
+    /** Marks one answer (null = left out) and shows it next to the solution. */
+    static ResultResponse.ResultQuestion mark(SessionQuestion sq, List<Long> selected, List<Long> falseIds, String text) {
+        List<Long> chosen = selected == null ? List.of() : selected;
+        List<Long> markedFalse = falseIds == null ? List.of() : falseIds;
+        Graded g = gradeQuestion(sq, new HashSet<>(chosen), new HashSet<>(markedFalse), text);
+        List<ResultResponse.ResultOption> options = sq.getOptions().stream()
+                .map(o -> new ResultResponse.ResultOption(o.id(), o.content(), o.correct(), o.position()))
+                .toList();
+        return new ResultResponse.ResultQuestion(sq.getQuestionId(), sq.getType(), sq.getContent(),
+                sq.getExplanation(), sq.getPosition(), options,
+                sq.getAcceptedAnswers() == null ? List.of() : sq.getAcceptedAnswers(), chosen, markedFalse, text,
+                g.ratio(), sq.getPoints(), g.correct());
     }
 
     private ExamSession requireOwnedSession(long userId, long sessionId) {
