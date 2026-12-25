@@ -136,7 +136,7 @@ export default function HomePage() {
                 <h3 className="text-lg md:text-xl">Đề thi thử theo môn</h3>
                 <p className="mt-0.5 text-sm text-slate-600">Bấm vào làm ngay — chấm điểm tự động và xem lời giải chi tiết.</p>
               </div>
-              <a href={link(ROUTES.exam)} className="shrink-0 py-1 text-sm font-bold text-indigo-brand">Xem tất cả →</a>
+              <a href={link(ROUTES.exam)} className="inline-flex min-h-11 shrink-0 items-center text-sm font-bold text-indigo-brand md:min-h-0 md:py-1">Xem tất cả →</a>
             </div>
             <ul className="mt-5 space-y-2">
               {EXAMS.map((e) => (
@@ -145,7 +145,7 @@ export default function HomePage() {
                     <p className="font-bold">{e.title}</p>
                     <p className="mt-0.5 font-mono text-xs text-slate-500">{e.meta}</p>
                   </div>
-                  <a href={`${link(ROUTES.exam)}?mon=${e.code}`} aria-label={`Thi ngay: ${e.title}`} className="shrink-0 rounded-full bg-indigo-brand px-4 py-2.5 text-xs font-bold text-white transition hover:bg-indigo-700">Thi Ngay</a>
+                  <a href={`${link(ROUTES.exam)}?mon=${e.code}`} aria-label={`Thi ngay: ${e.title}`} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-indigo-brand px-4 text-xs md:min-h-9 font-bold text-white transition hover:bg-indigo-700">Thi Ngay</a>
                 </li>
               ))}
             </ul>
@@ -189,13 +189,13 @@ export default function HomePage() {
             {docs.map((d) => (
               <a key={d.id} href={api.documents.previewUrl(d.id)} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-2xl border border-line bg-slate-50 p-3 transition hover:border-indigo-300">
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-bold">{d.title}</span>
+                  <span className="line-clamp-2 text-sm font-bold">{d.title}</span>
                   <span className="block text-xs text-slate-500">{d.subject ?? "Tài liệu"} • {d.downloads} lượt tải</span>
                 </span>
                 <Icon n="down" className="size-5 shrink-0 text-indigo-brand" />
               </a>
             ))}
-            <a href={link(ROUTES.docs)} className="py-1 text-sm font-bold text-indigo-brand">Xem kho tài liệu →</a>
+            <a href={link(ROUTES.docs)} className="inline-flex min-h-11 items-center text-sm font-bold text-indigo-brand md:min-h-0 md:py-1">Xem kho tài liệu →</a>
           </Panel>
 
           <Panel title="Hỏi đáp Q&A sôi nổi" badge="Nội dung mẫu" badgeClass="bg-emerald-50 text-emerald-700">
@@ -214,7 +214,7 @@ export default function HomePage() {
             </form>
             <div className="flex flex-1 flex-wrap content-start gap-2 pt-1">
               {schools.map((s) => (
-                <a key={s.id} href={`${link(ROUTES.universities)}/${s.code}`} title={s.name} className="rounded-full border border-line px-3 py-1.5 text-xs font-bold hover:border-indigo-300">{s.code}</a>
+                <a key={s.id} href={`${link(ROUTES.universities)}/${s.code}`} title={s.name} className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-xs font-bold hover:border-indigo-300 md:min-h-8 md:px-3">{s.code}</a>
               ))}
             </div>
             <div className="flex items-center gap-3 rounded-2xl border border-indigo-100 bg-indigo-50 p-3">
@@ -222,7 +222,7 @@ export default function HomePage() {
                 <span className="block text-xs font-bold text-indigo-brand">LỊCH HỌC • MẪU</span>
                 <span className="block text-sm">Xếp lịch ôn và thi thử trong tuần</span>
               </span>
-              <a href={link(ROUTES.calendar)} className="shrink-0 rounded-full bg-lime-300 px-4 py-2 text-xs font-bold">Xem lịch</a>
+              <a href={link(ROUTES.calendar)} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-lime-300 px-4 text-xs font-bold md:min-h-8">Xem lịch</a>
             </div>
           </Panel>
         </div>
