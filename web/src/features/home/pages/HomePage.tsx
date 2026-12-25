@@ -37,7 +37,7 @@ const GOALS: [string, number, number, string][] = [
   ["Hóa Học", 8.9, 9.3, "bg-sky-500"],
 ];
 const PDFS = [["Sổ tay 50+ Công thức Giải tích 12", "24 trang · 4.2k lượt tải"], ["Bí kíp viết Nghị luận Xã hội 9+", "18 trang · 3.8k lượt tải"]];
-const TAGS = ["#THPTQuocGia2026", "#DeChinhThuc2025", "#Toan12", "#SoHaNoi", "#CoLoiGiaiChiTiet", "#DGNL_HCM"];
+const TAGS = ["#THPTQuocGia2027", "#DeChinhThuc2025", "#Toan12", "#SoHaNoi", "#CoLoiGiaiChiTiet", "#DGNL_HCM"];
 
 const Head = ({ t, s, badge }: { t: string; s?: string; badge?: string }) => (
   <div className="mb-4 flex items-start justify-between gap-3">

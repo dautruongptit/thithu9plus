@@ -2,12 +2,12 @@ import { Icon, Logo } from "@/components/common";
 import { ROUTES } from "@/routes/routeConfig";
 
 const COLS: [string, [string, string][]][] = [
-  ["Đề thi theo năm", [["Đề thi 2026 (Mới)", ROUTES.exam], ["Đề chính thức 2025", ROUTES.exam], ["Đề thi 2024 - 2023", ROUTES.exam], ["Đề thi 2022 - 2021", ROUTES.exam]]],
+  ["Đề thi theo năm", [["Đề thi 2027 (Mới)", ROUTES.exam], ["Đề chính thức 2025", ROUTES.exam], ["Đề thi 2024 - 2023", ROUTES.exam], ["Đề thi 2022 - 2021", ROUTES.exam]]],
   ["Môn & Tỉnh thành", [["Toán • Lý • Hóa • Sinh", ROUTES.exam], ["Ngữ Văn • Tiếng Anh", ROUTES.exam], ["Đề Sở GD&ĐT Hà Nội", ROUTES.exam], ["Đề Sở TP.HCM & Chuyên", ROUTES.exam]]],
   ["Tài nguyên & Tra cứu", [["Kho PDF Lớp 10-12", ROUTES.docs], ["Tra cứu điểm chuẩn ĐH", ROUTES.universities], ["Cộng đồng Q&A", ROUTES.qa], ["Gói thành viên", ROUTES.pricing]]],
 ];
 
-const TAGS = ["#THPT2026", "#Toan12", "#DGNL"];
+const TAGS = ["#THPT2027", "#Toan12", "#DGNL"];
 
 export default function Footer() {
   return (
