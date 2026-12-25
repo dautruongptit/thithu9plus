@@ -64,12 +64,12 @@ export default function MainLayout({ route, children }: { route: string; childre
                   <span className="grid size-8 shrink-0 place-items-center rounded-full bg-mint text-xs font-extrabold text-ink">{initials(user.name)}</span>
                   <span className="truncate">{user.name}</span>
                 </a>
-                <button type="button" onClick={() => logout()} className={btnGhost + " hidden !px-4 !py-2.5 sm:inline-flex"}>Đăng xuất</button>
+                <button type="button" onClick={() => logout()} className={btnGhost + " !hidden !px-4 !py-2.5 sm:!inline-flex"}>Đăng xuất</button>
                 <a href={"#" + ROUTES.login} className="grid size-10 place-items-center rounded-full bg-mint text-sm font-extrabold text-ink sm:hidden" aria-label="Tài khoản">{initials(user.name)}</a>
               </>
             ) : (
               <>
-                <a href={"#" + ROUTES.login} className={btnPrimary + " hidden !py-2.5 sm:inline-flex"}>Đăng nhập</a>
+                <a href={"#" + ROUTES.login} className={btnPrimary + " !hidden !py-2.5 sm:!inline-flex"}>Đăng nhập</a>
                 <a href={"#" + ROUTES.login} className="grid size-10 place-items-center rounded-full bg-mint text-ink sm:hidden" aria-label="Đăng nhập"><Icon n="users" className="size-5" /></a>
               </>
             )}
