@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Card, Chip, Icon, Page } from "@/components/common";
 import { api, ApiError, type School } from "@/lib/api";
 
-const REGIONS = ["Tất cả", "Miền Bắc", "Miền Trung", "Miền Nam"];
 const SCORE_BANDS = ["Mọi mức", "≥ 28", "25 - 28", "< 25"];
 const METHODS = ["Tất cả", "Điểm thi THPT", "Đánh giá tư duy (TSA)"];
 
@@ -34,6 +33,7 @@ export default function UniversitiesPage() {
   const [listError, setListError] = useState<string | null>(null);
 
   const [region, setRegion] = useState("Tất cả");
+  const [regions, setRegions] = useState<string[]>([]); // as written in the data, e.g. "Hà Nội"
   const [q, setQ] = useState("");
   const [band, setBand] = useState("Mọi mức");
   const [major, setMajor] = useState("Tất cả");
@@ -54,6 +54,7 @@ export default function UniversitiesPage() {
         .then((d) => {
           if (!active) return;
           setSchools(d);
+          if (region === "Tất cả" && !q.trim()) setRegions([...new Set(d.flatMap((x) => (x.region ? [x.region] : [])))].sort((a, b) => a.localeCompare(b, "vi")));
           const ids = new Set(d.map((s) => s.id));
           setSelIds((prev) => prev.filter((id) => ids.has(id)));
         })
@@ -159,7 +160,7 @@ export default function UniversitiesPage() {
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <Select label="Khu vực" value={region} onChange={setRegion} options={REGIONS} />
+        <Select label="Khu vực" value={region} onChange={setRegion} options={["Tất cả", ...regions]} />
         <Select label="Ngành" value={major} onChange={setMajor} options={majorOptions} />
         <Select label="Phương thức" value={method} onChange={setMethod} options={METHODS} />
         <Select label="Mức điểm" value={band} onChange={setBand} options={SCORE_BANDS} />

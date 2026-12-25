@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { useEffect, useState, type ComponentType, type ReactNode } from "react";
 import { Card, Chip, Crumbs, Icon, Page, btnPrimary } from "@/components/common";
 import { pad } from "@/utils/format";
-import AnswerSheet, { PART_NAME, SHORT_LENGTH, partNo } from "../AnswerSheet";
+import Room from "../Room";
+import { clearDraft, loadDraft, secondsLeft, type Draft } from "../draft";
+import { PART_FILL, PART_KIND, PART_NAME, partNo, partsOf, stripLabel } from "../parts";
 import { useAuth } from "@/lib/auth";
 import { ApiError, api, type ExamResult, type Session, type Subject } from "@/lib/api";
 
@@ -18,35 +20,59 @@ const EXAM_SUBJECTS: ExamSubject[] = [
   { code: "ANH", name: "Ngoại ngữ (Anh)", minutes: 50, p1: 40, p2: 0, p3: 0 },
 ];
 
-const TYPE_LABEL: Record<string, string> = {
-  MULTIPLE_CHOICE: "Phần I · Nhiều lựa chọn",
-  TRUE_FALSE: "Phần II · Đúng/Sai",
-  SHORT_ANSWER: "Phần III · Trả lời ngắn",
-};
-const TYPE_HINT: Record<string, string> = {
-  MULTIPLE_CHOICE: "Chọn một đáp án đúng.",
-  TRUE_FALSE: "Chọn Đúng hoặc Sai cho từng ý.",
-  SHORT_ANSWER: "Tối đa 4 ký tự như trên phiếu: chữ số, dấu - và dấu phẩy.",
-};
-
-/** Ý of a Đúng/Sai question already gets an a/b/c/d badge, so drop a typed "a)" prefix. */
-const stripLabel = (s: string) => s.replace(/^[a-d]\)\s*/, "");
 const fmtPoints = (n: number) => n.toLocaleString("vi-VN", { maximumFractionDigits: 2 });
 
 type Stage =
   | { s: "select" }
-  | { s: "room"; session: Session }
+  | { s: "room"; session: Session; subject: string; draft: Draft | null }
   | { s: "result"; result: ExamResult };
 
 export default function ExamPage({ Shell }: { Shell: ComponentType<{ route: string; children: ReactNode }> }) {
   const { user, loading } = useAuth();
   const [st, setSt] = useState<Stage>({ s: "select" });
 
-  if (st.s === "room") {
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const drop = (d: Draft, message: string | null) => {
+    if (user) clearDraft(user.id);
+    setDraft((x) => (x?.sessionId === d.sessionId ? null : x));
+    setNotice(message);
+  };
+  const resume = async (d: Draft) => {
+    setNotice(null);
+    try {
+      const session = await api.exams.session(d.sessionId);
+      if (session.status === "IN_PROGRESS") {
+        setSt({ s: "room", session, subject: d.subject, draft: d });
+      } else if (session.status === "SUBMITTED") {
+        const result = await api.exams.result(d.sessionId);
+        drop(d, null);
+        setSt({ s: "result", result });
+      } else {
+        drop(d, `Bài thi ${d.subject} trước đó đã hết giờ khi bạn không ở trong phòng thi nên không nộp được.`);
+      }
+    } catch (e) {
+      if (e instanceof ApiError && (e.status === 403 || e.status === 404)) drop(d, null);
+      else setNotice("Chưa mở lại được bài đang làm dở. Kiểm tra mạng rồi bấm Làm tiếp.");
+    }
+  };
+  // After a reload go straight back to the room; after leaving on purpose just offer it.
+  useEffect(() => {
+    if (!user || st.s !== "select") return;
+    const d = loadDraft(user.id);
+    setDraft(d);
+    if (d && !d.paused) void resume(d);
+  }, [user?.id, st.s]);
+
+  if (st.s === "room" && user) {
     return (
       <Room
         key={st.session.id}
+        userId={user.id}
         session={st.session}
+        subject={st.subject}
+        draft={st.draft}
         onFinish={(result) => setSt({ s: "result", result })}
         onExit={() => setSt({ s: "select" })}
       />
@@ -59,10 +85,11 @@ export default function ExamPage({ Shell }: { Shell: ComponentType<{ route: stri
         <Page title="Thi thử Online"><p className="text-slate-500">Đang tải…</p></Page>
       ) : !user ? (
         <LoginPrompt />
-      ) : st.s === "select" ? (
-        <Select onStart={(session) => setSt({ s: "room", session })} />
-      ) : (
+      ) : st.s === "result" ? (
         <Results result={st.result} onRetry={() => setSt({ s: "select" })} />
+      ) : (
+        <Select draft={draft} notice={notice} onResume={resume}
+          onStart={(session, subject) => { setNotice(null); setSt({ s: "room", session, subject, draft: null }); }} />
       )}
     </Shell>
   );
@@ -83,7 +110,13 @@ function LoginPrompt() {
 }
 
 /* ---------- State 1: selection ---------- */
-function Select({ onStart }: { onStart: (s: Session) => void }) {
+type SelectProps = {
+  draft: Draft | null;
+  notice: string | null;
+  onResume: (d: Draft) => void;
+  onStart: (s: Session, subject: string) => void;
+};
+function Select({ draft, notice, onResume, onStart }: SelectProps) {
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [code, setCode] = useState<string>("TOAN");
   const [error, setError] = useState<string | null>(null);
@@ -104,11 +137,12 @@ function Select({ onStart }: { onStart: (s: Session) => void }) {
       setError("Môn này chưa có ngân hàng câu hỏi.");
       return;
     }
+    if (draft && !window.confirm(`Bạn đang có bài thi ${draft.subject} làm dở. Bắt đầu đề mới sẽ bỏ bài đó, bạn chắc chứ?`)) return;
     setError(null);
     setStarting(true);
     try {
       const session = await api.exams.generate({ subjectId: apiSubject.id });
-      onStart(session);
+      onStart(session, official.name);
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Không tạo được đề thi.");
     } finally {
@@ -127,6 +161,17 @@ function Select({ onStart }: { onStart: (s: Session) => void }) {
       <Crumbs items={[["Trang chủ", "#/"], ["Thi thử Online"]]} />
       <h1 className="text-3xl md:text-5xl">Chọn môn & vào phòng thi thử</h1>
       <p className="mt-2 text-slate-600">Thi thử THPT Quốc gia — đề bốc ngẫu nhiên từ ngân hàng, thời gian theo quy định của Bộ GD&ĐT cho từng môn.</p>
+
+      {notice && <p role="status" className="mt-5 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm font-semibold text-amber-900">{notice}</p>}
+      {draft && (
+        <Card className="mt-5 flex flex-col gap-3 !border-indigo-brand p-5 sm:flex-row sm:items-center">
+          <div className="flex-1">
+            <p className="font-bold">Bài thi {draft.subject} đang làm dở</p>
+            <p className="mt-0.5 text-sm text-slate-600">Còn khoảng {Math.ceil(secondsLeft(draft, Date.now()) / 60)} phút, đồng hồ vẫn đang chạy. Câu trả lời đã lưu trên máy này.</p>
+          </div>
+          <button type="button" onClick={() => onResume(draft)} className={btnPrimary}>Làm tiếp</button>
+        </Card>
+      )}
 
       <Card className="mt-6 space-y-5 p-5 md:p-6">
         <div>
@@ -190,240 +235,6 @@ function Select({ onStart }: { onStart: (s: Session) => void }) {
   );
 }
 
-/* ---------- State 2: exam room ---------- */
-function Room({ session, onFinish, onExit }: { session: Session; onFinish: (r: ExamResult) => void; onExit: () => void }) {
-  const questions = session.questions;
-  const TOTAL = questions.length;
-  const startMs = new Date(session.startTime).getTime();
-
-  const [now, setNow] = useState(Date.now());
-  const [cur, setCur] = useState(0);
-  const [ans, setAns] = useState<Record<number, number[]>>({}); // MCQ chosen / TF ý "Đúng"
-  const [fal, setFal] = useState<Record<number, number[]>>({}); // TF ý "Sai"
-  const [txt, setTxt] = useState<Record<number, string>>({});   // SHORT_ANSWER text
-  const [flag, setFlag] = useState<Set<number>>(new Set());
-  const [dark, setDark] = useState(true); // design 2b: exam room is "Focus Dark Mode" by default (toggle to light)
-  const [sheet, setSheet] = useState(false);
-  const [paper, setPaper] = useState(false);
-  const [confirm, setConfirm] = useState(false);
-  const submitting = useRef(false);
-
-  const left = Math.max(0, session.durationSeconds - Math.floor((now - startMs) / 1000));
-
-  useEffect(() => { document.title = "Đang thi | Sĩ Tử 9+"; window.scrollTo(0, 0); }, []);
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  const doSubmit = async () => {
-    if (submitting.current) return;
-    submitting.current = true;
-    try {
-      const answers = questions.map((q) => ({
-        questionId: q.questionId,
-        selectedOptionIds: ans[q.questionId] ?? [],
-        falseOptionIds: fal[q.questionId] ?? [],
-        textAnswer: (txt[q.questionId] ?? "").replace(/\s/g, ""),
-      }));
-      const result = await api.exams.submit(session.id, { answers });
-      onFinish(result);
-    } catch {
-      submitting.current = false;
-      setConfirm(false);
-      alert("Nộp bài thất bại. Vui lòng thử lại.");
-    }
-  };
-
-  useEffect(() => { if (left === 0) doSubmit(); /* auto-submit on timeout */ }, [left]);
-
-  const q = questions[cur];
-  // MULTIPLE_CHOICE: single choice (official Phần I chọn 1 đáp án).
-  const pick = (qq: Session["questions"][number], optionId: number) => setAns((a) => ({ ...a, [qq.questionId]: [optionId] }));
-  // TRUE_FALSE: mark one ý Đúng ("T") or Sai ("F"); re-clicking the same mark clears it.
-  const markTF = (qq: Session["questions"][number], optionId: number, value: "T" | "F") => {
-    const qid = qq.questionId;
-    const isT = (ans[qid] ?? []).includes(optionId);
-    const isF = (fal[qid] ?? []).includes(optionId);
-    const already = (value === "T" && isT) || (value === "F" && isF);
-    setAns((a) => ({ ...a, [qid]: (a[qid] ?? []).filter((x) => x !== optionId).concat(value === "T" && !already ? [optionId] : []) }));
-    setFal((f) => ({ ...f, [qid]: (f[qid] ?? []).filter((x) => x !== optionId).concat(value === "F" && !already ? [optionId] : []) }));
-  };
-  const isAnswered = (qq: Session["questions"][number]) => {
-    if (qq.type === "SHORT_ANSWER") return (txt[qq.questionId] ?? "").trim() !== "";
-    if (qq.type === "TRUE_FALSE") return (ans[qq.questionId]?.length ?? 0) + (fal[qq.questionId]?.length ?? 0) > 0;
-    return (ans[qq.questionId]?.length ?? 0) > 0;
-  };
-  const toggleFlag = () => { const n = new Set(flag); n.has(cur) ? n.delete(cur) : n.add(cur); setFlag(n); };
-  const done = questions.filter(isAnswered).length;
-  const urgent = left < 300;
-  const D = dark;
-  const card = D ? "border-slate-700 bg-slate-800/60" : "border-line bg-white";
-
-  const Matrix = (
-    <div>
-      {Object.keys(PART_NAME).filter((type) => questions.some((x) => x.type === type)).map((type) => (
-      <div key={type} className="mb-3">
-      <p className="mb-1.5 text-xs font-bold text-slate-400">{PART_NAME[type]}</p>
-      <div className="grid grid-cols-5 gap-2 sm:grid-cols-10 lg:grid-cols-5">
-        {questions.map((qq, i) => {
-          if (qq.type !== type) return null;
-          const f = flag.has(i), a = isAnswered(qq), c = i === cur;
-          const cls = f ? "bg-coral text-white border-coral" : a ? "bg-indigo-brand text-white border-indigo-brand" : D ? "border-slate-600 text-slate-300" : "border-line bg-white text-slate-600";
-          return <button key={qq.questionId} onClick={() => { setCur(i); setSheet(false); }} aria-label={`${PART_NAME[qq.type]} câu ${partNo(questions, i)}`} aria-current={c} className={`grid aspect-square place-items-center rounded-xl border font-mono text-sm font-bold transition ${cls} ${c ? "ring-2 ring-mint ring-offset-2 " + (D ? "ring-offset-ink" : "ring-offset-white") : ""}`}>{partNo(questions, i)}</button>;
-        })}
-      </div>
-      </div>
-      ))}
-      <button type="button" onClick={() => { setPaper(true); setSheet(false); }} className="w-full rounded-2xl border-2 border-indigo-brand px-4 py-2.5 text-sm font-bold text-indigo-400">Phiếu tô đáp án</button>
-      <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-slate-500">
-        <li className="flex items-center gap-1.5"><i className="size-3 rounded bg-indigo-brand" />Đã làm</li>
-        <li className="flex items-center gap-1.5"><i className="size-3 rounded bg-coral" />Xem lại</li>
-        <li className="flex items-center gap-1.5"><i className="size-3 rounded border border-slate-400" />Chưa làm</li>
-      </ul>
-    </div>
-  );
-  const Progress = (
-    <div>
-      <div className="mb-1.5 flex justify-between text-sm font-bold"><span>Tiến độ</span><span className="font-mono">{done}/{TOTAL}</span></div>
-      <div className={`h-3 overflow-hidden rounded-full ${D ? "bg-slate-700" : "bg-slate-200"}`} role="progressbar" aria-valuenow={done} aria-valuemax={TOTAL}><div className="h-full rounded-full bg-mint transition-all" style={{ width: `${TOTAL ? (done / TOTAL) * 100 : 0}%` }} /></div>
-    </div>
-  );
-
-  return (
-    <div className={`min-h-screen transition-colors ${D ? "bg-ink text-slate-100" : "bg-paper text-ink"}`}>
-      <header className={`sticky top-0 z-40 border-b backdrop-blur-xl ${D ? "border-slate-700 bg-ink/80" : "border-line bg-white/80"}`}>
-        <div className="mx-auto flex h-16 max-w-[1320px] items-center gap-2 px-3 md:gap-4 md:px-8">
-          <button onClick={() => window.confirm("Thoát phòng thi? Bài làm sẽ không được nộp.") && onExit()} aria-label="Thoát phòng thi" className={`grid size-10 shrink-0 place-items-center rounded-xl border ${D ? "border-slate-600" : "border-line"}`}><Icon n="left" /></button>
-          <div className="min-w-0 flex-1">
-            <h1 className="truncate text-sm font-extrabold md:text-base">Phiên thi #{session.id}</h1>
-            <p className="flex items-center gap-1.5 text-xs font-bold text-mint">
-              <span className="size-1.5 rounded-full bg-mint" />Lưu nháp tự động
-              <span className="font-normal text-slate-400">· {TOTAL} câu · {Math.round(session.durationSeconds / 60)} phút</span>
-            </p>
-          </div>
-          <div role="timer" aria-label="Thời gian còn lại" className={`rounded-2xl px-3 py-2 font-mono text-xl font-bold md:px-5 md:text-3xl ${urgent ? "animate-pulse bg-coral text-white" : D ? "bg-slate-800 text-mint" : "bg-ink text-mint"}`}>{pad(Math.floor(left / 3600))}:{pad(Math.floor((left % 3600) / 60))}:{pad(left % 60)}</div>
-          <button onClick={() => setDark(!D)} aria-label="Đổi giao diện sáng/tối" className={`grid size-10 shrink-0 place-items-center rounded-xl border ${D ? "border-slate-600" : "border-line"}`}><Icon n={D ? "sun" : "moon"} /></button>
-          <button onClick={() => setConfirm(true)} className="hidden shrink-0 rounded-2xl bg-mint px-5 py-3 text-sm font-extrabold text-ink hover:brightness-95 sm:block">Nộp bài</button>
-        </div>
-      </header>
-
-      <main className="mx-auto grid max-w-[1320px] gap-5 px-3 py-5 pb-32 md:px-8 lg:grid-cols-[7fr_3fr] lg:pb-8">
-        <section aria-label={`Câu hỏi ${cur + 1}`} className={`rounded-3xl border p-5 md:p-8 ${card}`}>
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl">Câu {partNo(questions, cur)} <span className="text-slate-400">/ {questions.filter((x) => x.type === q.type).length}</span></h2>
-            {flag.has(cur) && <span className="rounded-full bg-coral/15 px-3 py-1 text-xs font-bold text-coral">Đã đánh dấu</span>}
-          </div>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-extrabold text-indigo-brand">{TYPE_LABEL[q.type] ?? "Trắc nghiệm"}</span>
-            <span className="text-xs font-semibold text-slate-400">{TYPE_HINT[q.type]}</span>
-          </div>
-          <p className="mt-4 whitespace-pre-line text-lg font-medium leading-relaxed">{q.content}</p>
-
-          {q.type === "SHORT_ANSWER" ? (
-            <div className="mt-5">
-              <label htmlFor="sa" className="mb-1.5 block text-sm font-bold">Đáp án của bạn</label>
-              <input id="sa" value={txt[q.questionId] ?? ""} maxLength={SHORT_LENGTH} inputMode="decimal"
-                onChange={(e) => setTxt((t) => ({ ...t, [q.questionId]: e.target.value.replace(/\./g, ",").replace(/[^0-9,-]/g, "") }))}
-                placeholder="Nhập đáp án…" autoComplete="off"
-                className={`h-12 w-full max-w-sm rounded-2xl border-2 px-4 text-base font-semibold outline-none transition ${D ? "border-slate-700 bg-slate-800 focus:border-mint" : "border-line bg-white focus:border-indigo-brand"}`} />
-            </div>
-          ) : q.type === "TRUE_FALSE" ? (
-            <div role="group" className="mt-5 space-y-3">
-              {q.options.map((o, i) => {
-                const isT = (ans[q.questionId] ?? []).includes(o.id);
-                const isF = (fal[q.questionId] ?? []).includes(o.id);
-                return (
-                  <div key={o.id} className={`rounded-2xl border-2 p-4 ${D ? "border-slate-700" : "border-line"}`}>
-                    <div className="flex items-start gap-3">
-                      <span className={`grid size-8 shrink-0 place-items-center rounded-lg font-mono font-bold ${D ? "bg-slate-700" : "bg-slate-100"}`}>{"abcd"[i] ?? i + 1}</span>
-                      <span className="flex-1 font-semibold">{stripLabel(o.content)}</span>
-                    </div>
-                    <div className="mt-3 flex gap-2 pl-11">
-                      <button onClick={() => markTF(q, o.id, "T")} aria-pressed={isT} className={`rounded-xl border-2 px-6 py-1.5 text-sm font-bold transition ${isT ? "border-mint bg-mint text-ink" : D ? "border-slate-600 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>Đúng</button>
-                      <button onClick={() => markTF(q, o.id, "F")} aria-pressed={isF} className={`rounded-xl border-2 px-6 py-1.5 text-sm font-bold transition ${isF ? "border-coral bg-coral text-white" : D ? "border-slate-600 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>Sai</button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div role="group" className="mt-5 grid gap-3 sm:grid-cols-2">
-              {q.options.map((o, i) => {
-                const on = (ans[q.questionId] ?? []).includes(o.id);
-                return (
-                  <button key={o.id} aria-pressed={on} onClick={() => pick(q, o.id)} className={`flex items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold transition active:scale-[.99] ${on ? "border-indigo-brand bg-indigo-brand/10" : D ? "border-slate-700 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>
-                    <span className={`grid size-9 shrink-0 place-items-center rounded-xl font-mono font-bold ${on ? "bg-indigo-brand text-white" : D ? "bg-slate-700" : "bg-slate-100"}`}>{"ABCDEF"[i]}</span>
-                    <span>{o.content}</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-          <div className="mt-7 flex flex-wrap items-center gap-2 md:gap-3">
-            <button disabled={cur === 0} onClick={() => setCur(cur - 1)} className={`flex items-center gap-1.5 rounded-2xl border px-4 py-3 text-sm font-bold disabled:opacity-40 ${D ? "border-slate-600" : "border-line"}`}><Icon n="left" className="size-4" />Câu trước</button>
-            <button onClick={toggleFlag} className={`flex items-center gap-1.5 rounded-2xl border px-4 py-3 text-sm font-bold ${flag.has(cur) ? "border-coral bg-coral text-white" : "border-coral text-coral"}`}><Icon n="flag" className="size-4" />Đánh dấu xem lại</button>
-            <button disabled={cur === TOTAL - 1} onClick={() => setCur(cur + 1)} className="ml-auto flex items-center gap-1.5 rounded-2xl bg-indigo-brand px-5 py-3 text-sm font-bold text-white disabled:opacity-40">Câu tiếp theo<Icon n="right" className="size-4" /></button>
-          </div>
-        </section>
-        <aside className={`hidden h-fit space-y-6 rounded-3xl border p-6 lg:sticky lg:top-24 lg:block ${card}`} aria-label="Phiếu trả lời">
-          <div className="flex items-center justify-between"><h2 className="text-lg">Phiếu trả lời</h2><span className="font-mono text-sm font-bold text-slate-400">{done}/{TOTAL}</span></div>{Progress}{Matrix}
-        </aside>
-      </main>
-
-      <div className={`fixed inset-x-0 bottom-0 z-40 border-t p-3 lg:hidden ${D ? "border-slate-700 bg-ink" : "border-line bg-white"}`}>
-        <div className="flex items-center gap-3">
-          <button onClick={() => setSheet(true)} className="flex-1 text-left" aria-label="Mở bảng câu hỏi">
-            <span className="mx-auto mb-2 block h-1 w-10 rounded-full bg-slate-300" />
-            <span className="flex items-center justify-between text-xs font-bold"><span>Mở bảng câu hỏi</span><span className="font-mono">{done}/{TOTAL}</span></span>
-            <span className="mt-1.5 block h-2 rounded-full bg-slate-200"><span className="block h-full rounded-full bg-mint" style={{ width: `${TOTAL ? (done / TOTAL) * 100 : 0}%` }} /></span>
-          </button>
-          <button onClick={() => setConfirm(true)} className="rounded-2xl bg-mint px-5 py-3 text-sm font-extrabold text-ink">Nộp bài</button>
-        </div>
-      </div>
-      {sheet && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Bảng câu hỏi">
-          <div className="absolute inset-0 bg-ink/50" onClick={() => setSheet(false)} />
-          <div className={`sheet-enter absolute inset-x-0 bottom-0 max-h-[80vh] space-y-5 overflow-auto rounded-t-3xl p-5 ${D ? "bg-slate-900" : "bg-white"}`}>
-            <button onClick={() => setSheet(false)} aria-label="Đóng" className="mx-auto block h-1.5 w-12 rounded-full bg-slate-300" />
-            <h2 className="text-lg">Phiếu trả lời</h2>{Progress}{Matrix}
-          </div>
-        </div>
-      )}
-      {paper && (
-        <div className="fixed inset-0 z-50 overflow-auto bg-ink/70 p-3 md:p-8" role="dialog" aria-modal="true" aria-label="Phiếu trả lời trắc nghiệm">
-          <div className="mx-auto max-w-[1100px] rounded-2xl bg-white p-4 text-ink md:p-6">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-lg">Phiếu trả lời trắc nghiệm · {done}/{TOTAL}</h2>
-              <button type="button" onClick={() => setPaper(false)} className="rounded-xl bg-indigo-brand px-4 py-2 text-sm font-bold text-white">Đóng phiếu</button>
-            </div>
-            <AnswerSheet questions={questions} chosen={ans} wrong={fal} text={txt} onPick={pick} onMark={markTF}
-              onText={(qq, value) => setTxt((t) => ({ ...t, [qq.questionId]: value }))}
-              onJump={(i) => { setCur(i); setPaper(false); }} />
-          </div>
-        </div>
-      )}
-      {confirm && (
-        <div className="fixed inset-0 z-[60] grid place-items-center p-4" role="dialog" aria-modal="true" aria-labelledby="cf">
-          <div className="absolute inset-0 bg-ink/60 backdrop-blur-sm" onClick={() => !submitting.current && setConfirm(false)} />
-          <div className="relative w-full max-w-md rounded-3xl border border-line bg-white p-6 text-ink">
-            <h2 id="cf" className="text-2xl">Nộp bài thi?</h2>
-            <p className="mt-1 text-sm text-slate-600">Còn {pad(Math.floor(left / 60))}:{pad(left % 60)} - bạn vẫn có thể nộp sớm.</p>
-            <div className="mt-5 grid grid-cols-3 gap-2 text-center">
-              {([["Đã làm", done, "text-indigo-brand"], ["Chưa làm", TOTAL - done, "text-coral"], ["Xem lại", flag.size, "text-amber-500"]] as const).map(([l, v, c]) => <div key={l} className="rounded-2xl bg-slate-50 py-3"><div className={`font-mono text-3xl font-bold ${c}`}>{v}</div><div className="text-xs font-semibold text-slate-500">{l}</div></div>)}
-            </div>
-            {TOTAL - done > 0 && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-600">Bạn còn {TOTAL - done} câu chưa trả lời.</p>}
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <button onClick={() => setConfirm(false)} disabled={submitting.current} className="rounded-2xl border border-line py-3 font-bold hover:bg-slate-50 disabled:opacity-40">Tiếp tục làm</button>
-              <button onClick={doSubmit} disabled={submitting.current} className="rounded-2xl bg-mint py-3 font-extrabold text-ink hover:brightness-95 disabled:opacity-60">{submitting.current ? "Đang nộp…" : "Nộp bài"}</button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
 /* ---------- State 3: results ---------- */
 function Results({ result, onRetry }: { result: ExamResult; onRetry: () => void }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -457,7 +268,7 @@ function Results({ result, onRetry }: { result: ExamResult; onRetry: () => void 
     <Page title="Kết quả thi thử">
       <Crumbs items={[["Trang chủ", "#/"], ["Thi thử Online", "#/thi-thu"], ["Kết quả"]]} />
       <section className="overflow-hidden rounded-[28px] bg-ink p-6 text-white md:p-10" aria-label="Tổng kết điểm">
-        <p className="text-sm font-bold text-mint">{score >= 8 ? "Xuất sắc! Bạn đang ở top đầu." : score >= 5 ? "Làm tốt lắm! Cố thêm chút nữa." : "Đừng nản, xem lời giải để bứt phá nhé."}</p>
+        <p className="text-sm font-bold text-mint">{score >= 8 ? "Xuất sắc!" : score >= 5 ? "Làm tốt lắm! Cố thêm chút nữa." : "Đừng nản, xem lời giải để bứt phá nhé."}</p>
         <h1 className="mt-1 text-2xl md:text-3xl">Kết quả phiên thi #{result.id}</h1>
         <div className="mt-6 grid items-center gap-8 md:grid-cols-[auto_1fr]">
           <div className="flex items-center gap-6">
@@ -484,9 +295,25 @@ function Results({ result, onRetry }: { result: ExamResult; onRetry: () => void 
       <Card as="section" className="mt-6 p-5 md:p-8">
         <h2 className="text-2xl">Ma trận đáp án</h2>
         <p className="mt-1 text-sm text-slate-600">Chọn một câu để xem đáp án & lời giải chi tiết.</p>
-        <div className="mt-5 grid grid-cols-5 gap-2 sm:grid-cols-10 md:grid-cols-[repeat(25,minmax(0,1fr))]">
-          {all.map((s, i) => <button key={qs[i].questionId} onClick={() => setOpen(i)} aria-label={`${PART_NAME[qs[i].type]} câu ${partNo(qs, i)}: ${s === "ok" ? "đúng" : s === "bad" ? "sai" : "chưa làm"}`} className={`grid aspect-square place-items-center rounded-xl font-mono text-sm font-bold transition hover:scale-105 md:text-xs ${color[s]}`}>{partNo(qs, i)}</button>)}
-        </div>
+        {partsOf(qs).map((p) => {
+          const mine = qs.map((q, i) => ({ q, i })).filter(({ q }) => q.type === p);
+          const got = mine.reduce((sum, { q }) => sum + q.pointsRatio * q.points, 0);
+          const max = mine.reduce((sum, { q }) => sum + q.points, 0);
+          return (
+            <div key={p} className="mt-6">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h3 className={`rounded-full border px-3 py-1 text-sm ${PART_FILL[p]}`}>{PART_NAME[p]} · {PART_KIND[p]}</h3>
+                <span className="text-sm font-semibold text-slate-600">Đúng {mine.filter(({ q }) => q.correct).length}/{mine.length} câu, đạt {fmtPoints(got)} / {fmtPoints(max)} điểm</span>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {mine.map(({ q, i }) => (
+                  <button key={q.questionId} type="button" onClick={() => setOpen(i)} aria-label={`${PART_NAME[p]} câu ${partNo(qs, i)}: ${all[i] === "ok" ? "đúng" : all[i] === "bad" ? "sai" : "chưa làm"}`}
+                    className={`grid size-11 place-items-center rounded-xl font-mono text-sm font-bold transition hover:scale-105 ${color[all[i]]}`}>{partNo(qs, i)}</button>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </Card>
 
       {open !== null && <Drawer qs={qs} i={open} setOpen={setOpen} />}
@@ -512,7 +339,7 @@ function Drawer({ qs, i, setOpen }: { qs: ExamResult["questions"]; i: number; se
           <button onClick={() => setOpen(null)} aria-label="Đóng" className="grid size-10 place-items-center rounded-xl border border-line"><Icon n="x" /></button>
         </div>
         <div className="mt-2 flex items-center gap-2">
-          <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-extrabold text-indigo-brand">{TYPE_LABEL[q.type] ?? "Trắc nghiệm"}</span>
+          <span className={`rounded-full border px-2.5 py-1 text-[11px] font-extrabold ${PART_FILL[q.type]}`}>{PART_NAME[q.type]} · {PART_KIND[q.type]}</span>
           <span className="text-xs font-bold text-slate-500">Đạt {fmtPoints(q.pointsRatio * q.points)} / {fmtPoints(q.points)} điểm</span>
         </div>
         <p className="mt-3 whitespace-pre-line font-medium leading-relaxed">{q.content}</p>

@@ -18,5 +18,8 @@ WORKDIR /app
 # Run as a non-root user.
 RUN groupadd --system app && useradd --system --uid 1001 --gid app appuser
 COPY --from=build /build/app.jar /app/app.jar
+# Mount points of the upload volumes: an empty named volume takes its owner from here,
+# otherwise it belongs to root and the services cannot write files.
+RUN mkdir -p /app/documents /app/uploads && chown appuser:app /app/documents /app/uploads
 USER appuser
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/app.jar"]
