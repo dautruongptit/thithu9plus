@@ -47,13 +47,13 @@ export default function CalendarPage() {
           </Card>
           <Card as="section" className="p-6">
             <h2 className="text-lg">Việc cần làm hôm nay</h2>
-            <ul className="mt-3 space-y-2">{todo.map(([t, d], i) => <li key={t}><label className="flex cursor-pointer items-center gap-3 rounded-xl p-2 hover:bg-slate-50"><input type="checkbox" checked={d} onChange={() => setTodo(todo.map((x, j) => (j === i ? [x[0], !x[1]] : x)) as [string, boolean][])} className="size-5 accent-indigo-600" /><span className={`font-semibold ${d ? "text-slate-400 line-through" : ""}`}>{t}</span></label></li>)}</ul>
+            <ul className="mt-3 space-y-2">{todo.map(([t, d], i) => <li key={t}><label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl p-2 hover:bg-slate-50"><input type="checkbox" checked={d} onChange={() => setTodo(todo.map((x, j) => (j === i ? [x[0], !x[1]] : x)) as [string, boolean][])} className="size-5 accent-indigo-600" /><span className={`font-semibold ${d ? "text-slate-400 line-through" : ""}`}>{t}</span></label></li>)}</ul>
           </Card>
           <Card as="section" className="p-6">
             <h2 className="text-lg">Nhắc nhở qua</h2>
             {(Object.keys(rem) as (keyof typeof rem)[]).map((k) => (
               <div key={k} className="mt-3 flex items-center justify-between"><span className="font-semibold">{k}</span>
-                <button role="switch" aria-checked={rem[k]} aria-label={`Nhắc qua ${k}`} onClick={() => setRem({ ...rem, [k]: !rem[k] })} className={`h-7 w-12 rounded-full p-1 transition ${rem[k] ? "bg-mint" : "bg-slate-300"}`}><span className={`block size-5 rounded-full bg-white transition ${rem[k] ? "translate-x-5" : ""}`} /></button>
+                <button role="switch" aria-checked={rem[k]} aria-label={`Nhắc qua ${k}`} onClick={() => setRem({ ...rem, [k]: !rem[k] })} className={`relative h-7 w-12 rounded-full p-1 transition after:absolute after:-inset-y-2 after:inset-x-0 ${rem[k] ? "bg-mint" : "bg-slate-300"}`}><span className={`block size-5 rounded-full bg-white transition ${rem[k] ? "translate-x-5" : ""}`} /></button>
               </div>
             ))}
           </Card>

@@ -93,16 +93,18 @@ export default function SettingsPage() {
   if (!user) return <SignInFirst title="Cài đặt chung" loading={loading} />;
   return (
     <Page title="Cài đặt chung">
-      <Crumbs items={[["Trang chủ", "#/"], ["Cài đặt chung"]]} />
-      <h1 className="text-3xl md:text-4xl">Cài đặt chung</h1>
-      <div className="mt-5 grid max-w-2xl gap-5">
-        <Card as="section" className="p-5 md:p-6"><h2 className="text-xl">Tên hiển thị</h2><NameForm current={user.name} onSaved={refresh} /></Card>
-        <Card as="section" className="p-5 md:p-6">
-          <h2 className="text-xl">Nền phòng thi</h2>
-          <p className="mt-1 text-sm text-slate-500">Lưu trên trình duyệt này. Khi đang thi vẫn đổi được bằng nút mặt trời, mặt trăng.</p>
-          <ThemeChoice />
-        </Card>
-        <Card as="section" className="p-5 md:p-6"><h2 className="text-xl">Mật khẩu</h2><PasswordForm /></Card>
+      <div className="mx-auto max-w-2xl">
+        <Crumbs items={[["Trang chủ", "#/"], ["Cài đặt chung"]]} />
+        <h1 className="text-3xl md:text-4xl">Cài đặt chung</h1>
+        <div className="mt-5 grid gap-5">
+          <Card as="section" className="p-5 md:p-6"><h2 className="text-xl">Tên hiển thị</h2><NameForm current={user.name} onSaved={refresh} /></Card>
+          <Card as="section" className="p-5 md:p-6">
+            <h2 className="text-xl">Nền phòng thi</h2>
+            <p className="mt-1 text-sm text-slate-500">Lưu trên trình duyệt này. Khi đang thi vẫn đổi được bằng nút mặt trời, mặt trăng.</p>
+            <ThemeChoice />
+          </Card>
+          <Card as="section" className="p-5 md:p-6"><h2 className="text-xl">Mật khẩu</h2><PasswordForm /></Card>
+        </div>
       </div>
     </Page>
   );

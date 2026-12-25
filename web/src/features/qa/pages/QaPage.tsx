@@ -18,9 +18,9 @@ export default function QaPage() {
       <Crumbs items={[["Trang chủ", "#/"], ["Cộng đồng Q&A"]]} />
       <h1 className="text-3xl md:text-5xl">Cộng đồng hỏi đáp</h1>
       <div className="mt-4 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Chủ đề">
-        {TAGS.map((t) => <button key={t} aria-pressed={tag === t} onClick={() => setTag(tag === t ? "" : t)} className={`shrink-0 rounded-full border px-4 py-2 text-sm font-bold ${tag === t ? "border-indigo-brand bg-indigo-brand text-white" : "border-line bg-white"}`}>{t}</button>)}
+        {TAGS.map((t) => <button key={t} aria-pressed={tag === t} onClick={() => setTag(tag === t ? "" : t)} className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-bold ${tag === t ? "border-indigo-brand bg-indigo-brand text-white" : "border-line bg-white"}`}>{t}</button>)}
       </div>
-      <div className="mt-4 grid gap-6 lg:grid-cols-12">
+      <div className="mt-4 grid gap-6 pb-20 lg:grid-cols-12">
         <section className="space-y-4 lg:col-span-8" aria-label="Bảng tin">
           {list.map((p, i) => (
             <Card as="article" key={p.t} className="p-5 md:p-6">
@@ -29,7 +29,7 @@ export default function QaPage() {
               <p className="mt-2 text-slate-600">{p.b}</p>
               {p.img && <div className="mt-3 grid h-44 place-items-center rounded-2xl border border-line bg-slate-50 font-mono text-slate-500"><div className="text-center"><Icon n="camera" className="mx-auto mb-1 size-6" />anh-de-bai.jpg · y = f'(x)</div></div>}
               <div className="mt-4 flex items-center gap-3">
-                <button aria-pressed={!!votes[i]} onClick={() => setVotes({ ...votes, [i]: !votes[i] })} className={`flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-extrabold ${votes[i] ? "border-mint bg-mint" : "border-line"}`}><Icon n="up" className="size-4" />{p.up + (votes[i] ? 1 : 0)}</button>
+                <button aria-pressed={!!votes[i]} onClick={() => setVotes({ ...votes, [i]: !votes[i] })} className={`flex items-center gap-1.5 min-h-11 rounded-full border px-3.5 py-2 text-sm font-extrabold ${votes[i] ? "border-mint bg-mint" : "border-line"}`}><Icon n="up" className="size-4" />{p.up + (votes[i] ? 1 : 0)}</button>
                 <span className="flex items-center gap-1.5 text-sm font-semibold text-slate-500"><Icon n="chat" className="size-4" />{p.c} trả lời</span>
               </div>
             </Card>
@@ -43,7 +43,7 @@ export default function QaPage() {
           <Card className="p-6"><h2 className="text-lg">Đang thịnh hành</h2><ul className="mt-3 space-y-2 text-sm font-semibold text-indigo-brand">{TAGS.slice(0, 4).map((t) => <li key={t}>{t}</li>)}</ul></Card>
         </aside>
       </div>
-      <button className="fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full bg-mint px-6 py-4 text-sm font-extrabold text-ink shadow-xl shadow-mint/40 transition hover:brightness-95 md:left-auto md:right-8 md:translate-x-0"><Icon n="camera" />Đặt câu hỏi (Chụp ảnh giải nhanh)</button>
+      <button className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 z-40 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 rounded-full bg-mint px-6 py-4 text-sm font-extrabold text-ink shadow-xl shadow-mint/40 transition hover:brightness-95 md:left-auto md:right-8 md:translate-x-0"><Icon n="camera" />Đặt câu hỏi (Chụp ảnh giải nhanh)</button>
     </Page>
   );
 }
