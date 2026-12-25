@@ -1,0 +1,50 @@
+import { Card, Crumbs, Icon, Page } from "@/components/common";
+
+const TOPICS: [string, [string, string][]][] = [
+  ["Thi thử", [
+    ["Có những môn nào, thời gian bao lâu?", "Toán 90 phút. Vật lí, Hóa học, Sinh học và Tiếng Anh mỗi môn 50 phút. Đề được tạo ngẫu nhiên từ ngân hàng câu hỏi theo cấu trúc đề thi tốt nghiệp THPT từ năm 2025."],
+    ["Đang thi mà tải lại trang hoặc lỡ thoát ra thì sao?", "Đáp án được lưu trên trình duyệt bạn đang dùng. Tải lại trang sẽ vào lại đúng bài. Nếu đã bấm thoát, mở trang Thi thử và chọn Làm tiếp. Đồng hồ vẫn chạy trong lúc bạn vắng mặt."],
+    ["Hết giờ thì chuyện gì xảy ra?", "Bài tự nộp khi đồng hồ về 0, miễn là bạn đang mở phòng thi. Nếu bạn đã thoát ra trước đó và quay lại khi đã hết giờ, bài không nộp được nữa."],
+    ["Có làm tiếp trên máy khác được không?", "Chưa. Bài đang làm chỉ nằm trên trình duyệt đã bắt đầu thi. Xoá dữ liệu trình duyệt cũng làm mất bài đang làm."],
+  ]],
+  ["Cách tính điểm", [
+    ["Phần I, trắc nghiệm nhiều lựa chọn", "Mỗi câu đúng được 0,25 điểm."],
+    ["Phần II, đúng sai", "Mỗi câu có 4 ý. Đúng 1 ý được 0,1 điểm, 2 ý được 0,25 điểm, 3 ý được 0,5 điểm, cả 4 ý được 1 điểm."],
+    ["Phần III, trả lời ngắn", "Mỗi câu đúng được 0,5 điểm với môn Toán và 0,25 điểm với các môn khác. Đáp án tối đa 4 ký tự gồm chữ số, dấu trừ ở đầu và dấu phẩy, ví dụ -2,5."],
+  ]],
+  ["Tài khoản", [
+    ["Quên mật khẩu thì làm thế nào?", "Ở trang Đăng nhập, bấm Quên mật khẩu và nhập email của bạn. Nếu hệ thống báo chưa gửi được email, hãy nhờ quản trị viên tạo liên kết đặt lại cho bạn."],
+    ["Đổi tên hoặc mật khẩu ở đâu?", "Bấm vào ảnh đại diện ở góc trên bên phải rồi chọn Cài đặt chung. Khi đổi mật khẩu, các thiết bị khác sẽ phải đăng nhập lại."],
+  ]],
+  ["Tài liệu và điểm chuẩn", [
+    ["Tài liệu lấy từ đâu?", "Tài liệu có sẵn do Sĩ Tử 9+ tự soạn và chưa được giáo viên thẩm định. Hãy đối chiếu với sách giáo khoa khi ôn tập."],
+    ["Điểm chuẩn có chính xác không?", "Điểm chuẩn đang hiển thị là dữ liệu mẫu. Hãy xem thông báo của trường trước khi đăng ký nguyện vọng."],
+  ]],
+];
+
+export default function HelpPage() {
+  return (
+    <Page title="Trợ giúp">
+      <Crumbs items={[["Trang chủ", "#/"], ["Trợ giúp"]]} />
+      <h1 className="text-3xl md:text-4xl">Trợ giúp</h1>
+      <div className="mt-5 grid max-w-3xl gap-6">
+        {TOPICS.map(([topic, items]) => (
+          <section key={topic}>
+            <h2 className="text-xl">{topic}</h2>
+            <Card className="mt-3 divide-y divide-line overflow-hidden">
+              {items.map(([q, a]) => (
+                <details key={q} className="group">
+                  <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-4 font-bold hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
+                    <span className="min-w-0 flex-1">{q}</span>
+                    <Icon n="chevron" className="size-4 shrink-0 text-slate-400 transition group-open:rotate-180" />
+                  </summary>
+                  <p className="px-5 pb-4 leading-relaxed text-slate-600">{a}</p>
+                </details>
+              ))}
+            </Card>
+          </section>
+        ))}
+      </div>
+    </Page>
+  );
+}

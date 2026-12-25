@@ -10,6 +10,8 @@ import CalendarPage from "@/features/calendar";
 import PricingPage from "@/features/pricing";
 import AuthPage, { ResetPasswordPage } from "@/features/auth";
 import SearchPage from "@/features/search";
+import { ProfilePage, SettingsPage } from "@/features/account";
+import HelpPage from "@/features/help";
 import AdminPage from "@/features/admin";
 
 function useHashRoute() {
@@ -41,6 +43,9 @@ export default function AppRoutes() {
     [ROUTES.universities]: <UniversitiesPage />,
     [ROUTES.calendar]: <CalendarPage />,
     [ROUTES.pricing]: <PricingPage />,
+    [ROUTES.profile]: <ProfilePage />,
+    [ROUTES.settings]: <SettingsPage />,
+    [ROUTES.help]: <HelpPage />,
     [ROUTES.admin]: <AdminPage />,
   }[route] ?? <HomePage />;
   return <MainLayout route={route}>{page}</MainLayout>;

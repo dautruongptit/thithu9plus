@@ -84,6 +84,22 @@ public class PasswordResetService {
         changePassword(user, newPassword);
     }
 
+    /** Changed by the signed-in owner, who has to know the current password. */
+    @Transactional
+    public void changeOwn(long userId, String currentPassword, String newPassword) {
+        User user = users.findById(userId)
+                .orElseThrow(() -> new BusinessException(401, "UNAUTHENTICATED", "Người dùng không tồn tại"));
+        if (!passwordEncoder.matches(currentPassword, user.getPasswordHash())) {
+            throw new BusinessException(400, "WRONG_PASSWORD", "Mật khẩu hiện tại không đúng");
+        }
+        PasswordRules.check(newPassword);
+        if (user.getRole() == Role.ADMIN && newPassword.length() < PasswordRules.ADMIN_MIN_LENGTH) {
+            throw new BusinessException(400, "PASSWORD_TOO_SHORT",
+                    "Mật khẩu của tài khoản quản trị cần ít nhất " + PasswordRules.ADMIN_MIN_LENGTH + " ký tự");
+        }
+        changePassword(user, newPassword);
+    }
+
     /** Sets the password, signs the account out everywhere and cancels any open reset link. */
     void changePassword(User user, String newPassword) {
         user.setPasswordHash(passwordEncoder.encode(newPassword));

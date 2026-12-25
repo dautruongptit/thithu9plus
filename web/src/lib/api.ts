@@ -140,6 +140,8 @@ export const api = {
     login: (b: { email: string; password: string }) => request<User>("/auth/login", { method: "POST", body: b }),
     logout: () => request<{ message: string }>("/auth/logout", { method: "POST" }),
     me: () => request<User>("/auth/me"),
+    rename: (b: { name: string }) => request<User>("/auth/me", { method: "PUT", body: b }),
+    changePassword: (b: { currentPassword: string; newPassword: string }) => request<User>("/auth/change-password", { method: "POST", body: b }),
     forgotPassword: (b: { email: string }) => request<{ message: string }>("/auth/forgot-password", { method: "POST", body: b }),
     resetPassword: (b: { token: string; password: string }) => request<{ message: string }>("/auth/reset-password", { method: "POST", body: b }),
     /** Administrators only: a one-time link to pass on to a student. Returns a path starting with "/#/". */

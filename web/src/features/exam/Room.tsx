@@ -3,6 +3,7 @@ import { Icon } from "@/components/common";
 import { pad } from "@/utils/format";
 import { ApiError, api, type ExamResult, type RoomQuestion, type Session } from "@/lib/api";
 import AnswerSheet, { SHORT_LENGTH } from "./AnswerSheet";
+import { examTheme, saveExamTheme } from "./theme";
 import PartTabs from "./PartTabs";
 import { clearDraft, isAnswered, saveDraft, secondsLeft, type Answers, type Draft } from "./draft";
 import { PART_FILL, PART_HINT, PART_KIND, PART_NAME, partNo, partsOf, stripLabel, type Part } from "./parts";
@@ -27,7 +28,8 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
   const [receivedAt] = useState(draft?.receivedAt ?? Date.now());
   const [now, setNow] = useState(Date.now());
   const [saved, setSaved] = useState(true);
-  const [D, setDark] = useState(true); // design 2b: "Focus Dark Mode" by default
+  const [D, setD] = useState(() => examTheme() === "dark");
+  const setDark = (dark: boolean) => { setD(dark); saveExamTheme(dark ? "dark" : "light"); };
   const [sheet, setSheet] = useState(false);
   const [paper, setPaper] = useState(false);
   const [confirm, setConfirm] = useState(false);

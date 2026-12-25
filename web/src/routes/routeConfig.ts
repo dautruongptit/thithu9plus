@@ -10,6 +10,9 @@ export const ROUTES = {
   login: "/dang-nhap",
   resetPassword: "/dat-lai-mat-khau",
   search: "/tim-kiem",
+  profile: "/tai-khoan",
+  settings: "/cai-dat",
+  help: "/tro-giup",
   admin: "/quan-tri",
 } as const;
 

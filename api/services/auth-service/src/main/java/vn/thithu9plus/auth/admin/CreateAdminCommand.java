@@ -18,8 +18,6 @@ import vn.thithu9plus.auth.user.PasswordRules;
 @ConditionalOnProperty(name = "app.create-admin", havingValue = "true")
 public class CreateAdminCommand implements ApplicationRunner {
 
-    static final int MIN_PASSWORD = 10;
-
     private final PasswordResetService service;
     private final ApplicationContext context;
     private final String email;
@@ -62,8 +60,8 @@ public class CreateAdminCommand implements ApplicationRunner {
         if (!email.matches("\\S+@\\S+\\.\\S+")) {
             return "email không hợp lệ";
         }
-        if (password.length() < MIN_PASSWORD) {
-            return "mật khẩu cần ít nhất " + MIN_PASSWORD + " ký tự";
+        if (password.length() < PasswordRules.ADMIN_MIN_LENGTH) {
+            return "mật khẩu cần ít nhất " + PasswordRules.ADMIN_MIN_LENGTH + " ký tự";
         }
         if (PasswordRules.tooLong(password)) {
             return "mật khẩu quá dài";

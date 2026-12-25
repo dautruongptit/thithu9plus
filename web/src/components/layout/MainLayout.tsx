@@ -1,16 +1,9 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { Icon, Logo, btnPrimary, btnGhost } from "@/components/common";
+import { Icon, Logo, btnPrimary } from "@/components/common";
 import { NAV, ROUTES } from "@/routes/routeConfig";
 import { useAuth } from "@/lib/auth";
+import AccountMenu from "./AccountMenu";
 import Footer from "./Footer";
-
-/** Initials for the avatar, e.g. "Nguyễn Văn A" -> "NA". */
-function initials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "?";
-  const chars = parts.length === 1 ? parts[0].slice(0, 2) : parts[0][0] + parts[parts.length - 1][0];
-  return chars.toUpperCase();
-}
 
 export default function MainLayout({ route, children }: { route: string; children: ReactNode }) {
   const { user, logout } = useAuth();
@@ -70,14 +63,7 @@ export default function MainLayout({ route, children }: { route: string; childre
               )}
             </div>
             {user ? (
-              <>
-                <a href={"#" + ROUTES.login} title={user.name} className="hidden max-w-[11rem] items-center gap-2 rounded-xl px-2 py-1.5 text-sm font-bold text-ink hover:bg-slate-100 sm:inline-flex">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-mint text-xs font-extrabold text-ink">{initials(user.name)}</span>
-                  <span className="truncate">{user.name}</span>
-                </a>
-                <button type="button" onClick={() => logout()} className={btnGhost + " !hidden !px-4 !py-2.5 sm:!inline-flex"}>Đăng xuất</button>
-                <a href={"#" + ROUTES.login} className="grid size-10 place-items-center rounded-full bg-mint text-sm font-extrabold text-ink sm:hidden" aria-label="Tài khoản">{initials(user.name)}</a>
-              </>
+              <AccountMenu user={user} route={route} onLogout={logout} />
             ) : (
               <>
                 <a href={"#" + ROUTES.login} className={btnPrimary + " !hidden !py-2.5 sm:!inline-flex"}>Đăng nhập</a>
@@ -93,9 +79,7 @@ export default function MainLayout({ route, children }: { route: string; childre
               {nav.map(([l, h]) => <a key={h} href={"#" + h} className="rounded-xl px-3 py-3 font-bold hover:bg-slate-100">{l}</a>)}
               <a href={"#" + ROUTES.search} className="rounded-xl px-3 py-3 font-bold hover:bg-slate-100 md:hidden">Tìm kiếm</a>
               <a href="#/lich-hoc" className="rounded-xl px-3 py-3 font-bold hover:bg-slate-100">Lịch học & Nhắc nhở</a>
-              {user ? (
-                <button type="button" onClick={() => logout()} className="rounded-xl px-3 py-3 text-left font-bold text-coral hover:bg-slate-100">Đăng xuất ({user.name})</button>
-              ) : (
+              {!user && (
                 <a href={"#" + ROUTES.login} className="rounded-xl px-3 py-3 font-bold text-indigo-brand hover:bg-slate-100">Đăng nhập / Đăng ký</a>
               )}
             </div>

@@ -156,6 +156,48 @@ class AccountFlowTest {
         assertEquals(401, post("/refresh", "", before).statusCode());
     }
 
+    @Test
+    void renamingShowsAtOnceAndReplacesTheSession() throws Exception {
+        String before = cookies(register());
+        assertEquals(401, send("PUT", "/me", "{\"name\":\"Huyền\"}", "").statusCode());
+        assertEquals(400, send("PUT", "/me", "{\"name\":\"  \"}", before).statusCode());
+
+        HttpResponse<String> res = send("PUT", "/me", "{\"name\":\" Nguyễn Huyền \"}", before);
+        assertEquals(200, res.statusCode());
+        assertTrue(send("GET", "/me", null, cookies(res)).body().contains("\"Nguyễn Huyền\""));
+        assertEquals(401, post("/refresh", "", before).statusCode());
+        assertEquals(200, post("/refresh", "", cookies(res)).statusCode());
+    }
+
+    @Test
+    void changingThePasswordNeedsTheCurrentOneAndKeepsOnlyThisSession() throws Exception {
+        String here = cookies(register());
+        String elsewhere = cookies(login(OLD));
+        assertEquals(401, post("/change-password", changeBody(OLD, NEW), "").statusCode());
+        assertEquals(400, post("/change-password", changeBody("sai-mat-khau", NEW), here).statusCode());
+        assertEquals(400, post("/change-password", changeBody(OLD, "12345"), here).statusCode());
+        assertEquals(200, login(OLD).statusCode());
+
+        HttpResponse<String> res = post("/change-password", changeBody(OLD, NEW), here);
+        assertEquals(200, res.statusCode());
+        assertEquals(200, post("/refresh", "", cookies(res)).statusCode());
+        assertEquals(401, post("/refresh", "", elsewhere).statusCode());
+        assertEquals(401, login(OLD).statusCode());
+        assertEquals(200, login(NEW).statusCode());
+    }
+
+    @Test
+    void administratorsNeedALongerPassword() throws Exception {
+        service.createOrResetAdmin(email, "Quản trị", OLD);
+        String admin = cookies(login(OLD));
+        assertEquals(400, post("/change-password", changeBody(OLD, "ngan-qua"), admin).statusCode());
+        assertEquals(200, post("/change-password", changeBody(OLD, NEW), admin).statusCode());
+    }
+
+    private static String changeBody(String current, String next) {
+        return "{\"currentPassword\":\"%s\",\"newPassword\":\"%s\"}".formatted(current, next);
+    }
+
     private String emailedToken() {
         ArgumentCaptor<String> link = ArgumentCaptor.forClass(String.class);
         verify(mailer).send(eq(email), any(), link.capture(), anyLong());

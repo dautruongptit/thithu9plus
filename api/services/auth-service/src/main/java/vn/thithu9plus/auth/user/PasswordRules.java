@@ -7,6 +7,7 @@ import java.nio.charset.StandardCharsets;
 /** BCrypt takes at most 72 bytes; an accented Vietnamese letter is up to 3 bytes. */
 public final class PasswordRules {
 
+    public static final int ADMIN_MIN_LENGTH = 10;
     private static final int MAX_BYTES = 72;
 
     private PasswordRules() {

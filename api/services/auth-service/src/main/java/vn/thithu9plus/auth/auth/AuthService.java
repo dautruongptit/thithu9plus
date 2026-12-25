@@ -108,6 +108,17 @@ public class AuthService {
         });
     }
 
+    /** The name is part of the access token, so a new pair replaces the current one. */
+    @Transactional
+    public AuthTokens rename(long userId, String name, String rawRefreshToken) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new BusinessException(401, "UNAUTHENTICATED", "Người dùng không tồn tại"));
+        user.setName(name.strip());
+        userRepository.save(user);
+        logout(rawRefreshToken);
+        return issueTokens(user);
+    }
+
     private AuthTokens issueTokens(User user) {
         Map<String, Object> claims = Map.of(
                 "id", user.getId(),

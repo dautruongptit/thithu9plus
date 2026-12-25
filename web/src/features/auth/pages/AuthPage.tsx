@@ -160,7 +160,7 @@ export default function AuthPage() {
               <div className="mt-5 flex justify-center gap-4 text-xs font-semibold text-slate-400">
                 <button type="button" onClick={() => soon("Trang Điều khoản sử dụng")} className="hover:text-slate-600">Điều khoản sử dụng</button>
                 <button type="button" onClick={() => soon("Trang Chính sách bảo mật")} className="hover:text-slate-600">Chính sách bảo mật</button>
-                <button type="button" onClick={() => soon("Trang Trợ giúp")} className="hover:text-slate-600">Trợ giúp</button>
+                <a href={"#" + ROUTES.help} className="hover:text-slate-600">Trợ giúp</a>
               </div>
             </>
           )}

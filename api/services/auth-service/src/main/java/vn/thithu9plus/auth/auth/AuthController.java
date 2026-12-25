@@ -10,14 +10,17 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import vn.thithu9plus.auth.auth.AuthService.AuthTokens;
+import vn.thithu9plus.auth.auth.dto.ChangePasswordRequest;
 import vn.thithu9plus.auth.auth.dto.ForgotPasswordRequest;
 import vn.thithu9plus.auth.auth.dto.LoginRequest;
 import vn.thithu9plus.auth.auth.dto.RegisterRequest;
 import vn.thithu9plus.auth.auth.dto.ResetPasswordRequest;
+import vn.thithu9plus.auth.auth.dto.UpdateProfileRequest;
 import vn.thithu9plus.auth.auth.dto.UserResponse;
 import vn.thithu9plus.auth.reset.PasswordResetService;
 import vn.thithu9plus.auth.user.Role;
@@ -107,13 +110,33 @@ public class AuthController {
     @GetMapping("/me")
     public ResponseEntity<UserResponse> me(@CookieValue(name = ACCESS_COOKIE, required = false) String accessToken) {
         Claims claims = verify(accessToken);
-        Long id = ((Number) claims.get("id")).longValue();
         return ResponseEntity.ok(new UserResponse(
-                id,
+                userId(claims),
                 (String) claims.get("email"),
                 (String) claims.get("name"),
                 (String) claims.get("role")
         ));
+    }
+
+    @PutMapping("/me")
+    public ResponseEntity<UserResponse> rename(@Valid @RequestBody UpdateProfileRequest req,
+                                               @CookieValue(name = ACCESS_COOKIE, required = false) String accessToken,
+                                               @CookieValue(name = REFRESH_COOKIE, required = false) String refreshToken) {
+        return withAuthCookies(HttpStatus.OK, authService.rename(userId(verify(accessToken)), req.name(), refreshToken));
+    }
+
+    /** Signs every device out, then signs this one in again with the new password. */
+    @PostMapping("/change-password")
+    public ResponseEntity<UserResponse> changePassword(@Valid @RequestBody ChangePasswordRequest req,
+                                                       @CookieValue(name = ACCESS_COOKIE, required = false) String accessToken) {
+        Claims claims = verify(accessToken);
+        passwordResetService.changeOwn(userId(claims), req.currentPassword(), req.newPassword());
+        return withAuthCookies(HttpStatus.OK,
+                authService.login(new LoginRequest((String) claims.get("email"), req.newPassword())));
+    }
+
+    private static long userId(Claims claims) {
+        return ((Number) claims.get("id")).longValue();
     }
 
     private Claims verify(String accessToken) {
