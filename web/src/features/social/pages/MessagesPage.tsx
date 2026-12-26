@@ -32,7 +32,7 @@ export default function MessagesPage({ id }: { id: number | null }) {
         <div className={`min-w-0 space-y-2 ${id ? "hidden md:block" : ""}`}>
           <label className="block text-xs font-semibold">Nhắn tin cho bạn bè
             <select value="" onChange={(e) => e.target.value && start(Number(e.target.value))} disabled={!friends.data?.length} className="mt-1 min-h-11 w-full rounded-lg border border-line bg-white px-2 text-sm font-normal lg:min-h-9">
-              <option value="">{friends.data?.length ? "Chọn một người bạn…" : "Chưa có bạn bè: nhắn từ trang thành viên"}</option>
+              <option value="">{friends.data?.length ? "Chọn một người bạn…" : "Chưa có bạn bè nào"}</option>
               {friends.data?.map(({ member }) => <option key={member.id} value={member.id}>{member.name}</option>)}
             </select>
           </label>
