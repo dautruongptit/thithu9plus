@@ -20,6 +20,9 @@ export default function MessagesPage({ id }: { id: number | null }) {
   const friends = useData<Person[]>("friends", () => social.friends());
   const rows = inbox.data ?? [];
   const found = rows.filter((r) => matches(query, r.other.name));
+  const searching = !!query.trim();
+  // friends not written to yet turn up when searched for, so the box also starts a conversation
+  const unmet = searching ? (friends.data ?? []).filter(({ member }) => matches(query, member.name) && !rows.some((r) => r.other.id === member.id)) : [];
   const start = (userId: number) => void run(async () => {
     const opened = await social.open(userId);
     location.hash = `${ROUTES.messages}/${opened.id}`;
@@ -30,17 +33,14 @@ export default function MessagesPage({ id }: { id: number | null }) {
       <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-[18rem_minmax(0,1fr)]">
         {/* on a phone the list and the conversation are separate screens */}
         <div className={`min-w-0 space-y-2 ${id ? "hidden md:block" : ""}`}>
-          <label className="block text-xs font-semibold">Nhắn tin cho bạn bè
-            <select value="" onChange={(e) => e.target.value && start(Number(e.target.value))} disabled={!friends.data?.length} className="mt-1 min-h-11 w-full rounded-lg border border-line bg-white px-2 text-sm font-normal lg:min-h-9">
-              <option value="">{friends.data?.length ? "Chọn một người bạn…" : "Chưa có bạn bè nào"}</option>
-              {friends.data?.map(({ member }) => <option key={member.id} value={member.id}>{member.name}</option>)}
-            </select>
-          </label>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Tìm cuộc trò chuyện" placeholder="Tìm theo tên…" className="min-h-11 w-full rounded-full border border-line bg-white px-4 text-sm lg:min-h-9" />
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Tìm bạn bè hoặc cuộc trò chuyện" placeholder="Tìm theo tên…" className="min-h-11 w-full rounded-full border border-line bg-white px-4 text-sm lg:min-h-9" />
           {!inbox.data ? (inbox.error ? <Failed message={inbox.error} retry={() => void inbox.reload()} /> : <Loading />) : (
             <Card className="overflow-hidden">
-              {found.length === 0 ? (
-                <p className="p-4 text-sm text-slate-500">{rows.length ? "Không tìm thấy cuộc trò chuyện." : <>Chưa có tin nhắn nào. <a href={"#" + paths.findFriends} className="font-bold text-indigo-brand">Tìm bạn</a></>}</p>
+              {found.length === 0 && unmet.length === 0 ? (
+                <p className="p-4 text-sm text-slate-500">
+                  {searching ? "Không tìm thấy trong bạn bè và tin nhắn. " : friends.data?.length ? "Chưa có tin nhắn nào. Gõ tên một người bạn vào ô tìm kiếm để bắt đầu." : "Chưa có tin nhắn nào. "}
+                  {(searching || !friends.data?.length) && <a href={"#" + paths.findFriends} className="font-bold text-indigo-brand">Tìm bạn</a>}
+                </p>
               ) : (
                 <ul aria-label="Cuộc trò chuyện" className="divide-y divide-line">
                   {found.map(({ id: talk, other, last, unread, pinned, markedUnread }) => {
@@ -64,6 +64,17 @@ export default function MessagesPage({ id }: { id: number | null }) {
                       </li>
                     );
                   })}
+                  {unmet.map(({ member }) => (
+                    <li key={"friend" + member.id}>
+                      <button type="button" onClick={() => start(member.id)} className="flex min-h-14 w-full items-center gap-2 p-2 text-left hover:bg-slate-50">
+                        <Avatar user={member} className="size-10 text-xs" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-semibold">{member.name}</span>
+                          <span className="block truncate text-xs text-slate-500">Bạn bè · chưa nhắn tin</span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
                 </ul>
               )}
             </Card>
