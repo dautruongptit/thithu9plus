@@ -2,14 +2,10 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Card, Crumbs, Icon, Page } from "@/components/common";
 import { useSaved } from "@/lib/saved";
 import FilterDialog from "../components/FilterDialog";
-import { COMPARE, NO_FILTER, methodName, points, searchAllMajors, type Filter, type Found, type Row } from "../api";
+import SourceNote from "../components/SourceNote";
+import { COMPARE, METHODS, NO_FILTER, YEARS as ADMISSION_YEARS, points, searchAllMajors, type Filter, type Found, type Row } from "../api";
 
-/** Each method has its own scale, so results of different methods are never mixed. */
-const METHODS = [
-  { code: "THPT", max: 30 },
-  { code: "TSA", max: 100 },
-];
-const YEARS = ["2025", "2024", "2023"];
+const YEARS = ADMISSION_YEARS.map(String);
 const AREAS = ["Miền Bắc", "Miền Trung", "Miền Nam"];
 const SCHOOLS_PER_LOAD = 5;
 const START: Filter = { ...NO_FILTER, year: YEARS[0], method: METHODS[0].code };
@@ -119,11 +115,11 @@ export default function UniversitiesPage() {
       <h1 className="sr-only">Tra cứu điểm chuẩn Đại học</h1>
       <Crumbs items={[["Trang chủ", "#/"], ["Tra cứu điểm chuẩn"]]} />
 
-      <div className="flex gap-1 border-b border-line" role="group" aria-label="Phương thức xét tuyển">
+      <div className="flex gap-1 overflow-x-auto border-b border-line" role="group" aria-label="Phương thức xét tuyển">
         {METHODS.map((m) => (
           <button key={m.code} type="button" aria-pressed={m.code === method.code} onClick={() => { setFrom(""); setTo(""); set({ method: m.code }); }}
             className={`-mb-px min-h-11 shrink-0 border-b-2 px-4 text-sm font-bold ${m.code === method.code ? "border-indigo-brand text-indigo-brand" : "border-transparent text-slate-500 hover:text-ink"}`}>
-            {methodName(m.code)}
+            {m.name}
           </button>
         ))}
       </div>
@@ -193,10 +189,10 @@ export default function UniversitiesPage() {
                     <span className="min-w-0">
                       <span className="block font-bold leading-snug">{s.name}</span>
                       <span className="block text-xs text-slate-500">{s.code}{s.province && ` · ${s.province}`} · {s.majors.length} ngành</span>
-                      {whole[s.code] && (
+                      {(whole[s.code]?.floor != null || !!whole[s.code]?.quota) && (
                         <span className="mt-1 flex flex-wrap gap-x-4 text-xs text-slate-600" title="Tính từ các ngành đang có trong dữ liệu">
-                          <span>Điểm sàn từ <b className="text-ink">{points(whole[s.code].floor)}</b></span>
-                          <span>Tổng chỉ tiêu <b className="text-ink">{whole[s.code].quota ? whole[s.code].quota.toLocaleString("vi-VN") : "—"}</b></span>
+                          {whole[s.code].floor != null && <span>Điểm sàn từ <b className="text-ink">{points(whole[s.code].floor)}</b></span>}
+                          {!!whole[s.code].quota && <span>Tổng chỉ tiêu <b className="text-ink">{whole[s.code].quota.toLocaleString("vi-VN")}</b></span>}
                         </span>
                       )}
                     </span>
@@ -227,7 +223,10 @@ export default function UniversitiesPage() {
                               <p className="min-w-0"><span className="font-semibold">{r.name}</span><span className="block text-xs text-slate-500">Mã ngành {r.code}</span></p>
                               <span className="shrink-0 md:hidden">{cut}</span>
                             </div>
-                            <span className="mt-1.5 flex flex-wrap gap-1 md:mt-0">{r.combos.map((c) => <span key={c} className={pill}>{c}</span>)}</span>
+                            <span className="mt-1.5 flex flex-wrap gap-1 md:mt-0">
+                              {r.combos.map((c) => <span key={c} className={pill}>{c}</span>)}
+                              {r.combos.length === 0 && <span className="hidden text-slate-400 md:inline">—</span>}
+                            </span>
                             <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 md:contents md:text-sm md:text-ink">
                               <span className="md:text-right md:tabular-nums"><span className="md:sr-only">Chỉ tiêu </span><b className="text-ink md:font-normal">{r.quota ?? "—"}</b></span>
                               <span className="md:text-right md:tabular-nums"><span className="md:sr-only">Điểm sàn </span><b className="text-ink md:font-normal">{points(r.floorScore)}</b></span>
@@ -244,6 +243,8 @@ export default function UniversitiesPage() {
           })}
         </div>
       )}
+
+      {schools.length > 0 && <div className="mt-3"><SourceNote /></div>}
 
       {left > 0 && (
         <div className="mt-4 flex justify-center">

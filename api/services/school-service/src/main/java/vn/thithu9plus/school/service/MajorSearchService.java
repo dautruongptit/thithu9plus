@@ -73,15 +73,15 @@ public class MajorSearchService {
                         .contains(words)) {
                     continue;
                 }
-                boolean latest = year != null && year == 2025;
+                // the floor on file is the 2025 one, the quota the 2026 one
                 rows.add(new MajorSearchResponse.Row(s.getCode(), s.getName(), s.getRegion(), m.getCode(), m.getName(),
-                        own, m.getMethod(), latest ? m.getFloorScore() : null, score,
-                        latest ? m.getQuota() : null, year));
+                        own, m.getMethod(), year != null && year == 2025 ? m.getFloorScore() : null, score,
+                        year != null && year == 2026 ? m.getQuota() : null, year));
             }
         }
         if ("score".equals(sort)) {
-            // THPT (out of 30) and TSA (out of 100) do not compare, so each stays together.
-            rows.sort(Comparator.comparing((MajorSearchResponse.Row r) -> !"THPT".equals(r.method()))
+            // Scores of different methods do not compare, so each method stays together.
+            rows.sort(Comparator.comparingInt((MajorSearchResponse.Row r) -> SchoolValidator.METHODS.indexOf(r.method()))
                     .thenComparing(MajorSearchResponse.Row::score, Comparator.nullsLast(Comparator.reverseOrder())));
         }
 
@@ -93,13 +93,15 @@ public class MajorSearchService {
     }
 
     private static Integer latestYear(SchoolMajor m) {
-        return m.getScore2025() != null ? Integer.valueOf(2025)
+        return m.getScore2026() != null ? Integer.valueOf(2026)
+                : m.getScore2025() != null ? Integer.valueOf(2025)
                 : m.getScore2024() != null ? Integer.valueOf(2024)
                 : m.getScore2023() != null ? Integer.valueOf(2023) : null;
     }
 
     private static BigDecimal score(SchoolMajor m, int year) {
         return switch (year) {
+            case 2026 -> m.getScore2026();
             case 2025 -> m.getScore2025();
             case 2024 -> m.getScore2024();
             case 2023 -> m.getScore2023();

@@ -23,7 +23,7 @@ const TOPICS: [string, [string, string][]][] = [
   ]],
   ["Tài liệu và điểm chuẩn", [
     ["Tài liệu lấy từ đâu?", "Tài liệu có sẵn do Sĩ Tử 9+ tự soạn và chưa được giáo viên thẩm định. Hãy đối chiếu với sách giáo khoa khi ôn tập."],
-    ["Điểm chuẩn có chính xác không?", "Điểm chuẩn đang hiển thị là dữ liệu mẫu. Hãy xem thông báo của trường trước khi đăng ký nguyện vọng."],
+    ["Điểm chuẩn có chính xác không?", "Điểm chuẩn lấy từ công bố chính thức của từng trường; chỗ để dấu — là chưa có số được xác minh. Hãy đối chiếu lại thông báo của trường trước khi đăng ký nguyện vọng."],
   ]],
 ];
 

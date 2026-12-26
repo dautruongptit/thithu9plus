@@ -50,9 +50,12 @@ export default function FilterDialog({ value, empty, max, options, years, areas,
   // Score bands, lowest first. Neighbouring bands join into one range; "" is an open end.
   const bands: [string, string, string][] = max === 30
     ? [["15 – 18", "15", "18"], ["18 – 22", "18", "22"], ["22 – 24", "22", "24"], ["24 – 26", "24", "26"], ["26 – 28", "26", "28"], ["Từ 28", "28", ""]]
-    : [["Dưới 60", "", "60"], ["60 – 70", "60", "70"], ["70 – 80", "70", "80"], ["Từ 80", "80", ""]];
+    : max === 40
+      ? [["Dưới 28", "", "28"], ["28 – 32", "28", "32"], ["32 – 36", "32", "36"], ["Từ 36", "36", ""]]
+      : [["Dưới 60", "", "60"], ["60 – 70", "60", "70"], ["70 – 80", "70", "80"], ["Từ 80", "80", ""]];
   // quick picks: they replace whatever is chosen
   const shortcuts: [string, string, string][] = max === 30 ? [["Trên 15", "15", ""], ["Dưới 20", "", "20"]] : [];
+  const blocks = max === 30 ? BLOCKS : options.combos;
   const low = (t: string) => (t ? Number(t) : -Infinity);
   const high = (t: string) => (t ? Number(t) : Infinity);
   const chosen = !!(draft.from || draft.to);
@@ -74,10 +77,12 @@ export default function FilterDialog({ value, empty, max, options, years, areas,
       className="m-auto w-[min(58rem,calc(100vw-1.5rem))] max-h-[85dvh] overflow-hidden rounded-2xl bg-white p-0 text-ink shadow-2xl backdrop:bg-ink/40">
       <div className="flex max-h-[85dvh] flex-col">
         <div className="grid min-h-0 flex-1 content-start gap-x-8 gap-y-5 overflow-y-auto p-4 md:grid-cols-3 md:p-5">
-          <Group title="Khối thi">
-            {/* three to a row */}
-            <div className="grid w-full max-w-72 grid-cols-3 gap-2">{single("combo", max === 30 ? BLOCKS : options.combos)}</div>
-          </Group>
+          {blocks.length > 0 && (
+            <Group title="Khối thi">
+              {/* three to a row */}
+              <div className="grid w-full max-w-72 grid-cols-3 gap-2">{single("combo", blocks)}</div>
+            </Group>
+          )}
           <Group title="Khu vực">{place("area", areas)}</Group>
           <Group title="Tỉnh/thành phố">{place("province", options.provinces)}</Group>
           <Group title="Nhóm ngành">{single("group", options.groups)}</Group>

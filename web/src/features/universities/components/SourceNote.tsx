@@ -1,0 +1,3 @@
+export default function SourceNote() {
+  return <p className="text-xs text-slate-500">Điểm lấy từ công bố chính thức của từng trường. Hãy đối chiếu lại trước khi đăng ký nguyện vọng.</p>;
+}

@@ -110,7 +110,7 @@ export type School = {
   highlightCombos: string[]; highestScore: number | null; topCombos: string[]; majorsCount: number;
 };
 export type Major = {
-  code: string; name: string; combos: string[]; method: string; // method: "THPT" | "TSA"
+  code: string; name: string; combos: string[]; method: string; // method: "THPT" | "THPT40" | "TSA" | "TONGHOP"
   score2024: number | null; score2025: number | null; delta: number | null;
   score2026?: number | null; // missing while the server runs the older API
 };

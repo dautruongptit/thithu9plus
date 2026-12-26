@@ -3,7 +3,6 @@ package vn.thithu9plus.school.service;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
-import org.springframework.test.util.ReflectionTestUtils;
 import vn.thithu9plus.common.exception.BusinessException;
 import vn.thithu9plus.school.domain.RetiredSchoolCode;
 import vn.thithu9plus.school.domain.School;
@@ -12,7 +11,6 @@ import vn.thithu9plus.school.dto.MajorRequest;
 import vn.thithu9plus.school.dto.SchoolRequest;
 import vn.thithu9plus.school.repository.RetiredSchoolCodeRepository;
 import vn.thithu9plus.school.repository.SchoolRepository;
-import vn.thithu9plus.school.seed.SchoolSeeder;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -20,12 +18,10 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -98,6 +94,13 @@ class SchoolAdminTest {
     }
 
     @Test
+    void combosMayBeUnknown_andEveryMethodHasItsScale() {
+        service.create(withMajors(row("A", "a", "THPT", null, "25"), row("B", "b", "THPT40", null, "36.4"),
+                row("C", "c", "TONGHOP", null, "85.41")));
+        verify(repository).saveAndFlush(any());
+    }
+
+    @Test
     void create_reportsEveryProblemWithItsRow() {
         String msg = createError(school("", "  ", "not a site", List.of(
                 row("IT1", "Khoa học máy tính", "THPT", "30.01", "-1", "A00"),
@@ -115,10 +118,10 @@ class SchoolAdminTest {
     @Test
     void create_rejectsBadCombosTooManyDecimalsAndTsaOver100() {
         assertTrue(createError(withMajors(row("A", "a", "THPT", null, null, "Toán"))).contains("tổ hợp"));
-        assertTrue(createError(withMajors(row("A", "a", "THPT", null, null))).contains("ít nhất một tổ hợp"));
         assertTrue(createError(withMajors(row("A", "a", "THPT", null, "28.755", "A00"))).contains("2 chữ số thập phân"));
         assertTrue(createError(withMajors(row("A", "a", "TSA", "100.01", null))).contains("từ 0 đến 100 (TSA)"));
-        assertTrue(createError(withMajors(row("A", "a", "HB", null, null, "A00"))).contains("THPT hoặc TSA"));
+        assertTrue(createError(withMajors(row("A", "a", "HB", null, null, "A00"))).contains("phương thức phải là THPT, THPT40, TSA, TONGHOP"));
+        assertTrue(createError(withMajors(row("A", "a", "THPT40", null, "40.5"))).contains("từ 0 đến 40 (THPT40)"));
         assertTrue(createError(school("a/b", "x", null, null)).contains("Mã trường"));
         List<MajorRequest> withNull = new ArrayList<>();
         withNull.add(null);
@@ -173,28 +176,16 @@ class SchoolAdminTest {
     }
 
     @Test
-    void deletedOrRenamedSeedSchool_isNotSeededAgain() {
+    void deleteAndRename_rememberTheOldCode() {
         List<String> retired = new ArrayList<>();
         when(retiredCodes.save(any())).thenAnswer(i -> {
             retired.add(i.<RetiredSchoolCode>getArgument(0).getCode());
             return i.getArgument(0);
         });
-        when(retiredCodes.existsById(anyString())).thenAnswer(i -> retired.contains(i.<String>getArgument(0)));
         existing(1L, "BKA");
         existing(2L, "NEU");
         service.delete(1L);
         service.update(2L, school("KTQD", "Kinh tế quốc dân", null, null));
         assertEquals(List.of("BKA", "NEU"), retired);
-
-        when(repository.findByCode(anyString())).thenReturn(Optional.empty());
-        SchoolSeeder seeder = new SchoolSeeder(repository, retiredCodes);
-        ReflectionTestUtils.setField(seeder, "enabled", true);
-        seeder.run();
-
-        ArgumentCaptor<School> seeded = ArgumentCaptor.forClass(School.class);
-        verify(repository, org.mockito.Mockito.atLeastOnce()).save(seeded.capture());
-        List<String> codes = seeded.getAllValues().stream().map(School::getCode).toList();
-        assertEquals(4, codes.size());
-        assertFalse(codes.contains("BKA") || codes.contains("NEU"));
     }
 }

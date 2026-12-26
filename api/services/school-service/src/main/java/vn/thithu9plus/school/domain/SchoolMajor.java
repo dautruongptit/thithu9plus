@@ -14,7 +14,7 @@ import java.math.BigDecimal;
 
 /**
  * Maps {@code school_majors} (Flyway V2): one admission benchmark row — a major
- * at a school under a given method (THPT / TSA) with its 2024 and 2025 scores.
+ * at a school under a given method, with its scores by year.
  */
 @Entity
 @Table(name = "school_majors")
@@ -38,7 +38,7 @@ public class SchoolMajor {
     @Column
     private String combos;
 
-    /** Admission method: {@code THPT} or {@code TSA}. */
+    /** Admission method: {@code THPT}, {@code THPT40}, {@code TSA} or {@code TONGHOP}. */
     @Column(nullable = false, length = 50)
     private String method = "THPT";
 

@@ -24,6 +24,7 @@ class MajorSearchServiceTest {
     MajorSearchServiceTest() {
         School bka = school("BKA", "Đại học Bách khoa Hà Nội", "Hà Nội");
         major(bka, "IT1", "Khoa học máy tính", "A00,A01", "THPT", "28.4", "28.7");
+        bka.getMajors().get(0).setScore2026(new BigDecimal("29.1"));
         major(bka, "IT1", "Khoa học máy tính", "K00", "TSA", null, "85");
         School neu = school("NEU", "Đại học Kinh tế Quốc dân", "TP. Hồ Chí Minh");
         major(neu, "BA01", "Quản trị kinh doanh", "A00,D01", "THPT", "27.0", null);
@@ -47,6 +48,7 @@ class MajorSearchServiceTest {
         m.setScore2024(s2024 == null ? null : new BigDecimal(s2024));
         m.setScore2025(s2025 == null ? null : new BigDecimal(s2025));
         m.setQuota(100);
+        m.setFloorScore(new BigDecimal("22"));
         s.addMajor(m);
     }
 
@@ -59,11 +61,14 @@ class MajorSearchServiceTest {
     }
 
     @Test
-    void showsTheLatestYearOfEachRow_andQuotaOnlyFor2025() {
+    void showsTheLatestYearOfEachRow_withThe2026QuotaAndThe2025Floor() {
         List<MajorSearchResponse.Row> rows = find(filter(null, null, null, null, null)).items();
-        assertEquals(List.of(2025, 2025, 2024), rows.stream().map(MajorSearchResponse.Row::year).toList());
+        assertEquals(List.of(2026, 2025, 2024), rows.stream().map(MajorSearchResponse.Row::year).toList());
         assertEquals(100, rows.get(0).quota());
-        assertNull(rows.get(2).quota());
+        assertNull(rows.get(0).floorScore());
+        assertNull(rows.get(1).quota());
+        assertEquals(new BigDecimal("22"), rows.get(1).floorScore());
+        assertEquals(1, find(filter(null, 2026, null, null, null)).total());
     }
 
     @Test

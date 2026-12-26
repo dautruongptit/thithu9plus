@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Card, Icon, btnGhost, btnPrimary } from "@/components/common";
 import { api, type SchoolDetail, type SchoolInput } from "@/lib/api";
+import { METHODS } from "@/features/universities/api";
 import { Field, Notice, btnSmall, errorText, inputCls } from "./ui";
 
 type Row = { key: number; code: string; name: string; combos: string; method: string; score2024: string; score2025: string; score2026: string };
@@ -91,13 +92,13 @@ export default function SchoolForm({ school, regions, onSaved, onCancel }: { sch
 
       <Card as="section" className="mt-5 p-5 md:p-6">
         <h2 className="text-xl">Bảng ngành ({rows.length})</h2>
-        <p className="mt-1 text-sm text-slate-500">Điểm THPT từ 0 đến 30, điểm TSA từ 0 đến 100; chưa có thì để trống. Nhiều tổ hợp thì cách nhau bằng dấu phẩy. Dòng đầu tiên hiện trên thẻ của trường.</p>
+        <p className="mt-1 text-sm text-slate-500">Điểm THPT từ 0 đến 30, THPT40 đến 40, TSA và TONGHOP đến 100; chưa có thì để trống. Nhiều tổ hợp thì cách nhau bằng dấu phẩy. Dòng đầu tiên hiện trên thẻ của trường.</p>
         {rows.length > 0 && (
           <div className="relative mt-4 overflow-x-auto">{/* relative: keeps the sr-only header inside the scroll area */}
             <table className="w-full min-w-[820px] border-separate border-spacing-x-1.5 border-spacing-y-1 text-left text-sm">
               <thead><tr className="text-xs text-slate-500">
                 <th scope="col" className="w-8">#</th><th scope="col" className="w-28">Mã ngành</th><th scope="col">Tên ngành</th><th scope="col" className="w-36">Tổ hợp</th>
-                <th scope="col" className="w-24">Phương thức</th><th scope="col" className="w-20">2024</th><th scope="col" className="w-20">2025</th><th scope="col" className="w-20">2026</th><th scope="col" className="w-12"><span className="sr-only">Xoá</span></th>
+                <th scope="col" className="w-28">Phương thức</th><th scope="col" className="w-20">2024</th><th scope="col" className="w-20">2025</th><th scope="col" className="w-20">2026</th><th scope="col" className="w-12"><span className="sr-only">Xoá</span></th>
               </tr></thead>
               <tbody>
                 {rows.map((r, i) => (
@@ -106,7 +107,7 @@ export default function SchoolForm({ school, regions, onSaved, onCancel }: { sch
                     <td><input aria-label={`Mã ngành dòng ${i + 1}`} value={r.code} onChange={setCell(r.key, "code")} maxLength={20} className={cell + " uppercase"} /></td>
                     <td><input aria-label={`Tên ngành dòng ${i + 1}`} value={r.name} onChange={setCell(r.key, "name")} maxLength={255} className={cell} /></td>
                     <td><input aria-label={`Tổ hợp dòng ${i + 1}`} value={r.combos} onChange={setCell(r.key, "combos")} placeholder="A00, A01" className={cell + " uppercase placeholder:normal-case"} /></td>
-                    <td><select aria-label={`Phương thức dòng ${i + 1}`} value={r.method} onChange={setCell(r.key, "method")} className={cell}><option>THPT</option><option>TSA</option></select></td>
+                    <td><select aria-label={`Phương thức dòng ${i + 1}`} value={r.method} onChange={setCell(r.key, "method")} className={cell}>{METHODS.map((m) => <option key={m.code}>{m.code}</option>)}</select></td>
                     <td><input aria-label={`Điểm 2024 dòng ${i + 1}`} value={r.score2024} onChange={setCell(r.key, "score2024")} inputMode="decimal" className={cell} /></td>
                     <td><input aria-label={`Điểm 2025 dòng ${i + 1}`} value={r.score2025} onChange={setCell(r.key, "score2025")} inputMode="decimal" className={cell} /></td>
                     <td><input aria-label={`Điểm 2026 dòng ${i + 1}`} value={r.score2026} onChange={setCell(r.key, "score2026")} inputMode="decimal" className={cell} /></td>

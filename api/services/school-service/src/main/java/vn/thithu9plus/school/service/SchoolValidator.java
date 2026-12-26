@@ -18,6 +18,18 @@ import java.util.regex.Pattern;
  */
 final class SchoolValidator {
 
+    /** Each admission method has its own scale; listed in the order their rows are shown. */
+    static final List<String> METHODS = List.of("THPT", "THPT40", "TSA", "TONGHOP");
+
+    /** The highest score a method can give. */
+    private static int top(String method) {
+        return switch (method) {
+            case "THPT" -> 30;
+            case "THPT40" -> 40;
+            default -> 100;
+        };
+    }
+
     private static final Pattern CODE = Pattern.compile("[A-Z0-9][A-Z0-9-]{0,19}");
     private static final Pattern COMBO = Pattern.compile("[A-Z][0-9]{2}");
     private static final Pattern WEBSITE =
@@ -91,16 +103,14 @@ final class SchoolValidator {
             String code = code(at + "mã ngành", m.code());
             String name = text(at + "tên ngành", m.name(), 255, true);
             String method = m.method() == null ? "" : m.method().strip().toUpperCase(Locale.ROOT);
-            boolean known = method.equals("THPT") || method.equals("TSA");
+            boolean known = METHODS.contains(method);
             if (!known) {
-                errors.add(at + "phương thức phải là THPT hoặc TSA");
+                errors.add(at + "phương thức phải là " + String.join(", ", METHODS));
             }
+            // a school does not always publish its combos, so a row may have none
             List<String> combos = combos(at, m.combos());
-            if (method.equals("THPT") && (m.combos() == null || m.combos().isEmpty())) {
-                errors.add(at + "cần ít nhất một tổ hợp (ví dụ A00)");
-            }
             if (known) {
-                int max = method.equals("THPT") ? 30 : 100;
+                int max = top(method);
                 score(at + "điểm 2024", m.score2024(), method, max);
                 score(at + "điểm 2025", m.score2025(), method, max);
                 score(at + "điểm 2026", m.score2026(), method, max);

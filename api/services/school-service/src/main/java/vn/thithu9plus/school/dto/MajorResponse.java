@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * One admission-benchmark row for a major. {@code delta} is 2025 - 2024 (null
- * when either year is missing). {@code method} is a code: {@code THPT} or {@code TSA}.
+ * when either year is missing). {@code method} is a code: {@code THPT}, {@code THPT40}, {@code TSA} or {@code TONGHOP}.
  */
 public record MajorResponse(
         String code,

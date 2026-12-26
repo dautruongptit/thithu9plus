@@ -26,6 +26,16 @@ export type FullMajor = Major & { score2023?: number | null; floorScore?: number
 export type FullSchool = Omit<SchoolDetail, "majors"> & { majors: FullMajor[] };
 export const schoolDetail = (code: string): Promise<FullSchool> => api.schools.detail(code);
 
-export const methodName = (m: string) => (m === "THPT" ? "Thi THPT QG" : m === "TSA" ? "Đánh giá tư duy (TSA)" : m);
+/** Each method has its own scale, so results of different methods are never mixed. */
+export const METHODS = [
+  { code: "THPT", name: "Thi THPT QG", max: 30 },
+  { code: "THPT40", name: "Thi THPT (thang 40)", max: 40 },
+  { code: "TSA", name: "Đánh giá tư duy (TSA)", max: 100 },
+  { code: "TONGHOP", name: "Xét tuyển tổng hợp", max: 100 },
+];
+export const methodName = (m: string) => METHODS.find((x) => x.code === m)?.name ?? m;
+export const maxOf = (m: string) => METHODS.find((x) => x.code === m)?.max ?? 100;
+/** The admission years on file, newest first. */
+export const YEARS = [2026, 2025, 2024] as const;
 export const points = (n: number | null | undefined) => (n == null ? "—" : n.toFixed(2));
 export const COMPARE = "#/tra-cuu/so-sanh";

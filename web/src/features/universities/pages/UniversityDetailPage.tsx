@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Card, Crumbs, Chip, Icon, Page } from "@/components/common";
 import { ApiError } from "@/lib/api";
 import { useSaved } from "@/lib/saved";
-import { schoolDetail, type FullMajor, type FullSchool } from "../api";
+import { METHODS, YEARS, maxOf, methodName, schoolDetail, type FullMajor, type FullSchool } from "../api";
+import SourceNote from "../components/SourceNote";
 
 /** Reads the school code from the hash: #/tra-cuu/BKA -> "BKA". */
 function useCodeFromHash(): string {
@@ -16,11 +17,16 @@ function useCodeFromHash(): string {
   return code;
 }
 
-const SampleBadge = () => (
-  <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-700">DỮ LIỆU MẪU</span>
-);
+const fmt = (n: number | null | undefined) => (n == null ? "—" : n.toFixed(2).replace(".", ","));
 
-const fmt = (n: number | null) => (n == null ? "—" : n.toFixed(1).replace(".", ","));
+/** The newest year with a score among these majors, and the lowest and highest score of that year. */
+function headline(rows: FullMajor[]) {
+  for (const year of YEARS) {
+    const scores = rows.map((m) => m[`score${year}`]).filter((x): x is number => x != null);
+    if (scores.length) return { year, low: Math.min(...scores), high: Math.max(...scores) };
+  }
+  return null;
+}
 
 function Stat({ icon, label, value }: { icon: string; label: string; value: string }) {
   return (
@@ -43,7 +49,7 @@ export default function UniversityDetailPage() {
   const [school, setSchool] = useState<FullSchool | null | undefined>(undefined); // undefined=loading, null=not found
   const [error, setError] = useState<string | null>(null);
   const { isSaved, toggle } = useSaved();
-  const [tab, setTab] = useState<"THPT" | "TSA">("THPT");
+  const [picked, setTab] = useState("THPT");
   const [query, setQuery] = useState("");
 
   useEffect(() => {
@@ -60,13 +66,14 @@ export default function UniversityDetailPage() {
     return () => { active = false; };
   }, [code]);
 
+  const methods = METHODS.filter((x) => school?.majors.some((m) => m.method === x.code));
+  const tab = methods.some((x) => x.code === picked) ? picked : methods[0]?.code ?? "THPT";
+  const ofTab = useMemo(() => (school?.majors ?? []).filter((m) => m.method === tab), [school, tab]);
   const majors = useMemo(() => {
-    const list = school?.majors ?? [];
     const q = query.trim().toLowerCase();
-    return list
-      .filter((m) => m.method === tab)
-      .filter((m) => !q || m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q));
-  }, [school, tab, query]);
+    return ofTab.filter((m) => !q || m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q));
+  }, [ofTab, query]);
+  const top = headline(ofTab);
 
   const fav = !!school && isSaved("schools", school.code);
 
@@ -74,8 +81,8 @@ export default function UniversityDetailPage() {
     <Page title={school ? `Chi tiết ${school.name}` : "Chi tiết trường"}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Crumbs items={[["Trang chủ", "#/"], ["Tra cứu điểm chuẩn", "#/tra-cuu"], [school?.name ?? "Chi tiết trường"]]} />
-        <SampleBadge />
       </div>
+      <div className="mt-1"><SourceNote /></div>
 
       {school === undefined ? (
         <Card className="mt-6 p-10 text-center text-slate-500">Đang tải dữ liệu trường…</Card>
@@ -118,11 +125,10 @@ export default function UniversityDetailPage() {
             {school.description && <p className="mt-4 text-sm text-slate-600">{school.description}</p>}
           </Card>
 
-          {/* Headline stats (THPT only, from the API) */}
+          {/* Headline stats of the chosen method: scales differ, so they are never mixed */}
           <div className="mt-4 grid gap-4 md:grid-cols-3">
-            <Stat icon="trend" label="Điểm chuẩn cao nhất (2025)" value={fmt(school.highestScore2025)} />
-            <Stat icon="cal" label="Mức điểm phổ biến"
-              value={school.popularMin != null && school.popularMax != null ? `${fmt(school.popularMin)} – ${fmt(school.popularMax)}` : "—"} />
+            <Stat icon="trend" label={`Điểm chuẩn cao nhất (${top?.year ?? "—"}, thang ${maxOf(tab)})`} value={fmt(top?.high)} />
+            <Stat icon="cal" label="Khoảng điểm chuẩn" value={top ? `${fmt(top.low)} – ${fmt(top.high)}` : "—"} />
             <Stat icon="filter" label="Khối thi chính" value={school.topCombos.length ? school.topCombos.join(", ") : "—"} />
           </div>
 
@@ -134,8 +140,10 @@ export default function UniversityDetailPage() {
                 <p className="mt-1 text-sm text-slate-500">Tra cứu theo tên ngành, mã ngành hoặc phương thức xét tuyển.</p>
               </div>
               <div className="inline-flex flex-wrap self-start rounded-xl border border-line bg-slate-50 p-1">
-                <button type="button" aria-pressed={tab === "THPT"} onClick={() => setTab("THPT")} className={`min-h-11 rounded-lg px-3 py-1.5 text-sm font-bold ${tab === "THPT" ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Điểm thi THPT</button>
-                <button type="button" aria-pressed={tab === "TSA"} onClick={() => setTab("TSA")} className={`min-h-11 rounded-lg px-3 py-1.5 text-sm font-bold ${tab === "TSA" ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>Đánh giá tư duy (TSA)</button>
+                {methods.map((x) => (
+                  <button key={x.code} type="button" aria-pressed={tab === x.code} onClick={() => setTab(x.code)}
+                    className={`min-h-11 rounded-lg px-3 py-1.5 text-sm font-bold ${tab === x.code ? "bg-white text-indigo-brand shadow-sm" : "text-slate-500"}`}>{x.name}</button>
+                ))}
               </div>
             </div>
             <label className="relative mt-4 block max-w-sm">
@@ -149,7 +157,7 @@ export default function UniversityDetailPage() {
               <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line py-12 text-center">
                 <span className="grid size-12 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n="file" /></span>
                 <p className="text-base font-bold">Không có ngành phù hợp</p>
-                <p className="max-w-sm text-sm text-slate-500">{query.trim() ? "Thử từ khóa khác." : `Chưa có ngành xét tuyển theo ${tab === "THPT" ? "điểm thi THPT" : "đánh giá tư duy"}.`}</p>
+                <p className="max-w-sm text-sm text-slate-500">{query.trim() ? "Thử từ khóa khác." : `Chưa có ngành xét tuyển theo phương thức ${methodName(tab)}.`}</p>
               </div>
             ) : (
               <div className="relative mt-4 overflow-x-auto">
@@ -160,7 +168,7 @@ export default function UniversityDetailPage() {
                       <th scope="col" className="p-3">Mã ngành</th>
                       <th scope="col" className="p-3">Tên ngành đào tạo</th>
                       <th scope="col" className="p-3">Khối thi</th>
-                      <th scope="col" className="p-3 text-right">Chỉ tiêu</th>
+                      <th scope="col" className="p-3 text-right">Chỉ tiêu 2026</th>
                       <th scope="col" className="p-3 text-right">Điểm 2024</th>
                       <th scope="col" className="p-3 text-right">Điểm 2025</th>
                       <th scope="col" className="p-3 text-right">Điểm 2026</th>
@@ -175,7 +183,7 @@ export default function UniversityDetailPage() {
                         <td className="p-3 text-right font-mono">{m.quota ?? "—"}</td>
                         <td className="p-3 text-right font-mono">{fmt(m.score2024)}</td>
                         <td className="p-3 text-right font-mono font-bold">{fmt(m.score2025)}</td>
-                        <td className="p-3 text-right font-mono font-bold">{fmt(m.score2026 ?? null)}</td>
+                        <td className="p-3 text-right font-mono font-bold">{fmt(m.score2026)}</td>
                       </tr>
                     ))}
                   </tbody>
