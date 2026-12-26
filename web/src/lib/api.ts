@@ -158,7 +158,6 @@ export const api = {
     logout: () => request<{ message: string }>("/auth/logout", { method: "POST" }),
     me: () => request<User>("/auth/me"),
     rename: (b: { name: string }) => request<User>("/auth/me", { method: "PUT", body: b }),
-    changeEmail: (b: { email: string; currentPassword: string }) => request<User>("/auth/me/email", { method: "PUT", body: b }),
     changeUsername: (b: { username: string; currentPassword: string }) => request<User>("/auth/me/username", { method: "PUT", body: b }),
     changePassword: (b: { currentPassword: string; newPassword: string }) => request<User>("/auth/change-password", { method: "POST", body: b }),
     forgotPassword: (b: { email: string }) => request<{ message: string }>("/auth/forgot-password", { method: "POST", body: b }),

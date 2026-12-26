@@ -130,8 +130,7 @@ export default function ProfilePage({ tab = null }: { tab?: string | null }) {
                   <label className="block text-xs font-semibold text-slate-600 sm:col-span-2">Tên đăng nhập<input value={user.username} readOnly className={field} />
                     <span className="mt-1 block font-normal text-slate-500">Hệ thống tạo sẵn khi đăng ký. <a href={"#" + ROUTES.settings} className="font-bold text-indigo-brand hover:underline">Đổi ở mục Cài đặt</a></span></label>
                 )}
-                <label className="block text-xs font-semibold text-slate-600">Email<input value={user.email} readOnly className={field} />
-                  <a href={"#" + ROUTES.settings} className="mt-1 inline-block font-bold text-indigo-brand hover:underline">Đổi email ở mục Bảo mật</a></label>
+                <label className="block text-xs font-semibold text-slate-600">Email<input value={user.email} readOnly className={field} /></label>
                 {input("Số điện thoại", "phone", { type: "tel", maxLength: 20, pattern: "[0-9 +]*", autoComplete: "tel" })}
                 <label className="block text-xs font-semibold text-slate-600">Ngày sinh
                   <input type="date" value={birthDate} onChange={setBirthDate} disabled={!form} min="1950-01-01" max={new Date().toLocaleDateString("sv-SE")} autoComplete="bday" className={field} />

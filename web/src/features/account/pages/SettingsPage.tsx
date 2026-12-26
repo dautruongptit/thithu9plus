@@ -28,45 +28,6 @@ function dayInThreeMonths() {
   return vnDay.format(new Date(Date.UTC(y, m + 2, Math.min(d, last), 5)));
 }
 
-function EmailForm({ current, onSaved }: { current: string; onSaved: () => Promise<void> }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [st, setSt] = useState(IDLE);
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (st.busy) return;
-    const next = email.trim();
-    const error = !/^\S+@\S+\.\S+$/.test(next) ? "Vui lòng nhập email hợp lệ."
-      : next === current ? "Email mới trùng với email đang dùng."
-      : !password ? "Vui lòng nhập mật khẩu hiện tại." : null;
-    if (error) { setSt({ ...IDLE, error }); return; }
-    setSt({ ...IDLE, busy: true });
-    try {
-      await api.auth.changeEmail({ email: next, currentPassword: password });
-      await onSaved();
-      setEmail(""); setPassword("");
-      setSt({ ...IDLE, info: "Đã đổi email. Lần sau hãy đăng nhập bằng email mới." });
-    } catch (err) {
-      // an older server has no such address: say that, not a bare "not found"
-      setSt({ ...IDLE, error: err instanceof ApiError && (err.status === 404 || err.status === 405) ? "Máy chủ chưa hỗ trợ đổi email." : messageOf(err) });
-    }
-  };
-  return (
-    <form onSubmit={submit} noValidate className="mt-4 grid gap-3 border-t border-line pt-4 sm:grid-cols-2 [&_label]:mb-1 [&_label]:text-xs [&_label]:font-semibold [&_label]:text-slate-600 [&_input]:h-11 [&_input]:rounded-lg [&_input]:bg-white">
-      <p className="text-sm sm:col-span-2">Email đang dùng: <b className="[overflow-wrap:anywhere]">{current}</b></p>
-      <div>
-        <label htmlFor="new-email" className="block">Email mới</label>
-        <input id="new-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" maxLength={255} placeholder="ten@example.com" className={field.replace("mt-1 ", "")} />
-      </div>
-      <PasswordField id="email-password" label="Mật khẩu hiện tại" value={password} onChange={setPassword} autoComplete="current-password" placeholder="Để xác nhận đúng là bạn" />
-      <div className="space-y-3 sm:col-span-2">
-        <FormMessage error={st.error} info={st.info} />
-        <div className={actions}><button type="submit" disabled={st.busy} className={submitCls}>{st.busy ? "Đang lưu…" : "Cập nhật email"}</button></div>
-      </div>
-    </form>
-  );
-}
-
 function UsernameForm({ current, changeableAt, onSaved }: { current: string | null; changeableAt: string | null; onSaved: () => Promise<void> }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -184,7 +145,6 @@ export default function SettingsPage() {
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[18rem_1fr]">
         <AccountSidebar user={user} current={ROUTES.settings} />
         <div className="min-w-0 space-y-4">
-          <Card as="section" className="p-5 md:px-12 md:py-7"><h2 className="text-lg">Email</h2><EmailForm current={user.email} onSaved={refresh} /></Card>
           <Card as="section" className="p-5 md:px-12 md:py-7"><h2 className="text-lg">Tên đăng nhập</h2><UsernameForm current={user.username ?? null} changeableAt={user.usernameChangeableAt ?? null} onSaved={refresh} /></Card>
           <Card as="section" className="p-5 md:px-12 md:py-7"><h2 className="text-lg">Đổi mật khẩu</h2><PasswordForm admin={user.role === "ADMIN"} /></Card>
           {SOCIAL && (

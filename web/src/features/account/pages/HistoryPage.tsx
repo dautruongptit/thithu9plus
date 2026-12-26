@@ -52,7 +52,7 @@ export default function HistoryPage() {
     const retake = i.paperId ? `#${ROUTES.exam}?de=${i.paperId}` : `#${ROUTES.exam}${i.subject ? `?mon=${i.subject.code}` : ""}`;
     if (i.status === "IN_PROGRESS") {
       return i.id === draftId
-        ? <a href={"#" + ROUTES.exam} className={action + " !w-auto px-3 text-sm font-semibold"}>Làm tiếp</a>
+        ? <a href={"#" + ROUTES.exam + "?lam-tiep=1"} className={action + " !w-auto px-3 text-sm font-semibold"}>Làm tiếp</a>
         : <span className="text-xs text-slate-500">Đang làm trên máy khác</span>;
     }
     return (

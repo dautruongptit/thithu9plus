@@ -19,7 +19,7 @@ const TOPICS: [string, [string, string][]][] = [
   ]],
   ["Tài khoản", [
     ["Quên mật khẩu thì làm thế nào?", "Ở trang Đăng nhập, bấm Quên mật khẩu và nhập email của bạn. Nếu hệ thống báo chưa gửi được email, hãy nhờ quản trị viên tạo liên kết đặt lại cho bạn."],
-    ["Đổi tên, email hoặc mật khẩu ở đâu?", "Bấm vào ảnh đại diện ở góc trên bên phải. Tên sửa ở Thông tin của tôi; email và mật khẩu đổi ở Cài đặt chung. Đổi email hoặc mật khẩu xong, các thiết bị khác sẽ phải đăng nhập lại."],
+    ["Đổi tên hoặc mật khẩu ở đâu?", "Bấm vào ảnh đại diện ở góc trên bên phải. Tên sửa ở Thông tin của tôi; tên đăng nhập và mật khẩu đổi ở Cài đặt chung. Đổi mật khẩu xong, các thiết bị khác sẽ phải đăng nhập lại."],
   ]],
   ["Tài liệu và điểm chuẩn", [
     ["Tài liệu lấy từ đâu?", "Tài liệu có sẵn do Sĩ Tử 9+ tự soạn và chưa được giáo viên thẩm định. Hãy đối chiếu với sách giáo khoa khi ôn tập."],

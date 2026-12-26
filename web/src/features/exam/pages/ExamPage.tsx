@@ -1,5 +1,5 @@
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
-import { Card, Crumbs, Icon, Page, btnPrimary } from "@/components/common";
+import { Crumbs, Page } from "@/components/common";
 import Room from "../Room";
 import { clearDraft, loadDraft, secondsLeft, type Draft } from "../draft";
 import LoginPrompt from "../LoginPrompt";
@@ -35,7 +35,8 @@ export default function ExamPage({ Shell }: { Shell: ComponentType<{ route: stri
   const [starting, setStarting] = useState(false);
   const startPaper = async (p: Paper) => {
     if (starting) return;
-    if (draft && !window.confirm(`Bạn đang có bài thi ${draft.subject} làm dở. Bắt đầu đề mới sẽ bỏ bài đó, bạn chắc chứ?`)) return;
+    // an exam whose time has run out has nothing left to lose
+    if (draft && secondsLeft(draft, Date.now()) > 0 && !window.confirm(`Bạn đang có bài thi ${draft.subject} làm dở. Bắt đầu đề mới sẽ bỏ bài đó, bạn chắc chứ?`)) return;
     setNotice(null);
     setStarting(true);
     try {
@@ -67,15 +68,19 @@ export default function ExamPage({ Shell }: { Shell: ComponentType<{ route: stri
       }
     } catch (e) {
       if (e instanceof ApiError && (e.status === 403 || e.status === 404)) drop(d, null);
-      else setNotice("Chưa mở lại được bài đang làm dở. Kiểm tra mạng rồi bấm Làm tiếp.");
+      else setNotice("Chưa mở lại được bài đang làm dở. Kiểm tra mạng rồi mở lại từ Lịch sử thi.");
     }
   };
-  // After a reload go straight back to the room; after leaving on purpose just offer it.
+  // After a reload go straight back to the room; after leaving on purpose, only when asked to
+  // from the history page (?lam-tiep=1).
   useEffect(() => {
     if (!user || st.s !== "select") return;
     const d = loadDraft(user.id);
     setDraft(d);
-    if (d && !d.paused) void resume(d);
+    const asked = new URLSearchParams(location.hash.split("?")[1] ?? "").has("lam-tiep");
+    // asked once: leaving the room afterwards must not open it again
+    if (asked) window.history.replaceState(null, "", "#/thi-thu");
+    if (d && (!d.paused || asked)) void resume(d);
   }, [user?.id, st.s]);
 
   if (st.s === "room" && user) {
@@ -105,15 +110,6 @@ export default function ExamPage({ Shell }: { Shell: ComponentType<{ route: stri
           {!paper && <h1 className="sr-only">Thi thử Online</h1>}
           {!paper && <Crumbs items={[["Trang chủ", "#/"], ["Thi thử"]]} />}
           {notice && <p role="status" className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm font-semibold text-amber-900">{notice}</p>}
-          {draft && (
-            <Card className="mb-4 flex flex-col gap-3 !border-indigo-brand p-4 sm:flex-row sm:items-center">
-              <div className="flex-1">
-                <p className="font-bold">Bài thi {draft.subject} đang làm dở</p>
-                <p className="mt-0.5 text-sm text-slate-600">Còn khoảng {Math.ceil(secondsLeft(draft, Date.now()) / 60)} phút, đồng hồ vẫn đang chạy. Câu trả lời đã lưu trên máy này.</p>
-              </div>
-              <button type="button" onClick={() => resume(draft)} className={btnPrimary}>Làm tiếp</button>
-            </Card>
-          )}
           {paper ? <Detail paper={paper} onStart={startPaper} /> : (
             <>
               <Catalog papers={papers} failed={papersFailed} filters={filters} onFilters={setFilters} onStart={startPaper} />
