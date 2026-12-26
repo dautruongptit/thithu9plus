@@ -20,7 +20,7 @@ const mainMethod = (s: FullSchool) => (s.majors.some((m) => m.method === "THPT")
 const ranked = (s: FullSchool, y: Year, method = mainMethod(s)) =>
   s.majors.filter((m) => m.method === method && scoreOf(m, y) != null).sort((a, b) => scoreOf(b, y)! - scoreOf(a, y)!);
 
-/** The choice is kept in the address so that a comparison can be shared: ?truong=BKA,NEU&nganh=BKA:IT1 */
+/** The choice is kept in the address so that a comparison can be shared: ?truong=BKA,KHA&nganh=BKA:IT1 */
 const fromHash = () => {
   const q = new URLSearchParams(location.hash.split("?")[1] ?? "");
   const list = (k: string) => q.get(k)?.split(",").filter(Boolean) ?? [];

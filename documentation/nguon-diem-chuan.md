@@ -12,7 +12,7 @@ Số nào không xác minh được thì để trống, không ước lượng.
 | QHI – ĐH Công nghệ, ĐHQGHN | 20 | 20 | 17 | 20 | 20 | 20 | 20 | 20 |
 | QSB – Bách khoa TP.HCM | 73 | 73 | 43 | 63 | 73 | 61 | 0 | 0 |
 | DDK – Bách khoa Đà Nẵng | 50 | 50 | 37 | 39 | 49 | 0 | 0 | 0 |
-| NEU – Kinh tế Quốc dân | 88 | 88 | 43 | 72 | 88 | 0 | 0 | 73 |
+| KHA – Kinh tế Quốc dân (NEU) | 88 | 88 | 43 | 72 | 88 | 0 | 0 | 73 |
 | NTH – Ngoại thương | 28 | 33 | 21 | 17 | 28 | 0 | 0 | 0 |
 | **Cộng** | **329** | **404** | **289** | **341** | **394** | **81** | **20** | **93** |
 
@@ -70,7 +70,7 @@ Một "dòng" là một ngành xét theo một phương thức. Học phí, đá
 - QHI: chỉ tiêu là số dự kiến 2026 cho mọi phương thức (cộng lại 4.080).
 - QSB: chỉ tiêu 2026 cho mọi phương thức.
 - DDK: mã 7480118VM và 7520215 để thành hai dòng vì trường đổi mã.
-- NEU: trang đang dùng mã `NEU`; mã đăng ký xét tuyển chính thức là `KHA`.
+- Kinh tế Quốc dân dùng mã đăng ký xét tuyển chính thức `KHA` (từ V7); `NEU` là tên quen gọi, để trong tên trường.
 - NTH: điểm theo tổ hợp gốc A00. Mã gộp chương trình tiêu chuẩn và chất lượng cao thì điểm 2025 là của
   chương trình tiêu chuẩn.
 

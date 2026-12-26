@@ -69,7 +69,8 @@ class MigrationTest {
             assertScore(s, "QHI", "CN1", "THPT", "score_2025", "28.19");
             assertScore(s, "QSB", "106", "TONGHOP", "score_2026", "85.45");
             assertScore(s, "DDK", "7480201", "THPT", "score_2026", "23.00");
-            assertScore(s, "NEU", "7340122", "THPT", "score_2025", "28.83");
+            assertScore(s, "KHA", "7340122", "THPT", "score_2025", "28.83");
+            assertEquals("Đại học Kinh tế Quốc dân (NEU)", one(s, "SELECT name FROM schools WHERE code = 'KHA'"));
             assertScore(s, "NTH", "NTHCN18", "THPT40", "score_2026", "34.66");
         }
     }
