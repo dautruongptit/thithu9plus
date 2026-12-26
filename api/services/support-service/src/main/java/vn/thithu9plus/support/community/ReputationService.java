@@ -42,8 +42,12 @@ public class ReputationService {
 
     private final JdbcClient jdbc;
     private final MemberDirectory directory;
+    private final Blocks blocks;
+    private final FriendService friends;
 
-    public ReputationService(JdbcClient jdbc, MemberDirectory directory) {
+    public ReputationService(JdbcClient jdbc, MemberDirectory directory, Blocks blocks, FriendService friends) {
+        this.blocks = blocks;
+        this.friends = friends;
         this.jdbc = jdbc;
         this.directory = directory;
     }
@@ -55,16 +59,18 @@ public class ReputationService {
                 .list();
     }
 
-    public List<Views.Top> top() {
-        List<Score> scores = best();
+    public List<Views.Top> top(long me) {
+        var hidden = blocks.hiddenFrom(me);
+        List<Score> scores = best().stream().filter(s -> !hidden.contains(s.userId())).toList();
         Map<Long, Member> members = directory.members(scores.stream().map(Score::userId).toList());
         return scores.stream().filter(s -> members.containsKey(s.userId()))
                 .map(s -> new Views.Top(members.get(s.userId()).toAuthor(), s.points())).toList();
     }
 
-    public Views.Profile profile(long id) {
+    /** Someone who blocked the viewer is not there for them. */
+    public Views.Profile profile(long me, long id) {
         Member member = directory.members(List.of(id)).get(id);
-        if (member == null) {
+        if (member == null || (blocks.by(id, me) && blocks.hiddenFrom(me).contains(id))) {
             throw new BusinessException(404, "MEMBER_NOT_FOUND", "Không tìm thấy thành viên này");
         }
         record Totals(long answers, long likes, long points) {
@@ -93,6 +99,9 @@ public class ReputationService {
         if (best().stream().anyMatch(s -> s.userId() == id)) {
             badges.add("top");
         }
-        return new Views.Profile(member.toAuthor(), member.joinedAt(), totals.points(), badges, directory.about(id));
+        // after a block the page only says who it is, so that it can be undone
+        MemberDirectory.About about = blocks.between(me, id) ? new MemberDirectory.About(null, null, null, null, null)
+                : directory.about(id, me == id || friends.areFriends(me, id));
+        return new Views.Profile(member.toAuthor(), member.joinedAt(), totals.points(), badges, about);
     }
 }

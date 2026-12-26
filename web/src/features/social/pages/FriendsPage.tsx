@@ -1,107 +1,137 @@
-import { useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Toast from "@/features/community/components/Toast";
-import { Empty, Paged, Tabs } from "@/features/community/components/ui";
-import { paths, useToast } from "@/features/community/hooks";
+import Shell, { Empty, Failed, Loading, Paged, Tabs } from "@/features/community/components/ui";
+import { paths, useMe, useToast, type Run } from "@/features/community/hooks";
 import { ago } from "@/lib/notifications";
 import { matches } from "@/utils/text";
+import { social } from "../api";
 import FriendButton from "../components/FriendButton";
-import Gate from "../components/Gate";
 import MemberRow from "../components/MemberRow";
 import MessageButton from "../components/MessageButton";
-import type { Run } from "../components/buttons";
-import { friendList, requestsFrom, requestsTo, suggestions } from "../services/friendshipService";
-import { member } from "../services/members";
-import { mutualFriends, usernameOf } from "../services/relations";
-import type { CommunityUser, Db } from "../types";
+import { POLL } from "../config";
+import { useData } from "../hooks";
+import type { Person, RelationState, Requests } from "../types";
 
-export type FriendsTab = "friends" | "requests" | "suggestions";
+export type FriendsTab = "friends" | "requests" | "suggestions" | "find";
 type Sort = "recent" | "name";
 
-const ADDRESS: Record<FriendsTab, string> = { friends: paths.friends, requests: paths.friendRequests, suggestions: paths.suggestions };
+const ADDRESS: Record<FriendsTab, string> = { friends: paths.friends, requests: paths.friendRequests, suggestions: paths.suggestions, find: paths.findFriends };
+const box = "min-h-11 min-w-0 rounded-full border border-line bg-white px-4 text-sm lg:min-h-9";
+const common = (n: number) => (n ? `${n} bạn chung` : undefined);
 
-function Friends({ db, me, owner, run }: { db: Db; me: CommunityUser | null; owner: CommunityUser; run: Run }) {
+/** A server answer, or what stands in its place while there is none. */
+function Answer<T>({ from, children }: { from: { data: T | null; error: string | null; reload: () => unknown }; children: (data: T) => ReactNode }) {
+  if (from.data) return <>{children(from.data)}</>;
+  return from.error ? <Failed message={from.error} retry={() => void from.reload()} /> : <Loading />;
+}
+
+function Friends({ ownerId, mine, run }: { ownerId: number; mine: boolean; run: Run }) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("recent");
-  const all = friendList(db, me?.id ?? null, owner.id);
-  if (all === null) return <Empty>Danh sách bạn bè này ở chế độ riêng tư.</Empty>;
-  const found = all.filter((f) => matches(query, f.user.name, usernameOf(f.user))).sort((a, b) =>
-    sort === "name" ? a.user.name.localeCompare(b.user.name, "vi") : b.since.localeCompare(a.since));
+  const list = useData<Person[]>(`friends:${ownerId}`, () => social.friends(ownerId));
+  const me = useMe()!;
   return (
-    <>
-      <div className="mb-3 flex flex-wrap gap-2">
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Tìm bạn bè" placeholder="Tìm theo tên…" className="min-h-11 min-w-0 flex-1 basis-48 rounded-full border border-line bg-white px-4 text-sm lg:min-h-9" />
-        <label className="flex items-center gap-1 text-xs font-semibold">Sắp xếp
-          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="min-h-11 rounded-lg border border-line bg-white px-2 text-sm font-normal lg:min-h-9">
-            <option value="recent">Mới kết bạn</option><option value="name">Theo tên</option>
-          </select>
-        </label>
-      </div>
-      {found.length === 0 ? <Empty>{query ? "Không tìm thấy ai phù hợp." : "Chưa có bạn bè."}</Empty> : (
-        <Paged key={query + sort} items={found}>{({ user }) => (
-          <MemberRow key={user.id} user={user} note={me && user.id !== me.id && mutualFriends(db, me.id, user.id).length ? `${mutualFriends(db, me.id, user.id).length} bạn chung` : undefined}>
-            {me?.id === owner.id && <MessageButton db={db} me={me} user={user} run={run} />}
-            <FriendButton db={db} me={me} user={user} run={run} />
-          </MemberRow>
-        )}</Paged>
-      )}
-    </>
+    <Answer from={list}>{(all) => {
+      const found = all.filter((f) => matches(query, f.member.name)).sort((a, b) =>
+        sort === "name" ? a.member.name.localeCompare(b.member.name, "vi") : (b.since ?? "").localeCompare(a.since ?? ""));
+      return (
+        <>
+          <div className="mb-3 flex flex-wrap gap-2">
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Tìm bạn bè" placeholder="Tìm theo tên…" className={box + " flex-1 basis-48"} />
+            <label className="flex items-center gap-1 text-xs font-semibold">Sắp xếp
+              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="min-h-11 rounded-lg border border-line bg-white px-2 text-sm font-normal lg:min-h-9">
+                <option value="recent">Mới kết bạn</option><option value="name">Theo tên</option>
+              </select>
+            </label>
+          </div>
+          {found.length === 0 ? <Empty>{query ? "Không tìm thấy ai phù hợp." : "Chưa có bạn bè."}</Empty> : (
+            <Paged key={query + sort} items={found}>{({ member, mutualCount }) => (
+              <MemberRow key={member.id} member={member} note={member.id === me.id ? undefined : common(mutualCount)}>
+                {mine && <><MessageButton userId={member.id} run={run} /><FriendButton member={member} state="friends" run={run} onChange={() => void list.reload()} /></>}
+              </MemberRow>
+            )}</Paged>
+          )}
+        </>
+      );
+    }}</Answer>
   );
 }
 
-function Requests({ db, me, run }: { db: Db; me: CommunityUser; run: Run }) {
-  const received = requestsTo(db, me.id), sent = requestsFrom(db, me.id);
-  const list = (items: typeof received, verb: string) => (
-    <Paged items={items}>{({ user, at }) => (
-      <MemberRow key={user.id} user={user} note={`${verb} ${ago(at).toLowerCase()}`}><FriendButton db={db} me={me} user={user} run={run} /></MemberRow>
+function RequestList({ items, state, verb, run, onChange }: { items: Person[]; state: RelationState; verb: string; run: Run; onChange: () => void }) {
+  return (
+    <Paged items={items}>{({ member, since, mutualCount }) => (
+      <MemberRow key={member.id} member={member} note={[since && `${verb} ${ago(since).toLowerCase()}`, common(mutualCount)].filter(Boolean).join(" · ")}>
+        <FriendButton member={member} state={state} run={run} onChange={onChange} />
+      </MemberRow>
     )}</Paged>
   );
+}
+
+/** Members not yet friends: what the buttons say follows what was just done. */
+function People({ items, run }: { items: Person[]; run: Run }) {
+  const [changed, setChanged] = useState<Record<number, RelationState>>({});
+  return (
+    <Paged items={items}>{({ member, mutualCount, state }) => (
+      <MemberRow key={member.id} member={member} note={common(mutualCount)}>
+        <FriendButton member={member} state={changed[member.id] ?? state ?? "none"} run={run} onChange={(r) => setChanged((all) => ({ ...all, [member.id]: r.state }))} />
+        <MessageButton userId={member.id} run={run} />
+      </MemberRow>
+    )}</Paged>
+  );
+}
+
+function Suggestions({ run }: { run: Run }) {
+  const list = useData<Person[]>("suggestions", () => social.suggestions());
+  return <Answer from={list}>{(people) => (people.length === 0 ? <Empty>Chưa có gợi ý nào.</Empty> : <People items={people} run={run} />)}</Answer>;
+}
+
+function Find({ run }: { run: Run }) {
+  const [typed, setTyped] = useState("");
+  const [words, setWords] = useState("");
+  useEffect(() => { const t = setTimeout(() => setWords(typed.trim()), 300); return () => clearTimeout(t); }, [typed]);
+  const list = useData<Person[]>(`find:${words}`, () => (words.length < 2 ? Promise.resolve([]) : social.search(words)));
   return (
     <>
-      <h2 className="mb-2 text-sm">Lời mời đã nhận ({received.length})</h2>
-      {received.length ? list(received, "Gửi") : <Empty>Không có lời mời nào đang chờ.</Empty>}
-      <h2 className="mb-2 mt-5 text-sm">Lời mời đã gửi ({sent.length})</h2>
-      {sent.length ? list(sent, "Đã gửi") : <Empty>Bạn chưa gửi lời mời nào.</Empty>}
+      <input type="search" value={typed} onChange={(e) => setTyped(e.target.value)} maxLength={50} aria-label="Tìm thành viên" placeholder="Nhập tên thành viên, ít nhất 2 chữ…" className={box + " mb-3 w-full"} />
+      {words.length >= 2 && <Answer from={list}>{(people) => (people.length === 0 ? <Empty>Không tìm thấy ai phù hợp.</Empty> : <People key={words} items={people} run={run} />)}</Answer>}
     </>
   );
 }
 
-function Body({ db, me, tab, ownerId }: { db: Db; me: CommunityUser | null; tab: FriendsTab; ownerId: string | null }) {
+export default function FriendsPage({ tab, ownerId }: { tab: FriendsTab; ownerId: number | null }) {
+  const me = useMe()!;
   const { toast, run } = useToast();
-  const owner = member(db, ownerId ?? me!.id);
-  if (!owner) return <Empty>Không tìm thấy thành viên này.</Empty>;
+  const requests = useData<Requests>("requests", () => social.requests(), POLL.inbox);
+  const waiting = requests.data?.received.length ?? 0;
+
   // someone else's page shows their friends only: requests and suggestions are private
-  if (ownerId && ownerId !== me?.id) {
+  if (ownerId && ownerId !== me.id) {
     return (
-      <>
-        <p className="mb-2 text-sm text-slate-500">Bạn bè của <a href={"#" + paths.user(owner.id)} className="font-bold text-indigo-brand">{owner.name}</a></p>
-        <Friends db={db} me={me} owner={owner} run={run} />
+      <Shell title="Bạn bè">
+        <p className="mb-2 text-sm"><a href={"#" + paths.user(ownerId)} className="font-bold text-indigo-brand">Về trang thành viên</a></p>
+        <Friends ownerId={ownerId} mine={false} run={run} />
         <Toast toast={toast} />
-      </>
+      </Shell>
     );
   }
-  const waiting = requestsTo(db, owner.id).length;
-  const offered = tab === "suggestions" ? suggestions(db, owner) : [];
   return (
-    <>
+    <Shell title="Bạn bè">
       <Tabs<FriendsTab> value={tab} onChange={(k) => { location.hash = ADDRESS[k]; }}
-        tabs={[["friends", "Bạn bè"], ["requests", waiting ? `Lời mời (${waiting})` : "Lời mời"], ["suggestions", "Gợi ý"]]} />
-      {tab === "friends" && <Friends db={db} me={owner} owner={owner} run={run} />}
-      {tab === "requests" && <Requests db={db} me={owner} run={run} />}
-      {tab === "suggestions" && (offered.length === 0 ? <Empty>Chưa có gợi ý nào.</Empty> : (
-        <Paged items={offered}>{({ user, why }) => (
-          <MemberRow key={user.id} user={user} note={why}><FriendButton db={db} me={owner} user={user} run={run} /></MemberRow>
-        )}</Paged>
-      ))}
-      <p className="mt-4 text-xs text-slate-500">Bản xem thử: bạn bè và lời mời chỉ nằm trong trình duyệt này.</p>
+        tabs={[["friends", "Bạn bè"], ["requests", waiting ? `Lời mời (${waiting})` : "Lời mời"], ["suggestions", "Gợi ý"], ["find", "Tìm bạn"]]} />
+      {tab === "friends" && <Friends ownerId={me.id} mine run={run} />}
+      {tab === "requests" && (
+        <Answer from={requests}>{({ received, sent }) => (
+          <>
+            <h2 className="mb-2 text-sm">Lời mời đã nhận ({received.length})</h2>
+            {received.length ? <RequestList items={received} state="received" verb="Gửi" run={run} onChange={() => void requests.reload()} /> : <Empty>Không có lời mời nào đang chờ.</Empty>}
+            <h2 className="mb-2 mt-5 text-sm">Lời mời đã gửi ({sent.length})</h2>
+            {sent.length ? <RequestList items={sent} state="sent" verb="Đã gửi" run={run} onChange={() => void requests.reload()} /> : <Empty>Bạn chưa gửi lời mời nào.</Empty>}
+          </>
+        )}</Answer>
+      )}
+      {tab === "suggestions" && <Suggestions run={run} />}
+      {tab === "find" && <Find run={run} />}
       <Toast toast={toast} />
-    </>
-  );
-}
-
-export default function FriendsPage({ tab, ownerId }: { tab: FriendsTab; ownerId: string | null }) {
-  return (
-    <Gate title="Bạn bè" open={!!ownerId}>
-      {(db, me) => <Body db={db} me={me} tab={tab} ownerId={ownerId} />}
-    </Gate>
+    </Shell>
   );
 }

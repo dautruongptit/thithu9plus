@@ -4,7 +4,6 @@ import { ROUTES } from "@/routes/routeConfig";
 import type { User } from "@/lib/api";
 import { useAvatar } from "@/lib/avatar";
 import { examTheme, saveExamTheme, type ExamTheme } from "@/features/exam/theme";
-import { SOCIAL } from "@/features/social/flag";
 import AccountRows from "@/features/social/components/AccountRows";
 
 const rowCls = "flex w-full items-center min-h-11 gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-ink hover:bg-slate-100";
@@ -78,7 +77,7 @@ export default function AccountMenu({ user, route, onLogout }: { user: User; rou
           </div>
           <div className="my-1 h-px bg-line" />
           <a href={"#" + ROUTES.profile} onClick={close} className={rowCls}><Icon n="user" className="size-5 text-slate-500" />Thông tin của tôi</a>
-          {SOCIAL && <AccountRows accountId={user.id} className={rowCls} onClose={close} />}
+          <AccountRows className={rowCls} onClose={close} />
           <a href={"#" + ROUTES.settings} onClick={close} className={rowCls}><Icon n="settings" className="size-5 text-slate-500" />Cài đặt chung</a>
           <button type="button" onClick={() => setLanguages(!languages)} aria-expanded={languages} className={rowCls}>
             <Icon n="globe" className="size-5 text-slate-500" />Ngôn ngữ

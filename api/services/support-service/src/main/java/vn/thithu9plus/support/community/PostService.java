@@ -33,20 +33,24 @@ public class PostService {
     private static final String SELECT = """
             SELECT p.id, p.author_id, p.content, p.is_locked, p.created_at, p.updated_at, acc.id AS accepted_id,
               (SELECT COUNT(*) FROM community_likes l WHERE l.target_type = 'POST' AND l.target_id = p.id) AS likes,
-              (SELECT COUNT(*) FROM community_answers a WHERE a.post_id = p.id AND a.status = 'VISIBLE') AS answers,
+              (SELECT COUNT(*) FROM community_answers a WHERE a.post_id = p.id AND a.status = 'VISIBLE'
+                 AND a.author_id NOT IN (:hidden)) AS answers,
               (SELECT COUNT(*) FROM community_views w WHERE w.post_id = p.id) AS viewers,
               (SELECT COUNT(*) FROM community_likes l WHERE l.target_type = 'POST' AND l.target_id = p.id AND l.user_id = :me) AS liked,
               (SELECT COUNT(*) FROM community_saves s WHERE s.post_id = p.id AND s.user_id = :me) AS saved
             FROM community_posts p
             LEFT JOIN community_answers acc ON acc.id = p.accepted_answer_id AND acc.status = 'VISIBLE'
-            WHERE p.status = 'VISIBLE'""";
+            WHERE p.status = 'VISIBLE' AND p.author_id NOT IN (:hidden)""";
 
     private final JdbcClient jdbc;
     private final MemberDirectory directory;
     private final FileService files;
     private final NoticeService notices;
+    private final Blocks blocks;
 
-    public PostService(JdbcClient jdbc, MemberDirectory directory, FileService files, NoticeService notices) {
+    public PostService(JdbcClient jdbc, MemberDirectory directory, FileService files, NoticeService notices,
+                       Blocks blocks) {
+        this.blocks = blocks;
         this.jdbc = jdbc;
         this.directory = directory;
         this.files = files;
@@ -59,6 +63,8 @@ public class PostService {
         StringBuilder where = new StringBuilder();
         Map<String, Object> params = new HashMap<>();
         params.put("me", me);
+        params.put("hidden", Blocks.clause(blocks.hiddenFrom(me)));
+        where.append(" AND p.author_id NOT IN (:hidden)");
         if (query.author() != null) {
             where.append(" AND p.author_id = :author");
             params.put("author", query.author());
@@ -113,7 +119,8 @@ public class PostService {
 
     /** The post as this member sees it; 404 when it is gone, hidden or never was. */
     public Views.Post get(long me, long id) {
-        List<Row> rows = jdbc.sql(SELECT + " AND p.id = :id").param("me", me).param("id", id).query(PostService::row).list();
+        List<Row> rows = jdbc.sql(SELECT + " AND p.id = :id").param("me", me).param("id", id)
+                .param("hidden", Blocks.clause(blocks.hiddenFrom(me))).query(PostService::row).list();
         if (rows.isEmpty()) {
             throw missing();
         }
@@ -166,6 +173,12 @@ public class PostService {
                 .param(id).query(Long.class).optional().orElseThrow(PostService::missing);
     }
 
+    private void requireVisible(long me, long author) {
+        if (blocks.hiddenFrom(me).contains(author)) {
+            throw missing();
+        }
+    }
+
     private void requireOwn(Member me, long id) {
         if (authorOf(id) != me.id()) {
             throw new BusinessException(403, "NOT_YOURS", "Bạn chỉ sửa hoặc xóa được bài viết của mình");
@@ -189,6 +202,7 @@ public class PostService {
     @Transactional
     public Views.Post like(Member me, long id, boolean on) {
         long author = authorOf(id);
+        requireVisible(me.id(), author);
         if (on && author == me.id()) {
             throw new BusinessException(400, "OWN_CONTENT", "Bạn không thể tự thích bài viết của mình");
         }
@@ -200,7 +214,7 @@ public class PostService {
 
     @Transactional
     public Views.Post save(Member me, long id, boolean on) {
-        authorOf(id);
+        requireVisible(me.id(), authorOf(id));
         jdbc.sql("DELETE FROM community_saves WHERE user_id = ? AND post_id = ?").params(me.id(), id).update();
         if (on) {
             jdbc.sql("INSERT INTO community_saves (user_id, post_id, created_at) VALUES (?, ?, ?)")

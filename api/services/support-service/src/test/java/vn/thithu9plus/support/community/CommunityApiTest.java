@@ -29,6 +29,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -59,6 +60,8 @@ class CommunityApiTest {
     }
 
     static final Map<Long, Member> ACCOUNTS = new ConcurrentHashMap<>();
+    /** Members who show their profile text to friends only. */
+    static final Set<Long> FRIENDS_ONLY = ConcurrentHashMap.newKeySet();
 
     static class Fake implements MemberDirectory {
         @Override
@@ -83,8 +86,14 @@ class CommunityApiTest {
         }
 
         @Override
-        public About about(long id) {
-            return new About(id == AN ? "Ôn khối A" : null, null, null, null, null);
+        public About about(long id, boolean friend) {
+            boolean shown = id == AN && (friend || !FRIENDS_ONLY.contains(id));
+            return new About(shown ? "Ôn khối A" : null, null, null, null, null);
+        }
+
+        @Override
+        public List<Member> search(String words, int limit) {
+            return ACCOUNTS.values().stream().filter(m -> m.name().contains(words)).toList();
         }
     }
 

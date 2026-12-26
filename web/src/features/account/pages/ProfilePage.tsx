@@ -7,7 +7,6 @@ import { profileApi } from "../api";
 import ProgressOverview from "../components/ProgressOverview";
 import SignInFirst from "../components/SignInFirst";
 import AccountSidebar from "../components/AccountSidebar";
-import { SOCIAL } from "@/features/social/flag";
 
 type Form = { name: string; phone: string; birthDay: string; birthYear: string; language: string; bio: string; visibility: string } & Record<Social, string>;
 type Social = "facebook" | "instagram" | "tiktok" | "threads";
@@ -41,12 +40,9 @@ export default function ProfilePage({ tab = null }: { tab?: string | null }) {
       setForm(f);
     };
     profileApi.get()
-      .then(async (p) => {
-        // a server from before these fields: show what the community preview kept in this browser
-        const kept = (import.meta.env.DEV || import.meta.env.VITE_SOCIAL === "1") && p.bio === undefined
-          ? await import("@/features/social/services/accountSync").then((m) => m.keptProfile(user.id)).catch(() => ({})) : {};
+      .then((p) => {
         fill({ phone: p.phone ?? "", birthDay: p.birthDay ?? "", birthYear: p.birthYear ? String(p.birthYear) : "", language: p.language ?? "vi",
-          bio: p.bio ?? "", visibility: p.visibility ?? "PRIVATE", facebook: p.facebook ?? "", instagram: p.instagram ?? "", tiktok: p.tiktok ?? "", threads: p.threads ?? "", ...kept });
+          bio: p.bio ?? "", visibility: p.visibility ?? "PRIVATE", facebook: p.facebook ?? "", instagram: p.instagram ?? "", tiktok: p.tiktok ?? "", threads: p.threads ?? "" });
       })
       .catch(() => { fill({}); if (active) setMessage({ ok: false, text: "Chưa tải được thông tin bổ sung." }); });
     return () => { active = false; };
@@ -77,14 +73,9 @@ export default function ProfilePage({ tab = null }: { tab?: string | null }) {
         await api.auth.rename({ name: form.name.trim() });
         await refresh();
       }
-      // the community profile shows these to whoever the choice above allows
-      if (import.meta.env.DEV || import.meta.env.VITE_SOCIAL === "1") {
-        const { visibility, bio, birthDay, facebook, instagram, tiktok, threads } = form;
-        void import("@/features/social/services/accountSync").then((m) => m.mirrorProfile({ ...user, name: form.name.trim() }, { visibility, bio: bio.trim(), birthDay, facebook, instagram, tiktok, threads })).catch(() => {});
-      }
       // a server from before these fields answers without them: say so instead of claiming they were kept
       const lost = stored.bio === undefined && !!(form.bio || SOCIALS.some(([k]) => form[k]));
-      setMessage(lost ? { ok: false, text: SOCIAL ? "Máy chủ chưa hỗ trợ tiểu sử và đường liên kết: phần này mới chỉ lưu trên trình duyệt này." : "Máy chủ chưa hỗ trợ tiểu sử và đường liên kết nên phần này chưa được lưu." } : { ok: true, text: "Đã lưu thông tin." });
+      setMessage(lost ? { ok: false, text: "Máy chủ chưa hỗ trợ tiểu sử và đường liên kết nên phần này chưa được lưu." } : { ok: true, text: "Đã lưu thông tin." });
     } catch (err) {
       setMessage({ ok: false, text: err instanceof ApiError ? err.message : "Chưa lưu được. Kiểm tra mạng rồi thử lại." });
     } finally {
@@ -122,7 +113,7 @@ export default function ProfilePage({ tab = null }: { tab?: string | null }) {
                     </label>
                   ))}
                 </div>
-                <p className="mt-1 text-xs text-slate-500">{SOCIAL ? "Người được xem sẽ thấy tiểu sử, đường liên kết và ngày/tháng sinh trên trang thành viên. Số điện thoại, email và năm sinh không bao giờ hiện." : "Hiện chưa có trang hồ sơ công khai hay danh sách bạn bè nên chưa ai khác xem được. Lựa chọn của bạn được lưu để áp dụng sau."}</p>
+                <p className="mt-1 text-xs text-slate-500">Người được xem sẽ thấy tiểu sử và đường liên kết trên trang thành viên. Số điện thoại, email và ngày sinh không bao giờ hiện.</p>
               </fieldset>
               <div className="grid gap-x-3 gap-y-5 sm:grid-cols-2">
                 <div className="sm:col-span-2">{input("Họ và tên", "name", { required: true, maxLength: 255, autoComplete: "name" })}</div>

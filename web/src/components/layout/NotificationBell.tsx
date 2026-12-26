@@ -22,6 +22,12 @@ export default function NotificationBell({ route }: { route: string }) {
     setFeed(null);
     if (user) load();
   }, [user?.id]);
+  // messages and friend requests reach the badge while the page just sits there
+  useEffect(() => {
+    if (!user) return;
+    const timer = setInterval(() => { if (!document.hidden) notifications.feed(user.id).then(setFeed).catch(() => {}); }, 45000);
+    return () => clearInterval(timer);
+  }, [user?.id]);
   // new notices show on the badge as the reader moves around
   useEffect(() => {
     setOpen(false);

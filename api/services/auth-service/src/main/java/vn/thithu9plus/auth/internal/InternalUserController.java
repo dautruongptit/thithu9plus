@@ -1,5 +1,6 @@
 package vn.thithu9plus.auth.internal;
 
+import org.springframework.data.domain.PageRequest;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,7 +33,7 @@ public class InternalUserController {
     public record Picture(String image) {
     }
 
-    /** What the member wrote about themself; all null unless they chose to show it to everyone. */
+    /** What the member wrote about themself; all null unless the viewer is among those they chose to show it to. */
     public record About(String bio, String facebook, String instagram, String tiktok, String threads) {
     }
 
@@ -50,7 +51,24 @@ public class InternalUserController {
 
     @GetMapping
     public List<Member> members(@RequestParam List<Long> ids) {
-        List<User> found = users.findAllById(ids.stream().limit(500).toList());
+        return describe(users.findAllById(ids.stream().limit(500).toList()));
+    }
+
+    /**
+     * Active members whose name contains the words. Names holding an address are left out altogether, so
+     * that nobody can find out whose address is whose.
+     */
+    @GetMapping("/search")
+    public List<Member> search(@RequestParam String q, @RequestParam(defaultValue = "20") int limit) {
+        String words = q.strip();
+        if (words.length() < 2 || words.length() > 50 || words.contains("@")) {
+            return List.of();
+        }
+        List<User> found = users.searchByName(words, PageRequest.of(0, Math.max(1, Math.min(limit, 50))));
+        return describe(found).stream().filter(m -> "ACTIVE".equals(m.status())).toList();
+    }
+
+    private List<Member> describe(List<User> found) {
         if (found.isEmpty()) {
             return List.of();
         }
@@ -68,9 +86,9 @@ public class InternalUserController {
     }
 
     @GetMapping("/{id}/about")
-    public About about(@PathVariable long id) {
+    public About about(@PathVariable long id, @RequestParam(defaultValue = "false") boolean friend) {
         return profiles.findById(id)
-                .filter(p -> "PUBLIC".equals(p.getVisibility()))
+                .filter(p -> "PUBLIC".equals(p.getVisibility()) || (friend && "FRIENDS".equals(p.getVisibility())))
                 .map(p -> new About(p.getBio(), p.getFacebook(), p.getInstagram(), p.getTiktok(), p.getThreads()))
                 .orElse(HIDDEN);
     }

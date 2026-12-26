@@ -101,9 +101,21 @@ public class AuthDirectory implements MemberDirectory {
     }
 
     @Override
-    public About about(long id) {
+    public List<Member> search(String words, int limit) {
         try {
-            About about = client.get().uri("/internal/users/{id}/about", id).retrieve().body(About.class);
+            List<Member> found = client.get().uri("/internal/users/search?q={q}&limit={limit}", words, limit)
+                    .retrieve().body(MEMBERS);
+            return found != null ? found : List.of();
+        } catch (RuntimeException e) {
+            log.warn("auth-service did not answer: {}", e.getMessage());
+            throw new BusinessException(503, "ACCOUNT_CHECK_FAILED", "Chưa tìm được, vui lòng thử lại sau");
+        }
+    }
+
+    @Override
+    public About about(long id, boolean friend) {
+        try {
+            About about = client.get().uri("/internal/users/{id}/about?friend={friend}", id, friend).retrieve().body(About.class);
             return about != null ? about : new About(null, null, null, null, null);
         } catch (RuntimeException e) {
             log.warn("No profile text for member {}: {}", id, e.getMessage());

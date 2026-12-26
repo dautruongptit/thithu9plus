@@ -1,6 +1,5 @@
 import { Suspense, lazy, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Card, Icon } from "@/components/common";
-import { SOCIAL } from "@/features/social/flag";
 import { ago } from "@/lib/notifications";
 import { community, retryImage } from "../api";
 import { paths, useMe, useToast, type Run } from "../hooks";
@@ -14,8 +13,7 @@ import RichContent from "./RichContent";
 import Thread from "./Thread";
 import Toast from "./Toast";
 
-// preview only; spelled out so a build without the flag emits no chunk for it
-const SendQuestion = import.meta.env.DEV || import.meta.env.VITE_SOCIAL === "1" ? lazy(() => import("@/features/social/components/SendQuestion")) : null;
+const SendQuestion = lazy(() => import("@/features/social/components/SendQuestion"));
 
 /** A button in the row under a post. */
 export const postAction = "flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100 lg:min-h-9";
@@ -61,7 +59,7 @@ export function PostMenu({ post, run, quick = true, onChange, onDeleted }: MenuP
       <MoreMenu label="Tùy chọn bài viết">
         {quick && <button type="button" className={menuItem} onClick={save}><Icon n="bookmark" className="size-4" />{post.saved ? "Bỏ lưu" : "Lưu bài viết"}</button>}
         <button type="button" className={menuItem} onClick={() => void shareQuestion(post, run)}><Icon n="share" className="size-4" />Chia sẻ liên kết</button>
-        {SOCIAL && <button type="button" className={menuItem} onClick={() => setSending(true)}><Icon n="mail" className="size-4" />Gửi qua tin nhắn</button>}
+        <button type="button" className={menuItem} onClick={() => setSending(true)}><Icon n="mail" className="size-4" />Gửi qua tin nhắn</button>
         {me.id === post.author.id ? (
           <>
             <a href={"#" + paths.edit(post.id)} className={menuItem}><Icon n="file" className="size-4" />Sửa bài</a>
@@ -69,7 +67,7 @@ export function PostMenu({ post, run, quick = true, onChange, onDeleted }: MenuP
           </>
         ) : <button type="button" className={menuItem} onClick={() => setReporting(true)}><Icon n="flag" className="size-4" />Báo cáo</button>}
       </MoreMenu>
-      {SendQuestion && sending && <Suspense fallback={null}><SendQuestion post={post} run={run} onClose={() => setSending(false)} /></Suspense>}
+      {sending && <Suspense fallback={null}><SendQuestion post={post} run={run} onClose={() => setSending(false)} /></Suspense>}
       {reporting && <ReportDialog onClose={() => setReporting(false)} onSend={(reason, description) => { void run(() => community.report("post", post.id, reason, description), "Đã gửi báo cáo."); setReporting(false); }} />}
       {deleting && (
         <Modal title="Xóa bài viết?" confirm="Xóa" danger onClose={() => setDeleting(false)}

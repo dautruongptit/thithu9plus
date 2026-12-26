@@ -11,7 +11,7 @@ import vn.thithu9plus.support.auth.AuthSupport;
 
 import java.util.Arrays;
 
-/** Every community address, reading included, needs a signed-in member: none can be forgotten. */
+/** Every community, friend and message address, reading included, needs a signed-in member: none can be forgotten. */
 @Configuration
 public class SignInInterceptor implements WebMvcConfigurer, HandlerInterceptor {
 
@@ -25,7 +25,7 @@ public class SignInInterceptor implements WebMvcConfigurer, HandlerInterceptor {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(this).addPathPatterns("/api/support/community/**");
+        registry.addInterceptor(this).addPathPatterns("/api/support/community/**", "/api/support/social/**");
     }
 
     @Override

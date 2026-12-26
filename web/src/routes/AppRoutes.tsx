@@ -9,7 +9,6 @@ import AuthPage, { ResetPasswordPage } from "@/features/auth";
 import SearchPage from "@/features/search";
 import { HistoryPage, NotificationsPage, ProfilePage, SettingsPage } from "@/features/account";
 import HelpPage from "@/features/help";
-import { SOCIAL } from "@/features/social/flag";
 import LegalPage from "@/features/legal/pages/LegalPage";
 import MembersOnly from "@/features/auth/components/MembersOnly";
 
@@ -21,9 +20,7 @@ const UniversitiesPage = lazy(() => import("@/features/universities/pages/Univer
 const UniversityDetailPage = lazy(() => import("@/features/universities/pages/DetailRoute"));
 const AdminPage = lazy(() => import("@/features/admin/pages/AdminPage"));
 const CommunityRoutes = lazy(() => import("@/features/community/CommunityRoutes"));
-// preview only: not even downloadable when the flag is off
-// the flag is spelled out (see social/flag.ts) so a build without it emits no social chunk
-const SocialRoutes = import.meta.env.DEV || import.meta.env.VITE_SOCIAL === "1" ? lazy(() => import("@/features/social/SocialRoutes")) : null;
+const SocialRoutes = lazy(() => import("@/features/social/SocialRoutes"));
 
 function useHashRoute() {
   const get = () => location.hash.replace(/^#/, "") || "/";
@@ -62,8 +59,9 @@ function screen(route: string) {
     return <MainLayout route={route}><MembersOnly title="Cộng đồng"><Suspense fallback={<p role="status" className="py-16 text-center text-slate-500">Đang tải cộng đồng…</p>}><CommunityRoutes route={route} /></Suspense></MembersOnly></MainLayout>;
   }
   const path = route.split("?")[0];
-  if (SocialRoutes && (path === ROUTES.messages || path.startsWith(ROUTES.messages + "/") || path.startsWith(ROUTES.settings + "/"))) {
-    return <MainLayout route={route}><Suspense fallback={<p role="status" className="py-16 text-center text-slate-500">Đang tải…</p>}><SocialRoutes route={route} /></Suspense></MainLayout>;
+  if (path === ROUTES.messages || path.startsWith(ROUTES.messages + "/") || path.startsWith(ROUTES.settings + "/")) {
+    const title = path.startsWith(ROUTES.settings) ? "Quyền riêng tư" : "Tin nhắn";
+    return <MainLayout route={route}><MembersOnly title={title}><Suspense fallback={<p role="status" className="py-16 text-center text-slate-500">Đang tải…</p>}><SocialRoutes route={route} /></Suspense></MembersOnly></MainLayout>;
   }
   if (route.split("?")[0] === ROUTES.review) return <MainLayout route={route}><ReviewPage route={route} /></MainLayout>;
   if (route.split("?")[0] === ROUTES.profile) return <MainLayout route={route}><ProfilePage tab={new URLSearchParams(route.split("?")[1]).get("tab")} /></MainLayout>;

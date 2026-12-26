@@ -1,6 +1,7 @@
 package vn.thithu9plus.support.community;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -20,5 +21,9 @@ public interface MemberDirectory {
     /** The picture as a data address. */
     Optional<String> avatar(long id);
 
-    About about(long id);
+    /** {@code friend}: the viewer is a friend, so what is shown to friends is included. */
+    About about(long id, boolean friend);
+
+    /** Active members whose name contains the words; fails with 503 when auth-service does not answer. */
+    List<Member> search(String words, int limit);
 }

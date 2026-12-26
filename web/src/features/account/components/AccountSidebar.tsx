@@ -4,13 +4,14 @@ import { ROUTES } from "@/routes/routeConfig";
 import type { useAuth } from "@/lib/auth";
 import { ApiError } from "@/lib/api";
 import { saveAvatar, shrink, useAvatar } from "@/lib/avatar";
-import { SOCIAL } from "@/features/social/flag";
 import { socialPaths } from "@/features/social/paths";
 
 const MENU: [string, string, string?][] = [
   ["user", "Thông tin cá nhân", ROUTES.profile],
   ["settings", "Bảo mật", ROUTES.settings],
-  ...(SOCIAL ? [["users", "Bạn bè", socialPaths.friends], ["chat", "Tin nhắn", ROUTES.messages], ["user", "Quyền riêng tư", socialPaths.privacy]] as [string, string, string][] : []),
+  ["users", "Bạn bè", socialPaths.friends],
+  ["chat", "Tin nhắn", ROUTES.messages],
+  ["user", "Quyền riêng tư", socialPaths.privacy],
   ["clock", "Lịch sử thi", ROUTES.history],
   ["trend", "Học tập", `${ROUTES.profile}?tab=hoc-tap`],
   ["bookmark", "Tài liệu yêu thích", ROUTES.docs],

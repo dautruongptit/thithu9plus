@@ -13,18 +13,16 @@ import QuestionPage from "./pages/QuestionPage";
 import SavedPage from "./pages/SavedPage";
 import UserProfilePage from "./pages/UserProfilePage";
 
-// the friends preview; spelled out so a build without the flag emits no chunk for it
-const Social = import.meta.env.DEV || import.meta.env.VITE_SOCIAL === "1" ? lazy(() => import("@/features/social/SocialRoutes")) : null;
+const Social = lazy(() => import("@/features/social/SocialRoutes"));
 
 /** Every address under /hoi-dap. Loaded only when the community is opened; all of it is for members. */
 export default function CommunityRoutes({ route }: { route: string }) {
   const { user, loading } = useAuth();
   const [first, id, last] = route.split("?")[0].slice(ROUTES.qa.length).split("/").filter(Boolean);
-  // friends and the sample members of the preview have their own pages
-  if (Social && (first === "ban-be" || (first === "thanh-vien" && /^m\d+$/.test(id ?? "")))) {
+  if (!user) return <SignIn loading={loading} />;
+  if (first === "ban-be") {
     return <Suspense fallback={<Page title="Cộng đồng"><p role="status" className="py-12 text-center text-sm text-slate-500">Đang tải…</p></Page>}><Social route={route} /></Suspense>;
   }
-  if (!user) return <SignIn loading={loading} />;
   if (first === "cau-hoi" && id) return <QuestionPage key={id} id={id} editing={last === "sua"} />;
   const member = first === "thanh-vien" ? /^u?(\d+)$/.exec(id ?? "")?.[1] : undefined;
   if (member) return <UserProfilePage key={member} userId={Number(member)} />;

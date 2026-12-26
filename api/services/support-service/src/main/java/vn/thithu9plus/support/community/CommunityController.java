@@ -245,12 +245,12 @@ public class CommunityController {
 
     @GetMapping("/overview")
     public Views.Overview overview(@RequestAttribute(SignInInterceptor.USER) long me) {
-        return new Views.Overview(reputation.top(), posts.featured(me));
+        return new Views.Overview(reputation.top(me), posts.featured(me));
     }
 
     @GetMapping("/members/{id}")
-    public Views.Profile member(@PathVariable long id) {
-        return reputation.profile(id);
+    public Views.Profile member(@RequestAttribute(SignInInterceptor.USER) long me, @PathVariable long id) {
+        return reputation.profile(me, id);
     }
 
     @GetMapping("/members/{id}/avatar")

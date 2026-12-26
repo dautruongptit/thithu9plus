@@ -6,7 +6,6 @@ import { api, ApiError } from "@/lib/api";
 import { FormMessage, PasswordChecklist, PasswordField, USERNAME, USERNAME_HINT, passwordProblem } from "@/features/auth/components/fields";
 import SignInFirst from "../components/SignInFirst";
 import AccountSidebar from "../components/AccountSidebar";
-import { SOCIAL } from "@/features/social/flag";
 import { socialPaths } from "@/features/social/paths";
 
 type State = { busy: boolean; error: string | null; info: string | null };
@@ -153,16 +152,14 @@ export default function SettingsPage() {
         <div className="min-w-0 space-y-4">
           <Card as="section" className="p-5 md:px-12 md:py-7"><h2 className="text-lg">Tên đăng nhập</h2><UsernameForm current={user.username ?? null} changeableAt={user.usernameChangeableAt ?? null} onSaved={refresh} /></Card>
           <Card as="section" className="p-5 md:px-12 md:py-7"><h2 className="text-lg">Đổi mật khẩu</h2><PasswordForm admin={user.role === "ADMIN"} /></Card>
-          {SOCIAL && (
-            <Card as="section" className="p-5 md:px-12 md:py-7">
-              <h2 className="text-lg">Quyền riêng tư</h2>
-              <p className="mt-1 text-sm text-slate-500">Hồ sơ cộng đồng, người theo dõi, kết bạn và tin nhắn. Bản xem thử trên trình duyệt này.</p>
-              <div className="mt-3 flex flex-wrap gap-x-5">
-                <a href={"#" + socialPaths.privacy} className="inline-flex min-h-11 items-center text-sm font-bold text-indigo-brand hover:underline">Cài đặt quyền riêng tư</a>
-                <a href={"#" + socialPaths.blocked} className="inline-flex min-h-11 items-center text-sm font-bold text-indigo-brand hover:underline">Danh sách đã chặn</a>
-              </div>
-            </Card>
-          )}
+          <Card as="section" className="p-5 md:px-12 md:py-7">
+            <h2 className="text-lg">Quyền riêng tư</h2>
+            <p className="mt-1 text-sm text-slate-500">Ai xem được hồ sơ và danh sách bạn bè, ai được gửi lời mời kết bạn, những người bạn đã chặn.</p>
+            <div className="mt-3 flex flex-wrap gap-x-5">
+              <a href={"#" + socialPaths.privacy} className="inline-flex min-h-11 items-center text-sm font-bold text-indigo-brand hover:underline">Cài đặt quyền riêng tư</a>
+              <a href={"#" + socialPaths.blocked} className="inline-flex min-h-11 items-center text-sm font-bold text-indigo-brand hover:underline">Danh sách đã chặn</a>
+            </div>
+          </Card>
         </div>
       </div>
     </Page>

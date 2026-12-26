@@ -1,31 +1,28 @@
 import Toast from "@/features/community/components/Toast";
-import { Empty, Paged } from "@/features/community/components/ui";
+import Shell, { Empty, Failed, Loading, Paged } from "@/features/community/components/ui";
 import { useToast } from "@/features/community/hooks";
 import { ago } from "@/lib/notifications";
 import { ROUTES } from "@/routes/routeConfig";
-import Gate from "../components/Gate";
+import { social } from "../api";
 import MemberRow from "../components/MemberRow";
 import { plain } from "../components/buttons";
-import { blockedMembers, unblock } from "../services/blockService";
-import type { CommunityUser, Db } from "../types";
-
-function List({ db, me }: { db: Db; me: CommunityUser }) {
-  const { toast, run } = useToast();
-  const items = blockedMembers(db, me.id);
-  return (
-    <>
-      {items.length === 0 ? <Empty>Bạn chưa chặn ai.</Empty> : (
-        <Paged items={items}>{({ user, at }) => (
-          <MemberRow key={user.id} user={user} note={`Đã chặn ${ago(at).toLowerCase()}`}>
-            <button type="button" onClick={() => run(() => unblock(me, user.id), "Đã bỏ chặn.")} className={plain}>Bỏ chặn</button>
-          </MemberRow>
-        )}</Paged>
-      )}
-      <Toast toast={toast} />
-    </>
-  );
-}
+import { useData } from "../hooks";
+import type { Person } from "../types";
 
 export default function BlockedPage() {
-  return <Gate title="Đã chặn" trail={[["Cài đặt chung", "#" + ROUTES.settings]]}>{(db, me) => <List db={db} me={me!} />}</Gate>;
+  const { toast, run } = useToast();
+  const list = useData<Person[]>("blocks", () => social.blocks());
+  return (
+    <Shell title="Đã chặn" trail={[["Cài đặt chung", "#" + ROUTES.settings]]}>
+      {!list.data ? (list.error ? <Failed message={list.error} retry={() => void list.reload()} /> : <Loading />)
+        : list.data.length === 0 ? <Empty>Bạn chưa chặn ai.</Empty> : (
+          <Paged items={list.data}>{({ member, since }) => (
+            <MemberRow key={member.id} member={member} note={since ? `Đã chặn ${ago(since).toLowerCase()}` : undefined}>
+              <button type="button" onClick={() => void run(async () => { await social.unblock(member.id); await list.reload(); }, "Đã bỏ chặn.")} className={plain}>Bỏ chặn</button>
+            </MemberRow>
+          )}</Paged>
+        )}
+      <Toast toast={toast} />
+    </Shell>
+  );
 }

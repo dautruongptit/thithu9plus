@@ -1,5 +1,6 @@
 package vn.thithu9plus.auth.user;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
@@ -20,4 +21,8 @@ public interface UserRepository extends JpaRepository<User, Long>, JpaSpecificat
     /** Of these users, the ones who have a picture; without loading the pictures. */
     @Query("select a.userId from UserAvatar a where a.userId in :ids")
     List<Long> idsWithAvatar(@Param("ids") Collection<Long> ids);
+
+    /** Case and, on MySQL, accents do not matter. {@code locate} takes the words literally. */
+    @Query("select u from User u where locate(lower(:words), lower(u.name)) > 0 and locate('@', u.name) = 0 order by u.name, u.id")
+    List<User> searchByName(@Param("words") String words, Pageable page);
 }

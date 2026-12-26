@@ -23,11 +23,10 @@ export const paths = {
   mine: `${ROUTES.qa}/cau-hoi-cua-toi`,
   answers: `${ROUTES.qa}/tra-loi-cua-toi`,
   saved: `${ROUTES.qa}/da-luu`,
-  followers: `${ROUTES.qa}/nguoi-theo-doi`,
-  followingMembers: `${ROUTES.qa}/dang-theo-doi-thanh-vien`,
   friends: `${ROUTES.qa}/ban-be`,
   friendRequests: `${ROUTES.qa}/ban-be/loi-moi`,
   suggestions: `${ROUTES.qa}/ban-be/goi-y`,
+  findFriends: `${ROUTES.qa}/ban-be/tim`,
   notifications: `${ROUTES.qa}/thong-bao`,
   moderation: `${ROUTES.qa}/kiem-duyet`,
 };

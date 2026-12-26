@@ -40,10 +40,14 @@ public class FileService {
     private record Stored(long id, long ownerId, String targetType, Long targetId, String name, String type, String storedAs) {
     }
 
+    static final String MESSAGE = "MESSAGE";
+
     private final JdbcClient jdbc;
     private final Path dir;
+    private final Blocks blocks;
 
-    public FileService(JdbcClient jdbc, @Value("${app.upload.dir:uploads}") String uploads) {
+    public FileService(JdbcClient jdbc, Blocks blocks, @Value("${app.upload.dir:uploads}") String uploads) {
+        this.blocks = blocks;
         this.jdbc = jdbc;
         this.dir = Paths.get(uploads, "community").toAbsolutePath().normalize();
     }
@@ -199,16 +203,27 @@ public class FileService {
         return found;
     }
 
-    /** Hidden and deleted posts keep their files from everyone but the owner and administrators. */
+    /**
+     * Hidden and deleted posts keep their files from everyone but the owner and administrators. The
+     * picture of a message is for the two members of the conversation only, administrators included.
+     */
     public Download open(long userId, boolean admin, long fileId) {
         Stored file = jdbc.sql(SELECT + " WHERE id = ?").param(fileId).query(FileService::stored).optional()
-                .filter(f -> f.ownerId() == userId || visible(f) || (admin && f.targetType() != null))
+                .filter(f -> f.ownerId() == userId || (MESSAGE.equals(f.targetType()) ? inMyConversation(userId, f)
+                        : (admin && f.targetType() != null) || (visible(f) && !blocks.between(userId, f.ownerId()))))
                 .orElseThrow(FileService::missing);
         try {
             return new Download(Files.readAllBytes(dir.resolve(file.storedAs())), file.name(), file.type());
         } catch (IOException e) {
             throw missing();
         }
+    }
+
+    private boolean inMyConversation(long userId, Stored file) {
+        return jdbc.sql("""
+                        SELECT COUNT(*) FROM social_messages m JOIN social_conversations c ON c.id = m.conversation_id
+                        WHERE m.id = ? AND m.recalled = FALSE AND (c.user_low = ? OR c.user_high = ?)""")
+                .params(file.targetId(), userId, userId).query(Long.class).single() > 0;
     }
 
     private boolean visible(Stored file) {
