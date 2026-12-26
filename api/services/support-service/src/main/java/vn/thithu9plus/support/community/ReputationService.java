@@ -100,7 +100,7 @@ public class ReputationService {
             badges.add("top");
         }
         // after a block the page only says who it is, so that it can be undone
-        MemberDirectory.About about = blocks.between(me, id) ? new MemberDirectory.About(null, null, null, null, null)
+        MemberDirectory.About about = blocks.between(me, id) ? new MemberDirectory.About(null, null, null, null, null, null)
                 : directory.about(id, me == id || friends.areFriends(me, id));
         return new Views.Profile(member.toAuthor(), member.joinedAt(), totals.points(), badges, about);
     }

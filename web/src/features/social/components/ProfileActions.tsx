@@ -40,6 +40,7 @@ export default function ProfileActions({ member, relation, run, onChange }:
           <button type="button" onClick={() => setReporting(true)} className={menuItem + " text-red-600"}><Icon n="flag" className="size-4" />Báo cáo tài khoản</button>
         </MoreMenu>
       </div>
+      {relation.problem && <p className="mt-2 text-xs text-slate-500">{relation.problem}</p>}
       {blocking && (
         <Modal title={`Chặn ${member.name}?`} confirm="Chặn" danger onClose={() => setBlocking(false)}
           onConfirm={() => { setBlocking(false); void run(async () => onChange(await social.block(member.id)), "Đã chặn."); }}>

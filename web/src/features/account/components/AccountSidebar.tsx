@@ -11,7 +11,6 @@ const MENU: [string, string, string][] = [
   ["settings", "Bảo mật", ROUTES.settings],
   ["users", "Bạn bè", socialPaths.friends],
   ["chat", "Tin nhắn", ROUTES.messages],
-  ["user", "Quyền riêng tư", socialPaths.privacy],
   ["clock", "Lịch sử thi", ROUTES.history],
   ["trend", "Học tập", `${ROUTES.profile}?tab=hoc-tap`],
   ["bookmark", "Tài liệu yêu thích", ROUTES.docs],

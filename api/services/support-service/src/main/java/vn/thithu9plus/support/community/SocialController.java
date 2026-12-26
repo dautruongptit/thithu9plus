@@ -116,16 +116,6 @@ public class SocialController {
         return friends.unblock(me, id);
     }
 
-    @GetMapping("/settings")
-    public Views.Settings settings(@RequestAttribute(SignInInterceptor.USER) long me) {
-        return friends.settings(me);
-    }
-
-    @PutMapping("/settings")
-    public Views.Settings saveSettings(@RequestAttribute(SignInInterceptor.USER) long me, @RequestBody Views.Settings body) {
-        return friends.saveSettings(me, body);
-    }
-
     // ---- messages
 
     @GetMapping("/conversations")

@@ -97,15 +97,22 @@ class InternalUserTest {
         User address = account("tim.kiem@test.local", "tim.kiem@test.local");
 
         jdbc.sql("DELETE FROM user_profiles WHERE user_id = ?").param(an.getId()).update();
-        jdbc.sql("INSERT INTO user_profiles (user_id, phone, bio, visibility) VALUES (?, '0900000000', 'Chỉ bạn bè', 'FRIENDS')")
+        jdbc.sql("""
+                        INSERT INTO user_profiles (user_id, phone, bio, visibility, facebook, birth_day, birth_year)
+                        VALUES (?, '0900000000', 'Ôn thi khối A', 'FRIENDS', 'an.tim', '05/09', 2008)""")
                 .param(an.getId()).update();
         String about = "/internal/users/" + an.getId() + "/about";
-        assertTrue(get(about, "for-tests").body().contains("\"bio\":null"));
+        // the bio is for everyone, the link and the birth date are for the friends chosen
+        String stranger = get(about, "for-tests").body();
+        assertTrue(stranger.contains("Ôn thi khối A"), stranger);
+        assertTrue(stranger.contains("\"birthDate\":null") && stranger.contains("\"facebook\":null"), stranger);
         String shared = get(about + "?friend=true", "for-tests").body();
-        assertTrue(shared.contains("Chỉ bạn bè"), shared);
+        assertTrue(shared.contains("05/09/2008") && shared.contains("an.tim\""), shared);
         assertFalse(shared.contains("0900"), shared);
         jdbc.sql("UPDATE user_profiles SET visibility = 'PRIVATE' WHERE user_id = ?").param(an.getId()).update();
-        assertTrue(get(about + "?friend=true", "for-tests").body().contains("\"bio\":null"));
+        String closed = get(about + "?friend=true", "for-tests").body();
+        assertTrue(closed.contains("Ôn thi khối A"), closed);
+        assertTrue(closed.contains("\"birthDate\":null") && closed.contains("\"facebook\":null"), closed);
 
         assertEquals(401, get("/internal/users/search?q=Tim", null).statusCode());
         String found = get("/internal/users/search?q=" + URLEncoder.encode("tìm", StandardCharsets.UTF_8), "for-tests").body();

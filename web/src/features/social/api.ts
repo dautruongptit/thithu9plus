@@ -1,5 +1,5 @@
 import { request } from "@/lib/api";
-import type { Chat, Conversation, Counts, Message, Person, Relation, Requests, Settings } from "./types";
+import type { Chat, Conversation, Counts, Message, Person, Relation, Requests } from "./types";
 
 const BASE = "/support/social";
 const get = <T>(path: string) => request<T>(BASE + path);
@@ -22,9 +22,6 @@ export const social = {
   block: (userId: number) => send<Relation>("PUT", `/blocks/${userId}`),
   unblock: (userId: number) => send<Relation>("DELETE", `/blocks/${userId}`),
   blocks: () => get<Person[]>("/blocks"),
-
-  settings: () => get<Settings>("/settings"),
-  saveSettings: (settings: Settings) => send<Settings>("PUT", "/settings", settings),
 
   conversations: () => get<Conversation[]>("/conversations"),
   open: (userId: number) => send<{ id: number }>("PUT", `/conversations/with/${userId}`),

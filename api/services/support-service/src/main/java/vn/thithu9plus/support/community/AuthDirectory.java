@@ -116,10 +116,10 @@ public class AuthDirectory implements MemberDirectory {
     public About about(long id, boolean friend) {
         try {
             About about = client.get().uri("/internal/users/{id}/about?friend={friend}", id, friend).retrieve().body(About.class);
-            return about != null ? about : new About(null, null, null, null, null);
+            return about != null ? about : new About(null, null, null, null, null, null);
         } catch (RuntimeException e) {
             log.warn("No profile text for member {}: {}", id, e.getMessage());
-            return new About(null, null, null, null, null);
+            return new About(null, null, null, null, null, null);
         }
     }
 }

@@ -147,7 +147,7 @@ class SocialApiTest {
                 {"GET", "/counts"}, {"GET", "/members?q=an"}, {"GET", "/members/1"}, {"GET", "/friends"}, {"DELETE", "/friends/1"},
                 {"GET", "/requests"}, {"GET", "/suggestions"}, {"PUT", "/requests/1"}, {"DELETE", "/requests/1"},
                 {"POST", "/requests/1/accept"}, {"POST", "/requests/1/decline"}, {"GET", "/blocks"}, {"PUT", "/blocks/1"},
-                {"DELETE", "/blocks/1"}, {"GET", "/settings"}, {"PUT", "/settings"}, {"GET", "/conversations"},
+                {"DELETE", "/blocks/1"}, {"GET", "/conversations"},
                 {"PUT", "/conversations/with/1"}, {"GET", "/conversations/1"}, {"POST", "/conversations/1/messages"},
                 {"POST", "/conversations/1/read"}, {"PUT", "/conversations/1/state"}, {"POST", "/messages/1/recall"},
                 {"DELETE", "/messages/1"}}) {
@@ -194,23 +194,15 @@ class SocialApiTest {
     }
 
     @Test
-    void privacyChoicesAndSuggestions() throws Exception {
-        assertEquals("friends", get(AN, "/settings").path("friendList").asText());
-        assertEquals("INVALID_SETTING", send(AN, "PUT", SOCIAL + "/settings",
-                Map.of("friendList", "all", "friendRequests", "everyone", "suggest", true)).code());
-
+    void friendListsSuggestionsAndWhatAPageShows() throws Exception {
         befriend(AN, BINH);
+        // a friend list is for friends; nothing keeps requests or messages away
         assertEquals("PRIVATE_LIST", send(CHI, "GET", SOCIAL + "/friends?user=" + AN, null).code());
         assertEquals(1, get(BINH, "/friends?user=" + AN).size());
-        ok(AN, "PUT", SOCIAL + "/settings", Map.of("friendList", "everyone", "friendRequests", "nobody", "suggest", true));
-        assertEquals(1, get(CHI, "/friends?user=" + AN).size());
-        assertEquals("REFUSED", send(CHI, "PUT", SOCIAL + "/requests/" + AN, null).code());
-        assertTrue(get(CHI, "/members/" + AN).path("problem").asText().contains("không nhận lời mời"));
-        ok(AN, "PUT", SOCIAL + "/settings", Map.of("friendList", "me", "friendRequests", "friends-of-friends", "suggest", true));
-        assertEquals(403, send(BINH, "GET", SOCIAL + "/friends?user=" + AN, null).status());
-        assertEquals("REFUSED", send(CHI, "PUT", SOCIAL + "/requests/" + AN, null).code());
+        assertTrue(get(CHI, "/members/" + AN).path("problem").isNull());
+        say(CHI, talk(CHI, AN), "Chào An");
 
-        // with a friend in common the request goes through, and that friend's friend is suggested first
+        // a friend's friend is suggested first
         befriend(CHI, BINH);
         post(DUNG, "Mình mới vào, chào mọi người");
         JsonNode offered = get(CHI, "/suggestions");
@@ -218,14 +210,16 @@ class SocialApiTest {
         assertEquals(1, offered.get(0).path("mutualCount").asInt());
         assertEquals(DUNG, offered.get(1).path("member").path("id").asLong());
         assertEquals("Bình", get(CHI, "/members/" + AN).path("mutualNames").get(0).asText());
-        ok(DUNG, "PUT", SOCIAL + "/settings", Map.of("friendList", "friends", "friendRequests", "everyone", "suggest", false));
-        assertEquals(1, get(CHI, "/suggestions").size());
         assertEquals("sent", social(CHI, "PUT", "/requests/" + AN).path("state").asText());
 
-        // what is shown to friends only
+        // the bio is for everyone; links and the birth date only for those the member chose
         CommunityApiTest.FRIENDS_ONLY.add(AN);
-        assertEquals("Ôn khối A", ok(BINH, "GET", COMMUNITY + "/members/" + AN, null).path("about").path("bio").asText());
-        assertTrue(ok(DUNG, "GET", COMMUNITY + "/members/" + AN, null).path("about").path("bio").isNull());
+        JsonNode friendSees = ok(BINH, "GET", COMMUNITY + "/members/" + AN, null).path("about");
+        assertEquals("05/09/2008", friendSees.path("birthDate").asText());
+        assertEquals("an.nguyen", friendSees.path("facebook").asText());
+        JsonNode othersSee = ok(DUNG, "GET", COMMUNITY + "/members/" + AN, null).path("about");
+        assertEquals("Ôn khối A", othersSee.path("bio").asText());
+        assertTrue(othersSee.path("birthDate").isNull() && othersSee.path("facebook").isNull(), othersSee.toString());
     }
 
     @Test
@@ -378,6 +372,25 @@ class SocialApiTest {
         social(BINH, "POST", "/conversations/" + second + "/read");
         ok(BINH, "PUT", SOCIAL + "/conversations/" + second + "/state", Map.of("unread", true));
         assertEquals(1, get(BINH, "/counts").path("messages").asInt());
+    }
+
+    @Test
+    void onlyAccountsInUseCanBeReached() throws Exception {
+        long conversation = talk(AN, CHI);
+        say(AN, conversation, "Chào Chi");
+        social(DUNG, "PUT", "/requests/" + BINH);
+        for (String status : new String[]{"SUSPENDED", "LOCKED"}) {
+            account(CHI, "Chi", status);
+            account(DUNG, "Dũng", status);
+            assertEquals("UNAVAILABLE", send(AN, "PUT", SOCIAL + "/requests/" + CHI, null).code());
+            assertEquals("UNAVAILABLE", send(BINH, "PUT", SOCIAL + "/conversations/with/" + CHI, null).code());
+            assertEquals("UNAVAILABLE", send(AN, "POST", SOCIAL + "/conversations/" + conversation + "/messages", Map.of("text", "x")).code());
+            assertEquals("UNAVAILABLE", send(BINH, "POST", SOCIAL + "/requests/" + DUNG + "/accept", null).code());
+            assertTrue(get(AN, "/members/" + CHI).path("problem").asText().contains("không nhận"));
+            // what was said stays readable, and the answer does not tell why nothing can be sent
+            String chat = get(AN, "/conversations/" + conversation).toString();
+            assertTrue(chat.contains("Chào Chi") && chat.contains("không nhận") && !chat.contains(status), chat);
+        }
     }
 
     @Test

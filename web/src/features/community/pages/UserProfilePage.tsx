@@ -1,6 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from "react";
 import { Card, Chip, Icon } from "@/components/common";
-import { socialPaths } from "@/features/social/paths";
 import { ROUTES } from "@/routes/routeConfig";
 import { community, messageOf } from "../api";
 import { BADGES } from "../badges";
@@ -16,12 +15,13 @@ const Friendship = lazy(() => import("@/features/social/components/ProfileSectio
 /** Each account: the field, its name and the address it opens. */
 const SOCIALS = [["facebook", "Facebook", "facebook.com/"], ["instagram", "Instagram", "instagram.com/"], ["tiktok", "TikTok", "tiktok.com/@"], ["threads", "Threads", "threads.net/@"]] as const;
 
-/** What the member wrote on their account page; the server leaves it out unless they show it to everyone. */
+/** What the member wrote on their account page. The server sends links and birth date only to those they chose. */
 function About({ about }: { about: Profile["about"] }) {
   const links = SOCIALS.filter(([key]) => about[key]);
   return (
     <div className="mt-3 space-y-2 text-sm text-slate-600">
-      {about.bio ? <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{about.bio}</p> : !links.length && <p>Chưa có giới thiệu.</p>}
+      {about.bio ? <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{about.bio}</p> : !links.length && !about.birthDate && <p>Chưa có giới thiệu.</p>}
+      {about.birthDate && <p className="flex items-center gap-2"><Icon n="cal" className="size-4" />Ngày sinh: {about.birthDate}</p>}
       {links.length > 0 && (
         <ul>
           {links.map(([key, name, prefix]) => (
@@ -66,7 +66,6 @@ export default function UserProfilePage({ userId }: { userId: number }) {
         {own ? (
           <div className="mt-3 flex flex-wrap gap-2">
             <a href={"#" + ROUTES.profile} className={action}><Icon n="user" className="size-3.5" />Sửa thông tin cá nhân</a>
-            <a href={"#" + socialPaths.privacy} className={action}><Icon n="settings" className="size-3.5" />Quyền riêng tư</a>
           </div>
         ) : <Suspense fallback={null}><Friendship member={user} onBlockChange={() => { load(); feed.retry(); }} /></Suspense>}
       </Card>

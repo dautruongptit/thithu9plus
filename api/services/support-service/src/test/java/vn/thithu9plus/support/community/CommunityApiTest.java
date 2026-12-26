@@ -87,8 +87,11 @@ class CommunityApiTest {
 
         @Override
         public About about(long id, boolean friend) {
-            boolean shown = id == AN && (friend || !FRIENDS_ONLY.contains(id));
-            return new About(shown ? "Ôn khối A" : null, null, null, null, null);
+            if (id != AN) {
+                return new About(null, null, null, null, null, null);
+            }
+            boolean chosen = friend || !FRIENDS_ONLY.contains(id);
+            return new About("Ôn khối A", chosen ? "an.nguyen" : null, null, null, null, chosen ? "05/09/2008" : null);
         }
 
         @Override

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import vn.thithu9plus.auth.profile.UserAvatar;
 import vn.thithu9plus.auth.profile.UserAvatarRepository;
+import vn.thithu9plus.auth.profile.UserProfile;
 import vn.thithu9plus.auth.profile.UserProfileRepository;
 import vn.thithu9plus.auth.user.Role;
 import vn.thithu9plus.auth.user.User;
@@ -20,7 +21,8 @@ import java.util.Set;
 
 /**
  * What other services may know about members. Guarded by x-internal-token (InternalTokenFilter) and
- * never forwarded by the gateway. No email, phone number or birthday ever leaves through here.
+ * never forwarded by the gateway. No email or phone number ever leaves through here; the birth date only
+ * for those the member chose.
  */
 @RestController
 @RequestMapping("/internal/users")
@@ -33,11 +35,11 @@ public class InternalUserController {
     public record Picture(String image) {
     }
 
-    /** What the member wrote about themself; all null unless the viewer is among those they chose to show it to. */
-    public record About(String bio, String facebook, String instagram, String tiktok, String threads) {
+    /** The bio is for every member; links and birth date are null unless the viewer is among those chosen. */
+    public record About(String bio, String facebook, String instagram, String tiktok, String threads, String birthDate) {
     }
 
-    private static final About HIDDEN = new About(null, null, null, null, null);
+    private static final About NOTHING = new About(null, null, null, null, null, null);
 
     private final UserRepository users;
     private final UserAvatarRepository avatars;
@@ -87,10 +89,20 @@ public class InternalUserController {
 
     @GetMapping("/{id}/about")
     public About about(@PathVariable long id, @RequestParam(defaultValue = "false") boolean friend) {
-        return profiles.findById(id)
-                .filter(p -> "PUBLIC".equals(p.getVisibility()) || (friend && "FRIENDS".equals(p.getVisibility())))
-                .map(p -> new About(p.getBio(), p.getFacebook(), p.getInstagram(), p.getTiktok(), p.getThreads()))
-                .orElse(HIDDEN);
+        return profiles.findById(id).map(p -> {
+            boolean chosen = "PUBLIC".equals(p.getVisibility()) || (friend && "FRIENDS".equals(p.getVisibility()));
+            return chosen
+                    ? new About(p.getBio(), p.getFacebook(), p.getInstagram(), p.getTiktok(), p.getThreads(), birthDate(p))
+                    : new About(p.getBio(), null, null, null, null, null);
+        }).orElse(NOTHING);
+    }
+
+    /** dd/MM/yyyy, or dd/MM when no year was given. */
+    private static String birthDate(UserProfile p) {
+        if (p.getBirthDay() == null) {
+            return null;
+        }
+        return p.getBirthYear() == null ? p.getBirthDay() : p.getBirthDay() + "/" + p.getBirthYear();
     }
 
     /** Some accounts carry an address as their name; that must not be shown to other members. */

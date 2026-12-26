@@ -7,9 +7,6 @@ export type Relation = { state: RelationState; blockedByMe: boolean; mutualCount
 export type Person = { member: Member; since: string | null; mutualCount: number; state: RelationState | null };
 export type Requests = { received: Person[]; sent: Person[] };
 
-export type Audience = "everyone" | "friends" | "me";
-export type RequestFrom = "everyone" | "friends-of-friends" | "nobody";
-export type Settings = { friendList: Audience; friendRequests: RequestFrom; suggest: boolean };
 export type Counts = { requests: number; messages: number };
 
 export type Message = {

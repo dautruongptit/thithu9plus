@@ -24,7 +24,7 @@ export type Overview = { top: { member: Member; points: number }[]; featured: { 
 export type Profile = {
   member: Member; joinedAt: string; points: number; badges: string[];
   /** Filled only when the member shows their profile to everyone. */
-  about: { bio: string | null; facebook: string | null; instagram: string | null; tiktok: string | null; threads: string | null };
+  about: { bio: string | null; facebook: string | null; instagram: string | null; tiktok: string | null; threads: string | null; birthDate: string | null };
 };
 export type CommunityNotice = { id: number; message: string; link: string; createdAt: string; unread: boolean };
 

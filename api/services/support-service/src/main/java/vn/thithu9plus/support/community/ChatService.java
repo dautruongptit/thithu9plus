@@ -83,6 +83,11 @@ public class ChatService {
                 .orElseThrow(() -> new BusinessException(404, "CONVERSATION_NOT_FOUND", "Không tìm thấy cuộc trò chuyện"));
     }
 
+    /** Old messages stay readable, but nothing new goes to an account that is not in use. */
+    private static boolean reachable(Map<Long, Member> members, long id) {
+        return members.get(id) == null || members.get(id).active();
+    }
+
     private Long existing(long low, long high) {
         return jdbc.sql("SELECT id FROM social_conversations WHERE user_low = ? AND user_high = ?")
                 .params(low, high).query(Long.class).optional().orElse(null);
@@ -100,9 +105,7 @@ public class ChatService {
             return id;
         }
         access.writer(me);
-        if (directory.fresh(other).isEmpty()) {
-            throw new BusinessException(404, "MEMBER_NOT_FOUND", "Không tìm thấy thành viên này");
-        }
+        friends.requireActive(other);
         if (blocks.between(me, other)) {
             throw new BusinessException(403, "BLOCKED", "Không thể nhắn tin cho thành viên này");
         }
@@ -241,8 +244,9 @@ public class ChatService {
         State mine = state(id, me);
         boolean blocked = blocks.between(me, other);
         Map<Long, Member> members = directory.members(List.of(other));
-        return new Views.Chat(id, author(members, other), mine.pinned(),
-                blocked ? "Không thể nhắn tin vì một bên đã chặn bên kia" : null, blocks.by(me, other),
+        String problem = blocked ? "Không thể nhắn tin vì một bên đã chặn bên kia"
+                : reachable(members, other) ? null : FriendService.UNAVAILABLE;
+        return new Views.Chat(id, author(members, other), mine.pinned(), problem, blocks.by(me, other),
                 blocked ? 0 : state(id, other).readId(), views(me, rows), more);
     }
 
@@ -312,6 +316,9 @@ public class ChatService {
         long other = talk.other(me.id());
         if (blocks.between(me.id(), other)) {
             throw new BusinessException(403, "BLOCKED", "Không thể nhắn tin vì một bên đã chặn bên kia");
+        }
+        if (!reachable(directory.members(List.of(other)), other)) {
+            throw new BusinessException(403, "UNAVAILABLE", FriendService.UNAVAILABLE);
         }
         String text = raw == null ? "" : raw.strip();
         if (text.isEmpty() && fileId == null && postId == null) {

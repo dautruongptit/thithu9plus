@@ -53,7 +53,7 @@ function screen(route: string) {
   }
   const path = route.split("?")[0];
   if (path === ROUTES.messages || path.startsWith(ROUTES.messages + "/") || path.startsWith(ROUTES.settings + "/")) {
-    const title = path.startsWith(ROUTES.settings) ? "Quyền riêng tư" : "Tin nhắn";
+    const title = path.startsWith(ROUTES.settings) ? "Danh sách đã chặn" : "Tin nhắn";
     return <MainLayout route={route}><MembersOnly title={title}><Suspense fallback={<p role="status" className="py-16 text-center text-slate-500">Đang tải…</p>}><SocialRoutes route={route} /></Suspense></MembersOnly></MainLayout>;
   }
   if (route.split("?")[0] === ROUTES.review) return <MainLayout route={route}><ReviewPage route={route} /></MainLayout>;

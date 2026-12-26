@@ -66,9 +66,6 @@ public final class Views {
 
     // ---- friends and messages
 
-    public record Settings(String friendList, String friendRequests, boolean suggest) {
-    }
-
     /** {@code state}: self, none, sent, received, friends or blocked. {@code problem}: why no request can be sent. */
     public record Relation(String state, boolean blockedByMe, int mutualCount, List<String> mutualNames, String problem) {
     }

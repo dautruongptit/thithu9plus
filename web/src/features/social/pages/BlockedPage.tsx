@@ -1,19 +1,19 @@
 import Toast from "@/features/community/components/Toast";
 import Shell, { Empty, Failed, Loading, Paged } from "@/features/community/components/ui";
-import { useToast } from "@/features/community/hooks";
+import { paths, useToast } from "@/features/community/hooks";
 import { ago } from "@/lib/notifications";
-import { ROUTES } from "@/routes/routeConfig";
 import { social } from "../api";
 import MemberRow from "../components/MemberRow";
 import { plain } from "../components/buttons";
 import { useData } from "../hooks";
+import { socialPaths } from "../paths";
 import type { Person } from "../types";
 
 export default function BlockedPage() {
   const { toast, run } = useToast();
   const list = useData<Person[]>("blocks", () => social.blocks());
   return (
-    <Shell title="Đã chặn" trail={[["Cài đặt chung", "#" + ROUTES.settings]]}>
+    <Shell title="Đã chặn" trail={[["Cộng đồng", "#" + paths.home], ["Bạn bè", "#" + socialPaths.friends]]}>
       {!list.data ? (list.error ? <Failed message={list.error} retry={() => void list.reload()} /> : <Loading />)
         : list.data.length === 0 ? <Empty>Bạn chưa chặn ai.</Empty> : (
           <Paged items={list.data}>{({ member, since }) => (

@@ -10,6 +10,7 @@ import MemberRow from "../components/MemberRow";
 import MessageButton from "../components/MessageButton";
 import { POLL } from "../config";
 import { useData } from "../hooks";
+import { socialPaths } from "../paths";
 import type { Person, RelationState, Requests } from "../types";
 
 export type FriendsTab = "friends" | "requests" | "suggestions" | "find";
@@ -131,6 +132,7 @@ export default function FriendsPage({ tab, ownerId }: { tab: FriendsTab; ownerId
       )}
       {tab === "suggestions" && <Suggestions run={run} />}
       {tab === "find" && <Find run={run} />}
+      <a href={"#" + socialPaths.blocked} className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-indigo-brand hover:underline">Danh sách đã chặn</a>
       <Toast toast={toast} />
     </Shell>
   );

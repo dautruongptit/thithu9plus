@@ -8,8 +8,8 @@ import java.util.Optional;
 /** Names, pictures and account status, all owned by auth-service. */
 public interface MemberDirectory {
 
-    /** What the member chose to show to everyone; fields are null otherwise. */
-    record About(String bio, String facebook, String instagram, String tiktok, String threads) {
+    /** The bio is for every member; links and birth date are null unless the viewer is among those chosen. */
+    record About(String bio, String facebook, String instagram, String tiktok, String threads, String birthDate) {
     }
 
     /** May answer from a short cache. Members it cannot learn about are simply missing. */

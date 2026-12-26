@@ -19,7 +19,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/** Friends, friend requests, blocking, the privacy choices that go with them, and finding members. */
+/** Friends, friend requests, blocking and finding members. */
 @Service
 public class FriendService {
 
@@ -27,9 +27,8 @@ public class FriendService {
     static final int REQUESTS_PER_DAY = 50;
     private static final int MAX_LIST = 500;
     private static final int MAX_FOUND = 20;
-    private static final Set<String> AUDIENCES = Set.of("everyone", "friends", "me");
-    private static final Set<String> REQUESTERS = Set.of("everyone", "friends-of-friends", "nobody");
-    private static final Views.Settings DEFAULTS = new Views.Settings("friends", "everyone", true);
+    /** Anyone may befriend or write to anyone whose account is in use; the words do not say why one is not. */
+    static final String UNAVAILABLE = "Tài khoản này hiện không nhận lời mời kết bạn hay tin nhắn";
 
     private record Pair(long requesterId, boolean accepted, Instant updatedAt) {
     }
@@ -107,41 +106,6 @@ public class FriendService {
         return shared;
     }
 
-    // ---- privacy
-
-    private static Views.Settings settingsRow(java.sql.ResultSet rs) throws java.sql.SQLException {
-        return new Views.Settings(rs.getString("friend_list"), rs.getString("friend_requests"), rs.getBoolean("suggest"));
-    }
-
-    public Views.Settings settings(long userId) {
-        return jdbc.sql("SELECT friend_list, friend_requests, suggest FROM social_settings WHERE user_id = ?")
-                .param(userId).query((rs, i) -> settingsRow(rs)).optional().orElse(DEFAULTS);
-    }
-
-    private Map<Long, Views.Settings> settingsOf(Collection<Long> ids) {
-        Map<Long, Views.Settings> found = new HashMap<>();
-        if (!ids.isEmpty()) {
-            jdbc.sql("SELECT user_id, friend_list, friend_requests, suggest FROM social_settings WHERE user_id IN (:ids)")
-                    .param("ids", ids)
-                    .query(rs -> {
-                        found.put(rs.getLong("user_id"), settingsRow(rs));
-                    });
-        }
-        return found;
-    }
-
-    @Transactional
-    public Views.Settings saveSettings(long userId, Views.Settings wanted) {
-        if (wanted == null || wanted.friendList() == null || wanted.friendRequests() == null
-                || !AUDIENCES.contains(wanted.friendList()) || !REQUESTERS.contains(wanted.friendRequests())) {
-            throw new BusinessException(400, "INVALID_SETTING", "Lựa chọn không hợp lệ");
-        }
-        jdbc.sql("DELETE FROM social_settings WHERE user_id = ?").param(userId).update();
-        jdbc.sql("INSERT INTO social_settings (user_id, friend_list, friend_requests, suggest) VALUES (?, ?, ?, ?)")
-                .params(userId, wanted.friendList(), wanted.friendRequests(), wanted.suggest()).update();
-        return wanted;
-    }
-
     // ---- where two members stand
 
     private static String relation(long me, Pair pair) {
@@ -149,17 +113,6 @@ public class FriendService {
             return "none";
         }
         return pair.accepted() ? "friends" : pair.requesterId() == me ? "sent" : "received";
-    }
-
-    /** Why {@code me} may not send this member a friend request, or null. */
-    private static String refusal(Views.Settings theirs, boolean hasMutual) {
-        if ("nobody".equals(theirs.friendRequests())) {
-            return "Thành viên này không nhận lời mời kết bạn";
-        }
-        if ("friends-of-friends".equals(theirs.friendRequests()) && !hasMutual) {
-            return "Thành viên này chỉ nhận lời mời từ bạn của bạn bè";
-        }
-        return null;
     }
 
     /** What the buttons on someone's page need. A member who blocked the viewer looks like nobody. */
@@ -173,9 +126,12 @@ public class FriendService {
         }
         String relation = relation(me, between(me, other));
         List<Long> shared = mutual(me, List.of(other)).getOrDefault(other, List.of());
-        Map<Long, Member> members = directory.members(shared.stream().limit(3).toList());
+        List<Long> wanted = new ArrayList<>(shared.stream().limit(3).toList());
+        wanted.add(other);
+        Map<Long, Member> members = directory.members(wanted);
         List<String> names = shared.stream().limit(3).map(members::get).filter(Objects::nonNull).map(Member::name).toList();
-        String problem = "none".equals(relation) ? refusal(settings(other), !shared.isEmpty()) : null;
+        boolean reachable = members.get(other) == null || members.get(other).active();
+        String problem = !reachable && ("none".equals(relation) || "received".equals(relation)) ? UNAVAILABLE : null;
         return new Views.Relation(relation, false, shared.size(), names, problem);
     }
 
@@ -194,15 +150,10 @@ public class FriendService {
         }).toList();
     }
 
-    /** A member's friends, newest first; 403 when they keep the list to themself. */
+    /** A member's friends, newest first. Another member's list is for their friends only. */
     public List<Views.Person> friends(long me, long owner) {
-        if (me != owner) {
-            String audience = settings(owner).friendList();
-            boolean allowed = !blocks.between(me, owner)
-                    && ("everyone".equals(audience) || ("friends".equals(audience) && areFriends(me, owner)));
-            if (!allowed) {
-                throw new BusinessException(403, "PRIVATE_LIST", "Danh sách bạn bè này ở chế độ riêng tư");
-            }
+        if (me != owner && (blocks.between(me, owner) || !areFriends(me, owner))) {
+            throw new BusinessException(403, "PRIVATE_LIST", "Chỉ bạn bè mới xem được danh sách này");
         }
         Set<Long> hidden = blocks.around(me);
         List<Tie> friends = ties(owner).stream().filter(t -> t.accepted() && !hidden.contains(t.otherId()))
@@ -249,12 +200,7 @@ public class FriendService {
         candidates.removeAll(skip);
 
         Map<Long, List<Long>> shared = mutual(me, candidates);
-        Map<Long, Views.Settings> theirs = settingsOf(candidates);
         List<Long> offered = candidates.stream()
-                .filter(id -> {
-                    Views.Settings settings = theirs.getOrDefault(id, DEFAULTS);
-                    return settings.suggest() && refusal(settings, shared.containsKey(id)) == null;
-                })
                 .sorted(Comparator.comparingInt((Long id) -> -shared.getOrDefault(id, List.of()).size()))
                 .limit(30).toList();
         Map<Long, Member> members = directory.members(offered);
@@ -304,6 +250,15 @@ public class FriendService {
                 .params(userId, kind, Db.at(now)).update();
     }
 
+    /** There is such a member and their account is in use. */
+    void requireActive(long id) {
+        Member member = directory.fresh(id)
+                .orElseThrow(() -> new BusinessException(404, "MEMBER_NOT_FOUND", "Không tìm thấy thành viên này"));
+        if (!member.active()) {
+            throw new BusinessException(403, "UNAVAILABLE", UNAVAILABLE);
+        }
+    }
+
     private void requireMember(long id) {
         if (directory.fresh(id).isEmpty()) {
             throw new BusinessException(404, "MEMBER_NOT_FOUND", "Không tìm thấy thành viên này");
@@ -315,7 +270,7 @@ public class FriendService {
         if (me.id() == other) {
             throw new BusinessException(400, "OWN_ACCOUNT", "Bạn không thể tự kết bạn với mình");
         }
-        requireMember(other);
+        requireActive(other);
         if (blocks.between(me.id(), other)) {
             throw new BusinessException(403, "BLOCKED", "Không thể kết bạn với thành viên này");
         }
@@ -323,10 +278,6 @@ public class FriendService {
         if (existing != null) {
             throw new BusinessException(409, "ALREADY", existing.accepted() ? "Hai bạn đã là bạn bè"
                     : existing.requesterId() == me.id() ? "Bạn đã gửi lời mời rồi" : "Người này đã gửi lời mời cho bạn, hãy chấp nhận");
-        }
-        String problem = refusal(settings(other), mutual(me.id(), List.of(other)).containsKey(other));
-        if (problem != null) {
-            throw new BusinessException(403, "REFUSED", problem);
         }
         attempt(me.id(), "REQUEST", REQUESTS_PER_HOUR, REQUESTS_PER_DAY);
         var now = Db.now();
@@ -367,6 +318,7 @@ public class FriendService {
 
     @Transactional
     public Views.Relation accept(Member me, long other) {
+        requireActive(other);
         int updated = jdbc.sql("""
                         UPDATE social_friendships SET status = 'ACCEPTED', updated_at = ?
                         WHERE user_low = ? AND user_high = ? AND status = 'PENDING' AND requester_id = ?""")

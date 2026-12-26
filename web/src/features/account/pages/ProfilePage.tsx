@@ -104,7 +104,7 @@ export default function ProfilePage({ tab = null }: { tab?: string | null }) {
             <p className="mt-1 text-sm text-slate-500">Cập nhật thông tin cá nhân để đồng bộ dữ liệu thi thử.</p>
             <form onSubmit={submit} className="mt-4 border-t border-line pt-4">
               <fieldset className="mb-7">
-                <legend className="text-xs font-semibold text-slate-600">Ai xem được thông tin này</legend>
+                <legend className="text-xs font-semibold text-slate-600">Ai xem được đường liên kết và ngày sinh</legend>
                 <div className="mt-1 flex flex-wrap gap-2">
                   {VISIBILITY.map(([value, label, icon]) => (
                     <label key={value} className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-indigo-300 lg:min-h-9 ${form?.visibility === value ? "border-indigo-brand bg-indigo-50 font-bold text-indigo-brand" : "border-line bg-white"}`}>
@@ -113,7 +113,7 @@ export default function ProfilePage({ tab = null }: { tab?: string | null }) {
                     </label>
                   ))}
                 </div>
-                <p className="mt-1 text-xs text-slate-500">Người được xem sẽ thấy tiểu sử và đường liên kết trên trang thành viên. Số điện thoại, email và ngày sinh không bao giờ hiện.</p>
+                <p className="mt-1 text-xs text-slate-500">Tiểu sử thì thành viên nào cũng xem được. Số điện thoại và email không bao giờ hiện cho người khác.</p>
               </fieldset>
               <div className="grid gap-x-3 gap-y-5 sm:grid-cols-2">
                 <div className="sm:col-span-2">{input("Họ và tên", "name", { required: true, maxLength: 255, autoComplete: "name" })}</div>

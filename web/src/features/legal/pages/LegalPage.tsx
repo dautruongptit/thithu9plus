@@ -53,7 +53,9 @@ const DOCS: Record<LegalKind, { title: string; intro: string; sections: Section[
         "Không bán dữ liệu của bạn và không dùng để quảng cáo.",
       ] },
       { title: "3. Ai xem được", points: [
-        "Email, số điện thoại và ngày sinh không hiển thị công khai.",
+        "Email và số điện thoại không hiển thị cho người khác.",
+        "Người đã đăng nhập xem được tiểu sử của bạn.",
+        "Đường liên kết và ngày sinh chỉ hiện khi bạn chọn Công khai, hoặc Bạn bè (với người đã kết bạn), ở mục Hồ sơ cá nhân.",
         "Người đã đăng nhập xem được tên, ảnh đại diện và nội dung bạn đăng ở cộng đồng.",
         "Quản trị viên xem được thông tin tài khoản để hỗ trợ và xử lý vi phạm.",
       ] },
