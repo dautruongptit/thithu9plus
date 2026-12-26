@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Card, Crumbs, Page } from "@/components/common";
+import { Icon, Card, Crumbs, Page } from "@/components/common";
 import { ROUTES } from "@/routes/routeConfig";
 import { useAuth } from "@/lib/auth";
 import { api, ApiError } from "@/lib/api";
@@ -65,11 +65,6 @@ function UsernameForm({ current, changeableAt, onSaved }: { current: string | nu
   return (
     <form onSubmit={submit} noValidate className="mt-4 grid gap-3 border-t border-line pt-4 sm:grid-cols-2 [&_label]:mb-1 [&_label]:text-xs [&_label]:font-semibold [&_label]:text-slate-600 [&_input]:h-11 [&_input]:rounded-lg [&_input]:bg-white">
       <p className="text-sm sm:col-span-2">{current ? <>Tên đang dùng: <b className="[overflow-wrap:anywhere]">{current}</b></> : "Chưa đặt tên đăng nhập."}</p>
-      <p className="text-xs text-slate-500 sm:col-span-2">
-        {wait ? <>Bạn đổi lại được từ ngày <b className="text-ink">{wait}</b>.</>
-          : current && SYSTEM_NAME.test(current) ? "Đây là tên hệ thống tạo sẵn, bạn đổi được ngay. Sau đó 3 tháng mới đổi lại được."
-          : "Sau mỗi lần đổi, 3 tháng sau mới đổi lại được."}
-      </p>
       {!wait && (
         <>
           <div>
@@ -92,6 +87,17 @@ function UsernameForm({ current, changeableAt, onSaved }: { current: string | nu
               </>
             ) : <button key="ask" type="submit" disabled={st.busy} className={submitCls}>Lưu tên đăng nhập</button>}
           </div>
+        )}
+        {/* a warning under the form; while asking, the question above says the same */}
+        {!asking && (
+          <p className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
+            <Icon n="alert" className="size-4 shrink-0" />
+            <span>
+              {wait ? <>Bạn đổi lại được từ ngày <b>{wait}</b>.</>
+                : current && SYSTEM_NAME.test(current) ? "Đây là tên hệ thống tạo sẵn, bạn đổi được ngay. Sau đó 3 tháng mới đổi lại được."
+                : "Sau mỗi lần đổi, 3 tháng sau mới đổi lại được."}
+            </span>
+          </p>
         )}
       </div>
     </form>

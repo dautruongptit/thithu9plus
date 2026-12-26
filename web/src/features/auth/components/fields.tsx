@@ -12,11 +12,11 @@ export const USERNAME_HINT = "Tên đăng nhập gồm 3–30 ký tự: chữ kh
 const passwordRules = (admin: boolean): [string, (p: string) => boolean][] => {
   const min = admin ? 10 : 8;
   return [
-    [`Ít nhất ${min} ký tự`, (p) => p.length >= min],
-    ["Có chữ in hoa", (p) => /\p{Lu}/u.test(p)],
-    ["Có chữ số", (p) => /\p{Nd}/u.test(p)],
-    ["Có ký tự đặc biệt", (p) => /[^\p{L}\p{M}\p{Nd}\s\p{Z}]/u.test(p)],
-    ["Không có dấu cách", (p) => p !== "" && !/[\s\p{Z}]/u.test(p)],
+    [`${min}+ ký tự`, (p) => p.length >= min],
+    ["In hoa", (p) => /\p{Lu}/u.test(p)],
+    ["Số", (p) => /\p{Nd}/u.test(p)],
+    ["Đặc biệt", (p) => /[^\p{L}\p{M}\p{Nd}\s\p{Z}]/u.test(p)],
+    ["Không dấu cách", (p) => p !== "" && !/[\s\p{Z}]/u.test(p)],
   ];
 };
 
@@ -52,12 +52,13 @@ export function PasswordChecklist({ value, admin = false, className = "" }: { va
     <div className={"space-y-1.5 " + className}>
     <StrengthBar level={passwordStrength(value, admin)} />
     <p className="text-xs font-bold text-slate-600">Yêu cầu mật khẩu</p>
-    <ul aria-label="Điều kiện mật khẩu" className="grid gap-x-3 gap-y-0.5 text-xs sm:grid-cols-2">
+    {/* one line; only a screen too narrow for it wraps */}
+    <ul aria-label="Điều kiện mật khẩu" className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] sm:gap-x-3 sm:text-xs">
       {passwordRules(admin).map(([label, met]) => {
         const ok = met(value);
         return (
-          <li key={label} className={"flex items-center gap-1.5 " + (ok ? "font-semibold text-emerald-700" : "text-slate-500")}>
-            <span aria-hidden="true" className="grid size-3.5 shrink-0 place-items-center">{ok ? <Icon n="check" className="size-3.5" /> : "•"}</span>
+          <li key={label} className={"flex items-center gap-0.5 whitespace-nowrap sm:gap-1 " + (ok ? "font-semibold text-emerald-700" : "text-slate-500")}>
+            <span aria-hidden="true" className="grid size-3 shrink-0 place-items-center">{ok ? <Icon n="check" className="size-3" /> : "•"}</span>
             {label}<span className="sr-only">{ok ? ": đạt" : ": chưa đạt"}</span>
           </li>
         );
