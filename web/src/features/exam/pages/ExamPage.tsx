@@ -1,25 +1,15 @@
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
-import { Card, Chip, Crumbs, Icon, Page, btnPrimary } from "@/components/common";
+import { Card, Icon, Page, btnPrimary } from "@/components/common";
 import Room from "../Room";
 import { clearDraft, loadDraft, secondsLeft, type Draft } from "../draft";
 import LoginPrompt from "../LoginPrompt";
 import Results from "../Results";
+import Catalog, { NO_FILTERS, type Filters } from "../Catalog";
+import Detail from "../Detail";
+import { EXAM_SUBJECTS, paperApi, type Paper } from "../papers";
 import { useAuth } from "@/lib/auth";
 import { ROUTES } from "@/routes/routeConfig";
 import { ApiError, api, type ExamResult, type Session, type Subject } from "@/lib/api";
-
-/**
- * Môn thi, thời gian và cấu trúc đề theo Quyết định 764/QĐ-BGDĐT (THPT 2025).
- * Chỉ để hiển thị: server tự áp thời gian, số câu và điểm khi tạo đề (ExamBlueprint).
- */
-type ExamSubject = { code: string; name: string; minutes: number; p1: number; p2: number; p3: number };
-const EXAM_SUBJECTS: ExamSubject[] = [
-  { code: "TOAN", name: "Toán", minutes: 90, p1: 12, p2: 4, p3: 6 },
-  { code: "VATLI", name: "Vật lí", minutes: 50, p1: 18, p2: 4, p3: 6 },
-  { code: "HOA", name: "Hóa học", minutes: 50, p1: 18, p2: 4, p3: 6 },
-  { code: "SINH", name: "Sinh học", minutes: 50, p1: 18, p2: 4, p3: 6 },
-  { code: "ANH", name: "Ngoại ngữ (Anh)", minutes: 50, p1: 40, p2: 0, p3: 0 },
-];
 
 type Stage =
   | { s: "select" }
@@ -32,6 +22,31 @@ export default function ExamPage({ Shell }: { Shell: ComponentType<{ route: stri
 
   const [draft, setDraft] = useState<Draft | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  // The home page links here with ?mon=CODE; a paper's own page is ?de=ID.
+  const query = new URLSearchParams(location.hash.split("?")[1] ?? "");
+  const [papers, setPapers] = useState<Paper[] | null>(null);
+  const [papersFailed, setPapersFailed] = useState(false);
+  const paper = papers?.find((p) => p.id === Number(query.get("de"))) ?? null;
+  const [filters, setFilters] = useState<Filters>({ ...NO_FILTERS, subject: query.get("mon") ?? "" });
+
+  useEffect(() => {
+    paperApi.list().then(setPapers).catch(() => setPapersFailed(true));
+  }, []);
+
+  const [starting, setStarting] = useState(false);
+  const startPaper = async (p: Paper) => {
+    if (starting) return;
+    if (draft && !window.confirm(`Bạn đang có bài thi ${draft.subject} làm dở. Bắt đầu đề mới sẽ bỏ bài đó, bạn chắc chứ?`)) return;
+    setNotice(null);
+    setStarting(true);
+    try {
+      setSt({ s: "room", session: await paperApi.start(p.id), subject: p.subject.name, draft: null });
+    } catch (e) {
+      setNotice(e instanceof ApiError ? e.message : "Không mở được đề thi. Kiểm tra mạng rồi thử lại.");
+    } finally {
+      setStarting(false);
+    }
+  };
 
   const drop = (d: Draft, message: string | null) => {
     if (user) clearDraft(user.id);
@@ -87,47 +102,52 @@ export default function ExamPage({ Shell }: { Shell: ComponentType<{ route: stri
       ) : st.s === "result" ? (
         <Results result={st.result} onRetry={() => setSt({ s: "select" })} />
       ) : (
-        <Select draft={draft} notice={notice} onResume={resume}
-          onStart={(session, subject) => { setNotice(null); setSt({ s: "room", session, subject, draft: null }); }} />
+        <Page title={paper ? paper.title : "Thi thử Online"}>
+          {!paper && <h1 className="sr-only">Thi thử Online</h1>}
+          {notice && <p role="status" className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm font-semibold text-amber-900">{notice}</p>}
+          {draft && (
+            <Card className="mb-4 flex flex-col gap-3 !border-indigo-brand p-4 sm:flex-row sm:items-center">
+              <div className="flex-1">
+                <p className="font-bold">Bài thi {draft.subject} đang làm dở</p>
+                <p className="mt-0.5 text-sm text-slate-600">Còn khoảng {Math.ceil(secondsLeft(draft, Date.now()) / 60)} phút, đồng hồ vẫn đang chạy. Câu trả lời đã lưu trên máy này.</p>
+              </div>
+              <button type="button" onClick={() => resume(draft)} className={btnPrimary}>Làm tiếp</button>
+            </Card>
+          )}
+          {paper ? <Detail paper={paper} onStart={startPaper} /> : (
+            <>
+              <Catalog papers={papers} failed={papersFailed} filters={filters} onFilters={setFilters} onStart={startPaper}
+                actions={<QuickStart code={filters.subject || "TOAN"} draft={draft}
+                  onStart={(session, subject) => { setNotice(null); setSt({ s: "room", session, subject, draft: null }); }} />} />
+            </>
+          )}
+        </Page>
       )}
     </Shell>
   );
 }
 
-/* ---------- State 1: selection ---------- */
-type SelectProps = {
-  draft: Draft | null;
-  notice: string | null;
-  onResume: (d: Draft) => void;
-  onStart: (s: Session, subject: string) => void;
-};
-function Select({ draft, notice, onResume, onStart }: SelectProps) {
+/* ---------- A random paper from the server's question bank: saved to progress and review ---------- */
+type QuickStartProps = { code: string; draft: Draft | null; onStart: (s: Session, subject: string) => void };
+function QuickStart({ code, draft, onStart }: QuickStartProps) {
   const [subjects, setSubjects] = useState<Subject[]>([]);
-  const [code, setCode] = useState<string>(() => new URLSearchParams(location.hash.split("?")[1] ?? "").get("mon") ?? "TOAN");
   const [error, setError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
-
-  const apiSubject = subjects.find((s) => s.code === code) ?? null;
-  const available = apiSubject !== null;
   const official = EXAM_SUBJECTS.find((o) => o.code === code) ?? EXAM_SUBJECTS[0];
-  const minutes = official.minutes;
-  const questionCount = official.p1 + official.p2 + official.p3;
+  const apiSubject = subjects.find((s) => s.code === official.code) ?? null;
 
   useEffect(() => {
     api.questions.subjects().then(setSubjects).catch(() => setError("Không tải được danh sách môn."));
   }, []);
+  useEffect(() => setError(null), [code]);
 
   const start = async () => {
-    if (!apiSubject) {
-      setError("Môn này chưa có ngân hàng câu hỏi.");
-      return;
-    }
+    if (!apiSubject) return;
     if (draft && !window.confirm(`Bạn đang có bài thi ${draft.subject} làm dở. Bắt đầu đề mới sẽ bỏ bài đó, bạn chắc chứ?`)) return;
     setError(null);
     setStarting(true);
     try {
-      const session = await api.exams.generate({ subjectId: apiSubject.id });
-      onStart(session, official.name);
+      onStart(await api.exams.generate({ subjectId: apiSubject.id }), official.name);
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Không tạo được đề thi.");
     } finally {
@@ -135,88 +155,13 @@ function Select({ draft, notice, onResume, onStart }: SelectProps) {
     }
   };
 
-  const structure: [string, number][] = [
-    ["Phần I · Nhiều lựa chọn", official.p1],
-    ["Phần II · Đúng/Sai", official.p2],
-    ["Phần III · Trả lời ngắn", official.p3],
-  ];
-
   return (
-    <Page title="Thi thử Online theo môn">
-      <Crumbs items={[["Trang chủ", "#/"], ["Thi thử Online"]]} />
-      <h1 className="sr-only">Chọn môn & vào phòng thi thử</h1>
-
-      <a href={"#" + ROUTES.review} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold hover:bg-slate-50"><Icon n="flag" className="size-4 text-coral" />Ôn lại câu sai<Icon n="right" className="size-4" /></a>
-
-      {notice && <p role="status" className="mt-5 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm font-semibold text-amber-900">{notice}</p>}
-      {draft && (
-        <Card className="mt-5 flex flex-col gap-3 !border-indigo-brand p-5 sm:flex-row sm:items-center">
-          <div className="flex-1">
-            <p className="font-bold">Bài thi {draft.subject} đang làm dở</p>
-            <p className="mt-0.5 text-sm text-slate-600">Còn khoảng {Math.ceil(secondsLeft(draft, Date.now()) / 60)} phút, đồng hồ vẫn đang chạy. Câu trả lời đã lưu trên máy này.</p>
-          </div>
-          <button type="button" onClick={() => onResume(draft)} className={btnPrimary}>Làm tiếp</button>
-        </Card>
-      )}
-
-      <Card className="mt-6 space-y-5 p-5 md:p-6">
-        <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Chọn môn thi</p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Môn thi">
-            {EXAM_SUBJECTS.map((o) => {
-              const has = subjects.some((s) => s.code === o.code);
-              const active = code === o.code;
-              return (
-                <button key={o.code} aria-pressed={active} onClick={() => setCode(o.code)}
-                  className={`min-h-11 shrink-0 rounded-full border px-5 py-2.5 text-sm font-bold transition ${active ? "border-indigo-brand bg-indigo-brand text-white" : has ? "border-line bg-white hover:border-indigo-300" : "border-dashed border-line bg-slate-50 text-slate-400 hover:border-slate-300"}`}>
-                  {o.name}
-                  {!has && <span className={`ml-1.5 text-[10px] font-extrabold ${active ? "text-white/80" : "text-slate-400"}`}>• Sắp có</span>}
-                </button>
-              );
-            })}
-            {subjects.length === 0 && <span className="text-sm text-slate-400">Đang tải môn…</span>}
-          </div>
-        </div>
-
-        <div className="grid gap-3 rounded-2xl bg-slate-50 p-4 sm:grid-cols-[auto_1fr] sm:items-center">
-          <div className="flex items-center gap-3">
-            <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-ink font-mono text-xl font-extrabold text-mint">{minutes}′</span>
-            <div>
-              <p className="text-sm font-bold">{official.name}</p>
-              <p className="text-xs text-slate-500">Thời gian làm bài: {minutes} phút (theo Bộ GD&ĐT)</p>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2 sm:justify-end">
-            {structure.filter(([, n]) => n > 0).map(([l, n]) => (
-              <span key={l} className="rounded-xl border border-line bg-white px-3 py-1.5 text-xs font-bold text-slate-600">{l}: <b className="text-ink">{n}</b> câu</span>
-            ))}
-          </div>
-        </div>
-        <p className="-mt-2 text-xs text-slate-400">Cấu trúc tham khảo theo Quyết định 764/QĐ-BGDĐT (THPT 2025); có thể thay đổi theo từng năm.</p>
-
-        {available ? (
-          <div className="rounded-2xl border border-line p-5 text-center">
-            <p className="text-sm text-slate-500">Đề thi thử sẽ gồm</p>
-            <p className="mt-1 text-2xl font-extrabold"><span className="text-indigo-brand">{questionCount}</span> câu · {minutes} phút</p>
-            <p className="mt-1 text-xs text-slate-500">Bốc ngẫu nhiên từ ngân hàng câu hỏi môn {official.name}, chấm điểm và có lời giải chi tiết.</p>
-          </div>
-        ) : (
-          <div className="rounded-2xl border border-dashed border-line bg-slate-50 p-6 text-center">
-            <p className="text-sm font-bold text-slate-600">Môn {official.name} sắp có ngân hàng câu hỏi</p>
-            <p className="mt-1 text-xs text-slate-500">Ngân hàng câu hỏi đang được cập nhật.</p>
-          </div>
-        )}
-
-        {error && <p className="rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-600">{error}</p>}
-
-        <div className="flex flex-wrap items-center gap-3">
-          <Chip tone="indigo">{available ? `${questionCount} câu` : "Sắp có"}</Chip>
-          <Chip>{minutes} phút</Chip>
-          <button onClick={start} disabled={starting || !available} className={btnPrimary + " ml-auto"}>
-            <Icon n="play" className="size-4" fill />{starting ? "Đang tạo đề…" : "Bắt đầu thi"}
-          </button>
-        </div>
-      </Card>
-    </Page>
+    <div className="flex flex-wrap items-center gap-2 lg:ml-auto">
+      <button type="button" onClick={start} disabled={starting || !apiSubject} className={btnPrimary}>
+        <Icon n="play" className="size-4" fill />{starting ? "Đang tạo đề…" : `Thi nhanh môn ${official.name} (có lưu kết quả)`}
+      </button>
+      <a href={"#" + ROUTES.review} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold hover:bg-slate-50"><Icon n="flag" className="size-4 text-coral" />Ôn lại câu sai</a>
+      {error && <p role="alert" className="text-sm font-semibold text-red-600">{error}</p>}
+    </div>
   );
 }

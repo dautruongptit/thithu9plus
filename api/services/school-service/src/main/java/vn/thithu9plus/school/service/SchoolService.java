@@ -215,7 +215,8 @@ public class SchoolService {
                 ? m.getScore2025().subtract(m.getScore2024())
                 : null;
         return new MajorResponse(m.getCode(), m.getName(), splitCombos(m.getCombos()),
-                m.getMethod(), m.getScore2024(), m.getScore2025(), delta);
+                m.getMethod(), m.getScore2024(), m.getScore2025(), delta,
+                m.getScore2023(), m.getFloorScore(), m.getQuota(), MajorGroups.of(m.getName()));
     }
 
     /** Sorted here because {@code @OrderBy} only applies on load, not after an edit. */

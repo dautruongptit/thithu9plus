@@ -35,7 +35,7 @@ function refreshSession(): Promise<boolean> {
 /** Used while signed out, so a 401 here is the answer and not an expired session. */
 const NO_RENEW = new Set(["/auth/login", "/auth/register", "/auth/logout", "/auth/forgot-password", "/auth/reset-password"]);
 
-async function request<T>(path: string, opts: Options = {}): Promise<T> {
+export async function request<T>(path: string, opts: Options = {}): Promise<T> {
   const init: RequestInit = {
     method: opts.method ?? "GET",
     credentials: "include",
@@ -129,9 +129,9 @@ export type Session = { id: number; startTime: string; durationSeconds: number; 
 export type ResultOption = { id: number; content: string; correct: boolean; position: number };
 // TF: selectedOptionIds = ý marked Đúng, falseOptionIds = ý marked Sai; an option.correct=true means that ý's answer is "Đúng".
 // SA: acceptedAnswers = accepted answers, textAnswer = the student's text. pointsRatio in [0,1] = fraction of the question's points earned.
-export type ResultQuestion = { questionId: number; type: QuestionType; content: string; explanation: string | null; position: number; options: ResultOption[]; acceptedAnswers: string[]; selectedOptionIds: number[]; falseOptionIds: number[]; textAnswer: string | null; pointsRatio: number; points: number; correct: boolean };
-export type ExamResult = { id: number; score: number; correctCount: number; totalQuestions: number; durationSeconds: number; startTime: string; submittedAt: string | null; status: string; questions: ResultQuestion[] };
-export type HistoryItem = { id: number; subject: Subject | null; score: number; correctCount: number; totalQuestions: number; status: string; startTime: string; submittedAt: string | null };
+export type ResultQuestion = { questionId: number; type: QuestionType; content: string; explanation: string | null; position: number; options: ResultOption[]; acceptedAnswers: string[]; selectedOptionIds: number[]; falseOptionIds: number[]; textAnswer: string | null; pointsRatio: number; points: number; correct: boolean; topicId?: number | null; difficulty?: number };
+export type ExamResult = { id: number; score: number; correctCount: number; totalQuestions: number; durationSeconds: number; startTime: string; submittedAt: string | null; status: string; questions: ResultQuestion[]; title?: string | null; paperId?: number | null; subjectId?: number | null };
+export type HistoryItem = { id: number; subject: Subject | null; score: number; correctCount: number; totalQuestions: number; status: string; startTime: string; submittedAt: string | null; title?: string | null; paperId?: number | null };
 
 /** Bookmarks: document ids and school codes, newest first. */
 export type SavedItems = { documents: number[]; schools: string[] };

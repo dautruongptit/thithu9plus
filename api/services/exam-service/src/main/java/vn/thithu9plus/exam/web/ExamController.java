@@ -20,6 +20,8 @@ import vn.thithu9plus.exam.dto.SessionResponse;
 import vn.thithu9plus.exam.dto.SubmitRequest;
 import vn.thithu9plus.exam.service.ExamHistoryService;
 import vn.thithu9plus.exam.service.ExamService;
+import vn.thithu9plus.exam.service.PaperService;
+import vn.thithu9plus.exam.dto.PaperSummary;
 import vn.thithu9plus.exam.service.ReviewService;
 
 import java.util.List;
@@ -34,13 +36,27 @@ public class ExamController {
     private final ExamHistoryService historyService;
     private final ReviewService reviewService;
     private final AuthSupport authSupport;
+    private final PaperService paperService;
 
     public ExamController(ExamService examService, ExamHistoryService historyService,
-                          ReviewService reviewService, AuthSupport authSupport) {
+                          ReviewService reviewService, AuthSupport authSupport, PaperService paperService) {
+        this.paperService = paperService;
         this.examService = examService;
         this.historyService = historyService;
         this.reviewService = reviewService;
         this.authSupport = authSupport;
+    }
+
+    /** Public: the list carries no questions. */
+    @GetMapping("/papers")
+    public List<PaperSummary> papers() {
+        return paperService.list();
+    }
+
+    @PostMapping("/papers/{id}/start")
+    public SessionResponse startPaper(@PathVariable long id,
+                                      @CookieValue(name = ACCESS_COOKIE, required = false) String token) {
+        return paperService.start(authSupport.requireUserId(token), id);
     }
 
     @PostMapping("/generate")

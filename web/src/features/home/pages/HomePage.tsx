@@ -187,7 +187,7 @@ export default function HomePage() {
         <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <Panel title="Tài liệu PDF nổi bật" badge="PDF Free" badgeClass="bg-sky-50 text-sky-700">
             {docs.map((d) => (
-              <a key={d.id} href={api.documents.previewUrl(d.id)} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-2xl border border-line bg-slate-50 p-3 transition hover:border-indigo-300">
+              <a key={d.id} href={`#${ROUTES.docs}/${d.id}`} className="flex items-center gap-3 rounded-2xl border border-line bg-slate-50 p-3 transition hover:border-indigo-300">
                 <span className="min-w-0 flex-1">
                   <span className="line-clamp-2 text-sm font-bold">{d.title}</span>
                   <span className="block text-xs text-slate-500">{d.subject ?? "Tài liệu"} • {d.downloads} lượt tải</span>

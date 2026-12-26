@@ -3,13 +3,13 @@ import { Icon, Logo, btnPrimary } from "@/components/common";
 import { NAV, ROUTES } from "@/routes/routeConfig";
 import { useAuth } from "@/lib/auth";
 import AccountMenu from "./AccountMenu";
+import NotificationBell from "./NotificationBell";
 import Footer from "./Footer";
 
 export default function MainLayout({ route, children }: { route: string; children: ReactNode }) {
   const { user, logout } = useAuth();
   const isAdmin = user?.role === "ADMIN"; // only hides the link; the server checks the role
   const [open, setOpen] = useState(false);
-  const [bell, setBell] = useState(false);
   const nav = isAdmin ? [...NAV, ["Quản trị", ROUTES.admin] as [string, string]] : NAV;
   useEffect(() => setOpen(false), [route]);
   useEffect(() => {
@@ -50,18 +50,7 @@ export default function MainLayout({ route, children }: { route: string; childre
               <input id="gsearch" name="q" placeholder="Tìm đề, tài liệu..." className="h-11 w-48 rounded-xl xl:h-10 border border-line bg-slate-50 pl-9 pr-14 text-sm outline-none focus:border-indigo-brand lg:w-56" />
               <kbd className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-line bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-500">⌘K</kbd>
             </form>
-            <div className="sm:relative">
-              <button onClick={() => setBell(!bell)} aria-label="Nhắc nhở học tập" className="relative grid size-11 place-items-center rounded-xl border border-line bg-white hover:bg-slate-50">
-                <Icon n="bell" />
-              </button>
-              {bell && (
-                <div className="absolute inset-x-3 top-16 rounded-2xl sm:inset-x-auto sm:right-0 sm:top-12 sm:w-72 border border-line bg-white p-4 text-sm">
-                  <p className="font-bold">Nhắc nhở</p>
-                  <p className="mt-2 text-slate-500">Chưa có nhắc nhở nào.</p>
-                  <a href="#/lich-hoc" onClick={() => setBell(false)} className="mt-1 flex min-h-11 items-center font-bold text-indigo-brand">Mở lịch học →</a>
-                </div>
-              )}
-            </div>
+            <NotificationBell route={route} />
             {user ? (
               <AccountMenu user={user} route={route} onLogout={logout} />
             ) : (

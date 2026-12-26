@@ -75,7 +75,7 @@ export default function SearchPage({ route }: { route: string }) {
       </Group>
       <Group title="Tài liệu" count={docs.length}>
         {docs.map((d) => (
-          <a key={d.id} href={api.documents.previewUrl(d.id)} target="_blank" rel="noopener" className={rowCls}>
+          <a key={d.id} href={`#${ROUTES.docs}/${d.id}`} className={rowCls}>
             <span className="min-w-0 flex-1">
               <span className="block font-bold">{d.title}</span>
               <span className="block text-sm text-slate-500">{[d.subject, d.topic].filter(Boolean).join(" · ")}</span>

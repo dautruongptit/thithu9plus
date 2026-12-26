@@ -52,6 +52,13 @@ public class ExamSession {
     @Column(name = "submitted_at")
     private Instant submittedAt;
 
+    /** Set when the session was started from a fixed paper. */
+    @Column(name = "paper_id")
+    private Long paperId;
+
+    @Column(length = 255)
+    private String title;
+
     @Column(name = "created_at", updatable = false)
     private Instant createdAt = Instant.now();
 
@@ -77,6 +84,10 @@ public class ExamSession {
     public void setAnsweredCount(Integer answeredCount) { this.answeredCount = answeredCount; }
     public Instant getSubmittedAt() { return submittedAt; }
     public void setSubmittedAt(Instant submittedAt) { this.submittedAt = submittedAt; }
+    public Long getPaperId() { return paperId; }
+    public void setPaperId(Long paperId) { this.paperId = paperId; }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
 }

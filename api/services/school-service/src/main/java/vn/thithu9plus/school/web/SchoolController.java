@@ -17,7 +17,9 @@ import vn.thithu9plus.school.auth.AuthSupport;
 import vn.thithu9plus.school.dto.SchoolDetailResponse;
 import vn.thithu9plus.school.dto.SchoolRequest;
 import vn.thithu9plus.school.dto.SchoolResponse;
+import vn.thithu9plus.school.service.MajorSearchService;
 import vn.thithu9plus.school.service.SchoolService;
+import vn.thithu9plus.school.dto.MajorSearchResponse;
 
 import java.util.List;
 
@@ -29,8 +31,10 @@ public class SchoolController {
 
     private final SchoolService schoolService;
     private final AuthSupport authSupport;
+    private final MajorSearchService majorSearch;
 
-    public SchoolController(SchoolService schoolService, AuthSupport authSupport) {
+    public SchoolController(SchoolService schoolService, MajorSearchService majorSearch, AuthSupport authSupport) {
+        this.majorSearch = majorSearch;
         this.schoolService = schoolService;
         this.authSupport = authSupport;
     }
@@ -39,6 +43,15 @@ public class SchoolController {
     public List<SchoolResponse> list(@RequestParam(name = "region", required = false) String region,
                                      @RequestParam(name = "q", required = false) String keyword) {
         return schoolService.list(region, keyword);
+    }
+
+    /** The benchmark table. {@code schools} limits it to those codes (the reader's saved ones). */
+    @GetMapping("/majors")
+    public MajorSearchResponse majors(MajorSearchService.Filter filter,
+                                      @RequestParam(name = "sort", required = false) String sort,
+                                      @RequestParam(name = "page", defaultValue = "1") int page,
+                                      @RequestParam(name = "size", defaultValue = "8") int size) {
+        return majorSearch.search(filter, sort, page, size);
     }
 
     @GetMapping("/compare")

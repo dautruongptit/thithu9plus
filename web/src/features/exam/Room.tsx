@@ -279,26 +279,39 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
 
       {confirm && (
         <div className="fixed inset-0 z-[60] grid place-items-center p-4" role="dialog" aria-modal="true" aria-labelledby="cf">
-          <div className="absolute inset-0 bg-ink/60 backdrop-blur-sm" onClick={() => !submitting && setConfirm(false)} />
-          <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-line bg-white p-6 text-ink">
-            <h2 id="cf" className="text-2xl">Nộp bài thi?</h2>
-            <p className="mt-1 text-sm text-slate-600">{left > 0 ? `Còn ${clock}, bạn vẫn có thể nộp sớm.` : "Đã hết giờ làm bài."}</p>
-            <ul className="mt-4 divide-y divide-line rounded-2xl bg-slate-50 px-4">
-              {parts.map((p) => {
-                const c = count(p);
-                return (
-                  <li key={p} className="flex items-center justify-between py-2.5 text-sm">
-                    <span className="font-bold">{PART_NAME[p]} <span className="font-normal text-slate-500">{PART_KIND[p]}</span></span>
-                    <span className={`font-mono font-bold ${c.done < c.total ? "text-red-600" : "text-emerald-700"}`}>{c.done}/{c.total} câu</span>
-                  </li>
-                );
-              })}
-            </ul>
-            {TOTAL - done > 0 && <p className="mt-3 text-sm font-semibold text-red-600">Còn {TOTAL - done} câu chưa trả lời{flags.length > 0 && `, ${flags.length} câu đánh dấu xem lại`}.</p>}
-            {error && <p role="alert" className="mt-3 rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-600">{error}</p>}
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <button type="button" onClick={() => setConfirm(false)} disabled={submitting} className="rounded-2xl border border-line py-3 font-bold hover:bg-slate-50 disabled:opacity-40">Tiếp tục làm</button>
-              <button type="button" onClick={() => void submit()} disabled={submitting} className="rounded-2xl bg-mint py-3 font-extrabold text-ink hover:brightness-95 disabled:opacity-60">{submitting ? "Đang nộp…" : "Nộp bài"}</button>
+          <div className="absolute inset-0 bg-ink/50 backdrop-blur-sm" onClick={() => !submitting && setConfirm(false)} />
+          <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[40rem] overflow-y-auto rounded-2xl border border-line bg-white text-ink shadow-2xl">
+            <div className="p-5 sm:p-8">
+              <div className="flex items-center justify-between gap-3">
+                <h2 id="cf" className="text-xl sm:text-2xl">Xác nhận nộp bài thi</h2>
+                <button type="button" onClick={() => setConfirm(false)} disabled={submitting} aria-label="Đóng" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-slate-100 disabled:opacity-40"><Icon n="x" /></button>
+              </div>
+              {TOTAL - done > 0 ? (
+                <p className="mt-4 flex gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-red-800">
+                  <Icon n="alert" className="mt-0.5 size-6 shrink-0" />
+                  <span>Bạn còn <b>{pad(TOTAL - done)} câu</b> chưa trả lời. Bạn có chắc chắn muốn nộp bài?</span>
+                </p>
+              ) : (
+                <p className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-800">Bạn đã trả lời hết các câu. {left > 0 ? `Còn ${clock}, bạn vẫn có thể xem lại trước khi nộp.` : "Đã hết giờ làm bài."}</p>
+              )}
+              <dl className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
+                {([
+                  ["Tổng số câu", TOTAL, "file", "border-indigo-200 bg-indigo-50/60", "text-ink", "bg-indigo-100 text-indigo-brand"],
+                  ["Đã trả lời", done, "check", "border-cyan-200 bg-cyan-50", "text-cyan-900", "bg-cyan-200/70 text-cyan-900"],
+                  ["Chưa trả lời", TOTAL - done, "help", "border-red-200 bg-red-50", "text-red-700", "bg-red-100 text-red-700"],
+                  ["Đánh dấu xem lại", flags.length, "flag", "border-violet-200 bg-violet-50", "text-violet-700", "bg-violet-100 text-violet-700"],
+                ] as const).map(([label, value, icon, box, text, badge]) => (
+                  <div key={label} className={`flex items-center justify-between gap-2 rounded-xl border p-3 sm:p-5 ${box}`}>
+                    <div className={text}><dt className="text-xs font-semibold sm:text-sm">{label}</dt><dd className="mt-1 text-2xl font-extrabold sm:text-3xl">{pad(value)}</dd></div>
+                    <span className={`grid size-10 shrink-0 place-items-center rounded-xl sm:size-12 ${badge}`}><Icon n={icon} /></span>
+                  </div>
+                ))}
+              </dl>
+              {error && <p role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-600">{error}</p>}
+            </div>
+            <div className="flex flex-col-reverse gap-3 border-t border-line bg-indigo-50/60 p-5 sm:flex-row sm:justify-end sm:px-8">
+              <button type="button" onClick={() => setConfirm(false)} disabled={submitting} className="min-h-12 rounded-xl border border-line bg-white px-6 font-semibold hover:bg-slate-50 disabled:opacity-40">Tiếp tục làm bài</button>
+              <button type="button" onClick={() => void submit()} disabled={submitting} className="min-h-12 rounded-xl bg-indigo-brand px-6 font-semibold text-white hover:bg-indigo-700 disabled:opacity-60">{submitting ? "Đang nộp…" : "Xác nhận nộp bài"}</button>
             </div>
           </div>
         </div>

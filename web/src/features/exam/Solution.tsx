@@ -40,11 +40,11 @@ export default function Solution({ q }: { q: ResultQuestion }) {
             {q.options.map((o, k) => {
               const right = o.correct, wrong = selected.has(o.id) && !o.correct;
               return (
-                <div key={o.id} className={`flex items-center gap-3 rounded-2xl border-2 p-3 font-semibold ${right ? "border-mint bg-emerald-50" : wrong ? "border-coral bg-red-50" : "border-line"}`}>
-                  <span className={`grid size-8 place-items-center rounded-lg font-mono font-bold ${right ? "bg-mint text-white" : wrong ? "bg-coral text-white" : "bg-slate-100"}`}>{"ABCDEF"[k]}</span>
-                  <span className="flex-1">{o.content}</span>
-                  {right && <span className="text-xs font-bold text-emerald-700">Đáp án đúng</span>}
-                  {wrong && <span className="text-xs font-bold text-red-600">Bạn chọn</span>}
+                <div key={o.id} className={`flex flex-wrap items-center gap-3 rounded-xl border p-3 md:p-4 ${right ? "border-2 border-cyan-800 bg-cyan-50" : wrong ? "border-2 border-red-700 bg-red-50" : "border-line"}`}>
+                  <span className={`grid size-9 shrink-0 place-items-center rounded-lg font-mono font-bold ${right ? "bg-cyan-900 text-white" : wrong ? "bg-red-700 text-white" : "border border-line bg-slate-50"}`}>{"ABCDEF"[k]}</span>
+                  <span className="min-w-0 flex-1">{o.content}</span>
+                  {right && <span className="rounded-full bg-cyan-900 px-3 py-1 text-xs font-semibold text-white">✓ {selected.has(o.id) ? "Bạn chọn đúng" : "Đáp án đúng"}</span>}
+                  {wrong && <span className="rounded-full bg-red-700 px-3 py-1 text-xs font-semibold text-white">✕ Bạn chọn</span>}
                 </div>
               );
             })}
@@ -53,10 +53,10 @@ export default function Solution({ q }: { q: ResultQuestion }) {
         )}
       </div>
       {q.explanation && (
-        <>
-          <h3 className="mt-7 text-lg">Lời giải</h3>
-          <p className="mt-2 whitespace-pre-line rounded-2xl bg-slate-50 p-4 text-sm leading-relaxed">{q.explanation}</p>
-        </>
+        <div className="mt-4 rounded-xl border border-line bg-indigo-50/60 p-4">
+          <h3 className="text-base text-indigo-brand">Lời giải chi tiết</h3>
+          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed">{q.explanation}</p>
+        </div>
       )}
     </>
   );

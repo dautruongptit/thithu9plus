@@ -13,6 +13,8 @@ public record HistoryItem(
         int totalQuestions,
         String status,
         Instant startTime,
-        Instant submittedAt
+        Instant submittedAt,
+        String title,
+        Long paperId
 ) {
 }

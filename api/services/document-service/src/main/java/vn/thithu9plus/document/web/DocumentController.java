@@ -2,6 +2,7 @@ package vn.thithu9plus.document.web;
 
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -38,10 +39,35 @@ public class DocumentController {
         this.authSupport = authSupport;
     }
 
+    /**
+     * Without {@code page} this is every matching document. With it, one page, and the
+     * number of matches comes in {@code X-Total-Count}. {@code sort}: newest (default),
+     * downloads, views or title.
+     */
     @GetMapping
-    public List<DocumentResponse> list(@RequestParam(name = "subject", required = false) String subject,
-                                       @RequestParam(name = "q", required = false) String keyword) {
-        return documentService.list(subject, keyword);
+    public ResponseEntity<List<DocumentResponse>> list(
+            @RequestParam(name = "subject", required = false) String subject,
+            @RequestParam(name = "q", required = false) String keyword,
+            @RequestParam(name = "grade", required = false) Integer grade,
+            @RequestParam(name = "type", required = false) String type,
+            @RequestParam(name = "sort", required = false) String sort,
+            @RequestParam(name = "page", required = false) Integer page,
+            @RequestParam(name = "size", defaultValue = "6") int size) {
+        Page<DocumentResponse> found = documentService.list(subject, keyword, grade, type, sort, page, size);
+        return ResponseEntity.ok()
+                .header("X-Total-Count", String.valueOf(found.getTotalElements()))
+                .body(found.getContent());
+    }
+
+    @GetMapping("/{id}/related")
+    public List<DocumentResponse> related(@PathVariable long id) {
+        return documentService.related(id);
+    }
+
+    @PostMapping("/{id}/view")
+    public ResponseEntity<Void> view(@PathVariable long id) {
+        documentService.view(id);
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{id}")

@@ -196,7 +196,8 @@ public class ExamService {
                 session.getScore() == null ? 0.0 : session.getScore(),
                 session.getCorrectCount() == null ? 0 : session.getCorrectCount(),
                 session.getTotalQuestions(), session.getDurationSeconds(), session.getStartTime(),
-                session.getSubmittedAt(), session.getStatus(), questions);
+                session.getSubmittedAt(), session.getStatus(), questions,
+                session.getTitle(), session.getPaperId(), ExamHistoryService.subjectId(session));
     }
 
     /** For papers handed in before per-question results were stored. The score is left as it was. */
@@ -244,7 +245,7 @@ public class ExamService {
         return new ResultResponse.ResultQuestion(sq.getQuestionId(), sq.getType(), sq.getContent(),
                 sq.getExplanation(), sq.getPosition(), options,
                 sq.getAcceptedAnswers() == null ? List.of() : sq.getAcceptedAnswers(), chosen, markedFalse, text,
-                g.ratio(), sq.getPoints(), g.correct());
+                g.ratio(), sq.getPoints(), g.correct(), sq.getTopicId(), sq.getDifficulty());
     }
 
     private ExamSession requireOwnedSession(long userId, long sessionId) {

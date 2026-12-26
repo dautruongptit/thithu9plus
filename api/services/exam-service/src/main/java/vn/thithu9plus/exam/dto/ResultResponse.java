@@ -13,7 +13,10 @@ public record ResultResponse(
         Instant startTime,
         Instant submittedAt,
         String status,
-        List<ResultQuestion> questions
+        List<ResultQuestion> questions,
+        String title,
+        Long paperId,
+        Long subjectId
 ) {
     public record ResultQuestion(
             Long questionId,
@@ -28,7 +31,9 @@ public record ResultResponse(
             String textAnswer,
             double pointsRatio,
             double points,
-            boolean correct
+            boolean correct,
+            Long topicId,
+            int difficulty
     ) {
     }
 

@@ -10,7 +10,7 @@ import CalendarPage from "@/features/calendar";
 import PricingPage from "@/features/pricing";
 import AuthPage, { ResetPasswordPage } from "@/features/auth";
 import SearchPage from "@/features/search";
-import { ProfilePage, SettingsPage } from "@/features/account";
+import { HistoryPage, NotificationsPage, ProfilePage, SettingsPage } from "@/features/account";
 import HelpPage from "@/features/help";
 import AdminPage from "@/features/admin";
 
@@ -35,6 +35,8 @@ export default function AppRoutes() {
   }
   if (route === ROUTES.login) return <AuthPage />;
   if (route.split("?")[0] === ROUTES.resetPassword) return <ResetPasswordPage />;
+  // Document detail lives at /tai-lieu/<id>; DocsPage reads the id from the address.
+  if (route.startsWith(ROUTES.docs + "/")) return <MainLayout route={route}><DocsPage key={route} /></MainLayout>;
   // School detail lives at /tra-cuu/<code>, inside the normal shell.
   if (route.startsWith(ROUTES.universities + "/")) {
     return <MainLayout route={route}><UniversityDetailPage /></MainLayout>;
@@ -49,6 +51,8 @@ export default function AppRoutes() {
     [ROUTES.calendar]: <CalendarPage />,
     [ROUTES.pricing]: <PricingPage />,
     [ROUTES.profile]: <ProfilePage />,
+    [ROUTES.history]: <HistoryPage />,
+    [ROUTES.notifications]: <NotificationsPage />,
     [ROUTES.settings]: <SettingsPage />,
     [ROUTES.help]: <HelpPage />,
     [ROUTES.admin]: <AdminPage />,

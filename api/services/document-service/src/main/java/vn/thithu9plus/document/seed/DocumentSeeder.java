@@ -90,6 +90,9 @@ public class DocumentSeeder implements CommandLineRunner {
         doc.setTitle(seed.title());
         doc.setSubject(seed.subject());
         doc.setTopic(seed.topic());
+        doc.setGrade(seed.grade());
+        doc.setType(seed.type());
+        doc.setTags(seed.tags());
         doc.setDescription(seed.description());
         doc.setFilePath(seed.storedName());
         doc.setFileSize(size);

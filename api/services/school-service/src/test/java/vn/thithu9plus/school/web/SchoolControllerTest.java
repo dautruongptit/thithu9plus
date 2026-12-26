@@ -37,7 +37,7 @@ class SchoolControllerTest {
     private final JwtUtil jwt = new JwtUtil("unit-test-secret-unit-test-secret-1234");
     private final SchoolRepository repository = mock(SchoolRepository.class);
     private final MockMvc mvc = MockMvcBuilders.standaloneSetup(new SchoolController(
-                    new SchoolService(repository, mock(RetiredSchoolCodeRepository.class)), new AuthSupport(jwt)))
+                    new SchoolService(repository, mock(RetiredSchoolCodeRepository.class)), mock(vn.thithu9plus.school.service.MajorSearchService.class), new AuthSupport(jwt)))
             .setControllerAdvice(new SchoolErrorHandler(), new GlobalExceptionHandler())
             .build();
 

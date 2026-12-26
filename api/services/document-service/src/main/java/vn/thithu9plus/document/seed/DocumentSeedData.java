@@ -24,6 +24,19 @@ public final class DocumentSeedData {
     /** {@code file} is both the resource name and, prefixed with "seed-", the stored name. */
     record SeedDocument(String file, String title, String subject, String topic, String description) {
 
+        /** All bundled documents prepare for the THPT exam. */
+        int grade() {
+            return 12;
+        }
+
+        String type() {
+            return PRACTICE.equals(topic) ? "Bài tập" : "Lý thuyết";
+        }
+
+        String tags() {
+            return String.join(",", subject, "Lớp " + grade(), type(), "Ôn thi THPT");
+        }
+
         String storedName() {
             return STORED_PREFIX + file;
         }

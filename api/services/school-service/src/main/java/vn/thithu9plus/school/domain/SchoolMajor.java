@@ -42,6 +42,15 @@ public class SchoolMajor {
     @Column(nullable = false, length = 50)
     private String method = "THPT";
 
+    @Column(name = "score_2023")
+    private BigDecimal score2023;
+
+    @Column(name = "floor_score")
+    private BigDecimal floorScore;
+
+    @Column
+    private Integer quota;
+
     @Column(name = "score_2024")
     private BigDecimal score2024;
 
@@ -121,5 +130,29 @@ public class SchoolMajor {
 
     public void setPosition(int position) {
         this.position = position;
+    }
+
+    public BigDecimal getScore2023() {
+        return score2023;
+    }
+
+    public void setScore2023(BigDecimal score2023) {
+        this.score2023 = score2023;
+    }
+
+    public BigDecimal getFloorScore() {
+        return floorScore;
+    }
+
+    public void setFloorScore(BigDecimal floorScore) {
+        this.floorScore = floorScore;
+    }
+
+    public Integer getQuota() {
+        return quota;
+    }
+
+    public void setQuota(Integer quota) {
+        this.quota = quota;
     }
 }

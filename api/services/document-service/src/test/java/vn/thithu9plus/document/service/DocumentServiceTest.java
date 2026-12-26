@@ -4,6 +4,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.mockito.ArgumentCaptor;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.mock.web.MockMultipartFile;
 import vn.thithu9plus.common.exception.BusinessException;
 import vn.thithu9plus.document.domain.DeletedSeed;
@@ -24,6 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -87,8 +91,9 @@ class DocumentServiceTest {
 
     @Test
     void list_delegatesToRepository() {
-        when(repository.search("Toán", null)).thenReturn(List.of(new Document()));
-        assertEquals(1, service.list("Toán", null).size());
+        when(repository.search(eq("Toán"), isNull(), isNull(), isNull(), any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(new Document())));
+        assertEquals(1, service.list("Toán", null, null, null, null, null, 6).getContent().size());
     }
 
     @Test

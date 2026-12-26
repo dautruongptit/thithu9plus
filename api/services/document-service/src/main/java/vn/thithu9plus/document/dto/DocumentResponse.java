@@ -1,6 +1,7 @@
 package vn.thithu9plus.document.dto;
 
 import java.time.Instant;
+import java.util.List;
 
 public record DocumentResponse(
         Long id,
@@ -11,6 +12,10 @@ public record DocumentResponse(
         long fileSize,
         String contentType,
         long downloads,
-        Instant createdAt
+        Instant createdAt,
+        Integer grade,
+        String type,
+        long views,
+        List<String> tags
 ) {
 }

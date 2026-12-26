@@ -66,6 +66,8 @@ public class ExamHistoryService {
                 s.getTotalQuestions(),
                 s.getStatus(),
                 s.getStartTime(),
-                s.getSubmittedAt());
+                s.getSubmittedAt(),
+                s.getTitle(),
+                s.getPaperId());
     }
 }

@@ -7,6 +7,8 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
+import vn.thithu9plus.auth.notice.NotificationService;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -39,6 +41,7 @@ public class AuthController {
     private final AuthService authService;
     private final PasswordResetService passwordResetService;
     private final AccessTokens accessTokens;
+    private final NotificationService notifications;
     private final boolean cookieSecure;
     private final long accessTtlMs;
     private final long refreshTtlMs;
@@ -48,7 +51,9 @@ public class AuthController {
                          AccessTokens accessTokens,
                          @Value("${app.cookie.secure:false}") boolean cookieSecure,
                          @Value("${app.jwt.access-ttl-ms}") long accessTtlMs,
-                         @Value("${app.jwt.refresh-ttl-ms}") long refreshTtlMs) {
+                         @Value("${app.jwt.refresh-ttl-ms}") long refreshTtlMs,
+                          NotificationService notifications) {
+        this.notifications = notifications;
         this.authService = authService;
         this.passwordResetService = passwordResetService;
         this.accessTokens = accessTokens;
@@ -88,8 +93,11 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<UserResponse> login(@Valid @RequestBody LoginRequest req) {
-        return withAuthCookies(HttpStatus.OK, authService.login(req));
+    public ResponseEntity<UserResponse> login(@Valid @RequestBody LoginRequest req,
+                                              @RequestHeader(name = HttpHeaders.USER_AGENT, required = false) String userAgent) {
+        AuthTokens tokens = authService.login(req);
+        notifications.signedIn(tokens.user().id(), userAgent);
+        return withAuthCookies(HttpStatus.OK, tokens);
     }
 
     @PostMapping("/refresh")

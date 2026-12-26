@@ -12,6 +12,7 @@ import vn.thithu9plus.school.repository.RetiredSchoolCodeRepository;
 import vn.thithu9plus.school.repository.SchoolRepository;
 
 import java.math.BigDecimal;
+import java.util.Optional;
 
 /**
  * Seeds illustrative schools + majors on startup when {@code SEED_ON_START=true}
@@ -46,7 +47,12 @@ public class SchoolSeeder implements CommandLineRunner {
         int created = 0;
         for (SchoolSeedData.SeedSchool s : SchoolSeedData.ALL) {
             try {
-                if (repository.findByCode(s.code()).isPresent() || retiredCodes.existsById(s.code())) {
+                Optional<School> present = repository.findByCode(s.code());
+                if (present.isPresent()) {
+                    addSampleFigures(present.get(), s);
+                    continue;
+                }
+                if (retiredCodes.existsById(s.code())) {
                     continue;
                 }
                 School school = new School();
@@ -68,6 +74,7 @@ public class SchoolSeeder implements CommandLineRunner {
                     major.setPosition(pos++);
                     school.addMajor(major);
                 }
+                addSampleFigures(school, s);
                 repository.save(school);
                 created++;
             } catch (Exception e) {
@@ -76,5 +83,38 @@ public class SchoolSeeder implements CommandLineRunner {
         }
         log.info("School seeding done: {} new school(s), {} already present or removed by an admin",
                 created, SchoolSeedData.ALL.size() - created);
+    }
+
+    /**
+     * Fills the sample 2023 score, floor score, quota and tuition. Like the other seed
+     * figures they are illustrative, not official. A row is only filled while it has none
+     * of them and its 2025 score is still the sample one, so figures an admin has corrected
+     * are never mixed with invented ones.
+     */
+    private static void addSampleFigures(School school, SchoolSeedData.SeedSchool seed) {
+        boolean untouched = false;
+        int i = 0;
+        for (SchoolSeedData.SeedMajor m : seed.majors()) {
+            i++;
+            for (SchoolMajor row : school.getMajors()) {
+                if (!row.getCode().equals(m.code()) || !row.getMethod().equals(m.method())
+                        || row.getScore2025() == null || m.s2025() == null
+                        || row.getScore2025().compareTo(BigDecimal.valueOf(m.s2025())) != 0) {
+                    continue;
+                }
+                untouched = true;
+                if (row.getScore2023() != null || row.getFloorScore() != null || row.getQuota() != null) {
+                    continue;
+                }
+                boolean thpt = "THPT".equals(m.method());
+                BigDecimal before = row.getScore2024() == null ? row.getScore2025() : row.getScore2024();
+                row.setScore2023(before.subtract(BigDecimal.valueOf(thpt ? 0.25 + 0.1 * (i % 3) : 1.5)));
+                row.setFloorScore(BigDecimal.valueOf(thpt ? Math.floor(m.s2025()) - 6 : 50));
+                row.setQuota(120 + 40 * ((i * 7) % 8));
+            }
+        }
+        if (untouched && school.getTuition() == null) {
+            school.setTuition("Công lập".equals(school.getType()) ? "24 - 30 triệu/năm" : "40 - 60 triệu/năm");
+        }
     }
 }

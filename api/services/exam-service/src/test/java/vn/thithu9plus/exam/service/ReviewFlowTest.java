@@ -71,6 +71,8 @@ class ReviewFlowTest {
     @Autowired
     private ReviewService reviews;
     @Autowired
+    private PaperService papers;
+    @Autowired
     private QuestionResultBackfill backfill;
     @Autowired
     private JdbcTemplate jdbc;
@@ -130,6 +132,25 @@ class ReviewFlowTest {
     private void anHourPasses() {
         jdbc.update("update exam_sessions set submitted_at = submitted_at - interval '1' hour where user_id = ? and submitted_at is not null", user);
         jdbc.update("update review_answers set answered_at = answered_at - interval '1' hour where user_id = ?", user);
+    }
+
+    @Test
+    void aFixedPaperIsTakenLikeAnyOtherExam() {
+        var session = papers.start(user, 101);
+        assertEquals(22, session.totalQuestions());
+        assertEquals(90 * 60, session.durationSeconds());
+
+        var first = session.questions().get(0);
+        var result = exams.submit(user, session.id(), new SubmitRequest(List.of(new SubmitRequest.AnswerInput(
+                first.questionId(), List.of(first.options().get(0).id()), List.of(), ""))));
+        assertEquals(101L, result.paperId());
+        assertEquals(1L, result.subjectId());
+        assertTrue(result.title().contains("Toán"));
+        assertEquals(101001L, result.questions().get(0).questionId());
+
+        // The skipped questions are now waiting for review under the paper's subject.
+        assertTrue(toReview(1).contains(101002L));
+        assertEquals("Đề luyện tập", reviews.toReview(user, 1).questions().get(0).topic());
     }
 
     @Test

@@ -1,126 +1,157 @@
 import { useEffect, useState } from "react";
-import { Card, Chip, Crumbs, Icon, Page } from "@/components/common";
+import { Card, Icon, Page } from "@/components/common";
 import { pad } from "@/utils/format";
-import { type ExamResult } from "@/lib/api";
+import { api, type ExamResult, type ResultQuestion, type Subject, type Topic } from "@/lib/api";
 import { ROUTES } from "@/routes/routeConfig";
-import { PART_FILL, PART_KIND, PART_NAME, partNo, partsOf } from "./parts";
+import { PART_KIND, PART_NAME, partNo } from "./parts";
 import Solution from "./Solution";
 
-const fmtPoints = (n: number) => n.toLocaleString("vi-VN", { maximumFractionDigits: 2 });
+const fmt = (n: number) => n.toLocaleString("vi-VN", { maximumFractionDigits: 2 });
+const LEVELS = ["", "Cơ bản", "Trung bình", "Nâng cao"];
+const ghost = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-semibold hover:bg-slate-50 disabled:opacity-40";
+const solid = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-indigo-brand px-4 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-40";
+
+const answered = (q: ResultQuestion) =>
+  q.type === "SHORT_ANSWER" ? !!q.textAnswer?.trim()
+    : (q.selectedOptionIds?.length ?? 0) + (q.falseOptionIds?.length ?? 0) > 0;
+
+/** "Bạn chọn: B · Đáp án: D", in the words of each question type. */
+function summary(q: ResultQuestion): [string, string] {
+  if (q.type === "SHORT_ANSWER") return [q.textAnswer?.trim() || "—", q.acceptedAnswers?.[0] ?? "—"];
+  if (q.type === "TRUE_FALSE") {
+    const mine = q.options.map((o) => (q.selectedOptionIds?.includes(o.id) ? "Đ" : q.falseOptionIds?.includes(o.id) ? "S" : "–"));
+    return [mine.join(" "), q.options.map((o) => (o.correct ? "Đ" : "S")).join(" ")];
+  }
+  const letters = (keep: (id: number, correct: boolean) => boolean) =>
+    q.options.map((o, i) => (keep(o.id, o.correct) ? "ABCDEF"[i] : "")).join("") || "—";
+  return [letters((id) => !!q.selectedOptionIds?.includes(id)), letters((_, correct) => correct)];
+}
 
 /** The marked paper: right after submitting, and when reopening an old exam. */
 export default function Results({ result, onRetry }: { result: ExamResult; onRetry: () => void }) {
-  const [open, setOpen] = useState<number | null>(null);
   const qs = result.questions;
   const total = result.totalQuestions || qs.length;
-  const answeredR = (q: ExamResult["questions"][number]) => {
-    if (q.type === "SHORT_ANSWER") return !!(q.textAnswer && q.textAnswer.trim());
-    if (q.type === "TRUE_FALSE") return (q.selectedOptionIds?.length ?? 0) + (q.falseOptionIds?.length ?? 0) > 0;
-    return (q.selectedOptionIds?.length ?? 0) > 0;
-  };
-  const status = (i: number): "ok" | "bad" | "skip" => {
-    const q = qs[i];
-    if (!answeredR(q)) return "skip";
-    return q.correct ? "ok" : "bad";
-  };
-  const all = qs.map((_, i) => status(i));
-  const ok = result.correctCount ?? all.filter((x) => x === "ok").length;
-  const bad = all.filter((x) => x === "bad").length;
-  const skip = total - ok - bad;
-  const score = result.score ?? 0;
-  const elapsed = result.submittedAt
-    ? Math.max(0, Math.floor((new Date(result.submittedAt).getTime() - new Date(result.startTime).getTime()) / 1000))
+  const ok = result.correctCount ?? qs.filter((q) => q.correct).length;
+  const wrong = qs.map((_, i) => i).filter((i) => !qs[i].correct);
+  const all = qs.map((_, i) => i);
+  const [tab, setTab] = useState<"wrong" | "all">(wrong.length ? "wrong" : "all");
+  const [cur, setCur] = useState(wrong[0] ?? 0);
+  const [topics, setTopics] = useState<Topic[]>([]);
+  const [subjects, setSubjects] = useState<Subject[]>([]);
+  const list = tab === "wrong" ? wrong : all;
+  const at = list.indexOf(cur);
+  const q = qs[cur];
+
+  useEffect(() => { document.title = "Kết quả thi thử | Sĩ Tử 9+"; window.scrollTo(0, 0); }, []);
+  useEffect(() => {
+    api.questions.topics().then(setTopics).catch(() => {});
+    api.questions.subjects().then(setSubjects).catch(() => {});
+  }, []);
+
+  const topicOf = (x: ResultQuestion) => topics.find((t) => t.id === x.topicId)?.name;
+  const subject = subjects.find((s) => s.id === result.subjectId)?.name;
+  const spent = result.submittedAt
+    ? Math.max(0, Math.round((new Date(result.submittedAt).getTime() - new Date(result.startTime).getTime()) / 1000))
     : 0;
-  const R = 52, C = 2 * Math.PI * R;
-  const segs = [[ok, "#10B981"], [bad, "#FF6B6B"], [skip, "#CBD5E1"]] as const;
-  let off = 0;
-  const color = { ok: "bg-mint text-white", bad: "bg-coral text-white", skip: "bg-slate-200 text-slate-600" } as const;
-  useEffect(() => { document.title = "Kết quả thi thử | Sĩ Tử 9+"; }, []);
+  const title = result.title ?? (subject ? `Đề thi nhanh môn ${subject}` : "Bài thi thử");
+  const retake = result.paperId ? `#${ROUTES.exam}?de=${result.paperId}` : null;
+  const show = (i: number) => { setCur(i); };
+  const stats = [
+    ["Điểm số", fmt(result.score ?? 0), "/ 10", "border-indigo-200 bg-indigo-50 text-indigo-brand"],
+    ["Số câu đúng", String(ok), `/ ${total}`, "border-cyan-200 bg-cyan-50 text-cyan-900"],
+    ["Số câu sai", String(total - ok), `/ ${total}`, "border-red-200 bg-red-50 text-red-700"],
+    ["Tỉ lệ chính xác", `${total ? Math.round((ok / total) * 100) : 0}%`, "", "border-line bg-indigo-50/50 text-ink"],
+  ];
 
   return (
     <Page title="Kết quả thi thử">
-      <Crumbs items={[["Trang chủ", "#/"], ["Thi thử Online", "#/thi-thu"], ["Kết quả"]]} />
-      <section className="overflow-hidden rounded-[28px] bg-ink p-6 text-white md:p-10" aria-label="Tổng kết điểm">
-        <p className="text-sm font-bold text-mint">{result.status === "EXPIRED" ? "Hết giờ khi chưa nộp bài nên không có câu trả lời nào được chấm. Bạn vẫn xem được đáp án và lời giải." : score >= 8 ? "Xuất sắc!" : score >= 5 ? "Làm tốt lắm! Cố thêm chút nữa." : "Đừng nản, xem lời giải để bứt phá nhé."}</p>
-        <h1 className="mt-1 text-2xl md:text-3xl">Kết quả phiên thi #{result.id}</h1>
-        <div className="mt-6 grid items-center gap-8 md:grid-cols-[auto_1fr]">
-          <div className="flex items-center gap-6">
-            <div className="relative size-40 shrink-0">
-              <svg viewBox="0 0 128 128" className="-rotate-90" role="img" aria-label={`${ok} đúng, ${bad} sai, ${skip} chưa làm`}>
-                <circle cx="64" cy="64" r={R} fill="none" stroke="#1e293b" strokeWidth="14" />
-                {segs.map(([n, c]) => { const len = total ? (n / total) * C : 0; const el = n > 0 && <circle key={c} cx="64" cy="64" r={R} fill="none" stroke={c} strokeWidth="14" strokeDasharray={`${len} ${C - len}`} strokeDashoffset={-off} />; off += len; return el; })}
-              </svg>
-              <div className="absolute inset-0 grid place-items-center text-center"><div><div className="font-mono text-4xl font-bold">{score.toFixed(2)}</div><div className="text-xs text-slate-400">/ 10 điểm</div></div></div>
-            </div>
-            <ul className="space-y-2 text-sm font-semibold">
-              <li className="flex items-center gap-2"><i className="size-3 rounded-full bg-mint" />Đúng <b className="font-mono">{ok}</b></li>
-              <li className="flex items-center gap-2"><i className="size-3 rounded-full bg-coral" />Sai <b className="font-mono">{bad}</b></li>
-              <li className="flex items-center gap-2"><i className="size-3 rounded-full bg-slate-300" />Bỏ qua <b className="font-mono">{skip}</b></li>
-            </ul>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            {([["Thời gian làm", `${pad(Math.floor(elapsed / 60))}:${pad(elapsed % 60)}`, `/ ${Math.round(result.durationSeconds / 60)} phút`], ["Số câu đúng", `${ok}/${total}`, `${total ? Math.round((ok / total) * 100) : 0}%`]] as const).map(([l, v, s]) => <div key={l} className="rounded-2xl border border-slate-700 bg-slate-800/60 p-4"><p className="text-xs font-bold text-slate-400">{l}</p><p className="mt-1 font-mono text-2xl font-bold">{v}</p><p className="text-xs text-slate-400">{s}</p></div>)}
-            <button onClick={onRetry} className="rounded-2xl bg-mint py-3.5 font-extrabold text-ink hover:brightness-95">Làm đề khác</button>
-            <a href={"#" + ROUTES.review} className="rounded-2xl border border-slate-600 py-3.5 text-center font-extrabold hover:bg-slate-800">Ôn lại câu sai</a>
-          </div>
-        </div>
-      </section>
-
-      <Card as="section" className="mt-6 p-5 md:p-8">
-        <h2 className="text-2xl">Ma trận đáp án</h2>
-        <p className="mt-1 text-sm text-slate-600">Chọn một câu để xem đáp án & lời giải chi tiết.</p>
-        {partsOf(qs).map((p) => {
-          const mine = qs.map((q, i) => ({ q, i })).filter(({ q }) => q.type === p);
-          const got = mine.reduce((sum, { q }) => sum + q.pointsRatio * q.points, 0);
-          const max = mine.reduce((sum, { q }) => sum + q.points, 0);
-          return (
-            <div key={p} className="mt-6">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <h3 className={`rounded-full border px-3 py-1 text-sm ${PART_FILL[p]}`}>{PART_NAME[p]} · {PART_KIND[p]}</h3>
-                <span className="text-sm font-semibold text-slate-600">Đúng {mine.filter(({ q }) => q.correct).length}/{mine.length} câu, đạt {fmtPoints(got)} / {fmtPoints(max)} điểm</span>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {mine.map(({ q, i }) => (
-                  <button key={q.questionId} type="button" onClick={() => setOpen(i)} aria-label={`${PART_NAME[p]} câu ${partNo(qs, i)}: ${all[i] === "ok" ? "đúng" : all[i] === "bad" ? "sai" : "chưa làm"}`}
-                    className={`grid size-11 place-items-center rounded-xl font-mono text-sm font-bold transition hover:scale-105 ${color[all[i]]}`}>{partNo(qs, i)}</button>
-                ))}
-              </div>
-            </div>
-          );
-        })}
-      </Card>
-
-      {open !== null && <Drawer qs={qs} i={open} setOpen={setOpen} />}
-    </Page>
-  );
-}
-
-function Drawer({ qs, i, setOpen }: { qs: ExamResult["questions"]; i: number; setOpen: (n: number | null) => void }) {
-  const q = qs[i];
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
-    addEventListener("keydown", k);
-    return () => removeEventListener("keydown", k);
-  }, []);
-  return (
-    <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={`Lời giải ${PART_NAME[q.type]} câu ${partNo(qs, i)}`}>
-      <div className="absolute inset-0 bg-ink/50" onClick={() => setOpen(null)} />
-      <div className="sheet-enter absolute inset-y-0 right-0 w-full max-w-xl overflow-y-auto border-l border-line bg-white px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] [overflow-wrap:anywhere] md:px-8 md:pb-8">
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-white pb-2 pt-4">
-          <h2 className="text-2xl">Câu {partNo(qs, i)} {q.correct ? <Chip tone="mint">Đúng</Chip> : <Chip tone="coral">Chưa đúng</Chip>}</h2>
-          <button onClick={() => setOpen(null)} aria-label="Đóng" className="grid size-11 shrink-0 place-items-center rounded-xl border border-line"><Icon n="x" /></button>
-        </div>
-        <div className="mt-2 flex items-center gap-2">
-          <span className={`rounded-full border px-2.5 py-1 text-[11px] font-extrabold ${PART_FILL[q.type]}`}>{PART_NAME[q.type]} · {PART_KIND[q.type]}</span>
-          <span className="text-xs font-bold text-slate-500">Đạt {fmtPoints(q.pointsRatio * q.points)} / {fmtPoints(q.points)} điểm</span>
-        </div>
-        <p className="mt-3 whitespace-pre-line font-medium leading-relaxed">{q.content}</p>
-        <Solution q={q} />
-        <div className="mt-7 flex gap-3">
-          <button disabled={i === 0} onClick={() => setOpen(i - 1)} className="flex-1 rounded-2xl border border-line py-3 font-bold disabled:opacity-40">Câu trước</button>
-          <button disabled={i === qs.length - 1} onClick={() => setOpen(i + 1)} className="flex-1 rounded-2xl bg-indigo-brand py-3 font-bold text-white disabled:opacity-40">Câu tiếp</button>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-slate-500">
+          <a href={"#" + ROUTES.history} className="inline-flex min-h-11 items-center hover:text-indigo-brand">Lịch sử thi</a>
+          <Icon n="right" className="size-4" /><span aria-current="page" className="font-semibold text-ink">Chi tiết kết quả thi</span>
+        </nav>
+        <div className="flex flex-wrap gap-2">
+          <a href={"#" + ROUTES.history} className={ghost}><Icon n="left" className="size-4" />Quay lại</a>
+          {retake
+            ? <a href={retake} onClick={onRetry} className={solid}><Icon n="retry" className="size-4" />Thi lại đề này</a>
+            : <button type="button" onClick={onRetry} className={solid}><Icon n="retry" className="size-4" />Làm đề khác</button>}
         </div>
       </div>
-    </div>
+
+      <Card as="section" className="grid gap-4 !rounded-2xl p-5 md:p-6 xl:grid-cols-[1fr_auto] xl:items-center">
+        <div className="min-w-0">
+          {subject && <span className="inline-flex rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-brand">Môn {subject}</span>}
+          <h1 className="mt-2 text-xl md:text-2xl">{title}</h1>
+          <p className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm text-slate-500">
+            <span className="flex items-center gap-1.5"><Icon n="cal" className="size-4" />Ngày thi: <b className="text-ink">{new Date(result.startTime).toLocaleDateString("vi-VN")}</b></span>
+            <span className="flex items-center gap-1.5"><Icon n="clock" className="size-4" />Thời gian làm bài: <b className="text-ink">{result.status === "EXPIRED" ? "hết giờ, chưa nộp" : `${pad(Math.floor(spent / 60))}:${pad(spent % 60)}`} / {Math.round(result.durationSeconds / 60)} phút</b></span>
+          </p>
+        </div>
+        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {stats.map(([label, value, unit, tone]) => (
+            <div key={label} className={`rounded-xl border px-4 py-3 ${tone}`}>
+              <dt className="text-xs font-semibold">{label}</dt>
+              <dd className="mt-1 text-2xl font-extrabold">{value} <span className="text-sm font-semibold text-ink">{unit}</span></dd>
+            </div>
+          ))}
+        </dl>
+      </Card>
+
+      <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <Card className="overflow-hidden !rounded-2xl">
+          <div role="tablist" className="grid grid-cols-2 gap-2 border-b border-line bg-indigo-50/40 p-3">
+            {([["wrong", `Các câu sai (${wrong.length})`], ["all", `Tất cả câu hỏi (${qs.length})`]] as const).map(([k, label]) => (
+              <button key={k} type="button" role="tab" aria-selected={tab === k}
+                onClick={() => { setTab(k); if (k === "wrong" && !wrong.includes(cur) && wrong.length) setCur(wrong[0]); }}
+                className={`min-h-11 rounded-lg px-2 text-sm font-semibold ${tab === k ? "border border-line bg-white text-indigo-brand shadow-sm" : "text-slate-600"}`}>{label}</button>
+            ))}
+          </div>
+          <ul className="max-h-80 divide-y divide-line overflow-y-auto lg:max-h-[36rem]">
+            {list.map((i) => {
+              const [mine, right] = summary(qs[i]);
+              return (
+                <li key={qs[i].questionId}>
+                  <button type="button" onClick={() => show(i)} aria-current={i === cur}
+                    className={`flex w-full items-center gap-3 border-l-4 px-4 py-3 text-left ${i === cur ? "border-indigo-brand bg-indigo-50" : "border-transparent hover:bg-slate-50"}`}>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-center gap-2">
+                        <b>{PART_NAME[qs[i].type]} · Câu {partNo(qs, i)}</b>
+                        {topicOf(qs[i]) && <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-xs text-indigo-800">{topicOf(qs[i])}</span>}
+                      </span>
+                      <span className="mt-1 flex flex-wrap gap-x-3 text-xs">
+                        <span className={qs[i].correct ? "text-cyan-800" : "text-red-700"}>Bạn chọn: <b>{mine}</b></span>
+                        <span className="text-cyan-800">Đáp án: <b>{right}</b></span>
+                      </span>
+                    </span>
+                    <Icon n="right" className="size-4 shrink-0 text-slate-400" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </Card>
+
+        {q && (
+          <Card as="section" className="!rounded-2xl p-5 [overflow-wrap:anywhere] md:p-6">
+            <div className="flex flex-wrap items-center gap-3 border-b border-line pb-3">
+              <h2 className="text-xl">Câu {partNo(qs, cur)}</h2>
+              <span className="rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-800">{topicOf(q) ?? PART_KIND[q.type]}</span>
+              <span className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${q.correct ? "bg-cyan-100 text-cyan-900" : "bg-red-100 text-red-700"}`}>
+                <Icon n={q.correct ? "check" : "x"} className="size-3.5" />{q.correct ? "Trả lời đúng" : answered(q) ? "Trả lời sai" : "Chưa trả lời"}
+              </span>
+              <span className="ml-auto text-xs text-slate-500">
+                {q.difficulty ? `Mức độ: ${LEVELS[q.difficulty] ?? q.difficulty} · ` : ""}{fmt(q.pointsRatio * q.points)}/{fmt(q.points)} điểm
+              </span>
+            </div>
+            <p className="mt-4 whitespace-pre-line leading-relaxed">{q.content}</p>
+            <Solution q={q} />
+            <div className="mt-5 flex justify-between gap-3 border-t border-line pt-4">
+              <button type="button" disabled={at <= 0} onClick={() => show(list[at - 1])} className={ghost}><Icon n="left" className="size-4" />Câu trước</button>
+              <button type="button" disabled={at < 0 || at >= list.length - 1} onClick={() => show(list[at + 1])} className={solid}>Câu tiếp theo<Icon n="right" className="size-4" /></button>
+            </div>
+          </Card>
+        )}
+      </div>
+    </Page>
   );
 }

@@ -4,6 +4,8 @@ export const ROUTES = {
   exam: "/thi-thu",
   examResult: "/thi-thu/ket-qua",
   review: "/on-cau-sai",
+  history: "/lich-su-thi",
+  notifications: "/thong-bao",
   docs: "/tai-lieu",
   universities: "/tra-cuu",
   qa: "/hoi-dap",

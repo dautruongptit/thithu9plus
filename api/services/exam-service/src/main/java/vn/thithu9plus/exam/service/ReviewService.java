@@ -153,7 +153,13 @@ public class ReviewService {
     }
 
     private Map<Long, TopicInfo> topicsById() {
-        return questionClient.topics().stream().collect(Collectors.toMap(TopicInfo::id, Function.identity()));
+        Map<Long, TopicInfo> topics = questionClient.topics().stream()
+                .collect(Collectors.toMap(TopicInfo::id, Function.identity()));
+        // Questions of fixed papers carry the negative subject id as their topic.
+        for (SubjectInfo s : questionClient.subjects()) {
+            topics.put(-s.id(), new TopicInfo(-s.id(), s.id(), "PAPER", "Đề luyện tập"));
+        }
+        return topics;
     }
 
     private static boolean belongsTo(Map<Long, TopicInfo> topics, Long topicId, Long subjectId) {

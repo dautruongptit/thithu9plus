@@ -1,5 +1,9 @@
 package vn.thithu9plus.document.service;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -20,6 +24,9 @@ public class DocumentService {
     /** Same names as the filter on the documents page; the list API matches them exactly. */
     static final List<String> SUBJECTS = List.of("Toán", "Vật lí", "Hóa học", "Sinh học", "Tiếng Anh");
 
+    private static final int MAX_PAGE_SIZE = 48;
+    private static final int RELATED = 4;
+
     private final DocumentRepository repository;
     private final DeletedSeedRepository deletedSeeds;
     private final PdfStorage storage;
@@ -30,12 +37,40 @@ public class DocumentService {
         this.storage = storage;
     }
 
+    /** One page of the library, or everything when {@code page} is null. Pages start at 1. */
     @Transactional(readOnly = true)
-    public List<DocumentResponse> list(String subject, String keyword) {
-        return repository.search(blankToNull(subject), blankToNull(keyword))
-                .stream()
+    public Page<DocumentResponse> list(String subject, String keyword, Integer grade, String type,
+                                       String sort, Integer page, int size) {
+        Sort order = order(sort);
+        Pageable pageable = page == null
+                ? Pageable.unpaged(order)
+                : PageRequest.of(Math.max(page, 1) - 1, Math.max(1, Math.min(size, MAX_PAGE_SIZE)), order);
+        return repository.search(blankToNull(subject), blankToNull(keyword), grade, blankToNull(type), pageable)
+                .map(DocumentService::toResponse);
+    }
+
+    private static Sort order(String sort) {
+        Sort newest = Sort.by(Sort.Direction.DESC, "id");
+        return switch (sort == null ? "" : sort) {
+            case "downloads" -> Sort.by(Sort.Direction.DESC, "downloads").and(newest);
+            case "views" -> Sort.by(Sort.Direction.DESC, "views").and(newest);
+            case "title" -> Sort.by("title").and(newest);
+            default -> newest;
+        };
+    }
+
+    @Transactional(readOnly = true)
+    public List<DocumentResponse> related(long id) {
+        Document doc = require(id);
+        return repository.related(id, doc.getSubject(), doc.getGrade(), PageRequest.of(0, RELATED)).stream()
                 .map(DocumentService::toResponse)
                 .toList();
+    }
+
+    @Transactional
+    public void view(long id) {
+        require(id);
+        repository.incrementViews(id);
     }
 
     @Transactional(readOnly = true)
@@ -127,7 +162,8 @@ public class DocumentService {
 
     private static DocumentResponse toResponse(Document d) {
         return new DocumentResponse(d.getId(), d.getTitle(), d.getSubject(), d.getTopic(), d.getDescription(),
-                d.getFileSize(), d.getContentType(), d.getDownloads(), d.getCreatedAt());
+                d.getFileSize(), d.getContentType(), d.getDownloads(), d.getCreatedAt(), d.getGrade(), d.getType(),
+                d.getViews(), d.getTags() == null ? List.of() : List.of(d.getTags().split(",")));
     }
 
     private static String safeName(Long id, String title) {

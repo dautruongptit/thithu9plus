@@ -45,6 +45,19 @@ public class Document {
     @Column(nullable = false)
     private long downloads = 0;
 
+    @Column
+    private Integer grade;
+
+    @Column(name = "doc_type")
+    private String type;
+
+    @Column(nullable = false)
+    private long views = 0;
+
+    /** Comma separated. */
+    @Column
+    private String tags;
+
     @Column(name = "uploaded_by")
     private Long uploadedBy;
 
@@ -121,6 +134,34 @@ public class Document {
 
     public void setDownloads(long downloads) {
         this.downloads = downloads;
+    }
+
+    public Integer getGrade() {
+        return grade;
+    }
+
+    public void setGrade(Integer grade) {
+        this.grade = grade;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public long getViews() {
+        return views;
+    }
+
+    public String getTags() {
+        return tags;
+    }
+
+    public void setTags(String tags) {
+        this.tags = tags;
     }
 
     public Long getUploadedBy() {

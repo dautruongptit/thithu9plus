@@ -1,0 +1,55 @@
+package vn.thithu9plus.auth.profile;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import vn.thithu9plus.auth.user.User;
+import vn.thithu9plus.auth.user.UserRepository;
+
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+
+/** Profile details with the real migrations. */
+@SpringBootTest
+class ProfileTest {
+
+    /** H2 on a developer's machine; a real MySQL in CI, where TEST_MYSQL is its "host:port". */
+    @DynamicPropertySource
+    static void database(DynamicPropertyRegistry properties) {
+        String mysql = System.getenv("TEST_MYSQL");
+        properties.add("spring.datasource.url", () -> mysql == null
+                ? "jdbc:h2:mem:profile;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE"
+                : "jdbc:mysql://" + mysql + "/profile_test?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false");
+        properties.add("spring.datasource.username", () -> mysql == null ? "sa" : "root");
+        properties.add("spring.datasource.password", () -> mysql == null ? "" : System.getenv("TEST_MYSQL_PASSWORD"));
+    }
+
+    @Autowired
+    private UserProfileRepository profiles;
+    @Autowired
+    private UserRepository users;
+
+    @Test
+    void detailsAreEmptyUntilSaved_andBlanksClearThem() {
+        User u = new User();
+        u.setEmail(UUID.randomUUID() + "@test.local");
+        u.setPasswordHash("x");
+        u.setName("An");
+        long id = users.save(u).getId();
+        assertEquals("vi", profiles.findById(id).map(UserProfile::getLanguage).orElse("vi"));
+
+        UserProfile p = new UserProfile(id);
+        p.update(new ProfileDto("0912 345 678", "15/08", 2009, "vi"));
+        profiles.save(p);
+        assertEquals("15/08", profiles.findById(id).orElseThrow().getBirthDay());
+
+        p.update(new ProfileDto(" ", "", null, null));
+        profiles.save(p);
+        assertNull(profiles.findById(id).orElseThrow().getPhone());
+        assertNull(profiles.findById(id).orElseThrow().getBirthDay());
+    }
+}

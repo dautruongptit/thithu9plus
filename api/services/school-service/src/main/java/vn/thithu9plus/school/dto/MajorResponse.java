@@ -14,6 +14,10 @@ public record MajorResponse(
         String method,
         BigDecimal score2024,
         BigDecimal score2025,
-        BigDecimal delta
+        BigDecimal delta,
+        BigDecimal score2023,
+        BigDecimal floorScore,
+        Integer quota,
+        String group
 ) {
 }
