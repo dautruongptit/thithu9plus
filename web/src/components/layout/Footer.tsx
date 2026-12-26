@@ -4,7 +4,7 @@ import { openCookieSettings } from "@/lib/consent";
 
 const COLS: [string, [string, string][]][] = [
   ["Môn & Tỉnh thành", [["Toán • Lý • Hóa • Sinh", ROUTES.exam], ["Ngữ Văn • Tiếng Anh", ROUTES.exam], ["Đề Sở GD&ĐT Hà Nội", ROUTES.exam], ["Đề Sở TP.HCM & Chuyên", ROUTES.exam]]],
-  ["Tài nguyên", [["Kho PDF Lớp 10-12", ROUTES.docs], ["Cộng đồng Q&A", ROUTES.qa], ["Gói thành viên", ROUTES.pricing]]],
+  ["Tài nguyên & Tra cứu", [["Kho PDF Lớp 10-12", ROUTES.docs], ["Tra cứu điểm chuẩn ĐH", ROUTES.universities], ["Cộng đồng Q&A", ROUTES.qa], ["Gói thành viên", ROUTES.pricing]]],
 ];
 
 const TAGS = ["#THPT2027", "#Toan12", "#DGNL"];

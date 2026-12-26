@@ -9,7 +9,7 @@ import CookieConsent from "./CookieConsent";
 import SearchPopup from "./SearchPopup";
 import MobileMenu, { type MenuItem } from "./MobileMenu";
 
-const MENU_ICONS: Record<string, string> = { [ROUTES.exam]: "file", [ROUTES.docs]: "down", [ROUTES.qa]: "chat", [ROUTES.admin]: "settings" };
+const MENU_ICONS: Record<string, string> = { [ROUTES.exam]: "file", [ROUTES.docs]: "down", [ROUTES.universities]: "cap", [ROUTES.qa]: "chat", [ROUTES.admin]: "settings" };
 
 export default function MainLayout({ route, children }: { route: string; children: ReactNode }) {
   const { user, logout } = useAuth();

@@ -31,6 +31,7 @@
     <module>services/exam-service</module>
     <module>services/support-service</module>
     <module>services/document-service</module>
+    <module>services/school-service</module>
   </modules>
 
 </project>

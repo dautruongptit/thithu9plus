@@ -1,4 +1,4 @@
-// The signed-in student's bookmarked documents, kept on the server.
+// The signed-in student's bookmarks (documents and schools), kept on the server.
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { ApiError, api, type SavedItems } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -8,15 +8,15 @@ type Kind = keyof SavedItems;
 type SavedState = {
   /** Null while signed out, loading, or when the list could not be loaded. */
   items: SavedItems | null;
-  isSaved: (kind: Kind, key: number) => boolean;
+  isSaved: (kind: Kind, key: number | string) => boolean;
   /** Shows at once and is undone if the server refuses. Signed out: goes to the sign-in page. */
-  toggle: (kind: Kind, key: number) => Promise<void>;
+  toggle: (kind: Kind, key: number | string) => Promise<void>;
 };
 
 const SavedContext = createContext<SavedState | null>(null);
 
-const put = (items: SavedItems, kind: Kind, key: number, on: boolean): SavedItems => {
-  const rest = items[kind].filter((x) => x !== key);
+const put = (items: SavedItems, kind: Kind, key: number | string, on: boolean): SavedItems => {
+  const rest = (items[kind] as (number | string)[]).filter((x) => x !== key);
   return { ...items, [kind]: on ? [key, ...rest] : rest };
 };
 
@@ -41,9 +41,9 @@ export function SavedProvider({ children }: { children: ReactNode }) {
     return () => clearTimeout(id);
   }, [error]);
 
-  const isSaved = (kind: Kind, key: number) => items?.[kind].includes(key) ?? false;
+  const isSaved = (kind: Kind, key: number | string) => (items?.[kind] as (number | string)[] | undefined)?.includes(key) ?? false;
 
-  const toggle = async (kind: Kind, key: number) => {
+  const toggle = async (kind: Kind, key: number | string) => {
     if (!user) {
       location.hash = ROUTES.login;
       return;
@@ -55,7 +55,7 @@ export function SavedProvider({ children }: { children: ReactNode }) {
     let on: boolean | null = null;
     try {
       const list = items ?? (await api.saved.list());
-      on = !list[kind].includes(key);
+      on = !(list[kind] as (number | string)[]).includes(key);
       setItems((now) => put(now ?? list, kind, key, on!));
       await api.saved.set(kind, key, on);
     } catch (e) {

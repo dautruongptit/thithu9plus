@@ -23,8 +23,8 @@ MIN_FREE_MB="${MIN_FREE_MB:-8192}"
 HEALTH_RETRIES="${HEALTH_RETRIES:-24}"
 HEALTH_DELAY="${HEALTH_DELAY:-5}"
 
-DATABASES=(auth_db question_db exam_db support_db document_db)
-IMAGES=(auth question exam support document web gateway)   # built image short-names
+DATABASES=(auth_db question_db exam_db support_db document_db school_db)
+IMAGES=(auth question exam support document school web gateway)   # built image short-names
 
 log() { echo "[deploy $(date +%H:%M:%S)] $*"; }
 compose() { docker compose "$@"; }

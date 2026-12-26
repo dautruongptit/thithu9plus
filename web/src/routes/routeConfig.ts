@@ -7,6 +7,7 @@ export const ROUTES = {
   history: "/lich-su-thi",
   notifications: "/thong-bao",
   docs: "/tai-lieu",
+  universities: "/tra-cuu",
   qa: "/hoi-dap",
   messages: "/tin-nhan",
   pricing: "/goi-thanh-vien",
@@ -27,5 +28,6 @@ export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
 export const NAV: [string, string][] = [
   ["Thi thử", ROUTES.exam],
   ["Tài liệu", ROUTES.docs],
+  ["Tra cứu điểm chuẩn", ROUTES.universities],
   ["Cộng đồng", ROUTES.qa],
 ];

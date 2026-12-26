@@ -3,7 +3,7 @@ import { Card, Icon, Page } from "@/components/common";
 import { pad } from "@/utils/format";
 import { useCountdown } from "@/hooks/useCountdown";
 import { useAuth } from "@/lib/auth";
-import { api, type DocumentItem, type Progress } from "@/lib/api";
+import { api, type DocumentItem, type Progress, type School } from "@/lib/api";
 import { ROUTES } from "@/routes/routeConfig";
 import heroStudy from "@/assets/hero-study.png";
 
@@ -62,10 +62,13 @@ export default function HomePage() {
   const { user } = useAuth();
   const [progress, setProgress] = useState<Progress | null>(null);
   const [docs, setDocs] = useState<DocumentItem[]>([]);
+  const [schools, setSchools] = useState<School[]>([]);
+  const [term, setTerm] = useState("");
 
   // Each block is optional: when its request fails the card keeps its link to the full page.
   useEffect(() => {
     api.documents.list().then((d) => setDocs(d.slice(0, 2))).catch(() => {});
+    api.schools.list().then((d) => setSchools(d.slice(0, 4))).catch(() => {});
   }, []);
   useEffect(() => {
     if (!user) { setProgress(null); return; }
@@ -176,7 +179,7 @@ export default function HomePage() {
           </Card>
         </div>
 
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <Panel title="Tài liệu PDF nổi bật" badge="PDF Free" badgeClass="bg-sky-50 text-sky-700">
             {docs.map((d) => (
               <a key={d.id} href={`#${ROUTES.docs}/${d.id}`} className="flex items-center gap-3 rounded-2xl border border-line bg-slate-50 p-3 transition hover:border-indigo-300">
@@ -194,6 +197,18 @@ export default function HomePage() {
           <Panel title="Hỏi đáp cộng đồng" badge="Thành viên" badgeClass="bg-emerald-50 text-emerald-700">
             <p className="rounded-2xl border border-line bg-slate-50 p-3 text-sm text-slate-600">Đặt câu hỏi, gửi ảnh bài đang vướng và cùng bạn bè tìm lời giải.</p>
             <a href={link(ROUTES.qa)} className="inline-flex min-h-11 items-center text-sm font-bold text-indigo-brand md:min-h-0 md:py-1">Vào cộng đồng →</a>
+          </Panel>
+
+          <Panel title="Tra cứu trường" badge="Điểm chuẩn" badgeClass="bg-slate-100 text-slate-600">
+            <form role="search" className="flex items-center gap-2 rounded-xl border border-line bg-slate-50 px-3" onSubmit={(e) => { e.preventDefault(); location.hash = `${ROUTES.search}?q=${encodeURIComponent(term.trim())}`; }}>
+              <Icon n="cap" className="size-4 shrink-0 text-slate-500" />
+              <input value={term} onChange={(e) => setTerm(e.target.value)} aria-label="Tên trường hoặc mã trường" placeholder="Nhập tên trường hoặc mã trường..." className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none md:text-sm" />
+            </form>
+            <div className="flex flex-1 flex-wrap content-start gap-2 pt-1">
+              {schools.map((s) => (
+                <a key={s.id} href={`${link(ROUTES.universities)}/${s.code}`} title={s.name} className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-xs font-bold hover:border-indigo-300 md:min-h-8 md:px-3">{s.code}</a>
+              ))}
+            </div>
           </Panel>
         </div>
 

@@ -14,6 +14,7 @@ const MENU: [string, string, string][] = [
   ["clock", "Lịch sử thi", ROUTES.history],
   ["trend", "Học tập", `${ROUTES.profile}?tab=hoc-tap`],
   ["bookmark", "Tài liệu yêu thích", ROUTES.docs],
+  ["cap", "Nguyện vọng đại học", ROUTES.universities],
 ];
 
 /** The picture itself is the button that changes it; the camera badge says so. */

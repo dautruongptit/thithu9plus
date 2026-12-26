@@ -21,7 +21,9 @@ public class SavedItemService {
 
     public SavedItemsResponse list(long userId) {
         List<SavedItem> all = items.findByUserIdOrderByIdDesc(userId);
-        return new SavedItemsResponse(keys(all, Kind.DOCUMENT).stream().map(Long::valueOf).toList());
+        return new SavedItemsResponse(
+                keys(all, Kind.DOCUMENT).stream().map(Long::valueOf).toList(),
+                keys(all, Kind.SCHOOL));
     }
 
     /** Saving twice is not an error, also when two tabs do it at the same moment. */
@@ -55,14 +57,15 @@ public class SavedItemService {
     private static Kind kind(String name) {
         return switch (name) {
             case "documents" -> Kind.DOCUMENT;
+            case "schools" -> Kind.SCHOOL;
             default -> throw new BusinessException(404, "NOT_FOUND", "Không có loại mục này");
         };
     }
 
-    /** Document ids are numbers. */
+    /** Document ids are numbers; school codes follow the rule of school-service. */
     private static String key(Kind kind, String raw) {
         String key = raw.toUpperCase(Locale.ROOT);
-        if (!key.matches("[1-9]\\d{0,17}")) {
+        if (!key.matches(kind == Kind.DOCUMENT ? "[1-9]\\d{0,17}" : "[A-Z0-9][A-Z0-9-]{0,19}")) {
             throw new BusinessException(400, "INVALID_ITEM", "Mục cần lưu không hợp lệ");
         }
         return key;

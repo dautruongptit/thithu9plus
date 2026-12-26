@@ -101,7 +101,7 @@ export default function ProfilePage({ tab = null }: { tab?: string | null }) {
           {study ? <ProgressOverview /> : (
           <Card as="section" className="!rounded-2xl p-5 md:px-12 md:py-7">
             <h2 className="text-lg">Thông tin cơ bản</h2>
-            <p className="mt-1 text-sm text-slate-500">Cập nhật thông tin cá nhân để đồng bộ dữ liệu thi thử.</p>
+            <p className="mt-1 text-sm text-slate-500">Cập nhật thông tin cá nhân để đồng bộ dữ liệu thi thử và gợi ý tuyển sinh.</p>
             <form onSubmit={submit} className="mt-4 border-t border-line pt-4">
               <fieldset className="mb-7">
                 <legend className="text-xs font-semibold text-slate-600">Ai xem được đường liên kết và ngày sinh</legend>

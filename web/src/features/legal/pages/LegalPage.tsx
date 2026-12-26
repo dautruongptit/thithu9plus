@@ -19,7 +19,7 @@ const DOCS: Record<LegalKind, { title: string; intro: string; sections: Section[
       ] },
       { title: "2. Đề thi, đáp án và tài liệu", points: [
         "Đề thi và tài liệu chỉ để học tập. Đáp án và lời giải là bản tham khảo, không phải đáp án chính thức, và có thể có sai sót.",
-        "Điểm thi thử không bảo đảm kết quả thi thật.",
+        "Điểm thi thử không bảo đảm kết quả thi thật. Điểm chuẩn và thông tin trường cần được đối chiếu với thông báo chính thức của nhà trường.",
         "Không sao chép hàng loạt, bán lại hay dùng công cụ tự động để lấy dữ liệu của trang.",
       ] },
       { title: "3. Quy tắc cộng đồng", points: [
