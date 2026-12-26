@@ -129,19 +129,6 @@ services:
     volumes:
       - documents:/app/documents
 
-  school-service:
-    <<: *service-base
-    build:
-      context: ./api
-      args: { MODULE: services/school-service }
-    image: ${PROJECT_NAME:-thithu9plus}-school:latest
-    container_name: ${PROJECT_NAME:-thithu9plus}-school
-    environment:
-      <<: *common-env
-      SERVER_PORT: 8706
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/school_db
-      SEED_ON_START: ${SEED_ON_START:-false}
-
   web:
     build:
       context: ./web
@@ -164,7 +151,6 @@ services:
       - exam-service
       - support-service
       - document-service
-      - school-service
       - web
     networks: [thithu9plus-net]
 

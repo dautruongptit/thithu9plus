@@ -100,32 +100,6 @@ export type DocumentItem = {
   id: number; title: string; subject: string | null; topic: string | null;
   description: string | null; fileSize: number; contentType: string; downloads: number; createdAt: string;
 };
-export type School = {
-  id: number; code: string; name: string; type: string | null; region: string | null;
-  address: string | null; website: string | null; scores: number[];
-  tuition: string | null; employmentRate: number | null; rating: number | null;
-  review: string | null; description: string | null;
-  // derived from majors (null/empty when the school has no majors yet)
-  highlightMajor: string | null; highlightScore: number | null; highlightMethod: string | null;
-  highlightCombos: string[]; highestScore: number | null; topCombos: string[]; majorsCount: number;
-};
-export type Major = {
-  code: string; name: string; combos: string[]; method: string; // method: "THPT" | "TSA"
-  score2024: number | null; score2025: number | null; delta: number | null;
-  score2026?: number | null; // missing while the server runs the older API
-};
-export type SchoolDetail = {
-  id: number; code: string; name: string; type: string | null; region: string | null;
-  address: string | null; website: string | null; scores: number[];
-  tuition: string | null; employmentRate: number | null; rating: number | null;
-  review: string | null; description: string | null;
-  highestScore2025: number | null; popularMin: number | null; popularMax: number | null;
-  topCombos: string[]; majors: Major[];
-};
-/** Admin create/replace. PUT replaces every field, so send back the ones the form does not show. */
-export type MajorInput = Omit<Major, "delta">;
-export type SchoolInput = Pick<SchoolDetail, "code" | "name" | "type" | "region" | "address" | "website"
-  | "scores" | "tuition" | "employmentRate" | "rating" | "review" | "description"> & { majors: MajorInput[] };
 export type QuestionType = "MULTIPLE_CHOICE" | "TRUE_FALSE" | "SHORT_ANSWER";
 export type RoomOption = { id: number; content: string; position: number };
 // TRUE_FALSE: each option is one ý (statement). SHORT_ANSWER: options is empty (show a text box).
@@ -138,8 +112,8 @@ export type ResultQuestion = { questionId: number; type: QuestionType; content: 
 export type ExamResult = { id: number; score: number; correctCount: number; totalQuestions: number; durationSeconds: number; startTime: string; submittedAt: string | null; status: string; questions: ResultQuestion[]; title?: string | null; paperId?: number | null; subjectId?: number | null };
 export type HistoryItem = { id: number; subject: Subject | null; score: number; correctCount: number; totalQuestions: number; status: string; startTime: string; submittedAt: string | null; title?: string | null; paperId?: number | null };
 
-/** Bookmarks: document ids and school codes, newest first. */
-export type SavedItems = { documents: number[]; schools: string[] };
+/** Bookmarks: document ids, newest first. */
+export type SavedItems = { documents: number[] };
 export type TopicProgress = { id: number; name: string; correct: number; total: number };
 /** scores: oldest first, at most the last ten. topics: weakest first. */
 export type SubjectProgress = { subject: Subject; papers: number; average: number | null; best: number | null; scores: { id: number; score: number; submittedAt: string | null }[]; toReview: number; topics: TopicProgress[] };
@@ -214,20 +188,5 @@ export const api = {
       return requestForm<DocumentItem>("/documents", form);
     },
     remove: (id: number) => request<void>(`/documents/${id}`, { method: "DELETE" }),
-  },
-  schools: {
-    list: (params?: { region?: string; q?: string }) => {
-      const qs = new URLSearchParams();
-      if (params?.region) qs.set("region", params.region);
-      if (params?.q) qs.set("q", params.q);
-      const s = qs.toString();
-      return request<School[]>(`/schools${s ? `?${s}` : ""}`);
-    },
-    compare: (ids: number[]) => request<School[]>(`/schools/compare?ids=${ids.join(",")}`),
-    detail: (code: string) => request<SchoolDetail>(`/schools/code/${encodeURIComponent(code)}`),
-    /** Admin only. */
-    create: (b: SchoolInput) => request<School>("/schools", { method: "POST", body: b }),
-    update: (id: number, b: SchoolInput) => request<School>(`/schools/${id}`, { method: "PUT", body: b }),
-    remove: (id: number) => request<void>(`/schools/${id}`, { method: "DELETE" }),
   },
 };

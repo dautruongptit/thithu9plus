@@ -76,7 +76,6 @@ export default function NotificationBell({ route }: { route: string }) {
           </div>
           <div className="flex items-center justify-center gap-6 border-t border-line">
             <a href={"#" + (user ? ROUTES.notifications : ROUTES.login)} onClick={() => setOpen(false)} className="flex min-h-11 items-center text-sm font-semibold text-indigo-brand">{user ? "Xem tất cả" : "Đăng nhập"}</a>
-            <a href={"#" + ROUTES.calendar} onClick={() => setOpen(false)} className="flex min-h-11 items-center text-sm font-semibold text-slate-600">Lịch học</a>
           </div>
         </div>
       )}

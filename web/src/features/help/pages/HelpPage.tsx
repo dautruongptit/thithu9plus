@@ -15,15 +15,14 @@ const TOPICS: [string, [string, string][]][] = [
   ["Ôn tập", [
     ["Câu làm sai được gom ở đâu?", "Bấm vào ảnh đại diện, chọn Thông tin của tôi, rồi bấm nút Ôn câu sai ở phần Tiến độ học tập. Ở đó có những câu bạn làm sai hoặc bỏ trống trong các bài đã nộp, trừ bài nộp trắng. Trả lời đúng thì câu đó ra khỏi danh sách, thi lại mà sai thì quay lại."],
     ["Xem mình yếu phần nào ở đâu?", "Bấm vào ảnh đại diện rồi chọn Thông tin của tôi. Phần Tiến độ học tập có điểm các bài gần nhất và tỉ lệ câu đúng theo từng chuyên đề."],
-    ["Lưu tài liệu hoặc trường để xem lại thế nào?", "Đăng nhập rồi bấm biểu tượng đánh dấu ở tài liệu hoặc trường. Danh sách đi theo tài khoản nên máy khác cũng thấy."],
+    ["Lưu tài liệu để xem lại thế nào?", "Đăng nhập rồi bấm biểu tượng đánh dấu ở tài liệu. Danh sách đi theo tài khoản nên máy khác cũng thấy."],
   ]],
   ["Tài khoản", [
     ["Quên mật khẩu thì làm thế nào?", "Ở trang Đăng nhập, bấm Quên mật khẩu và nhập email của bạn. Nếu hệ thống báo chưa gửi được email, hãy nhờ quản trị viên tạo liên kết đặt lại cho bạn."],
     ["Đổi tên hoặc mật khẩu ở đâu?", "Bấm vào ảnh đại diện ở góc trên bên phải. Tên sửa ở Thông tin của tôi; tên đăng nhập và mật khẩu đổi ở Cài đặt chung. Đổi mật khẩu xong, các thiết bị khác sẽ phải đăng nhập lại."],
   ]],
-  ["Tài liệu và điểm chuẩn", [
+  ["Tài liệu", [
     ["Tài liệu lấy từ đâu?", "Tài liệu có sẵn do Sĩ Tử 9+ tự soạn và chưa được giáo viên thẩm định. Hãy đối chiếu với sách giáo khoa khi ôn tập."],
-    ["Điểm chuẩn có chính xác không?", "Điểm chuẩn đang hiển thị là dữ liệu mẫu. Hãy xem thông báo của trường trước khi đăng ký nguyện vọng."],
   ]],
 ];
 

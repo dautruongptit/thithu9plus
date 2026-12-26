@@ -44,10 +44,8 @@ class ProfileTest {
         u.setPasswordHash("x");
         u.setName("An");
         long id = users.save(u).getId();
-        assertEquals("vi", profiles.findById(id).map(UserProfile::getLanguage).orElse("vi"));
-
         UserProfile p = new UserProfile(id);
-        p.update(new ProfileDto("0912 345 678", "15/08", 2009, "vi", "Em học lớp 12", "an.nguyen", "an_ng", "", null, "FRIENDS"));
+        p.update(new ProfileDto("0912 345 678", "15/08", 2009, "Em học lớp 12", "an.nguyen", "an_ng", "", null, "FRIENDS"));
         profiles.save(p);
         assertEquals("15/08", profiles.findById(id).orElseThrow().getBirthDay());
         assertEquals("Em học lớp 12", profiles.findById(id).orElseThrow().getBio());
@@ -55,7 +53,7 @@ class ProfileTest {
         assertNull(profiles.findById(id).orElseThrow().getTiktok());
         assertEquals("FRIENDS", profiles.findById(id).orElseThrow().getVisibility());
 
-        p.update(new ProfileDto(" ", "", null, null, "  ", null, null, null, null, null));
+        p.update(new ProfileDto(" ", "", null, "  ", null, null, null, null, null));
         profiles.save(p);
         assertNull(profiles.findById(id).orElseThrow().getPhone());
         assertNull(profiles.findById(id).orElseThrow().getBirthDay());

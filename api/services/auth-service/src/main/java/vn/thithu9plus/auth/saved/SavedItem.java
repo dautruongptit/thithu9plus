@@ -9,12 +9,12 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/** A document (by id) or a school (by code) that a student bookmarked. */
+/** A document (by id) that a student bookmarked. */
 @Entity
 @Table(name = "saved_items")
 public class SavedItem {
 
-    public enum Kind { DOCUMENT, SCHOOL }
+    public enum Kind { DOCUMENT }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

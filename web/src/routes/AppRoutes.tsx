@@ -3,7 +3,6 @@ import MainLayout from "@/components/layout/MainLayout";
 import { ROUTES } from "./routeConfig";
 import HomePage from "@/features/home";
 import DocsPage from "@/features/docs";
-import CalendarPage from "@/features/calendar";
 import PricingPage from "@/features/pricing";
 import AuthPage, { ResetPasswordPage } from "@/features/auth";
 import SearchPage from "@/features/search";
@@ -16,8 +15,6 @@ import MembersOnly from "@/features/auth/components/MembersOnly";
 const ExamPage = lazy(() => import("@/features/exam/pages/ExamPage"));
 const ExamResultPage = lazy(() => import("@/features/exam/pages/ExamResultPage"));
 const ReviewPage = lazy(() => import("@/features/exam/pages/ReviewPage"));
-const UniversitiesPage = lazy(() => import("@/features/universities/pages/UniversitiesPage"));
-const UniversityDetailPage = lazy(() => import("@/features/universities/pages/DetailRoute"));
 const AdminPage = lazy(() => import("@/features/admin/pages/AdminPage"));
 const CommunityRoutes = lazy(() => import("@/features/community/CommunityRoutes"));
 const SocialRoutes = lazy(() => import("@/features/social/SocialRoutes"));
@@ -50,10 +47,6 @@ function screen(route: string) {
   if (route.split("?")[0] === ROUTES.resetPassword) return <ResetPasswordPage />;
   // Document detail lives at /tai-lieu/<id>; DocsPage reads the id from the address.
   if (route.startsWith(ROUTES.docs + "/")) return <MainLayout route={route}><DocsPage key={route} /></MainLayout>;
-  // School detail lives at /tra-cuu/<code>, inside the normal shell.
-  if (route.startsWith(ROUTES.universities + "/")) {
-    return <MainLayout route={route}><UniversityDetailPage /></MainLayout>;
-  }
   if (route.split("?")[0] === ROUTES.qa || route.startsWith(ROUTES.qa + "/")) {
     // nothing of the community is loaded or shown before signing in
     return <MainLayout route={route}><MembersOnly title="Cộng đồng"><Suspense fallback={<p role="status" className="py-16 text-center text-slate-500">Đang tải cộng đồng…</p>}><CommunityRoutes route={route} /></Suspense></MembersOnly></MainLayout>;
@@ -69,8 +62,6 @@ function screen(route: string) {
   const page = {
     [ROUTES.home]: <HomePage />,
     [ROUTES.docs]: <DocsPage />,
-    [ROUTES.universities]: <UniversitiesPage />,
-    [ROUTES.calendar]: <CalendarPage />,
     [ROUTES.pricing]: <PricingPage />,
     [ROUTES.history]: <HistoryPage />,
     [ROUTES.notifications]: <NotificationsPage />,

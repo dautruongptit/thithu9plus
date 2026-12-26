@@ -32,14 +32,13 @@ function ThemeRow() {
 /** Avatar in the header; the account menu opens on hover with a mouse, or on a press. */
 export default function AccountMenu({ user, route, onLogout }: { user: User; route: string; onLogout: () => Promise<void> }) {
   const [open, setOpen] = useState(false);
-  const [languages, setLanguages] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const image = useAvatar(user.id);
   const button = useRef<HTMLButtonElement>(null);
 
   const pinned = useRef(false); // opened by a press: stays until closed on purpose
   const leaving = useRef<number>(undefined);
-  const close = () => { pinned.current = false; setOpen(false); setLanguages(false); };
+  const close = () => { pinned.current = false; setOpen(false); };
   const press = () => {
     if (open && pinned.current) return close();
     pinned.current = true;
@@ -79,17 +78,6 @@ export default function AccountMenu({ user, route, onLogout }: { user: User; rou
           <a href={"#" + ROUTES.profile} onClick={close} className={rowCls}><Icon n="user" className="size-5 text-slate-500" />Thông tin của tôi</a>
           <AccountRows className={rowCls} onClose={close} />
           <a href={"#" + ROUTES.settings} onClick={close} className={rowCls}><Icon n="settings" className="size-5 text-slate-500" />Cài đặt chung</a>
-          <button type="button" onClick={() => setLanguages(!languages)} aria-expanded={languages} className={rowCls}>
-            <Icon n="globe" className="size-5 text-slate-500" />Ngôn ngữ
-            <span className="ml-auto text-xs font-semibold text-slate-500">Tiếng Việt</span>
-            <Icon n="chevron" className={`size-4 text-slate-400 transition ${languages ? "rotate-180" : ""}`} />
-          </button>
-          {languages && (
-            <ul className="mb-1 ml-11 mr-3 grid gap-1 text-sm font-semibold">
-              <li className="flex items-center justify-between py-1.5">Tiếng Việt<Icon n="check" className="size-4 text-indigo-brand" /></li>
-              <li className="flex items-center justify-between py-1.5 text-slate-400">English<span className="text-xs">Chưa có</span></li>
-            </ul>
-          )}
           <ThemeRow />
           <a href={"#" + ROUTES.help} onClick={close} className={rowCls}><Icon n="help" className="size-5 text-slate-500" />Trợ giúp</a>
           <div className="my-1 h-px bg-line" />

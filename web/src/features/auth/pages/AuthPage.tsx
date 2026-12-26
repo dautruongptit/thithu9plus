@@ -181,9 +181,8 @@ export default function AuthPage() {
               <div className="my-5 flex items-center gap-3 text-xs font-semibold text-slate-400">
                 <span className="h-px flex-1 bg-line" />Hoặc tiếp tục với<span className="h-px flex-1 bg-line" />
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid gap-3">
                 <Social label="Google" letter="G" color="#ea4335" onClick={() => soon("Đăng nhập bằng Google")} />
-                <Social label="Facebook" letter="f" color="#1877f2" onClick={() => soon("Đăng nhập bằng Facebook")} />
               </div>
                 </>
               )}

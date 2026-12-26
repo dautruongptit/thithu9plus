@@ -8,7 +8,7 @@ import ProgressOverview from "../components/ProgressOverview";
 import SignInFirst from "../components/SignInFirst";
 import AccountSidebar from "../components/AccountSidebar";
 
-type Form = { name: string; phone: string; birthDay: string; birthYear: string; language: string; bio: string; visibility: string } & Record<Social, string>;
+type Form = { name: string; phone: string; birthDay: string; birthYear: string; bio: string; visibility: string } & Record<Social, string>;
 type Social = "facebook" | "instagram" | "tiktok" | "threads";
 
 /** Each account: the field, its name and the address the site writes in front. */
@@ -36,12 +36,12 @@ export default function ProfilePage({ tab = null }: { tab?: string | null }) {
     let active = true;
     const fill = (p: Partial<Form>) => {
       if (!active) return;
-      const f = { name: user.name, phone: "", birthDay: "", birthYear: "", language: "vi", bio: "", facebook: "", instagram: "", tiktok: "", threads: "", visibility: "PRIVATE", ...p };
+      const f = { name: user.name, phone: "", birthDay: "", birthYear: "", bio: "", facebook: "", instagram: "", tiktok: "", threads: "", visibility: "PRIVATE", ...p };
       setForm(f);
     };
     profileApi.get()
       .then((p) => {
-        fill({ phone: p.phone ?? "", birthDay: p.birthDay ?? "", birthYear: p.birthYear ? String(p.birthYear) : "", language: p.language ?? "vi",
+        fill({ phone: p.phone ?? "", birthDay: p.birthDay ?? "", birthYear: p.birthYear ? String(p.birthYear) : "", 
           bio: p.bio ?? "", visibility: p.visibility ?? "PRIVATE", facebook: p.facebook ?? "", instagram: p.instagram ?? "", tiktok: p.tiktok ?? "", threads: p.threads ?? "" });
       })
       .catch(() => { fill({}); if (active) setMessage({ ok: false, text: "Chưa tải được thông tin bổ sung." }); });
@@ -66,7 +66,7 @@ export default function ProfilePage({ tab = null }: { tab?: string | null }) {
     setMessage(null);
     try {
       const stored = await profileApi.save({
-        phone: form.phone, birthDay: form.birthDay, birthYear: form.birthYear ? Number(form.birthYear) : null, language: form.language,
+        phone: form.phone, birthDay: form.birthDay, birthYear: form.birthYear ? Number(form.birthYear) : null,
         visibility: form.visibility, bio: form.bio, facebook: form.facebook, instagram: form.instagram, tiktok: form.tiktok, threads: form.threads,
       });
       if (form.name.trim() !== user.name) {
@@ -101,7 +101,7 @@ export default function ProfilePage({ tab = null }: { tab?: string | null }) {
           {study ? <ProgressOverview /> : (
           <Card as="section" className="!rounded-2xl p-5 md:px-12 md:py-7">
             <h2 className="text-lg">Thông tin cơ bản</h2>
-            <p className="mt-1 text-sm text-slate-500">Cập nhật thông tin cá nhân để đồng bộ dữ liệu thi thử và gợi ý tuyển sinh.</p>
+            <p className="mt-1 text-sm text-slate-500">Cập nhật thông tin cá nhân để đồng bộ dữ liệu thi thử.</p>
             <form onSubmit={submit} className="mt-4 border-t border-line pt-4">
               <fieldset className="mb-7">
                 <legend className="text-xs font-semibold text-slate-600">Ai xem được thông tin này</legend>
@@ -127,12 +127,6 @@ export default function ProfilePage({ tab = null }: { tab?: string | null }) {
                   <input type="date" value={birthDate} onChange={setBirthDate} disabled={!form} min="1950-01-01" max={new Date().toLocaleDateString("sv-SE")} autoComplete="bday" className={field} />
                   {/* an older profile may hold only the day or only the year: show it until a whole date is chosen */}
                   {!birthDate && (form?.birthDay || form?.birthYear) && <span className="mt-1 block font-normal text-slate-500">Đang lưu: {form.birthDay ? `ngày ${form.birthDay}` : `năm ${form.birthYear}`}. Chọn đủ ngày để cập nhật.</span>}
-                </label>
-                <label className="block text-xs font-semibold text-slate-600">Ngôn ngữ mặc định
-                  <select value={form?.language ?? "vi"} onChange={set("language")} disabled={!form} className={field}>
-                    <option value="vi">Tiếng Việt</option>
-                    <option value="en">English (giao diện sắp có)</option>
-                  </select>
                 </label>
               </div>
 

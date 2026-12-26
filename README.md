@@ -22,7 +22,6 @@ Nền tảng thi thử / ôn thi đại học. Monorepo:
 | exam-service | 8703 | exam_db | Tạo đề, phòng thi, chấm điểm, auto-expire |
 | support-service | 8704 | support_db | Báo lỗi câu hỏi + upload ảnh |
 | document-service | 8705 | document_db | Kho tài liệu PDF |
-| school-service | 8706 | school_db | Tra cứu & so sánh trường |
 | gateway (nginx) | 8700 (host) | — | Điểm vào `/api/*` + web tĩnh |
 | web (nginx) | 8080 | — | SPA React |
 
@@ -51,7 +50,7 @@ mvn clean verify      # compile + unit test tất cả module
 
 ## Còn lại (chưa làm)
 
-- Nạp dữ liệu: ~2100 câu hỏi (question), dữ liệu trường từ nguồn chính thống (school).
+- Nạp dữ liệu: ~2100 câu hỏi (question).
 - Nối Frontend các menu vào API thật (hiện `web/` còn dùng dữ liệu mock).
 - Observability (Prometheus/Grafana/Loki), CI/CD `deploy-server.sh`, tài khoản DB riêng theo service (hiện dùng root nội bộ).
 - Trợ lý AI (support) — cần cấu hình Ollama/Gemini.

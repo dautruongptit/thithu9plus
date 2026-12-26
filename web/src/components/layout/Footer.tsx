@@ -1,11 +1,10 @@
-import { Icon, Logo } from "@/components/common";
+import { Logo } from "@/components/common";
 import { ROUTES } from "@/routes/routeConfig";
 import { openCookieSettings } from "@/lib/consent";
 
 const COLS: [string, [string, string][]][] = [
-  ["Đề thi theo năm", [["Đề thi 2027 (Mới)", ROUTES.exam], ["Đề chính thức 2025", ROUTES.exam], ["Đề thi 2024 - 2023", ROUTES.exam], ["Đề thi 2022 - 2021", ROUTES.exam]]],
   ["Môn & Tỉnh thành", [["Toán • Lý • Hóa • Sinh", ROUTES.exam], ["Ngữ Văn • Tiếng Anh", ROUTES.exam], ["Đề Sở GD&ĐT Hà Nội", ROUTES.exam], ["Đề Sở TP.HCM & Chuyên", ROUTES.exam]]],
-  ["Tài nguyên & Tra cứu", [["Kho PDF Lớp 10-12", ROUTES.docs], ["Tra cứu điểm chuẩn ĐH", ROUTES.universities], ["Cộng đồng Q&A", ROUTES.qa], ["Gói thành viên", ROUTES.pricing]]],
+  ["Tài nguyên", [["Kho PDF Lớp 10-12", ROUTES.docs], ["Cộng đồng Q&A", ROUTES.qa], ["Gói thành viên", ROUTES.pricing]]],
 ];
 
 const TAGS = ["#THPT2027", "#Toan12", "#DGNL"];
@@ -16,14 +15,9 @@ export default function Footer() {
       <div className="mx-auto grid max-w-[1320px] gap-6 px-4 py-8 md:px-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Logo onDark />
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">Nền tảng luyện thi THPT Quốc Gia & ĐGNL chuẩn Gen Z. Nhận đề thi thử mới mỗi tuần qua email:</p>
-          <form className="mt-4 flex gap-2" onSubmit={(e) => e.preventDefault()}>
-            <label className="sr-only" htmlFor="nl">Email</label>
-            <input id="nl" type="email" placeholder="Email của bạn..." className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-sm text-white outline-none focus:border-mint" />
-            <button className="min-h-11 min-w-11 rounded-xl bg-lime-300 px-4 text-sm font-extrabold text-ink"><Icon n="mail" className="size-5 sm:hidden" /><span className="hidden sm:inline">Đăng ký</span></button>
-          </form>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">Nền tảng luyện thi THPT Quốc Gia & ĐGNL chuẩn Gen Z.</p>
         </div>
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
           {COLS.map(([t, ls]) => (
             <div key={t}>
               <h3 className="text-sm font-bold tracking-normal text-lime-300">{t}</h3>
@@ -31,12 +25,9 @@ export default function Footer() {
             </div>
           ))}
           <div>
-            <h3 className="text-sm font-bold tracking-normal text-lime-300">Tag SEO & Cộng đồng</h3>
+            <h3 className="text-sm font-bold tracking-normal text-lime-300">Chủ đề</h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {TAGS.map((t) => <span key={t} className="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300">{t}</span>)}
-            </div>
-            <div className="mt-4 flex flex-wrap gap-3 text-sm font-bold">
-              {["TikTok", "Discord", "Facebook"].map((s) => <a key={s} href="#/" className="inline-flex min-h-11 items-center hover:text-mint lg:min-h-0">{s}</a>)}
             </div>
           </div>
         </div>

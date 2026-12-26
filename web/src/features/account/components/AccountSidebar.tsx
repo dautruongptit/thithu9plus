@@ -6,7 +6,7 @@ import { ApiError } from "@/lib/api";
 import { saveAvatar, shrink, useAvatar } from "@/lib/avatar";
 import { socialPaths } from "@/features/social/paths";
 
-const MENU: [string, string, string?][] = [
+const MENU: [string, string, string][] = [
   ["user", "Thông tin cá nhân", ROUTES.profile],
   ["settings", "Bảo mật", ROUTES.settings],
   ["users", "Bạn bè", socialPaths.friends],
@@ -15,8 +15,6 @@ const MENU: [string, string, string?][] = [
   ["clock", "Lịch sử thi", ROUTES.history],
   ["trend", "Học tập", `${ROUTES.profile}?tab=hoc-tap`],
   ["bookmark", "Tài liệu yêu thích", ROUTES.docs],
-  ["cap", "Nguyện vọng đại học", ROUTES.universities],
-  ["bell", "Cài đặt thông báo"],
 ];
 
 /** The picture itself is the button that changes it; the camera badge says so. */
@@ -75,15 +73,11 @@ export default function AccountSidebar({ user, current }: { user: NonNullable<Re
       </Card>
       <Card as="section" className="p-2">
         <nav aria-label="Tài khoản" className="flex overflow-x-auto [scrollbar-width:none] lg:block">
-          {MENU.map(([icon, label, to]) => to ? (
+          {MENU.map(([icon, label, to]) => (
             <a key={label} href={"#" + to} aria-current={to === current ? "page" : undefined}
               className={`flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm lg:gap-3 ${to === current ? "bg-indigo-100 font-semibold text-indigo-brand" : "hover:bg-slate-50"}`}>
               <Icon n={icon} className="size-4" />{label}
             </a>
-          ) : (
-            <span key={label} className="hidden min-h-11 items-center gap-3 rounded-lg px-3 text-sm text-slate-400 lg:flex">
-              <Icon n={icon} className="size-4" />{label}<span className="ml-auto text-xs">Sắp có</span>
-            </span>
           ))}
         </nav>
       </Card>

@@ -73,9 +73,8 @@ class SavedItemServiceTest {
     void keepsEachStudentsItems_newestFirst_andRemovesOnlyTheirs() {
         service.save(an, "documents", "3");
         service.save(an, "documents", "12");
-        service.save(an, "schools", "bka");
         service.save(binh, "documents", "3");
-        assertEquals(new SavedItemsResponse(List.of(12L, 3L), List.of("BKA")), service.list(an));
+        assertEquals(new SavedItemsResponse(List.of(12L, 3L)), service.list(an));
 
         service.remove(an, "documents", "3");
         service.remove(an, "documents", "3");
@@ -87,14 +86,14 @@ class SavedItemServiceTest {
     void savingTwice_evenAtTheSameTime_keepsOneItem() throws Exception {
         ExecutorService pool = Executors.newFixedThreadPool(8);
         try {
-            Callable<Void> save = () -> { service.save(an, "schools", "QHI"); return null; };
+            Callable<Void> save = () -> { service.save(an, "documents", "7"); return null; };
             for (Future<Void> f : pool.invokeAll(Collections.nCopies(16, save))) {
                 f.get();
             }
         } finally {
             pool.shutdown();
         }
-        assertEquals(List.of("QHI"), service.list(an).schools());
+        assertEquals(List.of(7L), service.list(an).documents());
     }
 
     @Test
@@ -103,7 +102,7 @@ class SavedItemServiceTest {
         for (String bad : List.of("0", "-1", "abc", "1e3", "9999999999999999999")) {
             assertStatus(400, () -> service.save(an, "documents", bad));
         }
-        assertStatus(400, () -> service.save(an, "schools", "<b>"));
+        assertStatus(404, () -> service.save(an, "schools", "BKA"));
     }
 
     @Test

@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import vn.thithu9plus.auth.auth.AccessTokens;
 
-/** What the signed-in student bookmarked. {@code kind} is "documents" or "schools". */
+/** What the signed-in student bookmarked. {@code kind} is "documents". */
 @RestController
 @RequestMapping("/api/auth/saved")
 public class SavedItemController {
