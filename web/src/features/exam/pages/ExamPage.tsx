@@ -155,11 +155,12 @@ function QuickStart({ code, draft, onStart }: QuickStartProps) {
     }
   };
 
+  // Lịch sử has real papers only: the question bank holds nothing to draw a random paper from.
   return (
     <div className="flex flex-wrap items-center gap-2 lg:ml-auto">
-      <button type="button" onClick={start} disabled={starting || !apiSubject} className={btnPrimary}>
+      {code !== "SU" && <button type="button" onClick={start} disabled={starting || !apiSubject} className={btnPrimary}>
         <Icon n="play" className="size-4" fill />{starting ? "Đang tạo đề…" : `Thi nhanh môn ${official.name} (có lưu kết quả)`}
-      </button>
+      </button>}
       <a href={"#" + ROUTES.review} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold hover:bg-slate-50"><Icon n="flag" className="size-4 text-coral" />Ôn lại câu sai</a>
       {error && <p role="alert" className="text-sm font-semibold text-red-600">{error}</p>}
     </div>

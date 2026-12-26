@@ -18,7 +18,8 @@ record ExamBlueprint(int minutes, int multipleChoice, int trueFalse, int shortAn
             "VATLI", new ExamBlueprint(50, 18, 4, 6, 0.25),
             "HOA", new ExamBlueprint(50, 18, 4, 6, 0.25),
             "SINH", new ExamBlueprint(50, 18, 4, 6, 0.25),
-            "ANH", new ExamBlueprint(50, 40, 0, 0, 0));
+            "ANH", new ExamBlueprint(50, 40, 0, 0, 0),
+            "SU", new ExamBlueprint(50, 24, 4, 0, 0));
 
     static ExamBlueprint forSubject(String code) {
         return BY_CODE.get(code);

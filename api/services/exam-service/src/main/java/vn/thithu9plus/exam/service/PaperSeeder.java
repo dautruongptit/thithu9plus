@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 
-/** Adds the demo papers that are not in the table yet; existing rows are left as they are. */
+/** Keeps the table in step with data/exam-papers.json: new papers are added, corrected ones replaced. */
 @Component
 public class PaperSeeder implements ApplicationRunner {
 
@@ -37,10 +37,15 @@ public class PaperSeeder implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) throws IOException {
         for (Seed s : read()) {
-            if (!repository.existsById(s.id())) {
-                repository.save(new ExamPaper(s.id(), s.title(), s.subjectCode(), s.year(), s.type(), s.level(),
-                        s.source(), s.attempts(), s.minutes(), s.questions()));
+            ExamPaper paper = repository.findById(s.id()).orElse(null);
+            if (paper == null) {
+                paper = new ExamPaper(s.id(), s.title(), s.subjectCode(), s.year(), s.type(), s.level(),
+                        s.source(), s.attempts(), s.minutes(), s.questions());
+            } else {
+                paper.replaceContent(s.title(), s.subjectCode(), s.year(), s.type(), s.level(),
+                        s.source(), s.minutes(), s.questions());
             }
+            repository.save(paper);
         }
     }
 }

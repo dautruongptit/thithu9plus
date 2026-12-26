@@ -17,12 +17,14 @@ export const EXAM_SUBJECTS = [
   { code: "HOA", name: "Hóa học", minutes: 50, p1: 18, p2: 4, p3: 6, shortPoints: 0.25 },
   { code: "SINH", name: "Sinh học", minutes: 50, p1: 18, p2: 4, p3: 6, shortPoints: 0.25 },
   { code: "ANH", name: "Tiếng Anh", minutes: 50, p1: 40, p2: 0, p3: 0, shortPoints: 0 },
+  { code: "SU", name: "Lịch sử", minutes: 50, p1: 24, p2: 4, p3: 0, shortPoints: 0 },
 ] as const;
 export type ExamSubject = (typeof EXAM_SUBJECTS)[number];
 
 export type Paper = {
   id: number; title: string; subject: ExamSubject; year: number; type: ExamType;
-  level: Level; source: string; attempts: number; questionCount: number; minutes: number;
+  /** Empty for real exam papers, which carry no difficulty rating. */
+  level: Level | ""; source: string; attempts: number; questionCount: number; minutes: number;
 };
 
 type PaperSummary = Omit<Paper, "subject"> & { subjectCode: string };

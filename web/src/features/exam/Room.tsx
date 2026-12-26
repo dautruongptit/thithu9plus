@@ -7,6 +7,7 @@ import { examTheme, saveExamTheme } from "./theme";
 import PartTabs from "./PartTabs";
 import { clearDraft, isAnswered, saveDraft, secondsLeft, type Answers, type Draft } from "./draft";
 import { PART_FILL, PART_HINT, PART_KIND, PART_NAME, partNo, partsOf, stripLabel, type Part } from "./parts";
+import ExamText, { Inline } from "./ExamText";
 
 type Props = {
   userId: number;
@@ -182,7 +183,7 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
               </button>
             </div>
             <p className={`mt-3 text-xs font-semibold ${D ? "text-slate-400" : "text-slate-500"}`}><b className={D ? "text-slate-100" : "text-ink"}>{PART_NAME[q.type]} · {PART_KIND[q.type]}.</b> {PART_HINT[q.type]}</p>
-            <p className="mt-3 whitespace-pre-line text-base font-medium leading-relaxed md:text-lg">{q.content}</p>
+            <ExamText text={q.content} className="mt-3 text-base font-medium leading-relaxed md:text-lg" />
 
             {q.type === "SHORT_ANSWER" ? (
               <div className="mt-5">
@@ -201,7 +202,7 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
                     <div key={o.id} className={`flex flex-col gap-3 rounded-2xl border-2 p-3 sm:flex-row sm:items-center md:p-4 ${D ? "border-slate-700" : "border-line"}`}>
                       <div className="flex flex-1 items-start gap-3">
                         <span className={`grid size-8 shrink-0 place-items-center rounded-lg font-mono font-bold ${D ? "bg-slate-700" : "bg-slate-100"}`}>{"abcd"[i] ?? i + 1}</span>
-                        <span className="min-w-0 flex-1 pt-1 font-semibold">{stripLabel(o.content)}</span>
+                        <span className="min-w-0 flex-1 pt-1 font-semibold"><Inline text={stripLabel(o.content)} /></span>
                       </div>
                       <div className="flex gap-2 pl-11 sm:pl-0">
                         <button type="button" onClick={() => mark(q, o.id, "T")} aria-pressed={isT} className={`min-h-11 min-w-20 rounded-xl border-2 px-5 py-1.5 text-sm font-bold transition ${isT ? "border-mint bg-mint text-ink" : idle}`}>Đúng</button>
@@ -218,7 +219,7 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
                   return (
                     <button key={o.id} type="button" aria-pressed={on} onClick={() => pick(q, o.id)} className={`flex items-center gap-3 rounded-2xl border-2 p-3 text-left font-semibold transition active:scale-[.99] md:p-4 ${on ? "border-indigo-brand bg-indigo-brand/20" : D ? "border-slate-700 hover:border-slate-500" : "border-line hover:border-indigo-300"}`}>
                       <span className={`grid size-8 shrink-0 place-items-center rounded-full font-mono text-sm font-bold md:size-9 ${on ? "bg-indigo-brand text-white" : D ? "bg-slate-700" : "bg-slate-100"}`}>{"ABCDEF"[i]}</span>
-                      <span className="min-w-0">{o.content}</span>
+                      <span className="min-w-0"><Inline text={o.content} /></span>
                     </button>
                   );
                 })}

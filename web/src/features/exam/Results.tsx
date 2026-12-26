@@ -4,6 +4,7 @@ import { pad } from "@/utils/format";
 import { api, type ExamResult, type ResultQuestion, type Subject, type Topic } from "@/lib/api";
 import { ROUTES } from "@/routes/routeConfig";
 import { PART_KIND, PART_NAME, partNo } from "./parts";
+import ExamText from "./ExamText";
 import Solution from "./Solution";
 
 const fmt = (n: number) => n.toLocaleString("vi-VN", { maximumFractionDigits: 2 });
@@ -143,7 +144,7 @@ export default function Results({ result, onRetry }: { result: ExamResult; onRet
                 {q.difficulty ? `Mức độ: ${LEVELS[q.difficulty] ?? q.difficulty} · ` : ""}{fmt(q.pointsRatio * q.points)}/{fmt(q.points)} điểm
               </span>
             </div>
-            <p className="mt-4 whitespace-pre-line leading-relaxed">{q.content}</p>
+            <ExamText text={q.content} className="mt-4 leading-relaxed" />
             <Solution q={q} />
             <div className="mt-5 flex justify-between gap-3 border-t border-line pt-4">
               <button type="button" disabled={at <= 0} onClick={() => show(list[at - 1])} className={ghost}><Icon n="left" className="size-4" />Câu trước</button>

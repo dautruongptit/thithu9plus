@@ -19,11 +19,12 @@ const GOAL = 9;
 const score = (v: number) => v.toFixed(1).replace(".", ",");
 const link = (path: string) => "#" + path;
 
-/** Minutes and question counts follow the official structure used on the exam page. */
+/** One card per subject that has real exam papers. */
 const EXAMS = [
-  { code: "TOAN", title: "Đề thi thử Toán THPT 2027", meta: "90 phút · 22 câu · 3 phần" },
-  { code: "VATLI", title: "Đề thi thử Vật lí THPT 2027", meta: "50 phút · 28 câu · 3 phần" },
-  { code: "ANH", title: "Đề thi thử Tiếng Anh THPT 2027", meta: "50 phút · 40 câu · trắc nghiệm" },
+  { code: "TOAN", title: "Đề thi Toán tốt nghiệp THPT 2026", meta: "90 phút · 22 câu · 3 phần" },
+  { code: "HOA", title: "Đề khảo sát Hóa học 12 — Sở Hà Nội", meta: "50 phút · 28 câu · 3 phần" },
+  { code: "ANH", title: "Đề thi Tiếng Anh tốt nghiệp THPT 2026", meta: "50 phút · 40 câu · trắc nghiệm" },
+  { code: "SU", title: "Đề thi Lịch sử tốt nghiệp THPT 2026", meta: "50 phút · 28 câu · 2 phần" },
 ];
 
 // Q&A and the study calendar have no backend yet: their pages show sample content, and so do these.
@@ -98,12 +99,12 @@ export default function HomePage() {
         <div className="min-w-0 lg:col-span-7">
           <div className="flex flex-wrap gap-2 text-xs font-bold">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-lime-300 px-3 py-1.5"><Icon n="flame" className="size-3.5" />Luyện thi THPT 2027</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-emerald-800"><span className="size-2 rounded-full bg-mint" />5 môn thi thử</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-emerald-800"><span className="size-2 rounded-full bg-mint" />Đề thi thật 4 môn</span>
           </div>
           <h1 className="mt-4 text-[2.1rem] leading-[1.1] md:text-4xl md:leading-[1.15]">
             Luyện thi Đại học <br className="hidden sm:block" />chuẩn Gen Z, cày đề <br className="hidden sm:block" />mượt mà – bứt phá 9+
           </h1>
-          <p className="mt-5 max-w-xl text-base text-slate-600">Phòng thi thử THPT Quốc Gia tính giờ thật, đề theo cấu trúc Bộ GD&ĐT kèm lời giải chi tiết từng câu và ôn lại câu làm sai.</p>
+          <p className="mt-5 max-w-xl text-base text-slate-600">Phòng thi thử THPT Quốc Gia tính giờ thật, đề theo cấu trúc Bộ GD&ĐT, chấm đáp án từng câu và ôn lại câu làm sai.</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <a href={link(ROUTES.exam)} className="inline-flex items-center justify-center gap-2 rounded-full bg-indigo-brand px-6 py-4 text-sm font-bold text-white transition hover:bg-indigo-700"><Icon n="play" className="size-4" fill />Vào phòng thi thử ngay</a>
             <a href={link(ROUTES.docs)} className="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white px-6 py-4 text-sm font-bold transition hover:bg-slate-50"><Icon n="file" className="size-4" />Kho tài liệu</a>
@@ -134,7 +135,7 @@ export default function HomePage() {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-lg md:text-xl">Đề thi thử theo môn</h3>
-                <p className="mt-0.5 text-sm text-slate-600">Bấm vào làm ngay — chấm điểm tự động và xem lời giải chi tiết.</p>
+                <p className="mt-0.5 text-sm text-slate-600">Bấm vào làm ngay — chấm điểm tự động và xem đáp án từng câu.</p>
               </div>
               <a href={link(ROUTES.exam)} className="inline-flex min-h-11 shrink-0 items-center text-sm font-bold text-indigo-brand md:min-h-0 md:py-1">Xem tất cả →</a>
             </div>

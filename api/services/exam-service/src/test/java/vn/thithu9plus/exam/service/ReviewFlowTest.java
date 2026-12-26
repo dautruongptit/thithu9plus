@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -72,6 +73,8 @@ class ReviewFlowTest {
     private ReviewService reviews;
     @Autowired
     private PaperService papers;
+    @Autowired
+    private PaperSeeder seeder;
     @Autowired
     private QuestionResultBackfill backfill;
     @Autowired
@@ -136,21 +139,31 @@ class ReviewFlowTest {
 
     @Test
     void aFixedPaperIsTakenLikeAnyOtherExam() {
-        var session = papers.start(user, 101);
+        var session = papers.start(user, 1001);
         assertEquals(22, session.totalQuestions());
         assertEquals(90 * 60, session.durationSeconds());
 
         var first = session.questions().get(0);
         var result = exams.submit(user, session.id(), new SubmitRequest(List.of(new SubmitRequest.AnswerInput(
                 first.questionId(), List.of(first.options().get(0).id()), List.of(), ""))));
-        assertEquals(101L, result.paperId());
+        assertEquals(1001L, result.paperId());
         assertEquals(1L, result.subjectId());
         assertTrue(result.title().contains("Toán"));
-        assertEquals(101001L, result.questions().get(0).questionId());
+        assertEquals(1001001L, result.questions().get(0).questionId());
 
         // The skipped questions are now waiting for review under the paper's subject.
-        assertTrue(toReview(1).contains(101002L));
+        assertTrue(toReview(1).contains(1001002L));
         assertEquals("Đề luyện tập", reviews.toReview(user, 1).questions().get(0).topic());
+
+        // Loading the papers again, as every start-up does, keeps the attempt counts.
+        int attempts = attemptsOf(1001);
+        assertTrue(attempts > 0);
+        assertDoesNotThrow(() -> seeder.run(null));
+        assertEquals(attempts, attemptsOf(1001));
+    }
+
+    private int attemptsOf(long paperId) {
+        return papers.list().stream().filter(p -> p.id() == paperId).findFirst().orElseThrow().attempts();
     }
 
     @Test

@@ -7,6 +7,7 @@ import { SHORT_LENGTH } from "../AnswerSheet";
 import LoginPrompt from "../LoginPrompt";
 import Solution from "../Solution";
 import { PART_FILL, PART_HINT, PART_KIND, stripLabel } from "../parts";
+import ExamText, { Inline } from "../ExamText";
 
 const errorText = (e: unknown) =>
   e instanceof ApiError && e.status === 401 ? "Phiên đăng nhập đã hết. Hãy đăng nhập lại." : "Kiểm tra mạng rồi thử lại.";
@@ -178,7 +179,7 @@ function Round({ subject }: { subject: { id: number; name: string } }) {
         <Chip tone="indigo">{q.topic}</Chip>
         {q.wrongCount > 1 && <Chip tone="coral">Đã sai {q.wrongCount} lần</Chip>}
       </div>
-      <p className="mt-4 whitespace-pre-line text-base font-medium leading-relaxed md:text-lg">{q.content}</p>
+      <ExamText text={q.content} className="mt-4 text-base font-medium leading-relaxed md:text-lg" />
 
       {marked ? (
         <div>
@@ -204,7 +205,7 @@ function Round({ subject }: { subject: { id: number; name: string } }) {
                 <div key={o.id} role="group" aria-label={`Ý ${"abcd"[k] ?? k + 1}`} className="flex flex-col gap-3 rounded-2xl border-2 border-line p-3 sm:flex-row sm:items-center md:p-4">
                   <div className="flex flex-1 items-start gap-3">
                     <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-slate-100 font-mono font-bold">{"abcd"[k] ?? k + 1}</span>
-                    <span className="min-w-0 flex-1 pt-1 font-semibold">{stripLabel(o.content)}</span>
+                    <span className="min-w-0 flex-1 pt-1 font-semibold"><Inline text={stripLabel(o.content)} /></span>
                   </div>
                   <div className="flex gap-2 pl-11 sm:pl-0">
                     {([[true, "Đúng", "border-mint bg-mint text-ink"], [false, "Sai", "border-coral bg-coral text-white"]] as const).map(([value, label, on]) => {
@@ -223,7 +224,7 @@ function Round({ subject }: { subject: { id: number; name: string } }) {
                   <button key={o.id} type="button" aria-pressed={on} onClick={() => setAnswer({ ...NO_ANSWER, selectedOptionIds: [o.id] })}
                     className={`flex items-center gap-3 rounded-2xl border-2 p-3 text-left font-semibold transition md:p-4 ${on ? "border-indigo-brand bg-indigo-brand/20" : "border-line hover:border-indigo-300"}`}>
                     <span className={`grid size-8 shrink-0 place-items-center rounded-full font-mono text-sm font-bold ${on ? "bg-indigo-brand text-white" : "bg-slate-100"}`}>{"ABCDEF"[k]}</span>
-                    <span className="min-w-0">{o.content}</span>
+                    <span className="min-w-0"><Inline text={o.content} /></span>
                   </button>
                 );
               })}

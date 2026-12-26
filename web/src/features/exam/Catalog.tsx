@@ -5,10 +5,11 @@ import { EXAM_SUBJECTS, EXAM_TYPES, LEVELS, type ExamType, type Level, type Pape
 
 const PAGE_SIZE = 6;
 const fmt = (n: number) => n.toLocaleString("vi-VN");
+const rank = (p: Paper) => (p.level ? LEVELS.indexOf(p.level) : LEVELS.length);
 const SORTS: [string, string, (a: Paper, b: Paper) => number][] = [
   ["new", "Mới nhất", (a, b) => b.year - a.year || a.id - b.id],
   ["popular", "Nhiều lượt thi", (a, b) => b.attempts - a.attempts],
-  ["easy", "Dễ đến khó", (a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || a.id - b.id],
+  ["easy", "Dễ đến khó", (a, b) => rank(a) - rank(b) || a.id - b.id],
   ["name", "Tên A–Z", (a, b) => a.title.localeCompare(b.title, "vi")],
 ];
 
@@ -32,12 +33,13 @@ export default function Catalog({ papers, failed, filters: f, onFilters, onStart
   const YEARS = [...new Set(all.map((p) => p.year))].sort((a, b) => b - a);
   const MINUTES = [...new Set(all.map((p) => p.minutes))].sort((a, b) => a - b);
   const SOURCES = [...new Set(all.map((p) => p.source))];
+  const rated = all.some((p) => p.level);
   const found = all.filter((p) =>
     (!f.subject || p.subject.code === f.subject) &&
     (!f.q || plain(p.title).includes(plain(f.q.trim()))) &&
     (!f.types.length || f.types.includes(p.type)) &&
     (!f.years.length || f.years.includes(p.year)) &&
-    (!f.levels.length || f.levels.includes(p.level)) &&
+    (!f.levels.length || (!!p.level && f.levels.includes(p.level))) &&
     (!f.source || p.source === f.source) &&
     (!f.minutes || p.minutes === f.minutes),
   ).sort(SORTS.find(([k]) => k === f.sort)?.[2]);
@@ -63,7 +65,7 @@ export default function Catalog({ papers, failed, filters: f, onFilters, onStart
       </div>
       {group("Loại đề", Object.entries(EXAM_TYPES).map(([k, label]) => option("checkbox", label, f.types.includes(k as ExamType), () => set({ types: flip(f.types, k as ExamType) }))))}
       {group("Năm thi", <div className="grid grid-cols-2">{YEARS.map((y) => option("checkbox", y, f.years.includes(y), () => set({ years: flip(f.years, y) })))}</div>)}
-      {group("Độ khó", LEVELS.map((l) => option("checkbox", l, f.levels.includes(l), () => set({ levels: flip(f.levels, l) }))))}
+      {rated && group("Độ khó", LEVELS.map((l) => option("checkbox", l, f.levels.includes(l), () => set({ levels: flip(f.levels, l) }))))}
       {group("Nguồn đề",
         <select value={f.source} onChange={(e) => set({ source: e.target.value })} aria-label="Nguồn đề" className="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm lg:min-h-9">
           <option value="">Tất cả nguồn đề</option>
@@ -86,7 +88,7 @@ export default function Catalog({ papers, failed, filters: f, onFilters, onStart
         {actions}
       </div>
       <p className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">
-        Dữ liệu demo: các đề dưới đây được soạn để dùng thử, chưa được giáo viên xác minh, không phải đề chính thức hay đề của trường nào.
+        Đề thi thật năm 2026 của Bộ GD&ĐT và Sở GD&ĐT. Đáp án và lời giải (nếu có) là bản tham khảo, không phải đáp án chính thức.
       </p>
 
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-line bg-white text-sm font-bold lg:hidden">
@@ -102,7 +104,7 @@ export default function Catalog({ papers, failed, filters: f, onFilters, onStart
               className="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm outline-none focus:border-indigo-brand sm:w-56 lg:min-h-9" />
             <label className="flex items-center gap-2 text-sm text-slate-500">Sắp xếp:
               <select value={f.sort} onChange={(e) => set({ sort: e.target.value })} className="min-h-11 rounded-xl border border-line bg-white px-3 text-sm text-ink lg:min-h-9">
-                {SORTS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+                {SORTS.filter(([k]) => rated || k !== "easy").map(([k, label]) => <option key={k} value={k}>{label}</option>)}
               </select>
             </label>
           </div>
@@ -116,11 +118,11 @@ export default function Catalog({ papers, failed, filters: f, onFilters, onStart
               {shown.map((p) => (
                 <Card as="article" key={p.id} className="flex flex-col p-4 transition hover:border-indigo-brand">
                   <h3 className="text-base leading-snug"><a href={`#${ROUTES.exam}?de=${p.id}`} className="hover:text-indigo-brand">{p.title}</a></h3>
-                  <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500"><Icon n="check" className="size-3.5 shrink-0" />{EXAM_TYPES[p.type]} · {p.level}</p>
+                  <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500"><Icon n="check" className="size-3.5 shrink-0" />{EXAM_TYPES[p.type]}{p.level && ` · ${p.level}`}</p>
                   <ul className="mt-auto grid grid-cols-3 gap-1 rounded-xl bg-indigo-50 px-3 py-2.5 text-xs font-semibold" style={{ marginTop: "0.75rem" }}>
                     <li className="flex items-center gap-1.5"><Icon n="file" className="size-4 shrink-0 text-indigo-brand" />{p.questionCount} câu</li>
                     <li className="flex items-center gap-1.5"><Icon n="clock" className="size-4 shrink-0 text-indigo-brand" />{p.minutes} phút</li>
-                    <li className="flex items-center gap-1.5" title="Lượt thi (số demo)"><Icon n="users" className="size-4 shrink-0 text-indigo-brand" />{fmt(p.attempts)}</li>
+                    <li className="flex items-center gap-1.5" title="Lượt thi"><Icon n="users" className="size-4 shrink-0 text-indigo-brand" />{fmt(p.attempts)}</li>
                   </ul>
                   <div className="mt-3 flex gap-2">
                     <a href={`#${ROUTES.exam}?de=${p.id}`} className="flex min-h-11 items-center gap-2 rounded-xl border border-line px-4 text-sm font-bold hover:bg-slate-50 lg:min-h-10"><Icon n="eye" className="size-4" />Xem</a>

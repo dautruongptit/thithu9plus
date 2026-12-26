@@ -64,4 +64,18 @@ public class ExamPaper {
     public String getLevel() { return level; }
     public List<Question> getQuestions() { return questions; }
     public void addAttempt() { attempts++; }
+
+    /** Takes the text of a newer version of this paper; how often it was attempted stays. */
+    public void replaceContent(String title, String subjectCode, int year, String type, String level,
+                               String source, int minutes, List<Question> questions) {
+        this.title = title;
+        this.subjectCode = subjectCode;
+        this.year = year;
+        this.type = type;
+        this.level = level;
+        this.source = source;
+        this.minutes = minutes;
+        this.questionCount = questions.size();
+        this.questions = questions;
+    }
 }

@@ -12,22 +12,23 @@ export default function Detail({ paper: p, onStart }: { paper: Paper; onStart: (
   ] as const;
   const facts: [string, string][] = [
     ["Môn thi", s.name], ["Thời gian", `${p.minutes} phút`], ["Số câu", `${p.questionCount} câu`], ["Năm", String(p.year)],
-    ["Loại đề", EXAM_TYPES[p.type]], ["Độ khó", p.level], ["Nguồn đề", p.source], ["Lượt thi", `${p.attempts.toLocaleString("vi-VN")} (số demo)`],
+    ["Loại đề", EXAM_TYPES[p.type]], ["Nguồn đề", p.source], ["Lượt thi", p.attempts.toLocaleString("vi-VN")],
+    ...(p.level ? [["Độ khó", p.level] as [string, string]] : []),
   ];
   return (
     <>
       <Crumbs items={[["Trang chủ", "#/"], ["Thi thử", "#" + ROUTES.exam], [p.title]]} />
       <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
         <Card as="section" className="p-5 md:p-6">
-          <div className="flex flex-wrap gap-2"><Chip tone="indigo">{s.name}</Chip><Chip tone="coral">Dữ liệu demo</Chip></div>
+          <div className="flex flex-wrap gap-2"><Chip tone="indigo">{s.name}</Chip></div>
           <h1 className="mt-3 text-xl md:text-2xl">{p.title}</h1>
           <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {facts.map(([k, v]) => <div key={k} className="rounded-xl bg-slate-50 p-3"><dt className="text-xs text-slate-500">{k}</dt><dd className="mt-0.5 text-sm font-bold">{v}</dd></div>)}
           </dl>
           <h2 className="mt-5 text-base">Mô tả</h2>
           <p className="mt-1 text-sm leading-relaxed text-slate-600">
-            Đề luyện môn {s.name}, mức {p.level.toLowerCase()}, trình bày theo cấu trúc thi tốt nghiệp THPT từ năm 2025 để làm quen phòng thi và cách tính điểm.
-            Câu hỏi được soạn để dùng thử, chưa được giáo viên thẩm định và không lấy từ đề thi thật.
+            Đề thi môn {s.name} năm {p.year}, làm trong {p.minutes} phút và chấm trên thang 10 theo cách tính của kỳ thi tốt nghiệp THPT.
+            Đáp án và lời giải (nếu có) là bản tham khảo, không phải đáp án chính thức.
           </p>
         </Card>
         <Card as="section" className="flex h-fit flex-col p-5">
