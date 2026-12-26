@@ -24,6 +24,16 @@ export async function listDocs(query: Query): Promise<{ items: LibraryDoc[]; tot
   return { items: items.slice(first, first + query.size), total: items.length };
 }
 
+/** The whole library in the chosen order: the filters allow several values, so they work in the browser. */
+export async function listAllDocs(sort: Sort): Promise<LibraryDoc[]> {
+  const all: LibraryDoc[] = [];
+  for (let page = 1; ; page++) {
+    const r = await listDocs({ subject: null, grade: null, type: null, sort, page, size: 100 });
+    all.push(...r.items);
+    if (!r.items.length || all.length >= r.total) return all;
+  }
+}
+
 export const getDoc = (id: number) => request<LibraryDoc>(`/documents/${id}`);
 export const relatedDocs = (id: number) => request<LibraryDoc[]>(`/documents/${id}/related`);
 export const countView = (id: number) => request<void>(`/documents/${id}/view`, { method: "POST" });

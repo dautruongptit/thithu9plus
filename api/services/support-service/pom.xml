@@ -13,7 +13,7 @@
 
   <artifactId>support-service</artifactId>
   <name>support-service</name>
-  <description>Support: question error reports + image upload (AI assistant deferred)</description>
+  <description>Support: question error reports, image upload, community Q&amp;A</description>
 
   <dependencies>
     <dependency>
@@ -57,6 +57,11 @@
       <scope>runtime</scope>
     </dependency>
 
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <scope>test</scope>
+    </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>

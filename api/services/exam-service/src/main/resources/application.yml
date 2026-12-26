@@ -2,6 +2,13 @@ server:
   port: ${SERVER_PORT:8703}
 
 spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      timeout: 300ms
+      connect-timeout: 300ms
+      repositories:
+        enabled: false
   application:
     name: exam-service
   datasource:
@@ -18,6 +25,12 @@ spring:
     baseline-version: 0
 
 app:
+  # Public read answers kept in Redis; see ResponseCacheFilter.
+  cache:
+    enabled: ${CACHE_ENABLED:false}
+    ttl: 60s
+    paths: /api/exams/papers
+    keep-on: /api/exams/**
   jwt:
     secret: ${JWT_SECRET:change-me-in-prod-change-me-in-prod-please}
   internal-token: ${INTERNAL_TOKEN:}
@@ -28,6 +41,10 @@ app:
     auto-expire-interval-ms: ${EXAM_AUTO_EXPIRE_INTERVAL_MS:60000}
 
 management:
+  # the cache is optional: Redis being down must not mark the service unhealthy
+  health:
+    redis:
+      enabled: false
   endpoints:
     web:
       exposure:

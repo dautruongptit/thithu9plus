@@ -16,6 +16,13 @@
   <description>Shared technical components (JWT, error handling, JSON, internal-token) — no business logic</description>
 
   <dependencies>
+    <!-- only for ResponseCacheFilter; services that cache declare the starter themselves -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-redis</artifactId>
+      <optional>true</optional>
+    </dependency>
+
     <!-- Web layer: @RestControllerAdvice, servlet filters, ResponseEntity -->
     <dependency>
       <groupId>org.springframework.boot</groupId>

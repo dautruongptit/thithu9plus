@@ -2,6 +2,13 @@ server:
   port: ${SERVER_PORT:8706}
 
 spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      timeout: 300ms
+      connect-timeout: 300ms
+      repositories:
+        enabled: false
   application:
     name: school-service
   datasource:
@@ -21,6 +28,11 @@ spring:
     baseline-version: 0
 
 app:
+  # Public read answers kept in Redis; see ResponseCacheFilter.
+  cache:
+    enabled: ${CACHE_ENABLED:false}
+    ttl: 600s
+    paths: /api/schools,/api/schools/*,/api/schools/code/*
   jwt:
     secret: ${JWT_SECRET:change-me-in-prod-change-me-in-prod-please}
   seed:
@@ -28,6 +40,10 @@ app:
     on-start: ${SEED_ON_START:false}
 
 management:
+  # the cache is optional: Redis being down must not mark the service unhealthy
+  health:
+    redis:
+      enabled: false
   endpoints:
     web:
       exposure:

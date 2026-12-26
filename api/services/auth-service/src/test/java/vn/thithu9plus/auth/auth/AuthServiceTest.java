@@ -19,6 +19,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -46,11 +47,12 @@ class AuthServiceTest {
             return u;
         });
 
-        UserResponse res = service.register(new RegisterRequest("a@b.com", "secret123", "An"));
+        UserResponse res = service.register(new RegisterRequest("a@b.com", "Secret-123", "An", true));
 
         assertEquals(1L, res.id());
         assertEquals("a@b.com", res.email());
         assertEquals("USER", res.role());
+        assertTrue(res.username().matches("user\\d{8}"));
     }
 
     @Test
@@ -58,7 +60,7 @@ class AuthServiceTest {
         when(userRepository.existsByEmail("a@b.com")).thenReturn(true);
 
         BusinessException ex = assertThrows(BusinessException.class,
-                () -> service.register(new RegisterRequest("a@b.com", "secret123", "An")));
+                () -> service.register(new RegisterRequest("a@b.com", "Secret-123", "An", true)));
         assertEquals(409, ex.getStatus());
     }
 

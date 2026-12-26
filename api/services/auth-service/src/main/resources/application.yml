@@ -39,6 +39,8 @@ app:
     refresh-ttl-ms: ${JWT_REFRESH_TTL_MS:1209600000} # 14 days
   cookie:
     secure: ${COOKIE_SECURE:false}
+  # Shared with the services that call /internal/ (the community reads member names there).
+  internal-token: ${INTERNAL_TOKEN:}
 
   # Password reset emails need MAIL_HOST, MAIL_FROM and APP_PUBLIC_URL.
   mail:

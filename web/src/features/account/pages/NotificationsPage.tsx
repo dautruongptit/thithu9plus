@@ -13,12 +13,12 @@ export default function NotificationsPage() {
   useEffect(() => {
     if (!user) return;
     let active = true;
-    notifications.feed().then((f) => { if (active) setFeed(f); }).catch(() => { if (active) setFailed(true); });
+    notifications.feed(user.id).then((f) => { if (active) setFeed(f); }).catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, [user?.id]);
 
   if (!user) return <SignInFirst title="Thông báo" loading={loading} />;
-  const markRead = () => notifications.markRead()
+  const markRead = () => notifications.markRead(user.id)
     .then(() => setFeed((f) => f && { unread: 0, items: f.items.map((n) => ({ ...n, unread: false })) }))
     .catch(() => setFailed(true));
 
@@ -30,7 +30,7 @@ export default function NotificationsPage() {
           <h1 className="text-2xl">Thông báo</h1>
           {!!feed?.unread && <button type="button" onClick={markRead} className={btnGhost}>Đánh dấu đã đọc</button>}
         </div>
-        <Card className="mt-3 overflow-hidden !rounded-2xl py-1">
+        <Card className="mt-3 overflow-hidden py-1">
           {failed ? <p role="alert" className="p-6 text-sm text-red-700">Chưa tải được thông báo. Kiểm tra mạng rồi tải lại trang.</p>
             : !feed ? <p className="p-6 text-sm text-slate-500">Đang tải…</p>
             : feed.items.length === 0 ? <p className="p-6 text-sm text-slate-500">Chưa có thông báo nào.</p>

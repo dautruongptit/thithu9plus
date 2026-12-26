@@ -2,6 +2,13 @@ server:
   port: ${SERVER_PORT:8702}
 
 spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      timeout: 300ms
+      connect-timeout: 300ms
+      repositories:
+        enabled: false
   application:
     name: question-service
   datasource:
@@ -18,6 +25,12 @@ spring:
     baseline-version: 0
 
 app:
+  # Public read answers kept in Redis; see ResponseCacheFilter.
+  cache:
+    enabled: ${CACHE_ENABLED:false}
+    ttl: 600s
+    paths: /api/questions/subjects,/api/questions/topics
+    keep-on: /internal/**
   internal-token: ${INTERNAL_TOKEN:}
   seed:
     # Enable idempotent question-bank seeding on startup (SEED_ON_START=true).
@@ -26,6 +39,10 @@ app:
     location: ${SEED_LOCATION:classpath*:data/seed/*.json}
 
 management:
+  # the cache is optional: Redis being down must not mark the service unhealthy
+  health:
+    redis:
+      enabled: false
   endpoints:
     web:
       exposure:

@@ -27,12 +27,6 @@ const EXAMS = [
   { code: "SU", title: "Đề thi Lịch sử tốt nghiệp THPT 2026", meta: "50 phút · 28 câu · 2 phần" },
 ];
 
-// Q&A and the study calendar have no backend yet: their pages show sample content, and so do these.
-const SAMPLE_QUESTIONS = [
-  { tag: "#Toan12", status: "Đã có lời giải", text: "Cách xác định số điểm cực trị của hàm hợp y = f(x² − 2x)?" },
-  { tag: "#ReviewNganh", status: "61 bình luận", text: "Review ngành Khoa học máy tính: học gì, ra làm gì?" },
-];
-
 const TAGS = ["#THPTQuocGia2027", "#DeChinhThuc2025", "#Toan12", "#SoHaNoi", "#CoLoiGiaiChiTiet", "#DGNL_HCM"];
 const BAR_COLORS = ["bg-indigo-brand", "bg-mint", "bg-sky-400"];
 
@@ -101,7 +95,7 @@ export default function HomePage() {
             <span className="inline-flex items-center gap-1.5 rounded-full bg-lime-300 px-3 py-1.5"><Icon n="flame" className="size-3.5" />Luyện thi THPT 2027</span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-emerald-800"><span className="size-2 rounded-full bg-mint" />Đề thi thật 4 môn</span>
           </div>
-          <h1 className="mt-4 text-[2.1rem] leading-[1.1] md:text-4xl md:leading-[1.15]">
+          <h1 className="mt-4 text-[1.75rem] leading-[1.2] md:text-4xl md:leading-[1.15]">
             Luyện thi Đại học <br className="hidden sm:block" />chuẩn Gen Z, cày đề <br className="hidden sm:block" />mượt mà – bứt phá 9+
           </h1>
           <p className="mt-5 max-w-xl text-base text-slate-600">Phòng thi thử THPT Quốc Gia tính giờ thật, đề theo cấu trúc Bộ GD&ĐT, chấm đáp án từng câu và ôn lại câu làm sai.</p>
@@ -172,7 +166,7 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
-                <a href={weakest ? `${link(ROUTES.review)}?mon=${weakest.code}` : link(ROUTES.profile)} className="mt-4 block rounded-full bg-indigo-50 px-4 py-3 text-center text-sm font-bold text-indigo-brand transition hover:bg-indigo-100">
+                <a href={weakest ? `${link(ROUTES.review)}?mon=${weakest.code}` : `${link(ROUTES.profile)}?tab=hoc-tap`} className="mt-4 block rounded-full bg-indigo-50 px-4 py-3 text-center text-sm font-bold text-indigo-brand transition hover:bg-indigo-100">
                   {weakest ? `Ôn ngay chuyên đề ${weakest.name} (${Math.round(weakest.rate * 100)}%) →` : "Xem tiến độ chi tiết →"}
                 </a>
               </>
@@ -193,19 +187,16 @@ export default function HomePage() {
                   <span className="line-clamp-2 text-sm font-bold">{d.title}</span>
                   <span className="block text-xs text-slate-500">{d.subject ?? "Tài liệu"} • {d.downloads} lượt tải</span>
                 </span>
-                <Icon n="down" className="size-5 shrink-0 text-indigo-brand" />
+                <Icon n="right" className="size-5 shrink-0 text-indigo-brand" />
               </a>
             ))}
             <a href={link(ROUTES.docs)} className="inline-flex min-h-11 items-center text-sm font-bold text-indigo-brand md:min-h-0 md:py-1">Xem kho tài liệu →</a>
           </Panel>
 
-          <Panel title="Hỏi đáp Q&A sôi nổi" badge="Nội dung mẫu" badgeClass="bg-emerald-50 text-emerald-700">
-            {SAMPLE_QUESTIONS.map((q) => (
-              <a key={q.text} href={link(ROUTES.qa)} className="block rounded-2xl border border-line bg-slate-50 p-3 transition hover:border-indigo-300">
-                <span className="flex gap-2 text-xs font-bold"><span className="text-emerald-700">{q.status}</span><span className="text-indigo-brand">{q.tag}</span></span>
-                <span className="mt-1 block text-sm">{q.text}</span>
-              </a>
-            ))}
+          {/* questions are only readable by members, so none are shown here */}
+          <Panel title="Hỏi đáp cộng đồng" badge="Thành viên" badgeClass="bg-emerald-50 text-emerald-700">
+            <p className="rounded-2xl border border-line bg-slate-50 p-3 text-sm text-slate-600">Đặt câu hỏi, gửi ảnh bài đang vướng và cùng bạn bè tìm lời giải.</p>
+            <a href={link(ROUTES.qa)} className="inline-flex min-h-11 items-center text-sm font-bold text-indigo-brand md:min-h-0 md:py-1">Vào cộng đồng →</a>
           </Panel>
 
           <Panel title="Tra cứu trường & Lịch học" badge="Điểm chuẩn" badgeClass="bg-slate-100 text-slate-600">

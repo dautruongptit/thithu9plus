@@ -10,6 +10,7 @@ public record MajorRequest(
         List<String> combos,
         String method,
         BigDecimal score2024,
-        BigDecimal score2025
+        BigDecimal score2025,
+        BigDecimal score2026
 ) {
 }

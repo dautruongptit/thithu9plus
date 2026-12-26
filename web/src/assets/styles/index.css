@@ -1,25 +1,43 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
 @import 'tailwindcss';
 
 @custom-variant short (@media (max-height: 500px));
 
+/* A desktop window too low to show two rows of documents with previews above the footer. */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 859px));
+/* Lower still: no room for any preview. */
+@custom-variant tiny (@media (min-width: 1024px) and (max-height: 699px));
+
 @theme {
-  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --color-indigo-brand: #4f46e5;
   
   --color-mint: #10b981;
   --color-coral: #ff6b6b;
-  --color-paper: #f8fafc;
-  --color-ink: #0f172a;
+  --color-paper: #f5f5f7;
+  --color-ink: #1d1d1f;
+  /* Titles one step smaller than Tailwind's, and lighter bold. Small text keeps its size so it stays readable. */
+  --text-base: 0.9286rem;
+  --text-lg: 1rem;
+  --text-xl: 1.1429rem;
+  --text-2xl: 1.2857rem;
+  --text-3xl: 1.5714rem;
+  --text-4xl: 1.9286rem;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 700;
+  /* The store uses one text colour throughout. */
+  --color-slate-500: #1d1d1f;
+  --color-slate-600: #1d1d1f;
+  --color-slate-700: #1d1d1f;
   --color-line: #e2e8f0;
 }
 
 @layer base {
   html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
-  body { font-family: var(--font-sans); background: #f8fafc; color: #0f172a; overflow-wrap: break-word;
+  body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); overflow-wrap: break-word;
     padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
-  h1, h2, h3 { letter-spacing: -0.03em; font-weight: 800; }
+  h1, h2, h3 { letter-spacing: -0.03em; font-weight: 700; }
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
     outline: 2px solid #4f46e5; outline-offset: 2px;
   }
@@ -27,6 +45,11 @@
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
 }
+
+/* The black text greys vanish on the dark surfaces (footer, countdown, dark exam room): lighten them there,
+   and keep them black on the white panels inside. */
+.bg-ink, .\!bg-ink { --color-slate-500: #a1a1a6; --color-slate-600: #a1a1a6; --color-slate-700: #d2d2d7; }
+.bg-ink .bg-white { --color-slate-500: #1d1d1f; --color-slate-600: #1d1d1f; --color-slate-700: #1d1d1f; }
 
 .flip-scene { perspective: 1400px; }
 .flip-inner { transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
@@ -43,7 +66,70 @@
   html { font-size: 14px; }
 }
 
-/* Outside any layer so it beats the text-sm utilities: under 16px iPhone zooms in on focus. */
-@media (max-width: 767px), (pointer: coarse) {
-  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px; }
+/* Phones: the same scale as desktop, so text and buttons do not look oversized. */
+@media (max-width: 767px) {
+  html { font-size: 14px; }
+}
+
+/* Outside any layer so it beats the text-sm utilities: under 16px iPhone zooms in on focus.
+   The @supports test is true on iPhone and iPad only. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 767px), (pointer: coarse) {
+    input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px; }
+  }
+}
+
+/*
+ * Drop-downs with the site's own look (class "pick" on a <select>). Browsers without
+ * customizable selects ignore these rules and keep their native list.
+ */
+@layer components {
+  @supports (appearance: base-select) {
+    .pick,
+    .pick::picker(select) { appearance: base-select; }
+
+    .pick { display: inline-flex; align-items: center; justify-content: space-between; gap: 0.5rem; white-space: nowrap; overflow: hidden; }
+    .pick::picker-icon {
+      content: "";
+      width: 0.45rem; height: 0.45rem; flex-shrink: 0;
+      border: solid currentColor; border-width: 0 2px 2px 0;
+      translate: 0 -2px; rotate: 45deg;
+      transition: rotate 0.15s;
+    }
+    .pick:open::picker-icon { rotate: 225deg; translate: 0 2px; }
+
+    .pick::picker(select) {
+      margin-block: 0.375rem;
+      min-width: max(anchor-size(width), 12rem);
+      max-height: min(20rem, 60dvh);
+      padding: 0.375rem;
+      border: 1px solid var(--color-line);
+      border-radius: 1rem;
+      background: white;
+      box-shadow: 0 16px 40px -12px rgb(15 23 42 / 0.22);
+      opacity: 0; translate: 0 -0.25rem;
+      transition: opacity 0.14s, translate 0.14s, display 0.14s allow-discrete, overlay 0.14s allow-discrete;
+    }
+    .pick::picker(select):popover-open { opacity: 1; translate: 0 0; }
+    @starting-style {
+      .pick::picker(select):popover-open { opacity: 0; translate: 0 -0.25rem; }
+    }
+
+    .pick option {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      min-height: 2.5rem; padding: 0.5rem 0.75rem;
+      border-radius: 0.625rem;
+      font-weight: 500; color: var(--color-ink);
+      cursor: pointer; outline: none;
+    }
+    .pick option:hover,
+    .pick option:focus-visible { background: var(--color-indigo-50); }
+    .pick option:checked { background: var(--color-indigo-100); color: var(--color-indigo-brand); font-weight: 700; }
+    /* The tick sits at the end of the chosen row. */
+    .pick option::checkmark { order: 1; content: "✓"; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pick::picker(select), .pick::picker-icon { transition: none; }
+  }
 }

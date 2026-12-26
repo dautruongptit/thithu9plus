@@ -57,6 +57,9 @@ public class SchoolMajor {
     @Column(name = "score_2025")
     private BigDecimal score2025;
 
+    @Column(name = "score_2026")
+    private BigDecimal score2026;
+
     @Column(nullable = false)
     private int position;
 
@@ -122,6 +125,14 @@ public class SchoolMajor {
 
     public void setScore2025(BigDecimal score2025) {
         this.score2025 = score2025;
+    }
+
+    public BigDecimal getScore2026() {
+        return score2026;
+    }
+
+    public void setScore2026(BigDecimal score2026) {
+        this.score2026 = score2026;
     }
 
     public int getPosition() {

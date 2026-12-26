@@ -2,6 +2,8 @@ package vn.thithu9plus.exam.service;
 
 import org.junit.jupiter.api.Test;
 import vn.thithu9plus.exam.domain.ExamPaper;
+import vn.thithu9plus.exam.migration.PaperBatch;
+import vn.thithu9plus.exam.migration.V7__LoadExamPapers;
 
 import java.io.IOException;
 import java.util.List;
@@ -9,15 +11,15 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** The seed file must keep to the official shape: 10 points, answers that exist, one right choice. */
+/** The data file must keep to the official shape: 10 points, answers that exist, one right choice. */
 class PaperSeedTest {
 
     @Test
     void everySeededPaperMatchesItsSubjectRules() throws IOException {
-        List<PaperSeeder.Seed> papers = PaperSeeder.read();
+        List<PaperBatch.Paper> papers = PaperBatch.read(V7__LoadExamPapers.FILE);
         assertEquals(7, papers.size());
-        assertEquals(7, papers.stream().map(PaperSeeder.Seed::id).distinct().count());
-        for (PaperSeeder.Seed p : papers) {
+        assertEquals(7, papers.stream().map(PaperBatch.Paper::id).distinct().count());
+        for (PaperBatch.Paper p : papers) {
             ExamBlueprint rules = ExamBlueprint.forSubject(p.subjectCode());
             assertEquals(rules.minutes(), p.minutes(), p.title());
             assertEquals(10.0, p.questions().stream().mapToDouble(ExamPaper.Question::points).sum(), 1e-9, p.title());

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { Card, Chip, Icon, Page } from "@/components/common";
-import { api, ApiError, type Major, type SchoolDetail } from "@/lib/api";
+import { Card, Crumbs, Chip, Icon, Page } from "@/components/common";
+import { ApiError } from "@/lib/api";
 import { useSaved } from "@/lib/saved";
+import { schoolDetail, type FullMajor, type FullSchool } from "../api";
 
 /** Reads the school code from the hash: #/tra-cuu/BKA -> "BKA". */
 function useCodeFromHash(): string {
@@ -21,16 +22,6 @@ const SampleBadge = () => (
 
 const fmt = (n: number | null) => (n == null ? "—" : n.toFixed(1).replace(".", ","));
 
-function Delta({ d }: { d: number | null }) {
-  if (d == null || d === 0) return <span className="font-semibold text-slate-400">Ổn định</span>;
-  const up = d > 0;
-  return (
-    <span className={`inline-flex items-center gap-0.5 font-mono font-bold ${up ? "text-emerald-600" : "text-coral"}`}>
-      {up ? "+" : "−"}{Math.abs(d).toFixed(1).replace(".", ",")}
-    </span>
-  );
-}
-
 function Stat({ icon, label, value }: { icon: string; label: string; value: string }) {
   return (
     <Card className="flex items-center justify-between gap-3 p-5">
@@ -49,7 +40,7 @@ function webHref(url: string): string {
 
 export default function UniversityDetailPage() {
   const code = useCodeFromHash();
-  const [school, setSchool] = useState<SchoolDetail | null | undefined>(undefined); // undefined=loading, null=not found
+  const [school, setSchool] = useState<FullSchool | null | undefined>(undefined); // undefined=loading, null=not found
   const [error, setError] = useState<string | null>(null);
   const { isSaved, toggle } = useSaved();
   const [tab, setTab] = useState<"THPT" | "TSA">("THPT");
@@ -59,7 +50,7 @@ export default function UniversityDetailPage() {
     let active = true;
     setSchool(undefined);
     setError(null);
-    api.schools.detail(code)
+    schoolDetail(code)
       .then((d) => { if (active) setSchool(d); })
       .catch((e) => {
         if (!active) return;
@@ -82,9 +73,7 @@ export default function UniversityDetailPage() {
   return (
     <Page title={school ? `Chi tiết ${school.name}` : "Chi tiết trường"}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <a href="#/tra-cuu" className="inline-flex items-center gap-2 min-h-11 rounded-xl border border-line bg-white px-4 py-2 text-sm font-bold hover:bg-slate-50">
-          <Icon n="left" className="size-4" />Danh sách trường
-        </a>
+        <Crumbs items={[["Trang chủ", "#/"], ["Tra cứu điểm chuẩn", "#/tra-cuu"], [school?.name ?? "Chi tiết trường"]]} />
         <SampleBadge />
       </div>
 
@@ -134,7 +123,7 @@ export default function UniversityDetailPage() {
             <Stat icon="trend" label="Điểm chuẩn cao nhất (2025)" value={fmt(school.highestScore2025)} />
             <Stat icon="cal" label="Mức điểm phổ biến"
               value={school.popularMin != null && school.popularMax != null ? `${fmt(school.popularMin)} – ${fmt(school.popularMax)}` : "—"} />
-            <Stat icon="filter" label="Tổ hợp xét tuyển chính" value={school.topCombos.length ? school.topCombos.join(", ") : "—"} />
+            <Stat icon="filter" label="Khối thi chính" value={school.topCombos.length ? school.topCombos.join(", ") : "—"} />
           </div>
 
           {/* Per-major benchmark table */}
@@ -164,27 +153,29 @@ export default function UniversityDetailPage() {
               </div>
             ) : (
               <div className="relative mt-4 overflow-x-auto">
-                <table className="w-full min-w-[640px] border-collapse text-left">
+                <table className="w-full min-w-[720px] border-collapse text-left">
                   <caption className="sr-only">Bảng điểm chuẩn các ngành</caption>
                   <thead>
                     <tr className="border-b border-line text-sm text-slate-500">
                       <th scope="col" className="p-3">Mã ngành</th>
                       <th scope="col" className="p-3">Tên ngành đào tạo</th>
-                      <th scope="col" className="p-3">Tổ hợp</th>
+                      <th scope="col" className="p-3">Khối thi</th>
+                      <th scope="col" className="p-3 text-right">Chỉ tiêu</th>
                       <th scope="col" className="p-3 text-right">Điểm 2024</th>
                       <th scope="col" className="p-3 text-right">Điểm 2025</th>
-                      <th scope="col" className="p-3 text-right">So với 2024</th>
+                      <th scope="col" className="p-3 text-right">Điểm 2026</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {majors.map((m: Major) => (
+                    {majors.map((m: FullMajor) => (
                       <tr key={m.code} className="border-b border-line last:border-0">
                         <td className="p-3 font-mono text-sm font-bold text-indigo-brand">{m.code}</td>
                         <td className="p-3 font-semibold">{m.name}</td>
                         <td className="p-3"><div className="flex flex-wrap gap-1">{m.combos.map((c) => <Chip key={c}>{c}</Chip>)}</div></td>
+                        <td className="p-3 text-right font-mono">{m.quota ?? "—"}</td>
                         <td className="p-3 text-right font-mono">{fmt(m.score2024)}</td>
                         <td className="p-3 text-right font-mono font-bold">{fmt(m.score2025)}</td>
-                        <td className="p-3 text-right"><Delta d={m.delta} /></td>
+                        <td className="p-3 text-right font-mono font-bold">{fmt(m.score2026 ?? null)}</td>
                       </tr>
                     ))}
                   </tbody>

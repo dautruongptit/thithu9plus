@@ -45,7 +45,7 @@ class SchoolAdminTest {
 
     private static MajorRequest row(String code, String name, String method, String s24, String s25, String... combos) {
         return new MajorRequest(code, name, List.of(combos), method,
-                s24 == null ? null : new BigDecimal(s24), s25 == null ? null : new BigDecimal(s25));
+                s24 == null ? null : new BigDecimal(s24), s25 == null ? null : new BigDecimal(s25), null);
     }
 
     private static SchoolRequest school(String code, String name, String website, List<MajorRequest> majors) {

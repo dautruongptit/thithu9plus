@@ -11,6 +11,8 @@ x-common-env: &common-env
   DB_PASSWORD: ${DB_ROOT_PASSWORD}
   JWT_SECRET: ${JWT_SECRET}
   INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+  REDIS_HOST: redis
+  CACHE_ENABLED: "true"
 
 x-service-base: &service-base
   restart: unless-stopped
@@ -34,6 +36,20 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
+    networks: [thithu9plus-net]
+
+  # Cache only: nothing is written to disk and the least used entries go first. Services work without it.
+  redis:
+    image: redis:7-alpine
+    container_name: ${PROJECT_NAME:-thithu9plus}-redis
+    restart: unless-stopped
+    command: ["redis-server", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru", "--save", "", "--appendonly", "no"]
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
     networks: [thithu9plus-net]
 
   auth-service:
@@ -93,6 +109,7 @@ services:
       SERVER_PORT: 8704
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/support_db
       UPLOAD_DIR: /app/uploads
+      AUTH_SERVICE_URL: http://auth-service:8701
     volumes:
       - uploads:/app/uploads
 

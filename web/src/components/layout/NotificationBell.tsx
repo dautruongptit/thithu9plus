@@ -16,13 +16,17 @@ export default function NotificationBell({ route }: { route: string }) {
 
   const load = () => {
     setFailed(false);
-    notifications.feed().then(setFeed).catch(() => setFailed(true));
+    notifications.feed(user?.id).then(setFeed).catch(() => setFailed(true));
   };
   useEffect(() => {
     setFeed(null);
     if (user) load();
   }, [user?.id]);
-  useEffect(() => setOpen(false), [route]);
+  // new notices show on the badge as the reader moves around
+  useEffect(() => {
+    setOpen(false);
+    if (user && feed) load();
+  }, [route]);
   useEffect(() => {
     if (!open) return;
     const outside = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
@@ -35,7 +39,7 @@ export default function NotificationBell({ route }: { route: string }) {
   const unread = user ? feed?.unread ?? 0 : 0;
   const markRead = async () => {
     try {
-      await notifications.markRead();
+      await notifications.markRead(user?.id);
       setFeed((f) => f && { unread: 0, items: f.items.map((n) => ({ ...n, unread: false })) });
     } catch {
       setFailed(true);

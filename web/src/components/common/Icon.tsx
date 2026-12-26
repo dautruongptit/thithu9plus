@@ -17,6 +17,7 @@ const P: Record<string, string> = {
   menu: "M4 7h16M4 12h16M4 17h16",
   left: "M15 18l-6-6 6-6",
   right: "M9 18l6-6-6-6",
+  home: "M3 11l9-8 9 8M5 9.5V20h5v-6h4v6h5V9.5",
   flag: "M5 21V4m0 0h12l-2 4 2 4H5",
   moon: "M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z",
   sun: "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5",
@@ -40,6 +41,10 @@ const P: Record<string, string> = {
   help: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.200 9.300a2.900 2.900 0 0 1 5.600.900c0 1.900-2.800 2.400-2.800 3.800M12 17.200h.01",
   logout: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",
   chevron: "M6 9l6 6 6-6",
+  like: "M7 10v12M15 5.9L14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8a2 2 0 0 1-1.9 1.4H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9z",
+  share: "M15 17l5-5-5-5M20 12H9a5 5 0 0 0-5 5v1",
+  send: "M22 2L11 13M22 2l-7 20-4-9-9-4z",
+  smile: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01",
 };
 
 export function Icon({ n, className = "size-5", fill = false }: { n: string; className?: string; fill?: boolean }) {

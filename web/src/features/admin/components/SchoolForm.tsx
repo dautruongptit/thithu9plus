@@ -3,7 +3,7 @@ import { Card, Icon, btnGhost, btnPrimary } from "@/components/common";
 import { api, type SchoolDetail, type SchoolInput } from "@/lib/api";
 import { Field, Notice, btnSmall, errorText, inputCls } from "./ui";
 
-type Row = { key: number; code: string; name: string; combos: string; method: string; score2024: string; score2025: string };
+type Row = { key: number; code: string; name: string; combos: string; method: string; score2024: string; score2025: string; score2026: string };
 
 const TYPES = ["Công lập", "Tư thục"];
 const cell = "h-10 w-full rounded-lg border border-line bg-white px-2 text-sm outline-none focus:border-indigo-brand";
@@ -18,13 +18,13 @@ function parseScore(s: string): number | null {
 
 export default function SchoolForm({ school, regions, onSaved, onCancel }: { school: SchoolDetail | null; regions: string[]; onSaved: (name: string) => void; onCancel: () => void }) {
   const nextKey = useRef(0);
-  const blank = (): Row => ({ key: nextKey.current++, code: "", name: "", combos: "", method: "THPT", score2024: "", score2025: "" });
+  const blank = (): Row => ({ key: nextKey.current++, code: "", name: "", combos: "", method: "THPT", score2024: "", score2025: "", score2026: "" });
   const [f, setF] = useState({
     code: school?.code ?? "", name: school?.name ?? "", type: school?.type ?? "Công lập",
     region: school?.region ?? "", address: school?.address ?? "", website: school?.website ?? "",
   });
   const [rows, setRows] = useState<Row[]>(() => (school?.majors ?? []).map((m) => ({
-    key: nextKey.current++, code: m.code, name: m.name, combos: m.combos.join(", "), method: m.method, score2024: show(m.score2024), score2025: show(m.score2025),
+    key: nextKey.current++, code: m.code, name: m.name, combos: m.combos.join(", "), method: m.method, score2024: show(m.score2024), score2025: show(m.score2025), score2026: show(m.score2026 ?? null),
   })));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +40,7 @@ export default function SchoolForm({ school, regions, onSaved, onCancel }: { sch
     e.preventDefault();
     if (busy) return;
     // Everything else is checked by the server, which names the row; it cannot receive a non-number.
-    const bad = rows.findIndex((r) => Number.isNaN(parseScore(r.score2024)) || Number.isNaN(parseScore(r.score2025)));
+    const bad = rows.findIndex((r) => Number.isNaN(parseScore(r.score2024)) || Number.isNaN(parseScore(r.score2025)) || Number.isNaN(parseScore(r.score2026)));
     if (bad >= 0) {
       setError(`Ngành dòng ${bad + 1}: điểm phải là số, ví dụ 28,75`);
       return;
@@ -53,7 +53,7 @@ export default function SchoolForm({ school, regions, onSaved, onCancel }: { sch
       majors: rows.map((r) => ({
         code: r.code, name: r.name, method: r.method,
         combos: r.combos.split(/[,;\s]+/).filter(Boolean),
-        score2024: parseScore(r.score2024), score2025: parseScore(r.score2025),
+        score2024: parseScore(r.score2024), score2025: parseScore(r.score2025), score2026: parseScore(r.score2026),
       })),
     };
     setError(null);
@@ -97,7 +97,7 @@ export default function SchoolForm({ school, regions, onSaved, onCancel }: { sch
             <table className="w-full min-w-[820px] border-separate border-spacing-x-1.5 border-spacing-y-1 text-left text-sm">
               <thead><tr className="text-xs text-slate-500">
                 <th scope="col" className="w-8">#</th><th scope="col" className="w-28">Mã ngành</th><th scope="col">Tên ngành</th><th scope="col" className="w-36">Tổ hợp</th>
-                <th scope="col" className="w-24">Phương thức</th><th scope="col" className="w-20">2024</th><th scope="col" className="w-20">2025</th><th scope="col" className="w-12"><span className="sr-only">Xoá</span></th>
+                <th scope="col" className="w-24">Phương thức</th><th scope="col" className="w-20">2024</th><th scope="col" className="w-20">2025</th><th scope="col" className="w-20">2026</th><th scope="col" className="w-12"><span className="sr-only">Xoá</span></th>
               </tr></thead>
               <tbody>
                 {rows.map((r, i) => (
@@ -109,6 +109,7 @@ export default function SchoolForm({ school, regions, onSaved, onCancel }: { sch
                     <td><select aria-label={`Phương thức dòng ${i + 1}`} value={r.method} onChange={setCell(r.key, "method")} className={cell}><option>THPT</option><option>TSA</option></select></td>
                     <td><input aria-label={`Điểm 2024 dòng ${i + 1}`} value={r.score2024} onChange={setCell(r.key, "score2024")} inputMode="decimal" className={cell} /></td>
                     <td><input aria-label={`Điểm 2025 dòng ${i + 1}`} value={r.score2025} onChange={setCell(r.key, "score2025")} inputMode="decimal" className={cell} /></td>
+                    <td><input aria-label={`Điểm 2026 dòng ${i + 1}`} value={r.score2026} onChange={setCell(r.key, "score2026")} inputMode="decimal" className={cell} /></td>
                     <td><button type="button" onClick={() => setRows((rs) => rs.filter((x) => x.key !== r.key))} aria-label={`Bỏ dòng ${i + 1}`} className="grid size-10 place-items-center rounded-lg text-red-600 hover:bg-red-50"><Icon n="x" className="size-4" /></button></td>
                   </tr>
                 ))}

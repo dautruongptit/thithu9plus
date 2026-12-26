@@ -9,6 +9,7 @@ export const ROUTES = {
   docs: "/tai-lieu",
   universities: "/tra-cuu",
   qa: "/hoi-dap",
+  messages: "/tin-nhan",
   pricing: "/goi-thanh-vien",
   calendar: "/lich-hoc",
   login: "/dang-nhap",
@@ -18,6 +19,8 @@ export const ROUTES = {
   settings: "/cai-dat",
   help: "/tro-giup",
   admin: "/quan-tri",
+  terms: "/dieu-khoan",
+  privacy: "/chinh-sach-bao-mat",
 } as const;
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
@@ -27,5 +30,5 @@ export const NAV: [string, string][] = [
   ["Thi thử", ROUTES.exam],
   ["Tài liệu", ROUTES.docs],
   ["Tra cứu điểm chuẩn", ROUTES.universities],
-  ["Q&A", ROUTES.qa],
+  ["Cộng đồng", ROUTES.qa],
 ];

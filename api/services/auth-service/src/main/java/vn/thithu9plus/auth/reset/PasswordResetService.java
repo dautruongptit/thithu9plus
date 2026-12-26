@@ -10,6 +10,8 @@ import vn.thithu9plus.auth.user.PasswordRules;
 import vn.thithu9plus.auth.user.Role;
 import vn.thithu9plus.auth.user.User;
 import vn.thithu9plus.auth.user.UserRepository;
+import vn.thithu9plus.auth.user.UserStatus;
+import vn.thithu9plus.auth.user.UsernameRules;
 import vn.thithu9plus.common.exception.BusinessException;
 
 import java.time.Duration;
@@ -72,15 +74,17 @@ public class PasswordResetService {
 
     @Transactional
     public void reset(String rawToken, String newPassword) {
-        PasswordRules.check(newPassword);
         String hash = TokenCodec.sha256(rawToken);
         PasswordResetToken token = resets.findByTokenHash(hash)
                 .filter(t -> !t.isUsed() && t.getExpiresAt().isAfter(Instant.now()))
                 .orElseThrow(PasswordResetService::invalidLink);
+        User user = users.findById(token.getUserId()).orElseThrow(PasswordResetService::invalidLink);
+        // Checked before the link is used up, so a refused password can be corrected.
+        PasswordRules.check(newPassword, user.getRole());
+        refuseRecent(user, newPassword);
         if (resets.consume(hash) == 0) {
             throw invalidLink();
         }
-        User user = users.findById(token.getUserId()).orElseThrow(PasswordResetService::invalidLink);
         changePassword(user, newPassword);
     }
 
@@ -92,17 +96,43 @@ public class PasswordResetService {
         if (!passwordEncoder.matches(currentPassword, user.getPasswordHash())) {
             throw new BusinessException(400, "WRONG_PASSWORD", "Mật khẩu hiện tại không đúng");
         }
-        PasswordRules.check(newPassword);
-        if (user.getRole() == Role.ADMIN && newPassword.length() < PasswordRules.ADMIN_MIN_LENGTH) {
-            throw new BusinessException(400, "PASSWORD_TOO_SHORT",
-                    "Mật khẩu của tài khoản quản trị cần ít nhất " + PasswordRules.ADMIN_MIN_LENGTH + " ký tự");
-        }
+        PasswordRules.check(newPassword, user.getRole());
+        refuseRecent(user, newPassword);
         changePassword(user, newPassword);
+    }
+
+    /** Neither the password in use nor the one before it. */
+    private void refuseRecent(User user, String password) {
+        if (passwordEncoder.matches(password, user.getPasswordHash())
+                || (user.getPreviousPasswordHash() != null && passwordEncoder.matches(password, user.getPreviousPasswordHash()))) {
+            throw new BusinessException(400, "PASSWORD_REUSED",
+                    "Mật khẩu mới không được trùng mật khẩu đang dùng hoặc mật khẩu ngay trước đó");
+        }
+    }
+
+    /**
+     * A new sign-in address, for the owner who knows the password. Like a new password it signs the account
+     * out everywhere, and reset links sent to the old address stop working.
+     */
+    @Transactional
+    public void changeEmail(long userId, String currentPassword, String email) {
+        User user = users.findById(userId)
+                .orElseThrow(() -> new BusinessException(401, "UNAUTHENTICATED", "Người dùng không tồn tại"));
+        if (!passwordEncoder.matches(currentPassword, user.getPasswordHash())) {
+            throw new BusinessException(400, "WRONG_PASSWORD", "Mật khẩu hiện tại không đúng");
+        }
+        users.findByEmail(email).filter(other -> !other.getId().equals(user.getId())).ifPresent(other -> {
+            throw new BusinessException(409, "EMAIL_EXISTS", "Email đã được đăng ký");
+        });
+        user.setEmail(email);
+        users.save(user);
+        resets.cancelAll(user.getId());
+        refreshTokens.revokeAll(user.getId());
     }
 
     /** Sets the password, signs the account out everywhere and cancels any open reset link. */
     void changePassword(User user, String newPassword) {
-        user.setPasswordHash(passwordEncoder.encode(newPassword));
+        user.replacePassword(passwordEncoder.encode(newPassword));
         users.save(user);
         resets.cancelAll(user.getId());
         refreshTokens.revokeAll(user.getId());
@@ -132,11 +162,14 @@ public class PasswordResetService {
             user.setEmail(email);
             user.setName(name);
             user.setRole(Role.ADMIN);
+            user.setUsername(UsernameRules.generate(n -> users.findByUsername(n).isPresent()));
             user.setPasswordHash(passwordEncoder.encode(password));
             users.save(user);
         } else {
             // The old password goes too: whoever registered this address must not become an administrator.
             user.setRole(Role.ADMIN);
+            // An administrator made on the server must be able to sign in.
+            user.changeStatus(UserStatus.ACTIVE, null, null, null, Instant.now());
             changePassword(user, password);
         }
         return created;

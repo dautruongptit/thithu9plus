@@ -9,14 +9,16 @@ export type Found = { items: Row[]; total: number; pages: number; options: { com
 export type Filter = { q: string; year: string; method: string; combo: string; area: string; province: string; group: string; band: string };
 
 export const NO_FILTER: Filter = { q: "", year: "", method: "", combo: "", area: "", province: "", group: "", band: "" };
-export const PAGE_SIZE = 8;
-
-export function searchMajors(f: Filter, sort: string, page: number, schools: string[] | null) {
-  const qs = new URLSearchParams({ page: String(page), size: String(PAGE_SIZE) });
-  Object.entries(f).forEach(([k, v]) => { if (v) qs.set(k, v); });
-  if (sort) qs.set("sort", sort);
-  if (schools) qs.set("schools", schools.join(","));
-  return request<Found>(`/schools/majors?${qs}`);
+/** Every matching major: the lookup groups them by school, so it needs the whole list, not one page. */
+export async function searchAllMajors(f: Filter): Promise<{ items: Row[]; options: Found["options"] }> {
+  const at = (page: number) => {
+    const qs = new URLSearchParams({ page: String(page), size: "100" });
+    Object.entries(f).forEach(([k, v]) => { if (v) qs.set(k, v); });
+    return request<Found>(`/schools/majors?${qs}`);
+  };
+  const first = await at(1);
+  const rest = await Promise.all(Array.from({ length: first.pages - 1 }, (_, i) => at(i + 2)));
+  return { items: [first, ...rest].flatMap((r) => r.items), options: first.options };
 }
 
 /** The extra figures are missing while the server still runs the older API. */

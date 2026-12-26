@@ -7,11 +7,13 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import vn.thithu9plus.auth.user.User;
 import vn.thithu9plus.auth.user.UserRepository;
+import vn.thithu9plus.common.exception.BusinessException;
 
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /** Profile details with the real migrations. */
 @SpringBootTest
@@ -32,6 +34,8 @@ class ProfileTest {
     private UserProfileRepository profiles;
     @Autowired
     private UserRepository users;
+    @Autowired
+    private UserAvatarRepository avatars;
 
     @Test
     void detailsAreEmptyUntilSaved_andBlanksClearThem() {
@@ -43,13 +47,26 @@ class ProfileTest {
         assertEquals("vi", profiles.findById(id).map(UserProfile::getLanguage).orElse("vi"));
 
         UserProfile p = new UserProfile(id);
-        p.update(new ProfileDto("0912 345 678", "15/08", 2009, "vi"));
+        p.update(new ProfileDto("0912 345 678", "15/08", 2009, "vi", "Em học lớp 12", "an.nguyen", "an_ng", "", null, "FRIENDS"));
         profiles.save(p);
         assertEquals("15/08", profiles.findById(id).orElseThrow().getBirthDay());
+        assertEquals("Em học lớp 12", profiles.findById(id).orElseThrow().getBio());
+        assertEquals("an.nguyen", profiles.findById(id).orElseThrow().getFacebook());
+        assertNull(profiles.findById(id).orElseThrow().getTiktok());
+        assertEquals("FRIENDS", profiles.findById(id).orElseThrow().getVisibility());
 
-        p.update(new ProfileDto(" ", "", null, null));
+        p.update(new ProfileDto(" ", "", null, null, "  ", null, null, null, null, null));
         profiles.save(p);
         assertNull(profiles.findById(id).orElseThrow().getPhone());
         assertNull(profiles.findById(id).orElseThrow().getBirthDay());
+        assertEquals("PRIVATE", profiles.findById(id).orElseThrow().getVisibility());
+
+        String picture = AvatarImage.check("data:image/jpeg;base64,/9j/4AAQ");
+        avatars.save(new UserAvatar(id, picture));
+        assertEquals(picture, avatars.findById(id).orElseThrow().getImage());
+        // another kind of file under a picture's name, a script address and nonsense are all refused
+        for (String bad : new String[] {"data:image/png;base64,/9j/4AAQ", "data:text/html;base64,PGI+", "javascript:alert(1)", "data:image/jpeg;base64,***", null}) {
+            assertThrows(BusinessException.class, () -> AvatarImage.check(bad));
+        }
     }
 }

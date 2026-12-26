@@ -77,7 +77,7 @@ export default function ProgressOverview() {
   }, [user?.id, attempt]);
 
   return (
-    <Card as="section" className="p-5 md:p-6">
+    <Card as="section" className="p-5 md:px-12 md:py-7">
       <h2 className="text-xl">Tiến độ học tập</h2>
       {failed ? (
         <div className="mt-4">

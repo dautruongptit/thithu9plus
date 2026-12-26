@@ -38,6 +38,7 @@ public class ProfileController {
     }
 
     private static ProfileDto toDto(UserProfile p) {
-        return new ProfileDto(p.getPhone(), p.getBirthDay(), p.getBirthYear(), p.getLanguage());
+        return new ProfileDto(p.getPhone(), p.getBirthDay(), p.getBirthYear(), p.getLanguage(),
+                p.getBio(), p.getFacebook(), p.getInstagram(), p.getTiktok(), p.getThreads(), p.getVisibility());
     }
 }

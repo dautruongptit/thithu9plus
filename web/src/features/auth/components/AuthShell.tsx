@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Card } from "@/components/common";
 import authBg from "@/assets/auth-bg.webp";
+import CookieConsent from "@/components/layout/CookieConsent";
 
 /** Full-screen frame of the account pages (design 9a-V3): brand and card on a soft background. */
 export default function AuthShell({ children }: { children: ReactNode }) {
@@ -24,6 +25,7 @@ export default function AuthShell({ children }: { children: ReactNode }) {
           <a href="#/" className="inline-flex min-h-11 items-center font-semibold text-slate-500 hover:text-indigo-brand">← Về trang chủ</a>
         </p>
       </div>
+      <CookieConsent />
     </div>
   );
 }

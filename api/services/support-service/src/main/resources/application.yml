@@ -25,6 +25,9 @@ app:
   jwt:
     secret: ${JWT_SECRET:change-me-in-prod-change-me-in-prod-please}
   internal-token: ${INTERNAL_TOKEN:}
+  services:
+    # the community reads member names, pictures and status from here
+    auth-url: ${AUTH_SERVICE_URL:http://localhost:8701}
   upload:
     dir: ${UPLOAD_DIR:uploads}
 

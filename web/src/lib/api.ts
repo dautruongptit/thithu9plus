@@ -89,7 +89,11 @@ async function requestForm<T>(path: string, form: FormData): Promise<T> {
 }
 
 /* ---------- Types (mirror backend DTOs) ---------- */
-export type User = { id: number; email: string; name: string; role: string };
+// username and usernameChangeableAt are missing while the server runs the older API.
+// usernameChangeableAt: null when the username may be changed now.
+export type User = { id: number; email: string; name: string; role: string; username?: string | null; usernameChangeableAt?: string | null };
+export type UserStatus = "ACTIVE" | "SUSPENDED" | "LOCKED";
+export type AdminUser = { id: number; email: string; username: string | null; name: string; role: string; status: UserStatus; suspendedUntil: string | null; statusReason: string | null; statusChangedAt: string | null; createdAt: string };
 export type Subject = { id: number; code: string; name: string };
 export type Topic = { id: number; subjectId: number; code: string; name: string };
 export type DocumentItem = {
@@ -108,6 +112,7 @@ export type School = {
 export type Major = {
   code: string; name: string; combos: string[]; method: string; // method: "THPT" | "TSA"
   score2024: number | null; score2025: number | null; delta: number | null;
+  score2026?: number | null; // missing while the server runs the older API
 };
 export type SchoolDetail = {
   id: number; code: string; name: string; type: string | null; region: string | null;
@@ -147,16 +152,29 @@ export type AnswerInput = { selectedOptionIds?: number[]; falseOptionIds?: numbe
 /* ---------- Endpoints ---------- */
 export const api = {
   auth: {
-    register: (b: { email: string; password: string; name: string }) => request<User>("/auth/register", { method: "POST", body: b }),
+    register: (b: { email: string; password: string; name: string; acceptedTerms?: boolean }) => request<User>("/auth/register", { method: "POST", body: b }),
+    /** `email` carries an email address or a username. */
     login: (b: { email: string; password: string }) => request<User>("/auth/login", { method: "POST", body: b }),
     logout: () => request<{ message: string }>("/auth/logout", { method: "POST" }),
     me: () => request<User>("/auth/me"),
     rename: (b: { name: string }) => request<User>("/auth/me", { method: "PUT", body: b }),
+    changeEmail: (b: { email: string; currentPassword: string }) => request<User>("/auth/me/email", { method: "PUT", body: b }),
+    changeUsername: (b: { username: string; currentPassword: string }) => request<User>("/auth/me/username", { method: "PUT", body: b }),
     changePassword: (b: { currentPassword: string; newPassword: string }) => request<User>("/auth/change-password", { method: "POST", body: b }),
     forgotPassword: (b: { email: string }) => request<{ message: string }>("/auth/forgot-password", { method: "POST", body: b }),
     resetPassword: (b: { token: string; password: string }) => request<{ message: string }>("/auth/reset-password", { method: "POST", body: b }),
     /** Administrators only: a one-time link to pass on to a student. Returns a path starting with "/#/". */
     resetLink: (b: { email: string }) => request<{ path: string }>("/auth/admin/reset-link", { method: "POST", body: b }),
+    /** Administrators only. q matches part of the email, username or name; status is the one in force now. */
+    users: (p: { q?: string; status?: UserStatus | ""; page?: number; size?: number }) => {
+      const qs = new URLSearchParams();
+      Object.entries(p).forEach(([k, v]) => { if (v !== undefined && v !== "") qs.set(k, String(v)); });
+      const s = qs.toString();
+      return request<{ items: AdminUser[]; total: number; page: number; size: number }>(`/auth/admin/users${s ? `?${s}` : ""}`);
+    },
+    /** Administrators only. reason is required unless ACTIVE; until (ISO time) is required for SUSPENDED. */
+    setUserStatus: (id: number, b: { status: UserStatus; until?: string; reason?: string }) =>
+      request<AdminUser>(`/auth/admin/users/${id}/status`, { method: "PUT", body: b }),
   },
   saved: {
     list: () => request<SavedItems>("/auth/saved"),

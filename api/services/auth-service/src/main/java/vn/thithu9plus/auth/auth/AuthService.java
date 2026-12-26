@@ -14,11 +14,16 @@ import vn.thithu9plus.auth.user.PasswordRules;
 import vn.thithu9plus.auth.user.Role;
 import vn.thithu9plus.auth.user.User;
 import vn.thithu9plus.auth.user.UserRepository;
+import vn.thithu9plus.auth.user.UserStatus;
+import vn.thithu9plus.auth.user.UsernameRules;
 import vn.thithu9plus.common.exception.BusinessException;
 import vn.thithu9plus.common.security.JwtUtil;
 
 import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * Business logic for authentication: registration, login, token rotation and logout.
@@ -27,6 +32,10 @@ import java.util.Map;
  */
 @Service
 public class AuthService {
+
+    private static final ZoneId VIETNAM = ZoneId.of("Asia/Ho_Chi_Minh");
+    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("dd/MM/yyyy").withZone(VIETNAM);
+    private static final DateTimeFormatter MINUTE = DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy").withZone(VIETNAM);
 
     private final UserRepository userRepository;
     private final RefreshTokenRepository refreshTokenRepository;
@@ -55,7 +64,7 @@ public class AuthService {
 
     @Transactional
     public UserResponse register(RegisterRequest req) {
-        PasswordRules.check(req.password());
+        PasswordRules.check(req.password(), Role.USER);
         if (userRepository.existsByEmail(req.email())) {
             throw new BusinessException(409, "EMAIL_EXISTS", "Email đã được đăng ký");
         }
@@ -63,19 +72,79 @@ public class AuthService {
         user.setEmail(req.email());
         user.setPasswordHash(passwordEncoder.encode(req.password()));
         user.setName(req.name());
+        user.setUsername(UsernameRules.generate(name -> userRepository.findByUsername(name).isPresent()));
         user.setRole(Role.USER);
+        if (Boolean.TRUE.equals(req.acceptedTerms())) {
+            user.setTermsAcceptedAt(Instant.now());
+        }
         User saved = userRepository.save(user);
         return toResponse(saved);
     }
 
     @Transactional
     public AuthTokens login(LoginRequest req) {
-        User user = userRepository.findByEmail(req.email())
-                .orElseThrow(() -> new BusinessException(401, "INVALID_CREDENTIALS", "Email hoặc mật khẩu không đúng"));
-        if (!passwordEncoder.matches(req.password(), user.getPasswordHash())) {
-            throw new BusinessException(401, "INVALID_CREDENTIALS", "Email hoặc mật khẩu không đúng");
-        }
+        String identifier = req.email().strip();
+        Optional<User> found = identifier.contains("@")
+                ? userRepository.findByEmail(identifier)
+                : userRepository.findByUsername(UsernameRules.normalize(identifier));
+        // One answer for an unknown account and a wrong password.
+        User user = found.filter(u -> passwordEncoder.matches(req.password(), u.getPasswordHash()))
+                .orElseThrow(() -> new BusinessException(401, "INVALID_CREDENTIALS",
+                        "Email/tên đăng nhập hoặc mật khẩu không đúng"));
+        // Only someone who knows the password is told that the account is blocked, and why.
+        refuseBlocked(user);
         return issueTokens(user);
+    }
+
+    /**
+     * Replaces the sign-in name, for the owner who knows the password. The name the service made can be
+     * replaced at any time; a chosen one only three months after it was chosen. Sessions stay signed in.
+     */
+    @Transactional
+    public UserResponse changeUsername(long userId, String currentPassword, String username) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new BusinessException(401, "UNAUTHENTICATED", "Người dùng không tồn tại"));
+        if (!passwordEncoder.matches(currentPassword, user.getPasswordHash())) {
+            throw new BusinessException(400, "WRONG_PASSWORD", "Mật khẩu hiện tại không đúng");
+        }
+        // Keeping the same name changes nothing and does not count.
+        if (UsernameRules.normalize(username).equals(user.getUsername())) {
+            return toResponse(user);
+        }
+        String next = UsernameRules.check(username);
+        Instant now = Instant.now();
+        Instant wait = user.usernameChangeableAt(now);
+        if (wait != null) {
+            throw new BusinessException(400, "USERNAME_CHANGE_TOO_SOON",
+                    "Bạn chỉ đổi được tên đăng nhập 3 tháng một lần. Đổi lại được từ ngày " + DAY.format(wait) + ".");
+        }
+        if (userRepository.findByUsername(next).isPresent()) {
+            throw new BusinessException(409, "USERNAME_EXISTS", "Tên đăng nhập đã có người dùng");
+        }
+        user.chooseUsername(next, now);
+        userRepository.save(user);
+        return toResponse(user);
+    }
+
+    /** The account as it is now, not as it was when the access token was issued. */
+    @Transactional(readOnly = true)
+    public UserResponse me(long userId) {
+        return userRepository.findById(userId).map(AuthService::toResponse)
+                .orElseThrow(() -> new BusinessException(401, "UNAUTHENTICATED", "Người dùng không tồn tại"));
+    }
+
+    private static void refuseBlocked(User user) {
+        UserStatus status = user.effectiveStatus(Instant.now());
+        if (status == UserStatus.ACTIVE) {
+            return;
+        }
+        String reason = user.getStatusReason() == null ? "" : " Lý do: " + user.getStatusReason();
+        if (status == UserStatus.SUSPENDED) {
+            throw new BusinessException(403, "ACCOUNT_SUSPENDED",
+                    "Tài khoản bị tạm ngưng đến " + MINUTE.format(user.getSuspendedUntil()) + " (giờ Việt Nam)." + reason);
+        }
+        throw new BusinessException(403, "ACCOUNT_LOCKED",
+                "Tài khoản đã bị khóa, hãy liên hệ quản trị viên để được mở lại." + reason);
     }
 
     @Transactional
@@ -94,6 +163,9 @@ public class AuthService {
 
         User user = userRepository.findById(stored.getUserId())
                 .orElseThrow(() -> new BusinessException(401, "INVALID_REFRESH_TOKEN", "Người dùng không tồn tại"));
+        if (user.effectiveStatus(Instant.now()) != UserStatus.ACTIVE) {
+            throw AccessTokens.blocked();
+        }
         return issueTokens(user);
     }
 
@@ -140,6 +212,7 @@ public class AuthService {
     }
 
     private static UserResponse toResponse(User u) {
-        return new UserResponse(u.getId(), u.getEmail(), u.getName(), u.getRole().name());
+        return new UserResponse(u.getId(), u.getEmail(), u.getName(), u.getRole().name(), u.getUsername(),
+                u.usernameChangeableAt(Instant.now()));
     }
 }

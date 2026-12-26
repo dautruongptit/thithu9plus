@@ -53,7 +53,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const register = async (email: string, password: string, name: string) => {
-    const u = await api.auth.register({ email, password, name });
+    // the form does not get here without the terms box ticked
+    const u = await api.auth.register({ email, password, name, acceptedTerms: true });
     setUser(u);
     return u;
   };

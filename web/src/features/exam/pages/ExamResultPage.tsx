@@ -44,7 +44,7 @@ export default function ExamResultPage({ id }: { id: string }) {
   if (result) return <Results result={result} onRetry={() => { location.hash = "/thi-thu"; }} />;
   return (
     <Page title="Kết quả thi thử">
-      <Crumbs items={[["Trang chủ", "#/"], ["Thi thử Online", "#/thi-thu"], ["Kết quả"]]} />
+      <Crumbs items={[["Trang chủ", "#/"], ["Thi thử", "#/thi-thu"], ["Kết quả"]]} />
       {problem ? (
         <Card className="mx-auto mt-10 max-w-md p-8 text-center">
           <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-indigo-50 text-indigo-brand"><Icon n="file" /></span>

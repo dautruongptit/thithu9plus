@@ -6,6 +6,13 @@ server:
     max-swallow-size: 32MB
 
 spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      timeout: 300ms
+      connect-timeout: 300ms
+      repositories:
+        enabled: false
   application:
     name: document-service
   datasource:
@@ -29,6 +36,12 @@ spring:
       max-request-size: ${UPLOAD_MAX_REQUEST_SIZE:26MB}
 
 app:
+  # Public read answers kept in Redis; see ResponseCacheFilter.
+  cache:
+    enabled: ${CACHE_ENABLED:false}
+    ttl: 60s
+    paths: /api/documents,/api/documents/*,/api/documents/*/related
+    keep-on: /api/documents/*/view
   jwt:
     secret: ${JWT_SECRET:change-me-in-prod-change-me-in-prod-please}
   document:
@@ -38,6 +51,10 @@ app:
     on-start: ${SEED_ON_START:false}
 
 management:
+  # the cache is optional: Redis being down must not mark the service unhealthy
+  health:
+    redis:
+      enabled: false
   endpoints:
     web:
       exposure:

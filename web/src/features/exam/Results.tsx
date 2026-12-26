@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Card, Icon, Page } from "@/components/common";
+import { Card, Crumbs, Icon, Page } from "@/components/common";
 import { pad } from "@/utils/format";
 import { api, type ExamResult, type ResultQuestion, type Subject, type Topic } from "@/lib/api";
 import { ROUTES } from "@/routes/routeConfig";
@@ -67,10 +67,7 @@ export default function Results({ result, onRetry }: { result: ExamResult; onRet
   return (
     <Page title="Kết quả thi thử">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-slate-500">
-          <a href={"#" + ROUTES.history} className="inline-flex min-h-11 items-center hover:text-indigo-brand">Lịch sử thi</a>
-          <Icon n="right" className="size-4" /><span aria-current="page" className="font-semibold text-ink">Chi tiết kết quả thi</span>
-        </nav>
+        <Crumbs items={[["Trang chủ", "#/"], ["Lịch sử thi", "#" + ROUTES.history], ["Chi tiết kết quả thi"]]} />
         <div className="flex flex-wrap gap-2">
           <a href={"#" + ROUTES.history} className={ghost}><Icon n="left" className="size-4" />Quay lại</a>
           {retake
@@ -79,7 +76,7 @@ export default function Results({ result, onRetry }: { result: ExamResult; onRet
         </div>
       </div>
 
-      <Card as="section" className="grid gap-4 !rounded-2xl p-5 md:p-6 xl:grid-cols-[1fr_auto] xl:items-center">
+      <Card as="section" className="grid gap-4 p-5 md:p-6 xl:grid-cols-[1fr_auto] xl:items-center">
         <div className="min-w-0">
           {subject && <span className="inline-flex rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-brand">Môn {subject}</span>}
           <h1 className="mt-2 text-xl md:text-2xl">{title}</h1>
@@ -99,7 +96,7 @@ export default function Results({ result, onRetry }: { result: ExamResult; onRet
       </Card>
 
       <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <Card className="overflow-hidden !rounded-2xl">
+        <Card className="overflow-hidden">
           <div role="tablist" className="grid grid-cols-2 gap-2 border-b border-line bg-indigo-50/40 p-3">
             {([["wrong", `Các câu sai (${wrong.length})`], ["all", `Tất cả câu hỏi (${qs.length})`]] as const).map(([k, label]) => (
               <button key={k} type="button" role="tab" aria-selected={tab === k}

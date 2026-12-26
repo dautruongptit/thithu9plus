@@ -13,5 +13,7 @@ export default defineConfig({
   },
   server: {
     port: parseInt(process.env.PORT || '5173'),
+    // Local development only: send /api to a running gateway (by default the SSH tunnel on 8700).
+    proxy: { '/api': process.env.API_URL || 'http://127.0.0.1:8700' },
   },
 })

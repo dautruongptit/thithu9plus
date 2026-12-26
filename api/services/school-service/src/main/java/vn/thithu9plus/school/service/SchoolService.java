@@ -151,6 +151,7 @@ public class SchoolService {
             major.setCombos(row.combos().isEmpty() ? null : String.join(",", row.combos()));
             major.setScore2024(row.score2024());
             major.setScore2025(row.score2025());
+            major.setScore2026(row.score2026());
             major.setPosition(i);
             kept.add(major);
         }
@@ -216,7 +217,7 @@ public class SchoolService {
                 : null;
         return new MajorResponse(m.getCode(), m.getName(), splitCombos(m.getCombos()),
                 m.getMethod(), m.getScore2024(), m.getScore2025(), delta,
-                m.getScore2023(), m.getFloorScore(), m.getQuota(), MajorGroups.of(m.getName()));
+                m.getScore2023(), m.getFloorScore(), m.getQuota(), MajorGroups.of(m.getName()), m.getScore2026());
     }
 
     /** Sorted here because {@code @OrderBy} only applies on load, not after an edit. */

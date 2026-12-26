@@ -103,6 +103,7 @@ final class SchoolValidator {
                 int max = method.equals("THPT") ? 30 : 100;
                 score(at + "điểm 2024", m.score2024(), method, max);
                 score(at + "điểm 2025", m.score2025(), method, max);
+                score(at + "điểm 2026", m.score2026(), method, max);
                 if (code != null) {
                     Integer first = firstRow.putIfAbsent(code + "|" + method, i + 1);
                     if (first != null) {
@@ -110,7 +111,7 @@ final class SchoolValidator {
                     }
                 }
             }
-            out.add(new MajorRequest(code, name, combos, method, m.score2024(), m.score2025()));
+            out.add(new MajorRequest(code, name, combos, method, m.score2024(), m.score2025(), m.score2026()));
         }
         return out;
     }

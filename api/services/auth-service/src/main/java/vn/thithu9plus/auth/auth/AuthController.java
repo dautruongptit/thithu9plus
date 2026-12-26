@@ -17,7 +17,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import vn.thithu9plus.auth.auth.AuthService.AuthTokens;
+import vn.thithu9plus.auth.auth.dto.ChangeEmailRequest;
 import vn.thithu9plus.auth.auth.dto.ChangePasswordRequest;
+import vn.thithu9plus.auth.auth.dto.ChangeUsernameRequest;
 import vn.thithu9plus.auth.auth.dto.ForgotPasswordRequest;
 import vn.thithu9plus.auth.auth.dto.LoginRequest;
 import vn.thithu9plus.auth.auth.dto.RegisterRequest;
@@ -25,8 +27,6 @@ import vn.thithu9plus.auth.auth.dto.ResetPasswordRequest;
 import vn.thithu9plus.auth.auth.dto.UpdateProfileRequest;
 import vn.thithu9plus.auth.auth.dto.UserResponse;
 import vn.thithu9plus.auth.reset.PasswordResetService;
-import vn.thithu9plus.auth.user.Role;
-import vn.thithu9plus.common.exception.BusinessException;
 
 import java.time.Duration;
 import java.util.Map;
@@ -86,9 +86,7 @@ public class AuthController {
     @PostMapping("/admin/reset-link")
     public Map<String, String> resetLink(@Valid @RequestBody ForgotPasswordRequest req,
                                          @CookieValue(name = ACCESS_COOKIE, required = false) String accessToken) {
-        if (!Role.ADMIN.name().equals(accessTokens.require(accessToken).get("role"))) {
-            throw new BusinessException(403, "FORBIDDEN", "Chỉ quản trị viên");
-        }
+        accessTokens.requireAdminId(accessToken);
         return Map.of("path", passwordResetService.createLink(req.email().trim()));
     }
 
@@ -116,13 +114,7 @@ public class AuthController {
 
     @GetMapping("/me")
     public ResponseEntity<UserResponse> me(@CookieValue(name = ACCESS_COOKIE, required = false) String accessToken) {
-        Claims claims = accessTokens.require(accessToken);
-        return ResponseEntity.ok(new UserResponse(
-                AccessTokens.userId(claims),
-                (String) claims.get("email"),
-                (String) claims.get("name"),
-                (String) claims.get("role")
-        ));
+        return ResponseEntity.ok(authService.me(accessTokens.requireUserId(accessToken)));
     }
 
     @PutMapping("/me")
@@ -130,6 +122,21 @@ public class AuthController {
                                                @CookieValue(name = ACCESS_COOKIE, required = false) String accessToken,
                                                @CookieValue(name = REFRESH_COOKIE, required = false) String refreshToken) {
         return withAuthCookies(HttpStatus.OK, authService.rename(accessTokens.requireUserId(accessToken), req.name(), refreshToken));
+    }
+
+    /** Signs every device out, then signs this one in again under the new address. */
+    @PutMapping("/me/email")
+    public ResponseEntity<UserResponse> changeEmail(@Valid @RequestBody ChangeEmailRequest req,
+                                                    @CookieValue(name = ACCESS_COOKIE, required = false) String accessToken) {
+        String email = req.email().trim();
+        passwordResetService.changeEmail(accessTokens.requireUserId(accessToken), req.currentPassword(), email);
+        return withAuthCookies(HttpStatus.OK, authService.login(new LoginRequest(email, req.currentPassword())));
+    }
+
+    @PutMapping("/me/username")
+    public UserResponse changeUsername(@Valid @RequestBody ChangeUsernameRequest req,
+                                       @CookieValue(name = ACCESS_COOKIE, required = false) String accessToken) {
+        return authService.changeUsername(accessTokens.requireUserId(accessToken), req.currentPassword(), req.username());
     }
 
     /** Signs every device out, then signs this one in again with the new password. */

@@ -1,5 +1,6 @@
 import { Icon, Logo } from "@/components/common";
 import { ROUTES } from "@/routes/routeConfig";
+import { openCookieSettings } from "@/lib/consent";
 
 const COLS: [string, [string, string][]][] = [
   ["Đề thi theo năm", [["Đề thi 2027 (Mới)", ROUTES.exam], ["Đề chính thức 2025", ROUTES.exam], ["Đề thi 2024 - 2023", ROUTES.exam], ["Đề thi 2022 - 2021", ROUTES.exam]]],
@@ -40,7 +41,12 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-slate-800 py-5 text-center text-xs text-slate-500">© 2026 Sĩ Tử 9+. Luyện thi THPT Quốc gia thông minh.</div>
+      <div className="flex flex-wrap items-center justify-center gap-x-5 border-t border-slate-800 px-4 py-3 text-center text-xs text-slate-400">
+        <span className="inline-flex min-h-11 items-center lg:min-h-8">© 2026 Sĩ Tử 9+. Luyện thi THPT Quốc gia thông minh.</span>
+        <a href={"#" + ROUTES.terms} className="inline-flex min-h-11 items-center hover:text-white lg:min-h-8">Điều khoản sử dụng</a>
+        <a href={"#" + ROUTES.privacy} className="inline-flex min-h-11 items-center hover:text-white lg:min-h-8">Chính sách bảo mật</a>
+        <button type="button" onClick={openCookieSettings} className="min-h-11 hover:text-white lg:min-h-8">Cài đặt cookie</button>
+      </div>
     </footer>
   );
 }

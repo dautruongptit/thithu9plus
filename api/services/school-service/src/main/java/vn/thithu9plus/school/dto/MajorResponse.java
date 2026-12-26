@@ -18,6 +18,7 @@ public record MajorResponse(
         BigDecimal score2023,
         BigDecimal floorScore,
         Integer quota,
-        String group
+        String group,
+        BigDecimal score2026
 ) {
 }

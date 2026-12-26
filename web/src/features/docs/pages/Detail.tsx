@@ -5,6 +5,7 @@ import { useSaved } from "@/lib/saved";
 import { ROUTES } from "@/routes/routeConfig";
 import { countView, fmtDate, fmtSize, getDoc, relatedDocs, type LibraryDoc } from "../api";
 import PdfViewer from "../components/PdfViewer";
+import FileIcon from "../components/FileIcon";
 import Heart from "../components/SaveHeart";
 
 const counted = new Set<number>(); // one view per document while the tab is open
@@ -51,7 +52,7 @@ export default function Detail({ id }: { id: number }) {
   }
 
   const saved = isSaved("documents", doc.id);
-  const crumbs: [string, string?][] = [["Trang chủ", "#/"], ["Kho tài liệu", `#${ROUTES.docs}`]];
+  const crumbs: [string, string?][] = [["Trang chủ", "#/"], ["Tài liệu", `#${ROUTES.docs}`]];
   if (doc.subject) crumbs.push([doc.subject, `#${ROUTES.docs}`]);
   crumbs.push([doc.title]);
 
@@ -101,7 +102,7 @@ export default function Detail({ id }: { id: number }) {
                 {related.map((r) => (
                   <li key={r.id}>
                     <a href={`#${ROUTES.docs}/${r.id}`} className="flex gap-3 rounded-xl p-2 hover:bg-slate-50">
-                      <span className="grid h-12 w-10 shrink-0 place-items-center rounded-lg border border-red-200 bg-red-50 text-[10px] font-extrabold text-red-600">PDF</span>
+                      <FileIcon type={r.contentType} className="mt-0.5" />
                       <span className="min-w-0">
                         <span className="line-clamp-2 text-sm font-semibold">{r.title}</span>
                         <span className="text-xs text-slate-500">{fmtSize(r.fileSize)} • {num(r.downloads)} lượt tải</span>

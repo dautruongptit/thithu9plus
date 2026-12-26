@@ -1,10 +1,12 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Icon, btnGhost, btnPrimary } from "@/components/common";
+import { takeReturnPath } from "@/lib/returnPath";
 import { ROUTES } from "@/routes/routeConfig";
 import { useAuth } from "@/lib/auth";
 import { api, ApiError } from "@/lib/api";
+import { remembersPreferences } from "@/lib/consent";
 import AuthShell from "../components/AuthShell";
-import { FormMessage, PasswordField, inputCls } from "../components/fields";
+import { FormMessage, PasswordChecklist, PasswordField, inputCls, passwordProblem } from "../components/fields";
 
 type Mode = "login" | "register" | "forgot";
 
@@ -23,10 +25,13 @@ function Social({ label, letter, color, onClick }: { label: string; letter: stri
 /** Full-screen sign-in / sign-up (design 9a-V3): card on a soft background. */
 export default function AuthPage() {
   const { user, login, register, logout } = useAuth();
-  const [mode, setMode] = useState<Mode>("login");
+  // "#/dang-nhap?che-do=dang-ky" opens straight on the sign-up form
+  const [mode, setMode] = useState<Mode>(() => (new URLSearchParams(location.hash.split("?")[1]).get("che-do") === "dang-ky" ? "register" : "login"));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+  const [again, setAgain] = useState("");
+  const [agreed, setAgreed] = useState(false);
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
@@ -43,32 +48,39 @@ export default function AuthPage() {
     e.preventDefault();
     if (busy) return;
     setInfo(null);
+    // signing in also takes a username, which never contains "@"
+    const id = email.trim();
     // Same rules as the API, so the user sees a readable message before any request.
     const invalid =
       mode === "register" && !name.trim() ? "Vui lòng nhập họ và tên."
-      : !/^\S+@\S+$/.test(email.trim()) ? "Vui lòng nhập email hợp lệ."
+      : mode === "login" && !id ? "Vui lòng nhập email hoặc tên đăng nhập."
+      : (mode !== "login" || id.includes("@")) && !/^\S+@\S+$/.test(id) ? "Vui lòng nhập email hợp lệ."
       : mode === "forgot" ? null
       : !password.trim() ? "Vui lòng nhập mật khẩu."
-      : mode === "register" && password.length < 6 ? "Mật khẩu cần ít nhất 6 ký tự."
-      : null;
+      : mode !== "register" ? null
+      : passwordProblem(password) ?? (password !== again ? "Hai lần nhập mật khẩu không giống nhau."
+        : !agreed ? "Bạn cần đồng ý với Điều khoản sử dụng và Chính sách bảo mật." : null);
     setError(invalid);
     if (invalid) return;
     setBusy(true);
     try {
       if (mode === "forgot") {
-        setInfo((await api.auth.forgotPassword({ email: email.trim() })).message);
+        setInfo((await api.auth.forgotPassword({ email: id })).message);
         return;
       }
       if (mode === "login") {
-        await login(email.trim(), password);
+        await login(id, password);
       } else {
-        await register(email.trim(), password, name.trim());
+        await register(id, password, name.trim());
       }
-      if (remember) localStorage.setItem(REMEMBER_KEY, email.trim());
+      if (remember && remembersPreferences()) localStorage.setItem(REMEMBER_KEY, id);
       else localStorage.removeItem(REMEMBER_KEY);
-      location.hash = ROUTES.home; // back to home on success
+      location.hash = takeReturnPath() ?? ROUTES.home; // back to where sign-in was asked for
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Có lỗi xảy ra, vui lòng thử lại.");
+      // the older server takes only an email address and answers a username with a validation error
+      const unsupported = mode === "login" && !id.includes("@") && err instanceof ApiError && err.status === 400;
+      setError(unsupported ? "Máy chủ chưa hỗ trợ đăng nhập bằng tên đăng nhập. Hãy đăng nhập bằng email."
+        : err instanceof ApiError ? err.message : "Có lỗi xảy ra, vui lòng thử lại.");
     } finally {
       setBusy(false);
     }
@@ -76,7 +88,7 @@ export default function AuthPage() {
 
   const isLogin = mode === "login";
   const isForgot = mode === "forgot";
-  const show = (m: Mode) => { setMode(m); setError(null); setInfo(null); };
+  const show = (m: Mode) => { setMode(m); setError(null); setInfo(null); setAgain(""); };
 
   return (
     <AuthShell>
@@ -114,16 +126,35 @@ export default function AuthPage() {
                   </div>
                 )}
                 <div>
-                  <label htmlFor="email" className="mb-1.5 block text-sm font-bold">Email</label>
+                  <label htmlFor="email" className="mb-1.5 block text-sm font-bold">{isLogin ? "Email hoặc tên đăng nhập" : "Email"}</label>
                   <div className="relative">
-                    <Icon n="mail" className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
-                    <input id="email" type="email" className={inputCls + " pl-9"} value={email}
-                      onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="email@example.com" />
+                    <Icon n={isLogin ? "user" : "mail"} className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+                    <input id="email" type={isLogin ? "text" : "email"} className={inputCls + " pl-9"} value={email} maxLength={255}
+                      onChange={(e) => setEmail(e.target.value)} autoComplete={isLogin ? "username" : "email"} autoCapitalize="none" spellCheck={false}
+                      placeholder={isLogin ? "email@example.com hoặc tên đăng nhập" : "email@example.com"} />
                   </div>
                 </div>
                 {!isForgot && (
                   <PasswordField id="password" label="Mật khẩu" value={password} onChange={setPassword}
                     autoComplete={isLogin ? "current-password" : "new-password"} placeholder="Nhập mật khẩu" />
+                )}
+                {mode === "register" && (
+                  <>
+                    <PasswordChecklist value={password} className="-mt-2" />
+                    <div>
+                      <PasswordField id="password-again" label="Nhập lại mật khẩu" value={again} onChange={setAgain} autoComplete="new-password" placeholder="Nhập lại mật khẩu" />
+                      {again && <p role="status" className={"mt-1 text-xs font-semibold " + (again === password ? "text-emerald-700" : "text-red-600")}>{again === password ? "Mật khẩu đã khớp." : "Chưa khớp với mật khẩu ở trên."}</p>}
+                    </div>
+                    <div className="flex items-start gap-2.5">
+                      <input id="agree" type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-indigo-brand" />
+                      <p className="text-sm leading-relaxed text-slate-600">
+                        <label htmlFor="agree" className="cursor-pointer">Tôi đã đọc và đồng ý với</label>{" "}
+                        {/* a new tab, so what was typed here stays */}
+                        <a href={"#" + ROUTES.terms} target="_blank" rel="noopener" className="font-bold text-indigo-brand hover:underline">Điều khoản sử dụng</a> và{" "}
+                        <a href={"#" + ROUTES.privacy} target="_blank" rel="noopener" className="font-bold text-indigo-brand hover:underline">Chính sách bảo mật</a>.
+                      </p>
+                    </div>
+                  </>
                 )}
 
                 {isLogin && (
@@ -158,8 +189,8 @@ export default function AuthPage() {
               )}
 
               <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 text-xs font-semibold text-slate-400">
-                <button type="button" onClick={() => soon("Trang Điều khoản sử dụng")} className="min-h-11 hover:text-slate-600">Điều khoản sử dụng</button>
-                <button type="button" onClick={() => soon("Trang Chính sách bảo mật")} className="min-h-11 hover:text-slate-600">Chính sách bảo mật</button>
+                <a href={"#" + ROUTES.terms} className="inline-flex min-h-11 items-center hover:text-slate-600">Điều khoản sử dụng</a>
+                <a href={"#" + ROUTES.privacy} className="inline-flex min-h-11 items-center hover:text-slate-600">Chính sách bảo mật</a>
                 <a href={"#" + ROUTES.help} className="inline-flex min-h-11 min-w-11 items-center justify-center hover:text-slate-600">Trợ giúp</a>
               </div>
             </>

@@ -1,4 +1,5 @@
 export { Icon } from "./Icon";
+export { Avatar } from "./Avatar";
 export { Card } from "./Card";
 export { Logo } from "./Logo";
 export { Chip } from "./Chip";

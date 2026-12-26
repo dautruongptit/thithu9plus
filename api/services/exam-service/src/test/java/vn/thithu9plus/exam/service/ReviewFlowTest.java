@@ -22,6 +22,8 @@ import vn.thithu9plus.exam.dto.ProgressResponse.TopicProgress;
 import vn.thithu9plus.exam.dto.ReviewAnswerRequest;
 import vn.thithu9plus.exam.dto.ReviewResponse;
 import vn.thithu9plus.exam.dto.SubmitRequest;
+import vn.thithu9plus.exam.migration.PaperBatch;
+import vn.thithu9plus.exam.migration.V7__LoadExamPapers;
 import vn.thithu9plus.exam.scheduler.AutoExpire;
 
 import java.net.URI;
@@ -74,7 +76,7 @@ class ReviewFlowTest {
     @Autowired
     private PaperService papers;
     @Autowired
-    private PaperSeeder seeder;
+    private javax.sql.DataSource dataSource;
     @Autowired
     private QuestionResultBackfill backfill;
     @Autowired
@@ -91,8 +93,16 @@ class ReviewFlowTest {
     private final HttpClient http = HttpClient.newHttpClient();
     private long user;
 
+    /** Writes the papers as their migration does; on H2, where Flyway is off, this is what puts them there. */
+    private void loadPapers() throws Exception {
+        try (var connection = dataSource.getConnection()) {
+            PaperBatch.load(connection, V7__LoadExamPapers.FILE);
+        }
+    }
+
     @BeforeEach
-    void setUp() {
+    void setUp() throws Exception {
+        loadPapers();
         user = USERS.incrementAndGet();
         when(questions.subjects()).thenReturn(List.of(TOAN, HOA));
         when(questions.subjectCode(1L)).thenReturn("TOAN");
@@ -155,15 +165,22 @@ class ReviewFlowTest {
         assertTrue(toReview(1).contains(1001002L));
         assertEquals("Đề luyện tập", reviews.toReview(user, 1).questions().get(0).topic());
 
-        // Loading the papers again, as every start-up does, keeps the attempt counts.
+        // Loading the papers again, as a later correction would, keeps the attempt counts.
         int attempts = attemptsOf(1001);
         assertTrue(attempts > 0);
-        assertDoesNotThrow(() -> seeder.run(null));
+        assertDoesNotThrow(this::loadPapers);
         assertEquals(attempts, attemptsOf(1001));
     }
 
     private int attemptsOf(long paperId) {
         return papers.list().stream().filter(p -> p.id() == paperId).findFirst().orElseThrow().attempts();
+    }
+
+    /** Spring Boot must hand the Java migration to Flyway; only a real MySQL runs the migrations. */
+    @Test
+    void onMySqlTheMigrationLoadsThePapers() {
+        org.junit.jupiter.api.Assumptions.assumeTrue(System.getenv("TEST_MYSQL") != null);
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM flyway_schema_history WHERE version = '7' AND success = 1", Integer.class));
     }
 
     @Test

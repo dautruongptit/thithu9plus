@@ -9,6 +9,8 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Component;
 import vn.thithu9plus.auth.reset.PasswordResetService;
 import vn.thithu9plus.auth.user.PasswordRules;
+import vn.thithu9plus.auth.user.Role;
+import vn.thithu9plus.common.exception.BusinessException;
 
 /**
  * One-off command run by {@code infrastructure/scripts/create-admin.sh} on the server.
@@ -60,12 +62,7 @@ public class CreateAdminCommand implements ApplicationRunner {
         if (!email.matches("\\S+@\\S+\\.\\S+")) {
             return "email không hợp lệ";
         }
-        if (password.length() < PasswordRules.ADMIN_MIN_LENGTH) {
-            return "mật khẩu cần ít nhất " + PasswordRules.ADMIN_MIN_LENGTH + " ký tự";
-        }
-        if (PasswordRules.tooLong(password)) {
-            return "mật khẩu quá dài";
-        }
-        return null;
+        BusinessException weak = PasswordRules.problem(password, Role.ADMIN);
+        return weak == null ? null : weak.getMessage();
     }
 }

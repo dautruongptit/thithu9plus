@@ -4,7 +4,7 @@ import { ROUTES } from "@/routes/routeConfig";
 import { useAuth } from "@/lib/auth";
 import { api, ApiError } from "@/lib/api";
 import AuthShell from "../components/AuthShell";
-import { FormMessage, PasswordField } from "../components/fields";
+import { FormMessage, PasswordChecklist, PasswordField, passwordProblem } from "../components/fields";
 
 /** Opened from the reset link: #/dat-lai-mat-khau?token=... */
 export default function ResetPasswordPage() {
@@ -22,9 +22,8 @@ export default function ResetPasswordPage() {
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
-    const invalid = password.length < 6 ? "Mật khẩu cần ít nhất 6 ký tự."
-      : password !== again ? "Hai lần nhập mật khẩu không giống nhau."
-      : null;
+    const invalid = passwordProblem(password) ?? (password !== again ? "Hai lần nhập mật khẩu không giống nhau."
+      : null);
     setError(invalid);
     if (invalid) return;
     setBusy(true);
@@ -54,9 +53,10 @@ export default function ResetPasswordPage() {
         </>
       ) : (
         <>
-          <p className="mt-1 text-sm text-slate-500">Chọn mật khẩu mới cho tài khoản của bạn.</p>
+          <p className="mt-1 text-sm text-slate-500">Chọn mật khẩu mới, không trùng mật khẩu đang dùng và mật khẩu trước đó.</p>
           <form className="mt-5 grid gap-4" onSubmit={onSubmit} noValidate>
-            <PasswordField id="new-password" label="Mật khẩu mới" value={password} onChange={setPassword} autoComplete="new-password" placeholder="Ít nhất 6 ký tự" />
+            <PasswordField id="new-password" label="Mật khẩu mới" value={password} onChange={setPassword} autoComplete="new-password" placeholder="Nhập mật khẩu mới" />
+            <PasswordChecklist value={password} className="-mt-2" />
             <PasswordField id="new-password-again" label="Nhập lại mật khẩu mới" value={again} onChange={setAgain} autoComplete="new-password" placeholder="Nhập lại mật khẩu" />
             <FormMessage error={error} />
             <button type="submit" disabled={busy} className={btnPrimary + " mt-1 w-full disabled:cursor-not-allowed disabled:opacity-60"}>{busy ? "Đang xử lý…" : "Đổi mật khẩu"}</button>
