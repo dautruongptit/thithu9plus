@@ -1,0 +1,251 @@
+Câu 1. Số lượng cá thể phân bố trong khoảng không gian của quần thể là đặc trưng về
+A. kích thước của quần thể.
+B. tỉ lệ giới tính.
+C. nhóm tuổi.
+D. tăng trưởng của quần thể.
+Câu 2. Theo học thuyết tiến hóa tổng hợp hiện đại, sự phân hóa khả năng sống sót và khả năng sinh sản của các cá thể với các kiểu gen khác nhau trong quần thể là tác động của
+A. thường biến.
+B. giao phối ngẫu nhiên.
+C. đột biến gen.
+D. chọn lọc tự nhiên.
+Câu 3. Theo giả thuyết siêu trội, cơ thể có kiểu gen nào sau đây biểu hiện ưu thế lai cao nhất?
+A. AAbb.
+B. AaBb.
+C. aabb.
+D. aaBB.
+Câu 4. Theo lí thuyết, ở một loài thực vật có bộ NST 2n, hợp tử có bộ NST (2n - 1) có thể phát triển thành
+A. thể tứ bội.
+B. thể một.
+C. thể ba.
+D. thể tam bội.
+Câu 5. Dạng đột biến làm mất đi một đoạn nào đó của NST được gọi là
+A. lặp đoạn NST.
+B. dị đa bội.
+C. mất đoạn NST.
+D. tự đa bội.
+Câu 6. Quá trình giảm phân ở cơ thể có kiểu gen $\dfrac{\mathrm{AB}}{\mathrm{ab}}$ không xảy ra hoán vị gen. Theo lí thuyết, cơ thể này tạo ra các loại giao tử là
+A. $\underline{\mathrm{AB}}$ và $\underline{\mathrm{ab}}$.
+B. $\underline{\mathrm{AB}}$ và $\underline{\mathrm{aB}}$.
+C. $\underline{\mathrm{Ab}}$ và $\underline{\mathrm{aB}}$.
+D. $\underline{\mathrm{Ab}}$ và $\underline{\mathrm{ab}}$.
+Câu 7. Cừu chuyển gen sản sinh prôtêin người trong sữa là thành tựu của
+A. phương pháp gây đột biến.
+B. công nghệ gen.
+C. công nghệ tế bào.
+D. nhân bản vô tính.
+Câu 8. Chi trước của mèo và cánh dơi có kiểu cấu tạo xương giống nhau do chúng được bắt nguồn từ cùng một cơ quan ở loài tổ tiên thuộc bằng chứng tiến hóa
+A. giải phẫu so sánh.
+B. hóa thạch.
+C. tế bào học.
+D. sinh học phân tử.
+Câu 9. Xác côn trùng trong hổ phách được phát hiện có từ đại Cổ sinh thuộc bằng chứng tiến hóa nào sau đây?
+A. Sinh học phân tử.
+B. Tế bào học.
+C. Giải phẫu so sánh.
+D. Hóa thạch.
+Câu 10. Ở ruồi giấm, alen A quy định mắt đỏ, alen a quy định mắt trắng; gen này nằm trên vùng không tương đồng của NST X. Ruồi đực mắt đỏ có kiểu gen là
+A. $\mathrm{X^{a}Y}$.
+B. $\mathrm{X^{a}X^{a}}$.
+C. $\mathrm{X^{A}X^{A}}$.
+D. $\mathrm{X^{A}Y}$.
+Câu 11. Chó rừng đi kiếm ăn theo đàn hiệu quả hơn so với đi kiếm ăn riêng rẽ. Mối quan hệ sinh thái giữa những con chó rừng này là
+A. ức chế – cảm nhiễm.
+B. cộng sinh.
+C. kí sinh.
+D. hỗ trợ cùng loài.
+Câu 12. Nguyên tố dinh dưỡng khoáng thiết yếu nào sau đây tham gia cấu tạo nên diệp lục?
+A. Đồng.
+B. Magiê.
+C. Niken.
+D. Kẽm.
+Câu 13. Động vật nào sau đây hô hấp bằng hệ thống ống khí?
+A. Chuột đồng.
+B. Mèo rừng.
+C. Châu chấu.
+D. Chó sói.
+Câu 14. Trong một cánh đồng, chim sáo sử dụng châu chấu làm thức ăn. Mối quan hệ sinh thái giữa chim sáo và châu chấu là
+A. kí sinh.
+B. ức chế – cảm nhiễm.
+C. cạnh tranh khác loài.
+D. sinh vật này ăn sinh vật khác.
+Câu 15. Trong mô hình cấu trúc của opêron Lac ở vi khuẩn E. coli, prôtêin ức chế bám vào vị trí nào sau đây?
+A. Gen cấu trúc A.
+B. Gen cấu trúc Y.
+C. Gen cấu trúc Z.
+D. Vùng vận hành.
+Câu 16. Moocgan đã sử dụng đối tượng nghiên cứu nào sau đây khi tiến hành thí nghiệm phát hiện quy luật liên kết gen?
+A. Cừu Đôly.
+B. Đậu Hà Lan.
+C. Cây hoa phấn.
+D. Ruồi giấm.
+Câu 17. Trong hệ sinh thái, sinh vật nào sau đây **không** phải là sinh vật tiêu thụ?
+A. Chim gõ kiến.
+B. Cây thông.
+C. Xén tóc.
+D. Trăn.
+Câu 18. Trong quá trình nhân đôi ADN, enzim nào sau đây có chức năng nối các đoạn Okazaki?
+A. Restrictaza.
+B. ADN pôlimeraza.
+C. Enzim nối.
+D. Enzim tháo xoắn.
+Câu 19. Trong tế bào, phân tử nào sau đây có bộ ba đối mã?
+A. Tinh bột.
+B. tARN.
+C. Lipit.
+D. Prôtêin.
+Câu 20. Ở một quần thể cà chua, xét một gen có hai alen (B, b), tần số alen b là 0,20. Theo lí thuyết, tần số alen B của quần thể này là
+A. 0,04.
+B. 0,40.
+C. 0,64.
+D. 0,80.
+Câu 21. Một loài cá rô phi có giới hạn sinh thái về nhiệt độ từ 5,6°C đến 42°C. Nhiệt độ thuận lợi cho các chức năng sống của chúng có giá trị từ 20°C đến 35°C. Nhiệt độ nào sau đây là giới hạn dưới của loài này?
+A. 42°C.
+B. 5,6°C.
+C. 35°C.
+D. 20°C.
+Câu 22. Ở một loài thực vật, khi cho cây dị hợp hai cặp gen nằm trên hai cặp NST khác nhau tự thụ phấn thu được đời con có tỉ lệ 9 cây hoa tím : 7 cây hoa trắng. Theo lí thuyết, màu sắc hoa được chi phối bởi hiện tượng di truyền nào sau đây?
+A. Di truyền ngoài nhân.
+B. Tương tác bổ sung.
+C. Tính đa hiệu của gen.
+D. Tương tác cộng gộp.
+Câu 23. Trong một thí nghiệm, ban đầu nồng độ ion K⁺ trong dung dịch đất trồng là 1 mM và trong bào tương tế bào lông hút của một loài cây trồng trên đất đó là 50 mM. Theo lí thuyết, sự hấp thụ ion K⁺ ở tế bào lông hút của cây trồng này theo cơ chế
+A. thụ động.
+B. thẩm thấu.
+C. chủ động.
+D. khuếch tán.
+Câu 24. Động vật hằng nhiệt sống ở vùng ôn đới thường có kích thước cơ thể lớn hơn loài họ hàng gần, sống ở vùng nhiệt đới. Sự thay đổi kích thước cơ thể này làm cho động vật hằng nhiệt sống ở vùng nhiệt đới có tỉ lệ giữa diện tích bề mặt cơ thể so với thể tích cơ thể …(1)…, góp phần …(2)… sự tỏa nhiệt của cơ thể. Các từ thích hợp điền vào chỗ trống (1), (2) lần lượt là
+A. tăng, tăng.
+B. giảm, hạn chế.
+C. tăng, hạn chế.
+D. giảm, tăng.
+Câu 25. Tim của động vật nào sau đây có 4 ngăn?
+A. Ếch đồng.
+B. Cá chép.
+C. Châu chấu.
+D. Sư tử.
+Câu 26. Ở một loài động vật, xét một gen có hai alen (B, b) nằm trên NST thường. Phép lai nào sau đây thu được đời con có 3 loại kiểu gen?
+A. BB × bb.
+B. bb × bb.
+C. BB × BB.
+D. Bb × Bb.
+Câu 27. Một loài lúa mì hoang dại có bộ NST 2n = 14. Theo lí thuyết, số lượng NST trong một tế bào sinh dưỡng của thể tứ bội thuộc loài này là
+A. 21.
+B. 28.
+C. 15.
+D. 13.
+Câu 28. Nhiều bộ ba khác nhau cùng xác định một loại axit amin là đặc điểm nào của mã di truyền?
+A. Tính liên tục.
+B. Tính đặc hiệu.
+C. Tính thoái hóa.
+D. Tính phổ biến.
+Câu 29. Theo học thuyết tiến hóa tổng hợp hiện đại, các yếu tố ngẫu nhiên tác động lên quần thể
+A. làm thay đổi tần số kiểu gen theo một hướng xác định.
+B. làm thay đổi tần số alen không theo một chiều hướng nhất định.
+C. luôn làm tăng tính đa dạng di truyền của quần thể.
+D. luôn làm tăng tần số kiểu gen đồng hợp tử và giảm tần số kiểu gen dị hợp tử.
+Câu 30. Cho chuỗi thức ăn: Cây lúa → Châu chấu → Ếch đồng → Rắn. Trong chuỗi thức ăn này, sinh vật nào sau đây thuộc bậc dinh dưỡng cấp 2?
+A. Rắn.
+B. Cây lúa.
+C. Ếch đồng.
+D. Châu chấu.
+Câu 31. Ở ruồi giấm đực, xét một cơ thể P có kiểu gen $\dfrac{\mathrm{AD}}{\mathrm{ad}}\mathrm{Bb}$ giảm phân bình thường, không xảy ra hoán vị gen. Biết cặp alen (A, a) và (D, d) nằm trên cặp NST tương đồng số 1; cặp alen (B, b) nằm trên cặp NST tương đồng số 2. Theo lí thuyết, có bao nhiêu phát biểu sau đây về quá trình giảm phân này là đúng?
+I. Số loại giao tử tối đa tạo ra từ một tế bào sinh giao tử là 4.
+II. Sự phân li độc lập của các cặp NST tương đồng số 1 và số 2 trong giảm phân dẫn đến sự phân li độc lập của các alen nằm trên NST số 1 với alen nằm trên NST số 2 về các giao tử.
+III. Một tế bào sinh tinh tạo ra giao tử chứa một loại alen trội có tỉ lệ bằng với tỉ lệ giao tử chứa ba loại alen trội.
+IV. Tỉ lệ mỗi loại giao tử của cơ thể P là 25% được tạo ra khi sự sắp xếp của các cặp NST mang các gen trên ở kì giữa lần giảm phân 1 xảy ra theo hai trường hợp với xác suất như nhau.
+A. 1.
+B. 3.
+C. 2.
+D. 4.
+Câu 32. Ở một loài côn trùng, cặp NST giới tính ở con cái là XX, con đực là XY. Tính trạng màu mắt gồm 2 loại kiểu hình do hai cặp alen (A, a) và (B, b) nằm trên 2 cặp NST khác nhau quy định. Màu mắt nâu có 3 dòng thuần chủng (kí hiệu là dòng 1, dòng 2 và dòng 3). Người ta sử dụng hai dòng thuần chủng mắt nâu để tiến hành hai phép lai sau.
+- Phép lai 1: (P₁): ♀ dòng 2 × ♂ dòng 1, thu được $\mathrm{F_{1-1}}$ có 100% ♀ mắt đen : 100% ♂ mắt nâu.
+- Phép lai 2: (P₂): ♀ dòng 1 × ♂ dòng 2, thu được $\mathrm{F_{1-2}}$ có 100% ♀ mắt đen : 100% ♂ mắt đen.
+Theo lí thuyết, có bao nhiêu phát biểu sau đây về tính trạng màu mắt là đúng?
+I. Màu mắt đen trong quần thể có tối đa 6 loại kiểu gen quy định.
+II. Nếu cho con ♂ $\mathrm{F_{1-2}}$ × ♀ dòng 3 thì trong số các con tạo ra ở F₂, tất cả con ♂ có mắt nâu.
+III. Nếu cho các con $\mathrm{F_{1-1}}$ giao phối ngẫu nhiên thì tạo ra F₂ có tỉ lệ phân li kiểu hình ở hai giới là như nhau.
+IV. Giả sử hai dòng mắt nâu (dòng 1 và dòng 2) được tạo ra nhờ phương pháp gây đột biến gen và chọn lọc từ dòng mắt đen thuần chủng, kết quả của hai phép lai trên cho thấy hai dòng này mang đột biến ở hai lôcut khác nhau.
+A. 1.
+B. 2.
+C. 3.
+D. 4.
+Câu 33. Ở một loài côn trùng, xét một gen có 2 alen nằm trên NST thường, trong đó alen a quy định tính kháng thuốc X là lặn so với alen A quy định tính không kháng thuốc X. Sự tác động của thuốc X có đặc tính diệt côn trùng được nghiên cứu ở một quần thể của loài này. Thời điểm sử dụng thuốc X từ năm 2000 đến hết năm 2010. Bảng sau cho biết số lượng cá thể với các kiểu gen khác nhau trong quần thể ở các thời điểm nghiên cứu.
+| Kiểu gen | Trước năm 2000 | Năm 2000 | Năm 2005 | Năm 2010 | Năm 2015 | Năm 2020 |
+| AA | 450 | 62 | 52 | 4 | 150 | 330 |
+| Aa | 6 | 24 | 70 | 24 | 128 | 90 |
+| aa | 0 | 6 | 84 | 252 | 82 | 40 |
+Có bao nhiêu phát biểu sau đây về quần thể này là đúng?
+I. Ở thời điểm trước khi sử dụng thuốc X, trong quần thể này đã có sẵn alen quy định tính kháng thuốc X.
+II. Tần số kiểu gen aa của quần thể ở năm 2005 gấp 14,0 lần tần số kiểu gen này ở năm 2000.
+III. Trong thời gian sử dụng thuốc X, tần số alen a tăng dần trong quần thể.
+IV. Từ năm 2010 đến năm 2020, tần số alen A giảm dần trong quần thể.
+A. 4.
+B. 3.
+C. 2.
+D. 1.
+Câu 34. Ở người, xét một gen gồm hai alen: alen B mã hóa prôtêin M1, không gây bệnh M; alen b mã hóa prôtêin M2, gây bệnh M. Một loại kí sinh trùng gây ra bệnh N ở người không bị bệnh M, còn người bị bệnh M thường không mắc bệnh N. Để tìm hiểu cấu trúc của gen và prôtêin gây bệnh M, người ta phân tích trình tự nuclêôtit (ADN) và trình tự axit amin tương ứng của gen này ở người bình thường (BB) và người bị bệnh (bb). Kết quả chỉ thể hiện một phần trình tự nuclêôtit và chuỗi pôlipeptit do trình tự này mã hóa của hai người này kí hiệu là **mẫu I** và **mẫu II** được thể hiện ở hình dưới đây. Các trình tự nuclêôtit và axit amin còn lại của hai mẫu này là giống nhau.
+Biết rằng, alen B đã xảy ra một đột biến điểm tạo ra alen b, kết quả làm tăng tỉ lệ uraxin của mARN được phiên mã từ alen b. Mỗi côđon 5'GUG3', 5'XXU3', 5'GAG3' lần lượt mã hóa mỗi loại axit amin là: Val, Pro, Glu. Dựa vào dữ liệu trên, có bao nhiêu nhận định sau đây là đúng?
+I. Ở mẫu II, mạch làm khuôn là mạch 2, phiên mã theo chiều từ nuclêôtit số 1 đến nuclêôtit số 9.
+II. Tỉ lệ (A+G)/(T+X) của mạch 2 ở mẫu I là khác với mạch 2 của mẫu II.
+III. Các prôtêin M1 được tổng hợp từ trình tự nuclêôtit của mẫu I.
+IV. Trong cùng điều kiện sống, nguy cơ mắc bệnh N của người có mẫu II thấp hơn người có mẫu I. ⟦1⟧
+A. 1.
+B. 3.
+C. 2.
+D. 4.
+Câu 35. Hình bên mô tả sự thay đổi lượng cacbon giải phóng từ đốt cháy nhiên liệu hóa thạch và lượng cacbon tăng thêm hằng năm trong khí quyển của Trái Đất qua các năm kể từ năm 1958 đến năm 1992. Có bao nhiêu nhận định sau đây về vấn đề này là đúng?
+I. Sự gia tăng đốt cháy nhiên liệu hóa thạch là một trong những nguyên nhân làm thay đổi lượng cacbon tăng thêm trong khí quyển trong giai đoạn từ (1) đến (2).
+II. Lượng cacbon trong khí quyển không tăng thêm trong thời gian nghiên cứu.
+III. Sử dụng các nguồn năng lượng thay thế nhiên liệu hóa thạch, trồng rừng là một số biện pháp góp phần làm giảm lượng cacbon trong khí quyển.
+IV. Lượng cacbon hấp thụ lại từ khí quyển tại thời điểm tương ứng với điểm (3) là thấp hơn tại thời điểm tương ứng với điểm (1). ⟦2⟧
+A. 3.
+B. 4.
+C. 2.
+D. 1.
+Câu 36. Hình bên thể hiện mức độ sinh sản và mức độ tử vong (đơn vị tương đối) theo mật độ cá thể (đơn vị tương đối) của một quần thể thực vật. Biết rằng, kích thước quần thể không chịu ảnh hưởng bởi nhập cư và xuất cư, phạm vi phân bố của quần thể là không đổi, môi trường sống ổn định. Các kí hiệu L, M, N, O là các điểm thể hiện mật độ cá thể được khảo sát; điểm X là giao điểm hai đường đồ thị tại mật độ O. Có bao nhiêu nhận định sau đây về quần thể này là đúng?
+I. Mức tăng số lượng cá thể khi quần thể có mật độ cá thể tại N thấp hơn tại M.
+II. Mức độ tử vong của quần thể phụ thuộc vào mật độ cá thể.
+III. Mật độ cá thể tại O cao hơn tại N nên mức độ cạnh tranh giữa các cá thể tại O cao hơn tại N.
+IV. Mật độ cá thể tại L thấp hơn tại M là một trong những nguyên nhân dẫn đến mức độ sinh sản tại L thấp hơn tại M. ⟦3⟧
+A. 4.
+B. 3.
+C. 2.
+D. 1.
+Câu 37. Hình bên thể hiện các NST thuộc cùng một cặp NST tương đồng của một loài động vật ở tế bào sinh tinh, tế bào sinh trứng đều có bộ NST 2n bình thường và hợp tử được tạo thành từ hai loại giao tử của các tế bào này. Các chữ cái trên các NST này minh họa alen của một số gen. Biết rằng, trong quá trình giảm phân của tế bào sinh tinh và tế bào sinh trứng đều không xảy ra hiện tượng hoán vị gen, đột biến gen ở cặp NST này; còn các cặp NST khác là bình thường. Dựa vào các thông tin trên, có bao nhiêu nhận định sau đây là đúng?
+I. Hợp tử nhận giao tử mang NST bị đột biến lặp đoạn từ tế bào sinh trứng.
+II. Hợp tử mang đột biến lệch bội về cặp NST này.
+III. Hợp tử nhận giao tử (n) từ tế bào sinh trứng.
+IV. Cặp NST này không phân li trong quá trình giảm phân của tế bào sinh tinh. ⟦4⟧
+A. 3.
+B. 4.
+C. 2.
+D. 1.
+Câu 38. Hai quần thể thực vật (Q và R) lưỡng bội cùng loài sống ở các môi trường khác nhau, có một gen A gồm hai alen (A₁, A₂). Ở thế hệ P, hai quần thể đều có cấu trúc di truyền là 0,25 A₁A₁ : 0,50 A₁A₂ : 0,25 A₂A₂. Từ thế hệ F₁ ở giai đoạn hạt (chưa nảy mầm) trở đi, tỉ lệ nảy mầm của các kiểu gen trong hai quần thể được thể hiện ở bảng sau. Biết rằng, hai quần thể này giao phấn ngẫu nhiên, không chịu tác động của các yếu tố ngẫu nhiên, di – nhập gen, đột biến gen; sức sống và khả năng sinh sản của các cây sau khi nảy mầm là như nhau. Có bao nhiêu phát biểu sau đây về hai quần thể này là đúng?
+| Kiểu gen | Tỉ lệ nảy mầm của hạt (%) – Quần thể Q | Tỉ lệ nảy mầm của hạt (%) – Quần thể R |
+| A₁A₁ | 100 | 100 |
+| A₁A₂ | 100 | 60 |
+| A₂A₂ | 35 | 60 |
+I. Tần số alen A₁ của cả hai quần thể đều có xu hướng giảm dần qua các thế hệ.
+II. Ở các cây trưởng thành F₁, tỉ lệ kiểu gen dị hợp của quần thể Q cao hơn quần thể R.
+III. Thế hệ F₂ ở giai đoạn hạt (chưa nảy mầm) có tỉ lệ kiểu gen A₁A₁ của quần thể R là 16/49.
+IV. Ở giai đoạn cây trưởng thành của thế hệ F₂, thành phần kiểu gen của cả hai quần thể đều không đạt trạng thái cân bằng.
+A. 1.
+B. 3.
+C. 2.
+D. 4.
+Câu 39. Phả hệ hình bên mô tả sự di truyền của một tính trạng ở người (gồm kiểu hình 1 và kiểu hình 2) do một gen có 2 alen quy định, alen trội là trội hoàn toàn. Theo lí thuyết, trong các phát biểu sau đây, phát biểu nào về tính trạng này là đúng? ⟦5⟧
+A. Kiểu hình 2 do alen trội nằm trên vùng không tương đồng của NST X quy định.
+B. Kiểu hình 2 luôn di truyền theo dòng mẹ.
+C. Kiểu hình 1 do alen trội nằm trên vùng không tương đồng của NST X quy định.
+D. Kiểu hình 2 do alen lặn nằm trên vùng không tương đồng của NST Y quy định.
+Câu 40. Quá trình hình thành rừng từ các cồn (đồi) cát trong tự nhiên gồm 3 giai đoạn với các loài thực vật phổ biến gồm loài cỏ Ab, loài cây gỗ Pr và loài cỏ Ss. Giai đoạn sớm (S1) chỉ có các loài thực vật thân thảo, trong đó loài Ab có sinh khối lớn, chiếm hầu hết diện tích cồn cát. Ở giai đoạn trung gian (S2), loài Ss thay thế hầu hết loài Ab, trong khi loài Pr bắt đầu xuất hiện rải rác ở cuối giai đoạn này. Ở giai đoạn muộn (S3), loài Pr chiếm lĩnh phần lớn diện tích cồn cát và rừng hình thành. Sự phát tán hạt và khả năng sinh trưởng được (mọc được) có thể là những nguyên nhân dẫn đến sự xuất hiện hay không xuất hiện của các loài thực vật ở các giai đoạn diễn thế sinh thái.
+Một thí nghiệm được tiến hành trong tự nhiên và thu được kết quả về tỉ lệ tạo cây con khi gieo hạt của mỗi loài (số lượng như nhau) đồng thời trên đất ở hai giai đoạn S1 và S3 được trình bày trong hình bên.
+Có bao nhiêu nhận định sau đây về quá trình diễn thế sinh thái này là đúng?
+I. Trong tự nhiên, Ab là loài ưu thế trong quần xã ở các giai đoạn S1 và S2.
+II. So với loài Pr, loài Ss có ưu thế cạnh tranh ở giai đoạn S2 cao hơn ở giai đoạn S3.
+III. Trong thí nghiệm, loài Pr có tỉ lệ tạo cây con cao hơn loài Ab trong cả hai giai đoạn.
+IV. Các kết quả nghiên cứu ủng hộ giả thuyết rằng sự vắng mặt của loài Pr ở giai đoạn S1 trong tự nhiên là do loài này không sinh trưởng được hơn là do không được phát tán đến cồn cát trong giai đoạn này. ⟦6⟧
+A. 2.
+B. 3.
+C. 1.
+D. 4.

@@ -1,0 +1,200 @@
+Câu 1. Một sợi dây đàn hồi căng ngang đang có sóng dừng. Biết sóng truyền trên dây có bước sóng $\lambda$. Khoảng cách giữa hai nút liên tiếp là
+A. $\dfrac{\lambda}{8}$.
+B. $\dfrac{\lambda}{6}$.
+C. $\dfrac{\lambda}{4}$.
+D. $\dfrac{\lambda}{2}$.
+Câu 2. Hai dao động điều hòa cùng phương, cùng tần số, có biên độ lần lượt là $A_{1}$ và $A_{2}$. Để dao động tổng hợp của hai dao động này có biên độ là $A=A_{1}+A_{2}$ thì độ lệch pha của hai dao động là
+A. $\Delta\varphi=2n\pi$, $(n=0,\ \pm1,\ \pm2,...)$.
+B. $\Delta\varphi=\left(n+\dfrac{1}{2}\right)\pi$, $(n=0,\ \pm1,\ \pm2,...)$.
+C. $\Delta\varphi=(2n+1)\pi$, $(n=0,\ \pm1,\ \pm2,...)$.
+D. $\Delta\varphi=\left(n+\dfrac{1}{4}\right)\pi$, $(n=0,\ \pm1,\ \pm2,...)$.
+Câu 3. Ở mặt nước, tại $O$ đặt một nguồn sóng điểm dao động theo phương thẳng đứng với tần số $f$. Phần tử $M$ ở mặt nước có sóng truyền qua dao động với tần số
+A. $\dfrac{f}{2}$.
+B. $f$.
+C. $\dfrac{f}{4}$.
+D. $2f$.
+Câu 4. Trong những ngày hè, khi cơn mưa vừa tạnh, trên bầu trời đôi khi xuất hiện cầu vồng nhiều màu sắc, vắt ngang vòm trời. Đó là kết quả của
+A. sự hấp thụ ánh sáng Mặt Trời.
+B. sự tán sắc ánh sáng Mặt Trời.
+C. sự giao thoa ánh sáng Mặt Trời.
+D. sự nhiễu xạ ánh sáng Mặt Trời.
+Câu 5. Đặc trưng nào sau đây **không** phải là đặc trưng sinh lí của âm?
+A. Đồ thị dao động của âm.
+B. Độ cao của âm.
+C. Độ to của âm.
+D. Âm sắc.
+Câu 6. Đặt điện áp xoay chiều có giá trị hiệu dụng $U$ vào hai đầu đoạn mạch có $R, L, C$ mắc nối tiếp thì điện áp hiệu dụng giữa hai đầu điện trở là $U_{R}$. Hệ số công suất ($\cos\varphi$) của đoạn mạch được tính bằng công thức nào sau đây?
+A. $\cos\varphi=\dfrac{2U_{R}}{U}$.
+B. $\cos\varphi=\dfrac{U_{R}}{U}$.
+C. $\cos\varphi=\dfrac{U}{U_{R}}$.
+D. $\cos\varphi=\dfrac{2U}{U_{R}}$.
+Câu 7. Một con lắc đơn có vật nhỏ khối lượng $m$ đang dao động điều hòa ở nơi có gia tốc trọng trường $g$. Khi con lắc ở vị trí có li độ góc $\alpha$ (rad) thì lực kéo về tác dụng lên vật là
+A. $P_{t}=-mg\alpha^{2}$.
+B. $P_{t}=\dfrac{\alpha}{mg}$.
+C. $P_{t}=-mg\alpha$.
+D. $P_{t}=\dfrac{1}{2}mg\alpha$.
+Câu 8. Dao động duy trì của một con lắc
+A. có biên độ giảm dần theo thời gian.
+B. có chu kì bằng chu kì dao động riêng của con lắc.
+C. có biên độ tăng dần theo thời gian.
+D. có chu kì lớn hơn chu kì dao động riêng của con lắc.
+Câu 9. Từ nhiệt độ phòng, tăng dần nhiệt độ của một thanh sắt thì điện trở của thanh
+A. giảm rồi tăng.
+B. tăng rồi giảm.
+C. giảm xuống.
+D. tăng lên.
+Câu 10. Một máy biến áp lí tưởng có số vòng dây của cuộn sơ cấp ít hơn số vòng dây của cuộn thứ cấp. Máy đang hoạt động, điện áp hiệu dụng ở hai đầu cuộn sơ cấp và hai đầu cuộn thứ cấp lần lượt là $U_{1}$ và $U_{2}$. Nhận định nào sau đây đúng?
+A. $U_{1}<U_{2}$.
+B. $U_{1}>2U_{2}$.
+C. $U_{1}=2U_{2}$.
+D. $U_{1}=U_{2}$.
+Câu 11. Trong điện trường đều có cường độ $E$, khi điện tích $q$ di chuyển dọc theo và cùng chiều đường sức điện một đoạn $d$ thì công của lực điện tác dụng lên $q$ là
+A. $A=\dfrac{qE}{d}$.
+B. $A=\dfrac{q}{Ed}$.
+C. $A=qEd$.
+D. $A=2qEd$.
+Câu 12. Một dòng điện xoay chiều có cường độ hiệu dụng là 2 A. Cường độ cực đại của dòng điện này bằng
+A. $\sqrt{2}\,\text{A}$.
+B. $2\sqrt{2}\,\text{A}$.
+C. $0{,}5\,\text{A}$.
+D. $2\,\text{A}$.
+Câu 13. Tia tử ngoại **không** có công dụng nào sau đây?
+A. Tiệt trùng thực phẩm.
+B. Tìm vết nứt trên bề mặt kim loại.
+C. Sấy khô sản phẩm nông nghiệp.
+D. Chữa bệnh còi xương.
+Câu 14. Trong thí nghiệm Y-âng về giao thoa ánh sáng với ánh sáng đơn sắc có bước sóng $\lambda$, khoảng cách giữa hai khe hẹp là $a$, khoảng cách từ mặt phẳng chứa hai khe đến màn quan sát là $D$. Trên màn, khoảng vân $i$ được tính bằng công thức nào sau đây?
+A. $i=\dfrac{a\lambda}{D}$.
+B. $i=\dfrac{D}{\lambda a}$.
+C. $i=\dfrac{\lambda D}{a}$.
+D. $i=\dfrac{aD}{\lambda}$.
+Câu 15. Đặt điện áp xoay chiều $u=U\sqrt{2}\cos\omega t$ ($U$ và $\omega$ là các hằng số dương) vào hai đầu đoạn mạch chỉ có tụ điện thì cường độ dòng điện hiệu dụng trong đoạn mạch là $I$. Biểu thức cường độ dòng điện trong đoạn mạch là
+A. $i=I\sqrt{2}\cos\left(\omega t-\dfrac{\pi}{2}\right)$.
+B. $i=I\sqrt{2}\cos\left(\omega t+\dfrac{\pi}{4}\right)$.
+C. $i=I\sqrt{2}\cos\left(\omega t-\dfrac{\pi}{4}\right)$.
+D. $i=I\sqrt{2}\cos\left(\omega t+\dfrac{\pi}{2}\right)$.
+Câu 16. Bộ nguồn điện gồm $n$ nguồn điện một chiều có điện trở trong $r_{1}, r_{2}, ..., r_{n}$ mắc nối tiếp. Điện trở trong $r_{b}$ của bộ nguồn được tính bằng công thức nào sau đây?
+A. $\dfrac{1}{r_{b}}=\dfrac{1}{r_{1}}+\dfrac{1}{r_{2}}+...+\dfrac{1}{r_{n}}$.
+B. $r_{b}=r_{1}+r_{2}+...+r_{n}$.
+C. $\dfrac{1}{r_{b}}=r_{1}+r_{2}+...+r_{n}$.
+D. $r_{b}=\dfrac{1}{r_{1}}+\dfrac{1}{r_{2}}+...+\dfrac{1}{r_{n}}$.
+Câu 17. Một con lắc lò xo gồm lò xo nhẹ có độ cứng $k$ và vật nhỏ có khối lượng $m$ đang dao động điều hòa dọc theo trục $Ox$. Khi vật ở vị trí có li độ $x$ thì gia tốc của vật là
+A. $a=-\dfrac{k}{m}x^{2}$.
+B. $a=-\dfrac{k}{m}x$.
+C. $a=-\dfrac{m}{k}x^{2}$.
+D. $a=-\dfrac{m}{k}x$.
+Câu 18. Xét nguyên tử hiđrô theo mẫu nguyên tử Bo, $r_{0}$ là bán kính Bo. Quỹ đạo dừng $O$ của êlectron có bán kính là
+A. $36r_{0}$.
+B. $25r_{0}$.
+C. $16r_{0}$.
+D. $9r_{0}$.
+Câu 19. Gọi $h$ là hằng số Plăng. Theo thuyết lượng tử ánh sáng, với mỗi ánh sáng đơn sắc có tần số $f$, các phôtôn đều giống nhau, mỗi phôtôn mang năng lượng
+A. $\varepsilon=h^{2}f^{2}$.
+B. $\varepsilon=h^{2}f$.
+C. $\varepsilon=hf^{2}$.
+D. $\varepsilon=hf$.
+Câu 20. Trong sóng điện từ thì dao động của điện trường và của từ trường tại một điểm luôn
+A. đồng pha với nhau.
+B. lệch pha nhau một góc $\dfrac{\pi}{4}$.
+C. lệch pha nhau một góc $\dfrac{\pi}{2}$.
+D. ngược pha với nhau.
+Câu 21. Phản ứng nào sau đây **không** phải là phản ứng nhiệt hạch?
+A. ${}_{0}^{1}\text{n}+{}_{92}^{235}\text{U}\to{}_{56}^{144}\text{Ba}+{}_{36}^{89}\text{Kr}+3{}_{0}^{1}\text{n}$.
+B. ${}_{1}^{1}\text{H}+{}_{1}^{3}\text{H}\to{}_{2}^{4}\text{He}$.
+C. ${}_{1}^{2}\text{H}+{}_{1}^{3}\text{H}\to{}_{2}^{4}\text{He}+{}_{0}^{1}\text{n}$.
+D. ${}_{1}^{2}\text{H}+{}_{1}^{2}\text{H}\to{}_{2}^{4}\text{He}$.
+Câu 22. Hạt nào sau đây có điện tích bằng không?
+A. Prôtôn.
+B. Pôzitron.
+C. Nơtron.
+D. Êlectron.
+Câu 23. Giới hạn quang điện của kim loại xesi là 580 nm. Lấy $h=6{,}625.10^{-34}$ J.s; $c=3.10^{8}$ m/s; $1\,\text{eV}=1{,}6.10^{-19}$ J. Công thoát của êlectron khỏi kim loại này là
+A. 2,14 eV.
+B. 7,20 eV.
+C. 3,43 eV.
+D. 4,20 eV.
+Câu 24. Một sóng cơ hình sin truyền dọc theo trục $Ox$ với tốc độ là 0,50 m/s. Thời gian để sóng truyền được quãng đường 2,0 m là
+A. 2,5 s.
+B. 1,0 s.
+C. 0,25 s.
+D. 4,0 s.
+Câu 25. Hạt nhân ${}_{18}^{40}\text{Ar}$ có khối lượng 39,9525 u. Cho khối lượng của prôtôn và nơtron lần lượt là 1,0073 u và 1,0087 u. Lấy $1\,\text{u}=931{,}5\,\text{MeV}/c^{2}$. Năng lượng liên kết riêng của ${}_{18}^{40}\text{Ar}$ là
+A. 8,62 MeV/nuclôn.
+B. 8,49 MeV/nuclôn.
+C. 19,2 MeV/nuclôn.
+D. 345 MeV/nuclôn.
+Câu 26. Trong mạch chọn sóng của máy thu thanh có một mạch dao động gồm cuộn cảm có độ tự cảm 5,00 mH và tụ điện có điện dung được điều chỉnh đến giá trị 5,00 nF. Lấy $\pi\approx3{,}14$. Tần số dao động riêng của mạch lúc này là
+A. 31,8 Hz.
+B. 31,8 MHz.
+C. 31,8 kHz.
+D. 318 Hz.
+Câu 27. Một cuộn cảm có độ tự cảm 0,20 H. Trong khoảng thời gian 0,10 s, cường độ dòng điện trong cuộn cảm giảm đều từ 1,0 A về 0. Trong khoảng thời gian trên, suất điện động tự cảm xuất hiện trong cuộn cảm có độ lớn là
+A. 2,0 V.
+B. 50 V.
+C. 0,20 V.
+D. 2,5 V.
+Câu 28. Đặt điện áp xoay chiều vào hai đầu đoạn mạch gồm điện trở $40\,\Omega$, cuộn cảm thuần và tụ điện mắc nối tiếp. Khi đó, cảm kháng và dung kháng của đoạn mạch lần lượt là $45\,\Omega$ và $15\,\Omega$. Tổng trở của đoạn mạch là
+A. $70\,\Omega$.
+B. $50\,\Omega$.
+C. $100\,\Omega$.
+D. $10\,\Omega$.
+Câu 29. Tiến hành thí nghiệm Y-âng về giao thoa ánh sáng với ánh sáng đơn sắc có bước sóng 450 nm. Biết khoảng cách giữa hai khe hẹp là 1,50 mm, khoảng cách từ mặt phẳng chứa hai khe đến màn quan sát là 2,00 m. Trên màn, khoảng cách từ vân sáng bậc 3 đến vân sáng trung tâm là
+A. 3,6 mm.
+B. 2,4 mm.
+C. 0,60 mm.
+D. 1,8 mm.
+Câu 30. Tại một nơi trên mặt đất, con lắc đơn có chiều dài $l$ dao động điều hòa với chu kì $T$. Tại đó, con lắc đơn có chiều dài $1{,}69l$ dao động điều hòa với chu kì là
+A. $0{,}592T$.
+B. $0{,}769T$.
+C. $1{,}69T$.
+D. $1{,}30T$.
+Câu 31. Hai vật $A$ và $B$ dao động điều hòa cùng tần số. Hình bên là đồ thị biểu diễn sự phụ thuộc của li độ $x_{A}$ của $A$ và li độ $x_{B}$ của $B$ theo thời gian $t$. Khi $A$ và $B$ ở vị trí có li độ dương và bằng nhau thì tỉ số giữa li độ của chúng và biên độ dao động của vật $A$ có giá trị **gần nhất** với giá trị nào sau đây? ⟦1⟧
+A. 0,265.
+B. 0,295.
+C. 0,275.
+D. 0,285.
+Câu 32. Đặt điện áp $u=180\sqrt{2}\cos\left(100\pi t+\dfrac{\pi}{3}\right)$ (V) ($t$ tính bằng s) vào hai đầu đoạn mạch $AB$ như hình bên. Biết điện trở $R=60\,\Omega$, cuộn cảm thuần $L$, tụ điện có điện dung $C$ thay đổi được. Khi $C=\dfrac{10^{-3}}{2\pi\sqrt{3}}$ F thì điện áp hiệu dụng giữa hai đầu đoạn mạch $AM$ đạt giá trị cực đại. Biểu thức điện áp giữa hai đầu tụ điện lúc này là ⟦2⟧
+A. $u_{C}=60\sqrt{6}\cos\left(100\pi t+\dfrac{\pi}{2}\right)$ (V).
+B. $u_{C}=60\sqrt{3}\cos\left(100\pi t-\dfrac{\pi}{2}\right)$ (V).
+C. $u_{C}=60\sqrt{6}\cos\left(100\pi t-\dfrac{\pi}{6}\right)$ (V).
+D. $u_{C}=60\sqrt{3}\cos\left(100\pi t-\dfrac{\pi}{6}\right)$ (V).
+Câu 33. Tiến hành thí nghiệm tạo sóng dừng trên sợi dây đàn hồi $AB$ dài 1,2 m được căng ngang như hình bên. Bật máy rung để cần rung tạo sóng truyền trên sợi dây rồi thay đổi tần số $f$ của máy rung. Khi $f=80$ Hz thì trên dây có sóng dừng với ba bụng, hai đầu dây $A$ và $B$ coi là các nút. Tốc độ truyền sóng trên dây là ⟦3⟧
+A. 48 m/s.
+B. 32 m/s.
+C. 64 m/s.
+D. 24 m/s.
+Câu 34. Một mạch dao động lí tưởng đang có dao động điện từ tự do. Chọn thời điểm ban đầu $(t=0)$ khi điện tích của tụ điện có giá trị cực đại và bằng 5,00 nC. Tại thời điểm $t=\dfrac{5}{6}\,\mu\text{s}$, cường độ dòng điện trong mạch có độ lớn bằng một nửa cường độ dòng điện cực đại lần thứ hai. Lấy $\pi\approx3{,}14$. Cường độ dòng điện cực đại trong mạch có giá trị là
+A. 28,3 mA.
+B. 34,5 mA.
+C. 12,6 mA.
+D. 15,7 mA.
+Câu 35. Đặt điện áp xoay chiều $u=U\sqrt{2}\cos\left(\omega t+\dfrac{\pi}{6}\right)$ ($U$ và $\omega$ là các hằng số dương) vào hai đầu đoạn mạch gồm điện trở $R$, cuộn cảm thuần $L$ và tụ điện $C$ mắc nối tiếp. Biết điện áp giữa hai đầu cuộn cảm có biểu thức $u_{L}=2U\cos\left(\omega t+\dfrac{5\pi}{12}\right)$, điện áp hiệu dụng giữa hai đầu $C$ và giữa hai đầu $R$ lần lượt là $U_{C}$ và $U_{R}$. Tỉ số $\dfrac{U_{C}}{U_{R}}$ có giá trị là
+A. 1,00.
+B. 2,82.
+C. 0,500.
+D. 2,00.
+Câu 36. Một cổ vật bằng gỗ được xác định tuổi theo phương pháp lượng cacbon ${}_{6}^{14}\text{C}$. Trong cổ vật cứ $10^{16}$ nguyên tử ${}_{6}^{12}\text{C}$ có 8240 nguyên tử ${}_{6}^{14}\text{C}$, trong cây gỗ cùng loại còn sống thì cứ $10^{12}$ nguyên tử ${}_{6}^{12}\text{C}$ có 1 nguyên tử ${}_{6}^{14}\text{C}$. Biết ${}_{6}^{12}\text{C}$ là đồng vị bền còn ${}_{6}^{14}\text{C}$ là đồng vị phóng xạ với chu kì bán rã 5730 năm. Tuổi của cổ vật này vào khoảng
+A. 1600 năm.
+B. 1100 năm.
+C. 2300 năm.
+D. 6600 năm.
+Câu 37. Hai con lắc lò xo gồm các lò xo có cùng độ cứng $k=50{,}0$ N/m, các vật nhỏ $m_{1}$ và $m_{2}$ có khối lượng lần lượt là 50,0 g và 200 g, được gắn vào giá $M$ như hình bên sao cho chúng chỉ có thể dao động điều hòa theo phương thẳng đứng. Giá $M$ có khối lượng 250 g và được đặt trên bệ đỡ cố định nằm ngang. Biết giới hạn đàn hồi của hai lò xo là lớn. Ban đầu, hai vật $m_{1}$ và $m_{2}$ được giữ ở vị trí bên dưới vị trí cân bằng của mỗi vật một khoảng $A$. Thả nhẹ $m_{2}$ để nó dao động điều hòa. Sau khi thả $m_{2}$ một khoảng thời gian $\Delta t$ thì thả nhẹ vật $m_{1}$ để nó dao động điều hòa. Biết $A_{0}$ là giá trị lớn nhất có thể có của $A$ để với khoảng thời gian $\Delta t$ thích hợp thì giá $M$ không bao giờ rời khỏi bệ đỡ. Lấy $g=9{,}80\,\text{m/s}^{2}$. Giá trị của $A_{0}$ **gần nhất** với giá trị nào sau đây? ⟦4⟧
+A. 4,5 cm.
+B. 6,0 cm.
+C. 10,0 cm.
+D. 8,5 cm.
+Câu 38. Trong thí nghiệm giao thoa sóng trên bề mặt của một chất lỏng xác định, hai nguồn kết hợp đặt tại hai điểm $A$ và $B$ dao động cùng pha theo phương thẳng đứng. Biết tần số dao động $f$ của hai nguồn có thể thay đổi được trong khoảng từ 0 đến 100 Hz. Trên mặt chất lỏng, $I$ là trung điểm của đoạn thẳng $AB$ và $C$ là điểm sao cho tam giác $ABC$ vuông cân tại $C$. Thay đổi giá trị của $f$ trong khi giữ nguyên các điều kiện thí nghiệm khác thì thấy $f=35$ Hz là giá trị nhỏ nhất của $f$ và $f=f_{0}$ là giá trị lớn nhất của $f$ để phần tử chất lỏng tại $I$ và $C$ dao động cùng pha. Khi $f=f_{0}$ thì trên đoạn thẳng $AB$ có số điểm cực đại giao thoa là
+A. 19.
+B. 15.
+C. 17.
+D. 13.
+Câu 39. Để xác định bước sóng $\lambda$ ($390\,\text{nm}\le\lambda\le740\,\text{nm}$) của ánh sáng phát ra từ một nguồn sáng đơn sắc, người ta sử dụng bộ thí nghiệm Y-âng về giao thoa ánh sáng và một nguồn sáng đơn sắc phát ra ánh sáng có bước sóng $\lambda_{0}=470$ nm. Trong thí nghiệm, khoảng cách giữa hai khe hẹp được giữ cố định, khoảng cách từ mặt phẳng chứa hai khe đến màn quan sát là $D$ thay đổi được, điểm $O$ trên màn luôn là vị trí của vân sáng trung tâm. Trên màn, $N$ là một điểm cố định. Khi $D=D_{0}$ thì tại $N$ là vị trí của vân sáng nếu sử dụng ánh sáng có bước sóng $\lambda$. Khi $D=4D_{0}$, nếu sử dụng ánh sáng có bước sóng $\lambda_{0}$ thì tại $N$ là vị trí của vân sáng, nếu sử dụng ánh sáng có bước sóng $\lambda$ thì tại $N$ không phải là vị trí của vân sáng hay vân tối. Từ vị trí của màn với $D=4D_{0}$, dịch màn từ từ ra xa mặt phẳng chứa hai khe thì trong quá trình này chỉ còn quan sát được một lần tại $N$ là vị trí của vân sáng nếu sử dụng ánh sáng có bước sóng $\lambda$. Giá trị của $\lambda$ **gần nhất** với giá trị nào sau đây?
+A. 615 nm.
+B. 700 nm.
+C. 545 nm.
+D. 510 nm.
+Câu 40. Đoạn mạch $AB$ như hình $H1$ là mạch điện xoay chiều gồm một điện trở $R$, một cuộn cảm thuần $L$ có độ tự cảm 0,318 H và một tụ điện $C$ có điện dung $8{,}00\,\mu\text{F}$ mắc nối tiếp. Các phần tử được mắc trong hộp không rõ thứ tự nên mỗi phần tử $X, Y, Z$ của mạch điện là một trong ba phần tử $R, L, C$. Mạch được sử dụng như một bộ lọc tín hiệu với nguyên tắc: tín hiệu vào là một điện áp xoay chiều có giá trị hiệu dụng $U_{v}$ và có tần số $f$ được đưa vào hai đầu $A$ và $B$, tín hiệu ra là điện áp giữa hai trong ba đầu ra được đánh số 1, 2 và 3 như hình $H1$, tín hiệu ra sẽ có cùng tần số $f$ và có giá trị hiệu dụng $U_{r}$; bộ lọc “**chặn**” tín hiệu khi $U_{r}<0{,}5U_{v}$ và cho tín hiệu “**qua**” khi $U_{r}\ge0{,}5U_{v}$. Hình $H2$ là đồ thị mô tả sự phụ thuộc của tỉ số $U_{r}/U_{v}$ theo tần số $f$ khi hai đầu ra là 1 và 2. Lấy $\pi\approx3{,}14$. Nếu chọn hai đầu ra là 2 và 3 thì bộ lọc này cho tín hiệu “**qua**” khi tín hiệu có tần số $f$ nằm trong khoảng ⟦5⟧
+A. từ 919 Hz trở lên.
+B. từ 146 Hz đến 293 Hz.
+C. từ 293 Hz đến 919 Hz.
+D. từ 0 đến 146 Hz.

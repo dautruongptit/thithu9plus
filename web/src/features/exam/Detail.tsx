@@ -5,11 +5,15 @@ import { EXAM_TYPES, type Paper } from "./papers";
 
 export default function Detail({ paper: p, onStart }: { paper: Paper; onStart: (p: Paper) => void }) {
   const s = p.subject;
-  const parts = [
-    ["MULTIPLE_CHOICE", s.p1, s.p1 * 0.25, "0,25 điểm mỗi câu"],
-    ["TRUE_FALSE", s.p2, s.p2, "Mỗi câu 4 ý: đúng 1, 2, 3, 4 ý được 0,1 / 0,25 / 0,5 / 1 điểm"],
-    ["SHORT_ANSWER", s.p3, s.p3 * s.shortPoints, `${String(s.shortPoints).replace(".", ",")} điểm mỗi câu`],
-  ] as const;
+  const decimal = (n: number) => String(n).replace(".", ",");
+  // Before 2025 a paper was one multiple-choice part worth 10 points in all.
+  const parts: [string, number, number, string][] = p.year < 2025
+    ? [["MULTIPLE_CHOICE", p.questionCount, 10, `${decimal(10 / p.questionCount)} điểm mỗi câu`]]
+    : [
+      ["MULTIPLE_CHOICE", s.p1, s.p1 * 0.25, "0,25 điểm mỗi câu"],
+      ["TRUE_FALSE", s.p2, s.p2, "Mỗi câu 4 ý: đúng 1, 2, 3, 4 ý được 0,1 / 0,25 / 0,5 / 1 điểm"],
+      ["SHORT_ANSWER", s.p3, s.p3 * s.shortPoints, `${decimal(s.shortPoints)} điểm mỗi câu`],
+    ];
   const facts: [string, string][] = [
     ["Môn thi", s.name], ["Thời gian", `${p.minutes} phút`], ["Số câu", `${p.questionCount} câu`], ["Năm", String(p.year)],
     ["Loại đề", EXAM_TYPES[p.type]], ["Nguồn đề", p.source], ["Lượt thi", p.attempts.toLocaleString("vi-VN")],
@@ -37,7 +41,7 @@ export default function Detail({ paper: p, onStart }: { paper: Paper; onStart: (
             {parts.filter(([, n]) => n > 0).map(([type, n, points, rule]) => (
               <li key={type} className="py-2.5">
                 <p className="flex justify-between gap-3 text-sm font-bold"><span>{PART_NAME[type]} · {PART_KIND[type]}</span><span className="shrink-0">{n} câu</span></p>
-                <p className="mt-0.5 text-xs text-slate-500">Tối đa {String(points).replace(".", ",")} điểm. {rule}.</p>
+                <p className="mt-0.5 text-xs text-slate-500">Tối đa {decimal(points)} điểm. {rule}.</p>
               </li>
             ))}
           </ul>

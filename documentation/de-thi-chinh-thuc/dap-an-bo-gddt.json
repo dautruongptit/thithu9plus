@@ -1,0 +1,29 @@
+{
+  "_nguon": {
+    "2026": "Đáp án chính thức của Bộ GD&ĐT (ảnh quét có dấu), đăng lại tại https://baolaocai.vn/dap-an-18-mon-thi-tot-nghiep-thpt-2026-cua-bo-gd-dt-moi-nhat-post902076.html"
+  },
+  "_tep_2026": ["https://cdn.baolaocai.vn/files/7DiNL2-CE-jOfor-TTtrMC8zibH8ecXFGh9uistJcT0/ta-pdf.pdf", "https://cdn.baolaocai.vn/files/7DiNL2-CE-jOfor-TTtrMC90VBLonFEZFhwBTaIQig8BoEgfuqUODNn8NH25D4iS/vat-ly-pdf.pdf", "https://cdn.baolaocai.vn/files/7DiNL2-CE-jOfor-TTtrMCedpjjZfy16SbVyimnV4dngm0AWAdg0inyYQplBVdGm/toa-n-pdf.pdf", "https://cdn.baolaocai.vn/files/7DiNL2-CE-jOfor-TTtrMEC9LZiCEs20FffxtGrhTuMRKx_gfj8IprWqHksleadN/sinh-ho-c-pdf.pdf", "https://cdn.baolaocai.vn/files/7DiNL2-CE-jOfor-TTtrMEbZKJ5CvWOdBTmaSV-29AW8G6Oy03OF5wGq2wVR7Shg/hoa-hoc-pdf.pdf", "https://cdn.baolaocai.vn/files/7DiNL2-CE-jOfor-TTtrMKT0Dq5MaGUtTiaYVyqtuuKnHBm-55QT5aNhgJmPeQ4F/li-ch-su-pdf.pdf"],
+  "_tep_2025": ["https://images2.thanhnien.vn/528068263637045248/2025/7/6/01-toan-2018-1751789133061679195791.pdf", "https://images2.thanhnien.vn/528068263637045248/2025/7/6/03-hoahoc-2018-1751789280654395659318.pdf", "https://images2.thanhnien.vn/528068263637045248/2025/7/6/04-sinhhoc-2018-17517893087401494037597.pdf", "https://images2.thanhnien.vn/528068263637045248/2025/7/6/08-lichsu-2018-17517891847341688814659.pdf", "https://images2.thanhnien.vn/528068263637045248/2025/7/6/11-tienganh-2018-17517895021431281563001.pdf", "https://tnpc.edu.vn/wp-content/uploads/2025/07/02.VatLi_2018.pdf"],
+  "_tep_2024": ["https://dcdn.dantri.com.vn/2024/07/02/1-toan-1719917007175.pdf", "https://dcdn.dantri.com.vn/2024/07/02/2-vat-li-1719917006978.pdf", "https://dcdn.dantri.com.vn/2024/07/02/3-hoa-hoc-1719917007111.pdf", "https://dcdn.dantri.com.vn/2024/07/02/4-sinh-hoc-1719917006913.pdf", "https://dcdn.dantri.com.vn/2024/07/02/5-lich-su-1719917007019.pdf", "https://dcdn.dantri.com.vn/2024/07/02/8-tieng-anh-1719917007202.pdf"],
+  "_ghi_chu": "Phần I: mỗi ký tự là một câu. Phần II: mỗi chuỗi là 4 ý a-d, D = đúng, S = sai. Phần III: giá trị từng câu.",
+  "THPT-2026-VATLI-0211": { "I": "DCCDAADBBCADCCDABA", "II": ["DDSD", "DDSS", "SSSD", "DSSD"], "III": ["2,52", "0,16", "11,6", "10,4", "0,11", "6,19"] },
+  "THPT-2026-SINH-0430": { "I": "CADADDBABABDDCCCDC", "II": ["SSDS", "SDDS", "DSDD", "SDDD"], "III": ["0,12", "0,25", "2603", "3142", "0,35", "1480"] },
+  "THPT-2026-SU-0809": { "I": "DDCBDABBCAACACDDAAADAAAC", "II": ["DDDS", "DSDS", "DDDS", "SSSD"], "III": [] },
+  "THPT-2026-TOAN-0101": { "I": "ACBDADBABAAA", "II": ["DDSS", "DDDS", "DDSS", "DSDD"], "III": ["7,35", "1152", "5,91", "1856", "1275", "1990"] },
+  "THPT-2026-TOAN-0103": { "I": "DBCCBCBACDAA", "II": ["DSDD", "DDSS", "DDSS", "DDDS"], "III": ["1856", "1275", "5,91", "1152", "1990", "7,35"] },
+  "THPT-2026-ANH-1127": { "I": "DCADDDADADDACADACBADBDBBABADBDCDBDBABCBC" },
+  "THPT-2026-ANH-1134": { "I": "AACDDABAABADCACACDDAADBABACCDDDBACBDBDBB" },
+  "THPT-2026-HOA-0344": { "I": "AAADDCDDCAACCDADCA", "II": ["SSDD", "DDSS", "DSDD", "SSSD"], "III": ["3412", "42,9", "1256", "17,2", "0,64", "4,95"] },
+  "THPT-2025-TOAN-0101": { "I": "CCCDACDBACBD", "II": ["DSSS", "DSDS", "DSDS", "DDSD"], "III": ["1260", "1536", "2650", "1,04", "1008", "96,5"] },
+  "THPT-2025-VATLI-0203": { "I": "BAADDAADBBACCAAAAB", "II": ["DDDD", "DDSD", "DDSS", "SDDS"], "III": ["4,25", "6,02", "1,62", "0,11", "0,21", "3200;3201"] },
+  "THPT-2025-HOA-0338": { "I": "BDDDBABCADBABDDDBB", "II": ["DSSS", "SDDS", "SSDD", "DSSD"], "III": ["4", "4", "92,3", "1,68", "1,45", "12,9"] },
+  "THPT-2025-SINH-0429": { "I": "AAAACAABACBDBCCCBD", "II": ["SDDD", "DDSD", "DDDD", "DDSD"], "III": ["1536", "1440", "0,19", "0,47", "2605", "0803"] },
+  "THPT-2025-SU-0827": { "I": "ABAABADADCADAADCBBBCBCDC", "II": ["DDSD", "DSDS", "SDSS", "DDSS"], "III": [] },
+  "THPT-2025-ANH-1104": { "I": "DDDCACABBADBDCABCCBABCCABADBDCADDADDDCBD" },
+  "THPT-2024-SINH-218": { "I": "ADBBCABADDDBCDDDBCBDBBCADDBCBDCDCCCBDBCC" },
+  "THPT-2024-HOA-206": { "I": "ADDAADACADADABDBCBBACCCBCDDCBADCABCCACBB" },
+  "THPT-2024-SU-303": { "I": "ACBAABDBCBADDCACBBCDDABAADDDACCBDDCCCDCB" },
+  "THPT-2024-ANH-401": { "I": "BCBDBABCBADBBACDBABDABBCBCCCABCAAACCACAACAACCBDCCA" },
+  "THPT-2024-VATLI-201": { "I": "DABBABCBDACBCCDBBBDAACADACABDDDCCDAADACD" },
+  "THPT-2024-TOAN-101": { "I": "BDCCAABDCAACCBCDACABAAACBDBCDDDCBBABDABDCDAAADBCDC" }
+}

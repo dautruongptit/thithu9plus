@@ -37,3 +37,7 @@ Thumbs.db
 
 # ---- Build/tmp ----
 .tmp-*
+
+# ---- Saved copies of admission announcements (kept locally to re-check figures) ----
+documentation/du-lieu-tuyen-sinh/_nguon/
+documentation/de-thi-chinh-thuc/_nguon/
