@@ -48,14 +48,20 @@ export default function FilterDialog({ value, empty, max, options, years, areas,
     <button key={v} type="button" aria-pressed={draft[key] === v} onClick={() => set({ area: "", province: "", [key]: draft[key] === v ? "" : v })} className={chip(draft[key] === v)}>{v}</button>
   ));
   // Score bands, lowest first. Neighbouring bands join into one range; "" is an open end.
+  // None when the method is scored out of several totals (max 0).
   const bands: [string, string, string][] = max === 30
     ? [["15 – 18", "15", "18"], ["18 – 22", "18", "22"], ["22 – 24", "22", "24"], ["24 – 26", "24", "26"], ["26 – 28", "26", "28"], ["Từ 28", "28", ""]]
     : max === 40
       ? [["Dưới 28", "", "28"], ["28 – 32", "28", "32"], ["32 – 36", "32", "36"], ["Từ 36", "36", ""]]
-      : [["Dưới 60", "", "60"], ["60 – 70", "60", "70"], ["70 – 80", "70", "80"], ["Từ 80", "80", ""]];
+      : max === 100
+        ? [["Dưới 60", "", "60"], ["60 – 70", "60", "70"], ["70 – 80", "70", "80"], ["Từ 80", "80", ""]]
+        : max === 150
+          ? [["Dưới 80", "", "80"], ["80 – 90", "80", "90"], ["90 – 100", "90", "100"], ["Từ 100", "100", ""]]
+          : max === 1200
+            ? [["Dưới 700", "", "700"], ["700 – 800", "700", "800"], ["800 – 900", "800", "900"], ["Từ 900", "900", ""]]
+            : [];
   // quick picks: they replace whatever is chosen
   const shortcuts: [string, string, string][] = max === 30 ? [["Trên 15", "15", ""], ["Dưới 20", "", "20"]] : [];
-  const blocks = max === 30 ? BLOCKS : options.combos;
   const low = (t: string) => (t ? Number(t) : -Infinity);
   const high = (t: string) => (t ? Number(t) : Infinity);
   const chosen = !!(draft.from || draft.to);
@@ -77,16 +83,14 @@ export default function FilterDialog({ value, empty, max, options, years, areas,
       className="m-auto w-[min(58rem,calc(100vw-1.5rem))] max-h-[85dvh] overflow-hidden rounded-2xl bg-white p-0 text-ink shadow-2xl backdrop:bg-ink/40">
       <div className="flex max-h-[85dvh] flex-col">
         <div className="grid min-h-0 flex-1 content-start gap-x-8 gap-y-5 overflow-y-auto p-4 md:grid-cols-3 md:p-5">
-          {blocks.length > 0 && (
-            <Group title="Khối thi">
-              {/* three to a row */}
-              <div className="grid w-full max-w-72 grid-cols-3 gap-2">{single("combo", blocks)}</div>
-            </Group>
-          )}
+          <Group title="Khối thi">
+            {/* three to a row */}
+            <div className="grid w-full max-w-72 grid-cols-3 gap-2">{single("combo", BLOCKS)}</div>
+          </Group>
           <Group title="Khu vực">{place("area", areas)}</Group>
           <Group title="Tỉnh/thành phố">{place("province", options.provinces)}</Group>
           <Group title="Nhóm ngành">{single("group", options.groups)}</Group>
-          <Group title="Khoảng điểm chuẩn">
+          {bands.length > 0 && <Group title="Khoảng điểm chuẩn">
             <p className="-mt-1 w-full text-xs text-slate-500">Chọn được nhiều khoảng liền nhau</p>
             {/* three to a row, lowest first */}
             <div className="grid w-full max-w-72 grid-cols-3 gap-2">
@@ -97,7 +101,7 @@ export default function FilterDialog({ value, empty, max, options, years, areas,
                 <button key={label} type="button" aria-pressed={exactly(from, to)} onClick={() => set(exactly(from, to) ? { from: "", to: "" } : { from, to })} className={chip(exactly(from, to))}>{label}</button>
               ))}
             </div>
-          </Group>
+          </Group>}
           <Group title="Năm tuyển sinh">
             {years.map((y) => <button key={y} type="button" aria-pressed={draft.year === y} onClick={() => set({ year: y })} className={chip(draft.year === y)}>{y}</button>)}
           </Group>

@@ -1,24 +1,45 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Card, Crumbs, Icon, Page } from "@/components/common";
 import { api, type School } from "@/lib/api";
-import { COMPARE, YEARS, maxOf, methodName, points, schoolDetail, type FullMajor, type FullSchool } from "../api";
+import { COMPARE, YEARS, branch, methodName, points, schoolAdmissions, type FullSchool, type Major } from "../api";
+import { fullName } from "../brand";
+import SchoolLogo from "../components/SchoolLogo";
 import SourceNote from "../components/SourceNote";
 
 type Year = (typeof YEARS)[number];
-const scoreOf = (m: FullMajor, y: Year) => m[`score${y}`] ?? null;
+/** A line with the short name the address keeps it by. */
+type Line = Major & { key: string };
+type Compared = Omit<FullSchool, "majors"> & { majors: Line[] };
 
-/** The floor scores on file are the 2025 ones, the quotas the 2026 ones. */
-const floorOf = (m: FullMajor, y: Year) => (y === 2025 ? m.floorScore ?? null : null);
-const quotaOf = (m: FullMajor, y: Year) => (y === 2026 ? m.quota ?? null : null);
+const scoreOf = (m: Line, y: Year) => m.years[y]?.score ?? null;
+const floorOf = (m: Line, y: Year) => m.years[y]?.floorScore ?? null;
+const quotaOf = (m: Line, y: Year) => m.years[y]?.quota ?? null;
+/** Scores out of different totals only compare as a share of their own. */
+const share = (m: Line, y: Year) => (scoreOf(m, y) ?? 0) / m.scale;
 
-/** A school can list one major code under two methods. */
-const keyOf = (m: FullMajor) => (m.method === "THPT" ? m.code : `${m.code}~${m.method}`);
+/** "IT1", "IT1~TSA", and "IT1~2" for a second line of the same code and method. */
+function keyed(school: FullSchool): Compared {
+  const seen = new Map<string, number>();
+  return {
+    ...school,
+    majors: school.majors.map((m, at) => {
+      const base = (m.code || `dong${at}`) + (m.method === "THPT" ? "" : `~${m.method}`);
+      const n = (seen.get(base) ?? 0) + 1;
+      seen.set(base, n);
+      return { ...m, key: n === 1 ? base : `${base}~${n}` };
+    }),
+  };
+}
+/** What tells a line apart from the others of its major. */
+const detailOf = (m: Line) => [m.method === "THPT" ? "" : methodName(m.method), branch(m.campus), m.audience, m.combos.join(", ")].filter(Boolean).join(" · ");
 /** THPT where the school uses it, else the method it does use. */
-const mainMethod = (s: FullSchool) => (s.majors.some((m) => m.method === "THPT") ? "THPT" : s.majors[0]?.method);
+const mainMethod = (s: Compared) => (s.majors.some((m) => m.method === "THPT") ? "THPT" : s.majors[0]?.method);
 
-/** Majors of one method with a score that year, best first. Methods are on different scales, so never mixed. */
-const ranked = (s: FullSchool, y: Year, method = mainMethod(s)) =>
-  s.majors.filter((m) => m.method === method && scoreOf(m, y) != null).sort((a, b) => scoreOf(b, y)! - scoreOf(a, y)!);
+/** Lines of one method with a score that year, best first. Methods are on different scales, so never mixed. */
+const ranked = (s: Compared, y: Year, method = mainMethod(s)) =>
+  s.majors.filter((m) => m.method === method && scoreOf(m, y) != null).sort((a, b) => share(b, y) - share(a, y));
+/** The highest line of each major, so that one major does not take all the places. */
+const topMajors = (s: Compared, y: Year) => [...new Map(ranked(s, y).reverse().map((m) => [`${m.campus}|${m.code || m.name}`, m])).values()].reverse().slice(0, 3);
 
 /** The choice is kept in the address so that a comparison can be shared: ?truong=BKA,KHA&nganh=BKA:IT1 */
 const fromHash = () => {
@@ -30,7 +51,7 @@ const fromHash = () => {
 export default function ComparePage() {
   const [all, setAll] = useState<School[] | null>(null);
   const [codes, setCodes] = useState<string[]>([]);
-  const [details, setDetails] = useState<Record<string, FullSchool>>({});
+  const [details, setDetails] = useState<Record<string, Compared>>({});
   const [year, setYear] = useState<Year>(2026);
   const [error, setError] = useState<string | null>(null);
   const [picks, setPicks] = useState<Record<string, string>>(() => fromHash().majors); // school code -> major key
@@ -49,21 +70,21 @@ export default function ComparePage() {
 
   useEffect(() => {
     codes.filter((c) => !details[c]).forEach((c) => {
-      schoolDetail(c)
-        .then((d) => setDetails((now) => ({ ...now, [c]: d })))
+      schoolAdmissions(c)
+        .then((d) => setDetails((now) => ({ ...now, [c]: keyed(d) })))
         .catch(() => setError("Không tải được thông tin một trường. Hãy tải lại trang."));
     });
   }, [codes]);
 
   const chosen = codes.map((c) => details[c]);
-  const chosenIn = (s: FullSchool) => s.majors.find((m) => keyOf(m) === picks[s.code]);
+  const chosenIn = (s: Compared) => s.majors.find((m) => m.key === picks[s.code]);
   // The first column's major decides which group the others are compared on.
   const lead = chosen[0] ? chosenIn(chosen[0]) ?? ranked(chosen[0], year)[0] : undefined;
   const group = lead?.group;
   const matches = chosen.map((s, i) => {
     if (!s) return undefined;
     const major = i === 0 ? lead : chosenIn(s) ?? [...ranked(s, year, lead?.method), ...ranked(s, year)].find((m) => m.group === group);
-    return { major, same: !!major && major.group === group && major.method === lead?.method };
+    return { major, same: !!major && major.group === group && major.method === lead?.method && major.scale === lead?.scale };
   });
   const inGroupCount = matches.filter((m) => m?.same && m.major && scoreOf(m.major, year) != null).length; // "highest" needs two
   const best = Math.max(0, ...matches.map((m) => (m?.same && m.major ? scoreOf(m.major, year) ?? 0 : 0)));
@@ -85,7 +106,7 @@ export default function ComparePage() {
       {cells.map((c, i) => <td key={i} className="border-l border-line px-3 py-4 md:px-5">{chosen[i] ? c : "…"}</td>)}
     </tr>
   );
-  const each = (f: (s: FullSchool, i: number) => ReactNode) => chosen.map((s, i) => (s ? f(s, i) : null));
+  const each = (f: (s: Compared, i: number) => ReactNode) => chosen.map((s, i) => (s ? f(s, i) : null));
   const major = (i: number) => matches[i]?.major;
 
   return (
@@ -118,9 +139,10 @@ export default function ComparePage() {
                 </th>
                 {codes.map((code, slot) => (
                   <th key={code} scope="col" className="border-l border-line px-3 py-4 md:px-5">
+                    <SchoolLogo code={code} className="mx-auto mb-2 size-12" />
                     <select value={code} aria-label={`Trường ở cột ${slot + 1}`} onChange={(e) => setCodes(codes.map((c, i) => (i === slot ? e.target.value : c)))}
                       className="h-11 w-full truncate rounded-xl border border-line bg-white px-3 text-sm font-bold">
-                      {all.map((s) => <option key={s.code} value={s.code} disabled={s.code !== code && codes.includes(s.code)}>{s.name}</option>)}
+                      {all.map((s) => <option key={s.code} value={s.code} disabled={s.code !== code && codes.includes(s.code)}>{fullName(s.code, s.name)}</option>)}
                     </select>
                     <a href={`#/tra-cuu/${encodeURIComponent(code)}`} className="mt-1 inline-block text-xs font-semibold text-indigo-brand">Xem chi tiết {code}</a>
                   </th>
@@ -131,11 +153,11 @@ export default function ComparePage() {
               {row({ label: "Ngành đối chiếu", note: group, cells: each((school, i) => {
                 const same = school.majors.filter((m) => m.group === group);
                 const others = school.majors.filter((m) => m.group !== group);
-                const option = (m: FullMajor) => <option key={keyOf(m)} value={keyOf(m)}>{m.name} ({m.code}){m.method === "THPT" ? "" : ` – ${methodName(m.method)}`}</option>;
+                const option = (m: Line) => <option key={m.key} value={m.key}>{m.name}{m.code && ` (${m.code})`}{detailOf(m) && ` – ${detailOf(m)}`}</option>;
                 if (!school.majors.length) return "Trường chưa có ngành nào";
                 return (
                   <>
-                    <select value={major(i) ? keyOf(major(i)!) : ""} aria-label={`Ngành của ${school.name}`}
+                    <select value={major(i)?.key ?? ""} aria-label={`Ngành của ${school.name}`}
                       onChange={(e) => setPicks((p) => ({ ...p, [school.code]: e.target.value }))}
                       className="pick h-11 w-full min-w-0 rounded-xl border border-line bg-white px-3 text-sm font-semibold">
                       {!major(i) && <option value="">Chọn ngành…</option>}
@@ -144,7 +166,7 @@ export default function ComparePage() {
                     </select>
                     {i > 0 && (
                       <p className={`mt-1.5 inline-block rounded-lg px-2.5 py-1 text-xs ${matches[i]!.same ? "bg-indigo-50 text-slate-600" : "border border-amber-300 bg-amber-50 text-amber-900"}`}>
-                        {matches[i]!.same ? "Cùng nhóm ngành" : !major(i) ? "Không đào tạo nhóm này" : major(i)!.method !== lead?.method ? "Khác phương thức" : "Khác nhóm ngành"}
+                        {matches[i]!.same ? "Cùng nhóm ngành" : !major(i) ? (school.majors.some((m) => m.group === group) ? `Chưa có điểm năm ${year}` : "Chưa có ngành nhóm này") : major(i)!.method !== lead?.method ? "Khác phương thức" : major(i)!.scale !== lead?.scale ? "Khác thang điểm" : "Khác nhóm ngành"}
                       </p>
                     )}
                   </>
@@ -152,7 +174,7 @@ export default function ComparePage() {
               }) })}
               {row({ label: `Điểm chuẩn năm ${year}`, tint: true, cells: each((_, i) => major(i) ? (
                 <>
-                  <p><b className={`text-2xl tabular-nums ${scoreOf(major(i)!, year) === best && matches[i]!.same ? "text-indigo-brand" : ""}`}>{points(scoreOf(major(i)!, year))}</b> <span className="text-xs text-slate-500">/ {maxOf(major(i)!.method)} điểm</span></p>
+                  <p><b className={`text-2xl tabular-nums ${scoreOf(major(i)!, year) === best && matches[i]!.same ? "text-indigo-brand" : ""}`}>{points(scoreOf(major(i)!, year))}</b> <span className="text-xs text-slate-500">/ {major(i)!.scale} điểm</span></p>
                   {inGroupCount > 1 && matches[i]!.same && scoreOf(major(i)!, year) === best && <span className="mt-1 inline-block rounded-md bg-indigo-brand px-2 py-0.5 text-xs font-bold text-white">Cao nhất nhóm</span>}
                 </>
               ) : "—") })}
@@ -163,7 +185,7 @@ export default function ComparePage() {
                 return v != null ? `${points(v)} điểm` : <span className="text-slate-400">Chưa có dữ liệu {year}</span>;
               }) })}
               {row({ label: "Khối thi xét tuyển", cells: each((_, i) => (
-                <span className="flex flex-wrap gap-1.5">{major(i)?.combos.map((c) => <span key={c} className="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">{c}</span>) ?? "—"}</span>
+                <span className="flex flex-wrap gap-1.5">{major(i)?.combos.length ? major(i)!.combos.map((c) => <span key={c} className="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">{c}</span>) : <span className="text-slate-400">Chưa có dữ liệu</span>}</span>
               )) })}
               {row({ label: "Chỉ tiêu tuyển sinh", note: `Năm ${year}`, cells: each((_, i) => {
                 const m = major(i);
@@ -175,8 +197,8 @@ export default function ComparePage() {
               {row({ label: "Xu hướng điểm chuẩn", note: "Giai đoạn 2024 - 2026", cells: each((_, i) => {
                 const m = major(i);
                 if (!m) return "—";
-                const first = m.score2024 ?? m.score2025;
-                const last = m.score2026 ?? null;
+                const first = scoreOf(m, 2024) ?? scoreOf(m, 2025);
+                const last = scoreOf(m, 2026);
                 const delta = first != null && last != null ? Math.round((last - first) * 100) / 100 : null;
                 return (
                   <>
@@ -191,7 +213,7 @@ export default function ComparePage() {
                         <li key={y} className={`flex items-center gap-2 text-xs tabular-nums ${y === year ? "font-bold text-indigo-brand" : ""}`}>
                           <span>{y}</span>
                           <span aria-hidden="true" className="h-1.5 flex-1 overflow-hidden rounded-full bg-indigo-50">
-                            <span className={`block h-full rounded-full ${y === 2026 ? "bg-indigo-brand" : y === 2025 ? "bg-indigo-400" : "bg-indigo-200"}`} style={{ width: `${((scoreOf(m, y) ?? 0) / maxOf(m.method)) * 100}%` }} />
+                            <span className={`block h-full rounded-full ${y === 2026 ? "bg-indigo-brand" : y === 2025 ? "bg-indigo-400" : "bg-indigo-200"}`} style={{ width: `${share(m, y) * 100}%` }} />
                           </span>
                           <span className="w-9 text-right">{points(scoreOf(m, y))}</span>
                         </li>
@@ -200,10 +222,10 @@ export default function ComparePage() {
                   </>
                 );
               }) })}
-              {row({ label: "Các ngành tiêu biểu", cells: each((s) => (
+              {row({ label: "Các ngành tiêu biểu", cells: each((s) => !topMajors(s, year).length ? <span className="text-slate-400">Chưa có điểm năm {year}</span> : (
                 <ol className="space-y-1.5">
-                  {ranked(s, year).slice(0, 3).map((m, i) => (
-                    <li key={m.code} className="flex justify-between gap-2"><span className="min-w-0">{i + 1}. {m.name}</span><b className="tabular-nums text-indigo-brand">{points(scoreOf(m, year))}</b></li>
+                  {topMajors(s, year).map((m, i) => (
+                    <li key={m.key} className="flex justify-between gap-2"><span className="min-w-0">{i + 1}. {m.name}{branch(m.campus) && ` (${m.campus})`}</span><b className="tabular-nums text-indigo-brand">{points(scoreOf(m, year))}</b></li>
                   ))}
                 </ol>
               )) })}

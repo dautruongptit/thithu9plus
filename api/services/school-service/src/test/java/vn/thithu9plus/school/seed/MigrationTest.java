@@ -14,7 +14,7 @@ import java.sql.Statement;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Checks the data V6 loads. On MySQL, where one is given (TEST_MYSQL = "host:port"), the whole chain runs.
+ * Checks the data V6 and R__admission_data load. On MySQL, where one is given (TEST_MYSQL = "host:port"), the whole chain runs.
  * H2 cannot read the MySQL-only statements of V1-V5, so there the tables they leave behind are made by hand.
  */
 class MigrationTest {
@@ -47,6 +47,8 @@ class MigrationTest {
                     + "score_2025 DECIMAL(5,2), score_2026 DECIMAL(4,2), floor_score DECIMAL(4,2), quota INT, "
                     + "position INT NOT NULL DEFAULT 0, UNIQUE (school_id, code, method), "
                     + "FOREIGN KEY (school_id) REFERENCES schools (id) ON DELETE CASCADE)");
+            s.execute("CREATE TABLE retired_school_codes (code VARCHAR(50) PRIMARY KEY, "
+                    + "retired_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
         }
     }
 
@@ -60,8 +62,15 @@ class MigrationTest {
         migrateToLatest();
 
         try (Connection c = DriverManager.getConnection(URL, USER, PASSWORD); Statement s = c.createStatement()) {
-            assertEquals("6", one(s, "SELECT COUNT(*) FROM schools"));
+            // the six of V6 keep their majors; every other school comes with its published figures
+            assertEquals("6", one(s, "SELECT COUNT(DISTINCT school_id) FROM school_majors"));
+            assertEquals("0", one(s, "SELECT COUNT(*) FROM schools sc WHERE NOT EXISTS (SELECT 1 FROM school_majors m "
+                    + "WHERE m.school_id = sc.id) AND NOT EXISTS (SELECT 1 FROM admission_scores a WHERE a.school_id = sc.id)"));
+            assertFigure(s, "DMS", "7220201", "THPT", 2025, "23.75");
+            assertFigure(s, "DMS", "7220201", "VACT", 2025, "906.40");
+            assertFigure(s, "NHB", "BANK02", "THPT", 2024, "22.85");
             assertEquals("404", one(s, "SELECT COUNT(*) FROM school_majors"));
+            assertEquals("Đại học Bách khoa Hà Nội (HUST)", one(s, "SELECT name FROM schools WHERE code = 'BKA'"));
             assertEquals("0", one(s, "SELECT COUNT(*) FROM schools WHERE tuition IS NOT NULL OR rating IS NOT NULL "
                     + "OR review IS NOT NULL OR employment_rate IS NOT NULL"));
             assertScore(s, "BKA", "IT1", "THPT", "score_2026", "29.27");
@@ -80,6 +89,7 @@ class MigrationTest {
     void replacesTheSampleRows() throws SQLException {
         startAtVersion5();
         try (Connection c = DriverManager.getConnection(URL, USER, PASSWORD); Statement s = c.createStatement()) {
+            s.execute("INSERT INTO retired_school_codes (code) VALUES ('DMS')");
             s.execute("INSERT INTO schools (code, name, tuition, rating) VALUES ('BKA', 'Mẫu', '24 - 30 triệu/năm', 4.5)");
             s.execute("INSERT INTO school_majors (school_id, code, name, method, score_2025) "
                     + "SELECT id, 'KHMT', 'Ngành mẫu', 'THPT', 26.8 FROM schools WHERE code = 'BKA'");
@@ -91,8 +101,18 @@ class MigrationTest {
             assertEquals("0", one(s, "SELECT COUNT(*) FROM school_majors WHERE code = 'KHMT'"));
             assertEquals("404", one(s, "SELECT COUNT(*) FROM school_majors"));
             assertEquals("0", one(s, "SELECT COUNT(*) FROM schools WHERE tuition IS NOT NULL OR rating IS NOT NULL"));
-            assertEquals("Đại học Bách khoa Hà Nội", one(s, "SELECT name FROM schools WHERE code = 'BKA'"));
+            assertEquals("Đại học Bách khoa Hà Nội (HUST)", one(s, "SELECT name FROM schools WHERE code = 'BKA'"));
+            // a school an admin deleted does not come back
+            assertEquals("0", one(s, "SELECT COUNT(*) FROM schools WHERE code = 'DMS'"));
         }
+    }
+
+    private static void assertFigure(Statement s, String school, String major, String method, int year, String expected)
+            throws SQLException {
+        String found = one(s, "SELECT a.score FROM admission_scores a JOIN schools sc ON sc.id = a.school_id "
+                + "WHERE sc.code = '" + school + "' AND a.major_code = '" + major + "' AND a.method = '" + method
+                + "' AND a.admission_year = " + year + " AND a.audience = ''");
+        assertEquals(0, new BigDecimal(expected).compareTo(new BigDecimal(found)), school + " " + major + " " + found);
     }
 
     private static void assertScore(Statement s, String school, String major, String method, String column, String expected)

@@ -22,7 +22,7 @@ final class SchoolValidator {
     static final List<String> METHODS = List.of("THPT", "THPT40", "TSA", "TONGHOP");
 
     /** The highest score a method can give. */
-    private static int top(String method) {
+    static int top(String method) {
         return switch (method) {
             case "THPT" -> 30;
             case "THPT40" -> 40;

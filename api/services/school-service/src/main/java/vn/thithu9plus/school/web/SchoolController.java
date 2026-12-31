@@ -19,6 +19,7 @@ import vn.thithu9plus.school.dto.SchoolRequest;
 import vn.thithu9plus.school.dto.SchoolResponse;
 import vn.thithu9plus.school.service.MajorSearchService;
 import vn.thithu9plus.school.service.SchoolService;
+import vn.thithu9plus.school.dto.AdmissionsResponse;
 import vn.thithu9plus.school.dto.MajorSearchResponse;
 
 import java.util.List;
@@ -45,12 +46,12 @@ public class SchoolController {
         return schoolService.list(region, keyword);
     }
 
-    /** The benchmark table. {@code schools} limits it to those codes (the reader's saved ones). */
+    /** The benchmark lookup, school by school. {@code schools} limits it to those codes (the reader's saved ones). */
     @GetMapping("/majors")
     public MajorSearchResponse majors(MajorSearchService.Filter filter,
                                       @RequestParam(name = "sort", required = false) String sort,
                                       @RequestParam(name = "page", defaultValue = "1") int page,
-                                      @RequestParam(name = "size", defaultValue = "8") int size) {
+                                      @RequestParam(name = "size", defaultValue = "5") int size) {
         return majorSearch.search(filter, sort, page, size);
     }
 
@@ -62,6 +63,12 @@ public class SchoolController {
     @GetMapping("/code/{code}")
     public SchoolDetailResponse getByCode(@PathVariable String code) {
         return schoolService.getByCode(code);
+    }
+
+    /** Everything published for a school; {@code /code/{code}} stays the form an admin edits. */
+    @GetMapping("/code/{code}/admissions")
+    public AdmissionsResponse admissions(@PathVariable String code) {
+        return majorSearch.school(code);
     }
 
     @GetMapping("/{id}")
