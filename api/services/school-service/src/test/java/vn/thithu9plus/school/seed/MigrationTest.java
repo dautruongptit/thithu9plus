@@ -33,7 +33,9 @@ class MigrationTest {
     private static void startAtVersion5() throws SQLException {
         flyway().load().clean();
         if (MYSQL != null) {
-            flyway().target("5").load().migrate();
+            // Flyway runs a repeatable file even below a target, and R__ fills a table a later version creates:
+            // the prefix no file has leaves it for migrateToLatest()
+            flyway().target("5").repeatableSqlMigrationPrefix("none").load().migrate();
             return;
         }
         try (Connection c = DriverManager.getConnection(URL, USER, PASSWORD); Statement s = c.createStatement()) {
