@@ -1,87 +1,87 @@
 ma_truong,co_so,ma_nganh,ten_nganh,phuong_thuc,thang_diem,doi_tuong,nam,diem_chuan,to_hop,chi_tieu,diem_san,nguon_url,ghi_chu
 HVN,Trụ sở chính,HVN01,Thú y,THPT,30,,2025,20.5,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN01,Thú y,THPT,30,,2026,20.3,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN01,Thú y,THPT,30,,2026,20.3,A00;A01;B00;B08;C03;C04;D01;D07;X01;X07;X08,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN01,Thú y,HOCBA,30,,2025,23.5,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN01,Thú y,HOCBA,30,,2026,23.3,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN02,Chăn nuôi thú y - Thuỷ sản,THPT,30,,2025,17.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN02,Chăn nuôi thú y - Thuỷ sản,THPT,30,,2026,16,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN02,Chăn nuôi thú y - Thuỷ sản,THPT,30,,2026,16,A00;A01;B00;B08;C03;C04;D01;D07;X01;X07;X08,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN02,Chăn nuôi thú y - Thuỷ sản,HOCBA,30,,2025,20.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN02,Chăn nuôi thú y - Thuỷ sản,HOCBA,30,,2026,19,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN03,Nông nghiệp và cảnh quan,THPT,30,,2025,17.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN03,Nông nghiệp và cảnh quan,THPT,30,,2026,16,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN03,Nông nghiệp và cảnh quan,THPT,30,,2026,16,A00;A01;B00;B08;C03;C04;D01;D07;X01;X07;X08,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN03,Nông nghiệp và cảnh quan,HOCBA,30,,2025,20.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN03,Nông nghiệp và cảnh quan,HOCBA,30,,2026,19,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN04,Công nghệ kỹ thuật ô tô và Cơ điện tử,THPT,30,,2025,21.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN04,Công nghệ kỹ thuật ô tô và Cơ điện tử,THPT,30,,2026,20.3,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN04,Công nghệ kỹ thuật ô tô và Cơ điện tử,THPT,30,,2026,20.3,A00;A01;A03;B08;C01;C02;C03;D01;X02;X07;X08,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN04,Công nghệ kỹ thuật ô tô và Cơ điện tử,HOCBA,30,,2025,24.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN04,Công nghệ kỹ thuật ô tô và Cơ điện tử,HOCBA,30,,2026,23.3,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN05,Kỹ thuật cơ khí,THPT,30,,2025,21.5,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN05,Kỹ thuật cơ khí,THPT,30,,2026,21.5,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN05,Kỹ thuật cơ khí,THPT,30,,2026,21.5,A00;A01;A03;B08;C01;C02;C03;D01;X02;X07;X08,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN05,Kỹ thuật cơ khí,HOCBA,30,,2025,24.5,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN05,Kỹ thuật cơ khí,HOCBA,30,,2026,24.5,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN06,"Kỹ thuật điện, Điện tử và Tự động hoá",THPT,30,,2025,22.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN06,"Kỹ thuật điện, Điện tử và Tự động hoá",THPT,30,,2026,22,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN06,"Kỹ thuật điện, Điện tử và Tự động hoá",THPT,30,,2026,22,A00;A01;A03;B08;C01;C02;C03;D01;X02;X07;X08,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN06,"Kỹ thuật điện, Điện tử và Tự động hoá",HOCBA,30,,2025,25.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN06,"Kỹ thuật điện, Điện tử và Tự động hoá",HOCBA,30,,2026,25,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN07,Logistics và Quản lý chuỗi cung ứng,THPT,30,,2025,21.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN07,Logistics và Quản lý chuỗi cung ứng,THPT,30,,2026,21,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN07,Logistics và Quản lý chuỗi cung ứng,THPT,30,,2026,21,A00;A01;A07;B08;C02;C03;C04;D01;X01;X03;X04,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN07,Logistics và Quản lý chuỗi cung ứng,HOCBA,30,,2025,24.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN07,Logistics và Quản lý chuỗi cung ứng,HOCBA,30,,2026,24,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN08,"Kế toán, Quản trị kinh doanh và Thương mại",THPT,30,,2025,17.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN08,"Kế toán, Quản trị kinh doanh và Thương mại",THPT,30,,2026,17,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN08,"Kế toán, Quản trị kinh doanh và Thương mại",THPT,30,,2026,17,A00;A01;A07;B08;C02;C03;C04;D01;X01;X03;X04,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN08,"Kế toán, Quản trị kinh doanh và Thương mại",HOCBA,30,,2025,20.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN08,"Kế toán, Quản trị kinh doanh và Thương mại",HOCBA,30,,2026,20,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN09,Công nghệ sinh học và Công nghệ dược liệu,THPT,30,,2025,20.5,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN09,Công nghệ sinh học và Công nghệ dược liệu,THPT,30,,2026,19,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN09,Công nghệ sinh học và Công nghệ dược liệu,THPT,30,,2026,19,A00;A01;B00;B01;B03;B08;C02;D01;D07;X07;X08,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN09,Công nghệ sinh học và Công nghệ dược liệu,HOCBA,30,,2025,23.5,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN09,Công nghệ sinh học và Công nghệ dược liệu,HOCBA,30,,2026,22,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN10,Công nghệ thực phẩm và Chế biến,THPT,30,,2025,21.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN10,Công nghệ thực phẩm và Chế biến,THPT,30,,2026,20.3,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN10,Công nghệ thực phẩm và Chế biến,THPT,30,,2026,20.3,A00;A01;B00;B01;B03;B08;C02;D01;D07;X07;X08,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN10,Công nghệ thực phẩm và Chế biến,HOCBA,30,,2025,24.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN10,Công nghệ thực phẩm và Chế biến,HOCBA,30,,2026,23.3,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN11,Kinh tế và Quản lý,THPT,30,,2025,17.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN11,Kinh tế và Quản lý,THPT,30,,2026,16.5,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN11,Kinh tế và Quản lý,THPT,30,,2026,16.5,A00;A01;A07;B08;C02;C03;C04;D01;X01;X03;X04,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN11,Kinh tế và Quản lý,HOCBA,30,,2025,20.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN11,Kinh tế và Quản lý,HOCBA,30,,2026,19.5,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN12,Xã hội học,THPT,30,,2025,22.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN12,Xã hội học,THPT,30,,2026,16,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN12,Xã hội học,THPT,30,,2026,16,A01;C00;C03;C04;D01;D14;D15;X03;X04;X70;X74,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN12,Xã hội học,HOCBA,30,,2025,25.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN12,Xã hội học,HOCBA,30,,2026,19,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN13,Luật,THPT,30,,2025,23.3,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,"Kèm điều kiện môn Ngữ văn từ 6,0 điểm"
-HVN,Trụ sở chính,HVN13,Luật,THPT,30,,2026,20,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Điểm không chênh lệch giữa các tổ hợp; môn Toán, Ngữ văn theo tổ hợp đạt tối thiểu 6 điểm; có điều kiện phụ về điểm thi tốt nghiệp, xem thông báo"
+HVN,Trụ sở chính,HVN13,Luật,THPT,30,,2026,20,A01;C00;C03;C04;D01;D14;D15;X03;X04;X70;X74,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Điểm không chênh lệch giữa các tổ hợp; môn Toán, Ngữ văn theo tổ hợp đạt tối thiểu 6 điểm; có điều kiện phụ về điểm thi tốt nghiệp, xem thông báo"
 HVN,Trụ sở chính,HVN13,Luật,HOCBA,30,,2025,26.3,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,"Kèm điều kiện môn Ngữ văn từ 6,0 điểm"
 HVN,Trụ sở chính,HVN13,Luật,HOCBA,30,,2026,23,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Điểm không chênh lệch giữa các tổ hợp; môn Toán, Ngữ văn theo tổ hợp đạt tối thiểu 6 điểm; có điều kiện phụ về điểm thi tốt nghiệp, xem thông báo"
 HVN,Trụ sở chính,HVN14,Công nghệ thông tin và Kỹ thuật số,THPT,30,,2025,19.6,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN14,Công nghệ thông tin và Kỹ thuật số,THPT,30,,2026,17,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN14,Công nghệ thông tin và Kỹ thuật số,THPT,30,,2026,17,A00;A01;A03;B08;C01;C02;C03;D01;X02;X07;X08,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN14,Công nghệ thông tin và Kỹ thuật số,HOCBA,30,,2025,22.6,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN14,Công nghệ thông tin và Kỹ thuật số,HOCBA,30,,2026,20,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN15,"Quản lý đất đai, Bất động sản và Môi trường",THPT,30,,2025,18.3,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN15,"Quản lý đất đai, Bất động sản và Môi trường",THPT,30,,2026,16,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN15,"Quản lý đất đai, Bất động sản và Môi trường",THPT,30,,2026,16,A00;A01;B00;B08;C01;C02;C03;C04;D01;X03;X04,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN15,"Quản lý đất đai, Bất động sản và Môi trường",HOCBA,30,,2025,21.3,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN15,"Quản lý đất đai, Bất động sản và Môi trường",HOCBA,30,,2026,19,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN16,Khoa học môi trường,THPT,30,,2025,21.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN16,Khoa học môi trường,THPT,30,,2026,16,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN16,Khoa học môi trường,THPT,30,,2026,16,A00;A01;B00;B08;C01;C02;C03;C04;D01;X03;X04,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN16,Khoa học môi trường,HOCBA,30,,2025,24.0,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN16,Khoa học môi trường,HOCBA,30,,2026,19,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN17,Ngôn ngữ Anh,THPT,30,,2025,21.2,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
-HVN,Trụ sở chính,HVN17,Ngôn ngữ Anh,THPT,30,,2026,17,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN17,Ngôn ngữ Anh,THPT,30,,2026,17,A01;D01;D09;D10;D11;D14;D15;X25;X27;X28;X78,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN17,Ngôn ngữ Anh,HOCBA,30,,2025,24.2,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,
 HVN,Trụ sở chính,HVN17,Ngôn ngữ Anh,HOCBA,30,,2026,20,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
-HVN,Trụ sở chính,HVN18,Ngôn ngữ Trung Quốc,THPT,30,,2026,22.6,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN18,Ngôn ngữ Trung Quốc,THPT,30,,2026,22.6,D01;D04;D11;D12;D13;D14;D15;D45;D55;D65,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN18,Ngôn ngữ Trung Quốc,HOCBA,30,,2026,25.6,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN19,Sư phạm công nghệ,THPT,30,,2025,24.1,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,Mã tuyển sinh năm 2025: HVN18
-HVN,Trụ sở chính,HVN19,Sư phạm công nghệ,THPT,30,,2026,24.41,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Điểm không chênh lệch giữa các tổ hợp; có điều kiện phụ về điểm thi tốt nghiệp, xem thông báo"
+HVN,Trụ sở chính,HVN19,Sư phạm công nghệ,THPT,30,,2026,24.41,A00;A01;B00;B08;C01;C02;C03;D01;X03;X04;X07;X08,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Điểm không chênh lệch giữa các tổ hợp; có điều kiện phụ về điểm thi tốt nghiệp, xem thông báo"
 HVN,Trụ sở chính,HVN19,Sư phạm công nghệ,HOCBA,30,,2025,27.1,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,"Mã tuyển sinh năm 2025: HVN18; Kèm điều kiện học lực lớp 12 từ giỏi hoặc điểm xét tốt nghiệp THPT từ 8,0"
 HVN,Trụ sở chính,HVN19,Sư phạm công nghệ,HOCBA,30,,2026,27.41,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Điểm không chênh lệch giữa các tổ hợp; có điều kiện phụ về điểm thi tốt nghiệp, xem thông báo"
 HVN,Trụ sở chính,HVN20,Du lịch,THPT,30,,2025,23.3,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,Mã tuyển sinh năm 2025: HVN19
-HVN,Trụ sở chính,HVN20,Du lịch,THPT,30,,2026,21.3,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN20,Du lịch,THPT,30,,2026,21.3,A00;A01;A07;B08;C02;C03;C04;D01;X01;X03;X04,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN20,Du lịch,HOCBA,30,,2025,26.3,,,,https://vnua.edu.vn/tin-tuc-su-kien/dao-tao/diem-chuan-hoc-vien-nong-nghiep-viet-nam-cao-nhat-27-1-diem-57668,Mã tuyển sinh năm 2025: HVN19
 HVN,Trụ sở chính,HVN20,Du lịch,HOCBA,30,,2026,24.3,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
-HVN,Trụ sở chính,HVN21,Quản lý và phát triển du lịch,THPT,30,,2026,17,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN21,Quản lý và phát triển du lịch,THPT,30,,2026,17,A00;A01;A07;B08;C02;C03;C04;D01;X01;X03;X04,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN21,Quản lý và phát triển du lịch,HOCBA,30,,2026,20,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
-HVN,Trụ sở chính,HVN22,Quy hoạch vùng và Đô thị,THPT,30,,2026,16,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN22,Quy hoạch vùng và Đô thị,THPT,30,,2026,16,A00;A01;B00;B08;C01;C02;C03;C04;D01;X03;X04,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN22,Quy hoạch vùng và Đô thị,HOCBA,30,,2026,19,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
-HVN,Trụ sở chính,HVN23,Di sản học,THPT,30,,2026,18,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
+HVN,Trụ sở chính,HVN23,Di sản học,THPT,30,,2026,18,A01;C00;C03;C04;D01;D14;D15;X03;X04;X70;X74,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN23,Di sản học,HOCBA,30,,2026,21,,,,https://nxb.vnua.edu.vn/diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,Điểm không chênh lệch giữa các tổ hợp
 HVN,Trụ sở chính,HVN01,Thú y,THPT,30,,2024,19.00,,,,https://vnexpress.net/diem-chuan-hoc-vien-nong-nghiep-viet-nam-tu-16-5-den-25-25-4782541.html,"Nguồn báo chí: VnExpress đăng ảnh bảng điểm của trường, không phải trang của trường"
 HVN,Trụ sở chính,HVN02,Chăn nuôi thú y - Thuỷ sản,THPT,30,,2024,17.00,,,,https://vnexpress.net/diem-chuan-hoc-vien-nong-nghiep-viet-nam-tu-16-5-den-25-25-4782541.html,"Nguồn báo chí: VnExpress đăng ảnh bảng điểm của trường, không phải trang của trường"

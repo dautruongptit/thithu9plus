@@ -1,6 +1,6 @@
 ma_truong,co_so,ma_nganh,ten_nganh,phuong_thuc,thang_diem,doi_tuong,nam,diem_chuan,to_hop,chi_tieu,diem_san,nguon_url,ghi_chu
 DCT,Trụ sở chính,7220201,Ngôn ngữ Anh,THPT,30,,2025,23.75,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7220201,Ngôn ngữ Anh,THPT,30,,2026,22.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7220201,Ngôn ngữ Anh,THPT,30,,2026,22.5,D01;A01;D09;D14,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7220201,Ngôn ngữ Anh,HOCBA,30,,2025,25.6,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7220201,Ngôn ngữ Anh,HOCBA,30,,2026,25.25,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7220201,Ngôn ngữ Anh,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,25.35,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -8,7 +8,7 @@ DCT,Trụ sở chính,7220201,Ngôn ngữ Anh,KHAC,30,Thi ĐGNL chuyên biệt �
 DCT,Trụ sở chính,7220201,Ngôn ngữ Anh,VACT,1200,,2025,764,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7220201,Ngôn ngữ Anh,VACT,1200,,2026,800,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,THPT,30,,2025,24,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,THPT,30,,2026,22.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,THPT,30,,2026,22.5,D01;A01;D09;D14,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,HOCBA,30,,2025,25.9,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,HOCBA,30,,2026,25.25,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,25.65,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -16,7 +16,7 @@ DCT,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,KHAC,30,Thi ĐGNL chuyên
 DCT,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,VACT,1200,,2025,776,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,VACT,1200,,2026,800,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340101,Quản trị kinh doanh,THPT,30,,2025,23,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7340101,Quản trị kinh doanh,THPT,30,,2026,20.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7340101,Quản trị kinh doanh,THPT,30,,2026,20.5,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340101,Quản trị kinh doanh,HOCBA,30,,2025,24.8,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7340101,Quản trị kinh doanh,HOCBA,30,,2026,23.75,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7340101,Quản trị kinh doanh,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,24.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -24,7 +24,7 @@ DCT,Trụ sở chính,7340101,Quản trị kinh doanh,KHAC,30,Thi ĐGNL chuyên 
 DCT,Trụ sở chính,7340101,Quản trị kinh doanh,VACT,1200,,2025,732,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7340101,Quản trị kinh doanh,VACT,1200,,2026,725,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340115,Marketing,THPT,30,,2025,24.25,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7340115,Marketing,THPT,30,,2026,21.75,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7340115,Marketing,THPT,30,,2026,21.75,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340115,Marketing,HOCBA,30,,2025,26.2,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7340115,Marketing,HOCBA,30,,2026,24.69,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7340115,Marketing,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,25.95,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -32,7 +32,7 @@ DCT,Trụ sở chính,7340115,Marketing,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư
 DCT,Trụ sở chính,7340115,Marketing,VACT,1200,,2025,788,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7340115,Marketing,VACT,1200,,2026,762.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340120,Kinh doanh quốc tế,THPT,30,,2025,23.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7340120,Kinh doanh quốc tế,THPT,30,,2026,21.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7340120,Kinh doanh quốc tế,THPT,30,,2026,21.5,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340120,Kinh doanh quốc tế,HOCBA,30,,2025,25.3,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7340120,Kinh doanh quốc tế,HOCBA,30,,2026,24.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7340120,Kinh doanh quốc tế,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,25.05,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -40,7 +40,7 @@ DCT,Trụ sở chính,7340120,Kinh doanh quốc tế,KHAC,30,Thi ĐGNL chuyên b
 DCT,Trụ sở chính,7340120,Kinh doanh quốc tế,VACT,1200,,2025,752,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7340120,Kinh doanh quốc tế,VACT,1200,,2026,750,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340122,Thương mại điện tử,THPT,30,,2025,23.75,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7340122,Thương mại điện tử,THPT,30,,2026,21.75,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7340122,Thương mại điện tử,THPT,30,,2026,21.75,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340122,Thương mại điện tử,HOCBA,30,,2025,25.6,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7340122,Thương mại điện tử,HOCBA,30,,2026,24.69,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7340122,Thương mại điện tử,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,25.35,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -48,7 +48,7 @@ DCT,Trụ sở chính,7340122,Thương mại điện tử,KHAC,30,Thi ĐGNL chuy
 DCT,Trụ sở chính,7340122,Thương mại điện tử,VACT,1200,,2025,764,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7340122,Thương mại điện tử,VACT,1200,,2026,762.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340123,Kinh doanh thời trang và dệt may,THPT,30,,2025,18.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7340123,Kinh doanh thời trang và dệt may,THPT,30,,2026,18,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7340123,Kinh doanh thời trang và dệt may,THPT,30,,2026,18,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340123,Kinh doanh thời trang và dệt may,HOCBA,30,,2025,20.83,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7340123,Kinh doanh thời trang và dệt may,HOCBA,30,,2026,21.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7340123,Kinh doanh thời trang và dệt may,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,20.63,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -56,7 +56,7 @@ DCT,Trụ sở chính,7340123,Kinh doanh thời trang và dệt may,KHAC,30,Thi 
 DCT,Trụ sở chính,7340123,Kinh doanh thời trang và dệt may,VACT,1200,,2025,617,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7340123,Kinh doanh thời trang và dệt may,VACT,1200,,2026,650,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340129,Quản trị kinh doanh thực phẩm,THPT,30,,2025,20.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7340129,Quản trị kinh doanh thực phẩm,THPT,30,,2026,19,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7340129,Quản trị kinh doanh thực phẩm,THPT,30,,2026,19,D01;B00;C02;D07,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340129,Quản trị kinh doanh thực phẩm,HOCBA,30,,2025,22.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7340129,Quản trị kinh doanh thực phẩm,HOCBA,30,,2026,22.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7340129,Quản trị kinh doanh thực phẩm,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,22.06,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -64,7 +64,7 @@ DCT,Trụ sở chính,7340129,Quản trị kinh doanh thực phẩm,KHAC,30,Thi 
 DCT,Trụ sở chính,7340129,Quản trị kinh doanh thực phẩm,VACT,1200,,2025,650,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7340129,Quản trị kinh doanh thực phẩm,VACT,1200,,2026,683.33,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340201,Tài chính ngân hàng,THPT,30,,2025,23.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7340201,Tài chính ngân hàng,THPT,30,,2026,21,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7340201,Tài chính ngân hàng,THPT,30,,2026,21,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340201,Tài chính ngân hàng,HOCBA,30,,2025,25.3,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7340201,Tài chính ngân hàng,HOCBA,30,,2026,24.13,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7340201,Tài chính ngân hàng,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,25.05,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -72,7 +72,7 @@ DCT,Trụ sở chính,7340201,Tài chính ngân hàng,KHAC,30,Thi ĐGNL chuyên 
 DCT,Trụ sở chính,7340201,Tài chính ngân hàng,VACT,1200,,2025,752,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7340201,Tài chính ngân hàng,VACT,1200,,2026,737.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340205,Công nghệ tài chính,THPT,30,,2025,22.25,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7340205,Công nghệ tài chính,THPT,30,,2026,19.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7340205,Công nghệ tài chính,THPT,30,,2026,19.5,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340205,Công nghệ tài chính,HOCBA,30,,2025,24.2,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7340205,Công nghệ tài chính,HOCBA,30,,2026,23,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7340205,Công nghệ tài chính,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,23.75,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -80,7 +80,7 @@ DCT,Trụ sở chính,7340205,Công nghệ tài chính,KHAC,30,Thi ĐGNL chuyên
 DCT,Trụ sở chính,7340205,Công nghệ tài chính,VACT,1200,,2025,708,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7340205,Công nghệ tài chính,VACT,1200,,2026,700,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340301,Kế toán,THPT,30,,2025,22.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7340301,Kế toán,THPT,30,,2026,21,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7340301,Kế toán,THPT,30,,2026,21,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7340301,Kế toán,HOCBA,30,,2025,24.4,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7340301,Kế toán,HOCBA,30,,2026,24.13,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7340301,Kế toán,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,24,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -88,7 +88,7 @@ DCT,Trụ sở chính,7340301,Kế toán,KHAC,30,Thi ĐGNL chuyên biệt ĐH S�
 DCT,Trụ sở chính,7340301,Kế toán,VACT,1200,,2025,716,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7340301,Kế toán,VACT,1200,,2026,737.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7380101,Luật,THPT,30,,2025,24.25,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7380101,Luật,THPT,30,,2026,21.25,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7380101,Luật,THPT,30,,2026,21.25,D01;C03;X01;C00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7380101,Luật,HOCBA,30,,2025,26.2,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7380101,Luật,HOCBA,30,,2026,24.31,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7380101,Luật,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,25.95,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -96,7 +96,7 @@ DCT,Trụ sở chính,7380101,Luật,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư ph
 DCT,Trụ sở chính,7380101,Luật,VACT,1200,,2025,788,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7380101,Luật,VACT,1200,,2026,743.75,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7380107,Luật kinh tế,THPT,30,,2025,24,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7380107,Luật kinh tế,THPT,30,,2026,21.75,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7380107,Luật kinh tế,THPT,30,,2026,21.75,D01;C03;X01;C00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7380107,Luật kinh tế,HOCBA,30,,2025,25.9,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7380107,Luật kinh tế,HOCBA,30,,2026,24.69,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7380107,Luật kinh tế,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,25.65,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -104,7 +104,7 @@ DCT,Trụ sở chính,7380107,Luật kinh tế,KHAC,30,Thi ĐGNL chuyên biệt 
 DCT,Trụ sở chính,7380107,Luật kinh tế,VACT,1200,,2025,776,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7380107,Luật kinh tế,VACT,1200,,2026,762.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7420201,Công nghệ sinh học,THPT,30,,2025,18.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7420201,Công nghệ sinh học,THPT,30,,2026,19.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7420201,Công nghệ sinh học,THPT,30,,2026,19.5,B00;B08;A00;D07,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7420201,Công nghệ sinh học,HOCBA,30,,2025,20.83,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7420201,Công nghệ sinh học,HOCBA,30,,2026,23,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7420201,Công nghệ sinh học,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,20.63,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -112,19 +112,19 @@ DCT,Trụ sở chính,7420201,Công nghệ sinh học,KHAC,30,Thi ĐGNL chuyên 
 DCT,Trụ sở chính,7420201,Công nghệ sinh học,VACT,1200,,2025,617,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7420201,Công nghệ sinh học,VACT,1200,,2026,700,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7460108,Khoa học dữ liệu,THPT,30,,2025,22,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7460108,Khoa học dữ liệu,THPT,30,,2026,19,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7460108,Khoa học dữ liệu,THPT,30,,2026,19,D01;A00;C01;X26,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7460108,Khoa học dữ liệu,HOCBA,30,,2025,24,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7460108,Khoa học dữ liệu,HOCBA,30,,2026,22.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7460108,Khoa học dữ liệu,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,23.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
 DCT,Trụ sở chính,7460108,Khoa học dữ liệu,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2026,21.92,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
 DCT,Trụ sở chính,7460108,Khoa học dữ liệu,VACT,1200,,2025,700,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7460108,Khoa học dữ liệu,VACT,1200,,2026,683.33,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
-DCT,Trụ sở chính,7480107,Trí tuệ nhân tạo,THPT,30,,2026,20.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7480107,Trí tuệ nhân tạo,THPT,30,,2026,20.5,D01;A00;C01;X26,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7480107,Trí tuệ nhân tạo,HOCBA,30,,2026,23.75,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7480107,Trí tuệ nhân tạo,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2026,23,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
 DCT,Trụ sở chính,7480107,Trí tuệ nhân tạo,VACT,1200,,2026,725,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7480201,Công nghệ thông tin,THPT,30,,2025,23.25,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7480201,Công nghệ thông tin,THPT,30,,2026,20,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7480201,Công nghệ thông tin,THPT,30,,2026,20,D01;A00;C01;X26,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7480201,Công nghệ thông tin,HOCBA,30,,2025,25,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7480201,Công nghệ thông tin,HOCBA,30,,2026,23.38,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7480201,Công nghệ thông tin,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,24.75,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -132,7 +132,7 @@ DCT,Trụ sở chính,7480201,Công nghệ thông tin,KHAC,30,Thi ĐGNL chuyên 
 DCT,Trụ sở chính,7480201,Công nghệ thông tin,VACT,1200,,2025,740,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7480201,Công nghệ thông tin,VACT,1200,,2026,712.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7480202,An toàn thông tin,THPT,30,,2025,22,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7480202,An toàn thông tin,THPT,30,,2026,19.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7480202,An toàn thông tin,THPT,30,,2026,19.5,D01;A00;C01;X26,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7480202,An toàn thông tin,HOCBA,30,,2025,24,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7480202,An toàn thông tin,HOCBA,30,,2026,23,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7480202,An toàn thông tin,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,23.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -140,7 +140,7 @@ DCT,Trụ sở chính,7480202,An toàn thông tin,KHAC,30,Thi ĐGNL chuyên bi�
 DCT,Trụ sở chính,7480202,An toàn thông tin,VACT,1200,,2025,700,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7480202,An toàn thông tin,VACT,1200,,2026,700,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510202,Công nghệ chế tạo máy,THPT,30,,2025,21.25,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7510202,Công nghệ chế tạo máy,THPT,30,,2026,20.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7510202,Công nghệ chế tạo máy,THPT,30,,2026,20.5,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510202,Công nghệ chế tạo máy,HOCBA,30,,2025,23.25,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7510202,Công nghệ chế tạo máy,HOCBA,30,,2026,23.75,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7510202,Công nghệ chế tạo máy,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,22.75,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -148,7 +148,7 @@ DCT,Trụ sở chính,7510202,Công nghệ chế tạo máy,KHAC,30,Thi ĐGNL ch
 DCT,Trụ sở chính,7510202,Công nghệ chế tạo máy,VACT,1200,,2025,670,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7510202,Công nghệ chế tạo máy,VACT,1200,,2026,725,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510203,Công nghệ kỹ thuật cơ - điện tử,THPT,30,,2025,22,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7510203,Công nghệ kỹ thuật cơ - điện tử,THPT,30,,2026,22,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7510203,Công nghệ kỹ thuật cơ - điện tử,THPT,30,,2026,22,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510203,Công nghệ kỹ thuật cơ - điện tử,HOCBA,30,,2025,24,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7510203,Công nghệ kỹ thuật cơ - điện tử,HOCBA,30,,2026,24.88,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7510203,Công nghệ kỹ thuật cơ - điện tử,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,23.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -156,7 +156,7 @@ DCT,Trụ sở chính,7510203,Công nghệ kỹ thuật cơ - điện tử,KHAC,
 DCT,Trụ sở chính,7510203,Công nghệ kỹ thuật cơ - điện tử,VACT,1200,,2025,700,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7510203,Công nghệ kỹ thuật cơ - điện tử,VACT,1200,,2026,775,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510301,"Công nghệ kỹ thuật điện, điện tử",THPT,30,,2025,21.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7510301,"Công nghệ kỹ thuật điện, điện tử",THPT,30,,2026,22,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7510301,"Công nghệ kỹ thuật điện, điện tử",THPT,30,,2026,22,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510301,"Công nghệ kỹ thuật điện, điện tử",HOCBA,30,,2025,23.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7510301,"Công nghệ kỹ thuật điện, điện tử",HOCBA,30,,2026,24.88,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7510301,"Công nghệ kỹ thuật điện, điện tử",KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,23,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -164,7 +164,7 @@ DCT,Trụ sở chính,7510301,"Công nghệ kỹ thuật điện, điện tử",
 DCT,Trụ sở chính,7510301,"Công nghệ kỹ thuật điện, điện tử",VACT,1200,,2025,680,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7510301,"Công nghệ kỹ thuật điện, điện tử",VACT,1200,,2026,775,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510303,Công nghệ kỹ thuật điều khiển và tự động hóa,THPT,30,,2025,22.25,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7510303,Công nghệ kỹ thuật điều khiển và tự động hóa,THPT,30,,2026,23,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7510303,Công nghệ kỹ thuật điều khiển và tự động hóa,THPT,30,,2026,23,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510303,Công nghệ kỹ thuật điều khiển và tự động hóa,HOCBA,30,,2025,24.2,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7510303,Công nghệ kỹ thuật điều khiển và tự động hóa,HOCBA,30,,2026,25.63,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7510303,Công nghệ kỹ thuật điều khiển và tự động hóa,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,23.75,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -172,7 +172,7 @@ DCT,Trụ sở chính,7510303,Công nghệ kỹ thuật điều khiển và tự
 DCT,Trụ sở chính,7510303,Công nghệ kỹ thuật điều khiển và tự động hóa,VACT,1200,,2025,708,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7510303,Công nghệ kỹ thuật điều khiển và tự động hóa,VACT,1200,,2026,825,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510401,Công nghệ kỹ thuật hóa học,THPT,30,,2025,18,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7510401,Công nghệ kỹ thuật hóa học,THPT,30,,2026,20.25,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7510401,Công nghệ kỹ thuật hóa học,THPT,30,,2026,20.25,B00;B08;A00;D07,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510401,Công nghệ kỹ thuật hóa học,HOCBA,30,,2025,20.67,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7510401,Công nghệ kỹ thuật hóa học,HOCBA,30,,2026,23.56,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7510401,Công nghệ kỹ thuật hóa học,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,20.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -180,7 +180,7 @@ DCT,Trụ sở chính,7510401,Công nghệ kỹ thuật hóa học,KHAC,30,Thi �
 DCT,Trụ sở chính,7510401,Công nghệ kỹ thuật hóa học,VACT,1200,,2025,613,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7510401,Công nghệ kỹ thuật hóa học,VACT,1200,,2026,718.75,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510402,Công nghệ vật liệu,THPT,30,,2025,17,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7510402,Công nghệ vật liệu,THPT,30,,2026,19,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7510402,Công nghệ vật liệu,THPT,30,,2026,19,B00;B08;A00;D07,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510402,Công nghệ vật liệu,HOCBA,30,,2025,20.33,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7510402,Công nghệ vật liệu,HOCBA,30,,2026,22.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7510402,Công nghệ vật liệu,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,20.25,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -188,19 +188,19 @@ DCT,Trụ sở chính,7510402,Công nghệ vật liệu,KHAC,30,Thi ĐGNL chuyê
 DCT,Trụ sở chính,7510402,Công nghệ vật liệu,VACT,1200,,2025,607,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7510402,Công nghệ vật liệu,VACT,1200,,2026,683.33,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510406,Công nghệ kỹ thuật môi trường,THPT,30,,2025,17,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7510406,Công nghệ kỹ thuật môi trường,THPT,30,,2026,18.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7510406,Công nghệ kỹ thuật môi trường,THPT,30,,2026,18.5,B00;A01;A00;D07,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510406,Công nghệ kỹ thuật môi trường,HOCBA,30,,2025,20.33,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7510406,Công nghệ kỹ thuật môi trường,HOCBA,30,,2026,22,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7510406,Công nghệ kỹ thuật môi trường,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,20.25,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
 DCT,Trụ sở chính,7510406,Công nghệ kỹ thuật môi trường,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2026,21.33,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
 DCT,Trụ sở chính,7510406,Công nghệ kỹ thuật môi trường,VACT,1200,,2025,607,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7510406,Công nghệ kỹ thuật môi trường,VACT,1200,,2026,666.67,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
-DCT,Trụ sở chính,7510601,Quản lý công nghiệp,THPT,30,,2026,20.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7510601,Quản lý công nghiệp,THPT,30,,2026,20.5,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510601,Quản lý công nghiệp,HOCBA,30,,2026,23.75,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7510601,Quản lý công nghiệp,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2026,23,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
 DCT,Trụ sở chính,7510601,Quản lý công nghiệp,VACT,1200,,2026,725,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510605,Logistics và quản lý chuỗi cung ứng,THPT,30,,2025,24.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7510605,Logistics và quản lý chuỗi cung ứng,THPT,30,,2026,22.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7510605,Logistics và quản lý chuỗi cung ứng,THPT,30,,2026,22.5,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7510605,Logistics và quản lý chuỗi cung ứng,HOCBA,30,,2025,26.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7510605,Logistics và quản lý chuỗi cung ứng,HOCBA,30,,2026,25.25,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7510605,Logistics và quản lý chuỗi cung ứng,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,26.25,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -208,7 +208,7 @@ DCT,Trụ sở chính,7510605,Logistics và quản lý chuỗi cung ứng,KHAC,3
 DCT,Trụ sở chính,7510605,Logistics và quản lý chuỗi cung ứng,VACT,1200,,2025,800,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7510605,Logistics và quản lý chuỗi cung ứng,VACT,1200,,2026,800,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7520115,Kỹ thuật nhiệt,THPT,30,,2025,20,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7520115,Kỹ thuật nhiệt,THPT,30,,2026,21.25,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7520115,Kỹ thuật nhiệt,THPT,30,,2026,21.25,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7520115,Kỹ thuật nhiệt,HOCBA,30,,2025,22,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7520115,Kỹ thuật nhiệt,HOCBA,30,,2026,24.31,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7520115,Kỹ thuật nhiệt,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,21.63,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -216,7 +216,7 @@ DCT,Trụ sở chính,7520115,Kỹ thuật nhiệt,KHAC,30,Thi ĐGNL chuyên bi�
 DCT,Trụ sở chính,7520115,Kỹ thuật nhiệt,VACT,1200,,2025,640,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7520115,Kỹ thuật nhiệt,VACT,1200,,2026,743.75,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7540101,Công nghệ thực phẩm,THPT,30,,2025,23,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7540101,Công nghệ thực phẩm,THPT,30,,2026,22,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7540101,Công nghệ thực phẩm,THPT,30,,2026,22,B00;B08;A00;D07,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7540101,Công nghệ thực phẩm,HOCBA,30,,2025,24.8,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7540101,Công nghệ thực phẩm,HOCBA,30,,2026,24.88,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7540101,Công nghệ thực phẩm,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,24.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -224,7 +224,7 @@ DCT,Trụ sở chính,7540101,Công nghệ thực phẩm,KHAC,30,Thi ĐGNL chuy�
 DCT,Trụ sở chính,7540101,Công nghệ thực phẩm,VACT,1200,,2025,732,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7540101,Công nghệ thực phẩm,VACT,1200,,2026,775,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7540105,Công nghệ chế biến thủy sản,THPT,30,,2025,17,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7540105,Công nghệ chế biến thủy sản,THPT,30,,2026,16,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7540105,Công nghệ chế biến thủy sản,THPT,30,,2026,16,B00;B08;A00;D07,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7540105,Công nghệ chế biến thủy sản,HOCBA,30,,2025,20.33,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7540105,Công nghệ chế biến thủy sản,HOCBA,30,,2026,20,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7540105,Công nghệ chế biến thủy sản,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,20.25,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -232,7 +232,7 @@ DCT,Trụ sở chính,7540105,Công nghệ chế biến thủy sản,KHAC,30,Thi
 DCT,Trụ sở chính,7540105,Công nghệ chế biến thủy sản,VACT,1200,,2025,607,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7540105,Công nghệ chế biến thủy sản,VACT,1200,,2026,600,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7540106,Đảm bảo chất lượng và an toàn thực phẩm,THPT,30,,2025,18,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7540106,Đảm bảo chất lượng và an toàn thực phẩm,THPT,30,,2026,18,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7540106,Đảm bảo chất lượng và an toàn thực phẩm,THPT,30,,2026,18,B00;B08;A00;D07,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7540106,Đảm bảo chất lượng và an toàn thực phẩm,HOCBA,30,,2025,20.67,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7540106,Đảm bảo chất lượng và an toàn thực phẩm,HOCBA,30,,2026,21.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7540106,Đảm bảo chất lượng và an toàn thực phẩm,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,20.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -240,7 +240,7 @@ DCT,Trụ sở chính,7540106,Đảm bảo chất lượng và an toàn thực p
 DCT,Trụ sở chính,7540106,Đảm bảo chất lượng và an toàn thực phẩm,VACT,1200,,2025,613,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7540106,Đảm bảo chất lượng và an toàn thực phẩm,VACT,1200,,2026,650,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7540204,"Công nghệ dệt, may",THPT,30,,2025,17,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7540204,"Công nghệ dệt, may",THPT,30,,2026,18,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7540204,"Công nghệ dệt, may",THPT,30,,2026,18,D01;A01;C01;A00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7540204,"Công nghệ dệt, may",HOCBA,30,,2025,20.33,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7540204,"Công nghệ dệt, may",HOCBA,30,,2026,21.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7540204,"Công nghệ dệt, may",KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,20.25,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -248,7 +248,7 @@ DCT,Trụ sở chính,7540204,"Công nghệ dệt, may",KHAC,30,Thi ĐGNL chuyê
 DCT,Trụ sở chính,7540204,"Công nghệ dệt, may",VACT,1200,,2025,607,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7540204,"Công nghệ dệt, may",VACT,1200,,2026,650,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7810101,Du lịch,THPT,30,,2025,24,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7810101,Du lịch,THPT,30,,2026,21.75,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7810101,Du lịch,THPT,30,,2026,21.75,D01;C03;D15;C00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7810101,Du lịch,HOCBA,30,,2025,25.9,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7810101,Du lịch,HOCBA,30,,2026,24.69,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7810101,Du lịch,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,25.65,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -256,7 +256,7 @@ DCT,Trụ sở chính,7810101,Du lịch,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư
 DCT,Trụ sở chính,7810101,Du lịch,VACT,1200,,2025,776,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7810101,Du lịch,VACT,1200,,2026,762.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7810103,Quản trị dịch vụ du lịch và lữ hành,THPT,30,,2025,24,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7810103,Quản trị dịch vụ du lịch và lữ hành,THPT,30,,2026,21.75,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7810103,Quản trị dịch vụ du lịch và lữ hành,THPT,30,,2026,21.75,D01;C03;D15;C00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7810103,Quản trị dịch vụ du lịch và lữ hành,HOCBA,30,,2025,25.9,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7810103,Quản trị dịch vụ du lịch và lữ hành,HOCBA,30,,2026,24.69,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7810103,Quản trị dịch vụ du lịch và lữ hành,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,25.65,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -264,7 +264,7 @@ DCT,Trụ sở chính,7810103,Quản trị dịch vụ du lịch và lữ hành,
 DCT,Trụ sở chính,7810103,Quản trị dịch vụ du lịch và lữ hành,VACT,1200,,2025,776,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7810103,Quản trị dịch vụ du lịch và lữ hành,VACT,1200,,2026,762.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7810201,Quản trị khách sạn,THPT,30,,2025,23.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7810201,Quản trị khách sạn,THPT,30,,2026,21.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7810201,Quản trị khách sạn,THPT,30,,2026,21.5,D01;C03;D15;C00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7810201,Quản trị khách sạn,HOCBA,30,,2025,25.3,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7810201,Quản trị khách sạn,HOCBA,30,,2026,24.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7810201,Quản trị khách sạn,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,25.05,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -272,7 +272,7 @@ DCT,Trụ sở chính,7810201,Quản trị khách sạn,KHAC,30,Thi ĐGNL chuyê
 DCT,Trụ sở chính,7810201,Quản trị khách sạn,VACT,1200,,2025,752,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7810201,Quản trị khách sạn,VACT,1200,,2026,750,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7810202,Quản trị nhà hàng và dịch vụ ăn uống,THPT,30,,2025,23.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7810202,Quản trị nhà hàng và dịch vụ ăn uống,THPT,30,,2026,21,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7810202,Quản trị nhà hàng và dịch vụ ăn uống,THPT,30,,2026,21,D01;C03;D15;C00,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7810202,Quản trị nhà hàng và dịch vụ ăn uống,HOCBA,30,,2025,25.3,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7810202,Quản trị nhà hàng và dịch vụ ăn uống,HOCBA,30,,2026,24.13,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7810202,Quản trị nhà hàng và dịch vụ ăn uống,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,25.05,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -280,7 +280,7 @@ DCT,Trụ sở chính,7810202,Quản trị nhà hàng và dịch vụ ăn uống
 DCT,Trụ sở chính,7810202,Quản trị nhà hàng và dịch vụ ăn uống,VACT,1200,,2025,752,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7810202,Quản trị nhà hàng và dịch vụ ăn uống,VACT,1200,,2026,737.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7819009,Khoa học dinh dưỡng và ẩm thực,THPT,30,,2025,19,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7819009,Khoa học dinh dưỡng và ẩm thực,THPT,30,,2026,19.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7819009,Khoa học dinh dưỡng và ẩm thực,THPT,30,,2026,19.5,B00;A01;C02;D07,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7819009,Khoa học dinh dưỡng và ẩm thực,HOCBA,30,,2025,21,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7819009,Khoa học dinh dưỡng và ẩm thực,HOCBA,30,,2026,23,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7819009,Khoa học dinh dưỡng và ẩm thực,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,20.75,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -288,7 +288,7 @@ DCT,Trụ sở chính,7819009,Khoa học dinh dưỡng và ẩm thực,KHAC,30,T
 DCT,Trụ sở chính,7819009,Khoa học dinh dưỡng và ẩm thực,VACT,1200,,2025,620,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7819009,Khoa học dinh dưỡng và ẩm thực,VACT,1200,,2026,700,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7819010,Khoa học chế biến món ăn,THPT,30,,2025,21,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7819010,Khoa học chế biến món ăn,THPT,30,,2026,19.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7819010,Khoa học chế biến món ăn,THPT,30,,2026,19.5,B00;A01;C02;D07,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7819010,Khoa học chế biến món ăn,HOCBA,30,,2025,23,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7819010,Khoa học chế biến món ăn,HOCBA,30,,2026,23,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7819010,Khoa học chế biến món ăn,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,22.5,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
@@ -296,33 +296,33 @@ DCT,Trụ sở chính,7819010,Khoa học chế biến món ăn,KHAC,30,Thi ĐGNL
 DCT,Trụ sở chính,7819010,Khoa học chế biến món ăn,VACT,1200,,2025,660,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7819010,Khoa học chế biến món ăn,VACT,1200,,2026,700,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7850101,Quản lý tài nguyên và môi trường,THPT,30,,2025,17,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,7850101,Quản lý tài nguyên và môi trường,THPT,30,,2026,18,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,7850101,Quản lý tài nguyên và môi trường,THPT,30,,2026,18,B00;A01;A00;D07,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,7850101,Quản lý tài nguyên và môi trường,HOCBA,30,,2025,20.33,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,7850101,Quản lý tài nguyên và môi trường,HOCBA,30,,2026,21.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,7850101,Quản lý tài nguyên và môi trường,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2025,20.25,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
 DCT,Trụ sở chính,7850101,Quản lý tài nguyên và môi trường,KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2026,20.75,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
 DCT,Trụ sở chính,7850101,Quản lý tài nguyên và môi trường,VACT,1200,,2025,607,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
 DCT,Trụ sở chính,7850101,Quản lý tài nguyên và môi trường,VACT,1200,,2026,650,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
-DCT,Trụ sở chính,BL7220204,"Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Ngôn ngữ và Văn hóa Bắc Kinh, Trung Quốc)",THPT,30,,2026,20,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,BL7220204,"Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Ngôn ngữ và Văn hóa Bắc Kinh, Trung Quốc)",THPT,30,,2026,20,A00;A01;B00;B08;C00;C01;C02;C03;D01;D07;D09;D14;D15;X01;X26,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,BL7220204,"Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Ngôn ngữ và Văn hóa Bắc Kinh, Trung Quốc)",HOCBA,30,,2026,23.38,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,BL7220204,"Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Ngôn ngữ và Văn hóa Bắc Kinh, Trung Quốc)",KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2026,22.75,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
 DCT,Trụ sở chính,BL7220204,"Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Ngôn ngữ và Văn hóa Bắc Kinh, Trung Quốc)",VACT,1200,,2026,712.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
-DCT,Trụ sở chính,CU7220204,"Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Văn hóa Trung Quốc, Đài Loan)",THPT,30,,2026,19.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,CU7220204,"Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Văn hóa Trung Quốc, Đài Loan)",THPT,30,,2026,19.5,A00;A01;B00;B08;C00;C01;C02;C03;D01;D07;D09;D14;D15;X01;X26,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,CU7220204,"Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Văn hóa Trung Quốc, Đài Loan)",HOCBA,30,,2026,23,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,CU7220204,"Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Văn hóa Trung Quốc, Đài Loan)",KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2026,22.5,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
 DCT,Trụ sở chính,CU7220204,"Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Văn hóa Trung Quốc, Đài Loan)",VACT,1200,,2026,700,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
-DCT,Trụ sở chính,CU7340120,"Kinh doanh quốc tế (liên kết quốc tế - ĐH Văn hóa Trung Quốc, Đài Loan)",THPT,30,,2026,16,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,CU7340120,"Kinh doanh quốc tế (liên kết quốc tế - ĐH Văn hóa Trung Quốc, Đài Loan)",THPT,30,,2026,16,A00;A01;B00;B08;C00;C01;C02;C03;D01;D07;D09;D14;D15;X01;X26,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,CU7340120,"Kinh doanh quốc tế (liên kết quốc tế - ĐH Văn hóa Trung Quốc, Đài Loan)",HOCBA,30,,2026,20,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,CU7340120,"Kinh doanh quốc tế (liên kết quốc tế - ĐH Văn hóa Trung Quốc, Đài Loan)",KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2026,20,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
 DCT,Trụ sở chính,CU7340120,"Kinh doanh quốc tế (liên kết quốc tế - ĐH Văn hóa Trung Quốc, Đài Loan)",VACT,1200,,2026,600,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,LK7220204,Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Lỗ Đông Trung Quốc),THPT,30,,2025,20,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,LK7220204,Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Lỗ Đông Trung Quốc),THPT,30,,2026,16,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,LK7220204,Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Lỗ Đông Trung Quốc),THPT,30,,2026,16,A00;A01;B00;B08;C00;C01;C02;C03;D01;D07;D09;D14;D15;X01;X26,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,LK7220204,Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Lỗ Đông Trung Quốc),HOCBA,30,,2025,22,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,LK7220204,Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Lỗ Đông Trung Quốc),HOCBA,30,,2026,20,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,LK7220204,Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Lỗ Đông Trung Quốc),KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2026,20,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"
 DCT,Trụ sở chính,LK7220204,Ngôn ngữ Trung Quốc (liên kết quốc tế - ĐH Lỗ Đông Trung Quốc),VACT,1200,,2026,600,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,LK7340101,"Quản trị kinh doanh (liên kết quốc tế - ĐH Shinawatra, Thái Lan)",THPT,30,,2025,16,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,
-DCT,Trụ sở chính,LK7340101,"Quản trị kinh doanh (liên kết quốc tế - ĐH Shinawatra, Thái Lan)",THPT,30,,2026,16,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
+DCT,Trụ sở chính,LK7340101,"Quản trị kinh doanh (liên kết quốc tế - ĐH Shinawatra, Thái Lan)",THPT,30,,2026,16,A00;A01;B00;B08;C00;C01;C02;C03;D01;D07;D09;D14;D15;X01;X26,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,
 DCT,Trụ sở chính,LK7340101,"Quản trị kinh doanh (liên kết quốc tế - ĐH Shinawatra, Thái Lan)",HOCBA,30,,2025,20,,,,https://ts.huit.edu.vn/quocte/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2025,Học bạ THPT
 DCT,Trụ sở chính,LK7340101,"Quản trị kinh doanh (liên kết quốc tế - ĐH Shinawatra, Thái Lan)",HOCBA,30,,2026,20,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,Học bạ THPT
 DCT,Trụ sở chính,LK7340101,"Quản trị kinh doanh (liên kết quốc tế - ĐH Shinawatra, Thái Lan)",KHAC,30,Thi ĐGNL chuyên biệt ĐH Sư phạm TP.HCM,2026,20,,,,https://ts.huit.edu.vn/tin-tuyen-sinh/diem-chuan-truong-dai-hoc-cong-thuong-tp-hcm-nam-2026,"Điểm thi ĐGNL chuyên biệt của Trường ĐH Sư phạm TP.HCM kết hợp học bạ; thang suy từ số liệu, thông báo không ghi"

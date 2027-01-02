@@ -1,18 +1,18 @@
 ma_truong,co_so,ma_nganh,ten_nganh,phuong_thuc,thang_diem,doi_tuong,nam,diem_chuan,to_hop,chi_tieu,diem_san,nguon_url,ghi_chu
 DDY,Trụ sở chính,7720101,Y khoa,THPT,30,,2025,23.00,,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/15062,
-DDY,Trụ sở chính,7720101,Y khoa,THPT,30,,2026,24.24,,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/19567,
+DDY,Trụ sở chính,7720101,Y khoa,THPT,30,,2026,24.24,B00;B08,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/19567,
 DDY,Trụ sở chính,7720501,Răng - Hàm - Mặt,THPT,30,,2025,23.23,,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/15062,
-DDY,Trụ sở chính,7720501,Răng - Hàm - Mặt,THPT,30,,2026,24.44,,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/19567,
+DDY,Trụ sở chính,7720501,Răng - Hàm - Mặt,THPT,30,,2026,24.44,B00;B08,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/19567,
 DDY,Trụ sở chính,7720201,Dược học,THPT,30,,2025,19.50,,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/15062,
-DDY,Trụ sở chính,7720201,Dược học,THPT,30,,2026,21.00,,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/19567,
+DDY,Trụ sở chính,7720201,Dược học,THPT,30,,2026,21.00,B00;B08;D07;A00,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/19567,
 DDY,Trụ sở chính,7720301,Điều dưỡng,THPT,30,,2025,18.80,,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/15062,
-DDY,Trụ sở chính,7720301,Điều dưỡng,THPT,30,,2026,23.79,,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/19567,
+DDY,Trụ sở chính,7720301,Điều dưỡng,THPT,30,,2026,23.79,B00;B08;A00;D07,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/19567,
 DDY,Trụ sở chính,7720601,Kỹ thuật xét nghiệm y học,THPT,30,,2025,19.85,,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/15062,
-DDY,Trụ sở chính,7720601,Kỹ thuật xét nghiệm y học,THPT,30,,2026,23.96,,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/19567,
+DDY,Trụ sở chính,7720601,Kỹ thuật xét nghiệm y học,THPT,30,,2026,23.96,B00;B08;A00;D07,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/19567,
 DDY,Trụ sở chính,7720203,Hóa dược,THPT,30,,2025,16.50,,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/15062,
-DDY,Trụ sở chính,7720203,Hóa dược,THPT,30,,2026,18.75,,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/19567,
+DDY,Trụ sở chính,7720203,Hóa dược,THPT,30,,2026,18.75,B00;B08;D07;A00;A01,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/19567,
 DDY,Trụ sở chính,7310401,Tâm lý học (định hướng lâm sàng),THPT,30,,2025,17.70,,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/15062,
-DDY,Trụ sở chính,7310401,Tâm lý học (định hướng lâm sàng),THPT,30,,2026,22.00,,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/19567,
+DDY,Trụ sở chính,7310401,Tâm lý học (định hướng lâm sàng),THPT,30,,2026,22.00,B00;B08;B03;D01,,,https://ts.udn.vn/DHCD/Chinhquy/diemchuan/19567,
 DDY,Trụ sở chính,7720101,Y khoa,THPT,30,,2024,25.55,,,,https://vnexpress.net/diem-chuan-dai-hoc-da-nang-4781840.html,"Nguồn báo chí: VnExpress, không phải trang của trường"
 DDY,Trụ sở chính,7720201,Dược học,THPT,30,,2024,24.45,,,,https://vnexpress.net/diem-chuan-dai-hoc-da-nang-4781840.html,"Nguồn báo chí: VnExpress, không phải trang của trường"
 DDY,Trụ sở chính,7720301,Điều dưỡng,THPT,30,,2024,22.65,,,,https://vnexpress.net/diem-chuan-dai-hoc-da-nang-4781840.html,"Nguồn báo chí: VnExpress, không phải trang của trường"

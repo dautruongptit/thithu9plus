@@ -1,6 +1,6 @@
 ma_truong,co_so,ma_nganh,ten_nganh,phuong_thuc,thang_diem,doi_tuong,nam,diem_chuan,to_hop,chi_tieu,diem_san,nguon_url,ghi_chu
 HSU,Trụ sở chính,7480201,Công nghệ thông tin,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7480201,Công nghệ thông tin,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7480201,Công nghệ thông tin,THPT,30,,2026,15,A00;A01;B03;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7480201,Công nghệ thông tin,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7480201,Công nghệ thông tin,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7480201,Công nghệ thông tin,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -11,7 +11,7 @@ HSU,Trụ sở chính,7480201,Công nghệ thông tin,KHAC,30,Xét tuyển thẳ
 HSU,Trụ sở chính,7480201,Công nghệ thông tin,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7480201,Công nghệ thông tin,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7480107,Trí tuệ nhân tạo,THPT,30,,2025,16,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7480107,Trí tuệ nhân tạo,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7480107,Trí tuệ nhân tạo,THPT,30,,2026,15,A00;A01;B03;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7480107,Trí tuệ nhân tạo,HOCBA,30,,2025,18.73,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7480107,Trí tuệ nhân tạo,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7480107,Trí tuệ nhân tạo,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -22,7 +22,7 @@ HSU,Trụ sở chính,7480107,Trí tuệ nhân tạo,KHAC,30,Xét tuyển thẳn
 HSU,Trụ sở chính,7480107,Trí tuệ nhân tạo,VACT,1200,,2025,626,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7480107,Trí tuệ nhân tạo,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7480103,Kỹ thuật phần mềm,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7480103,Kỹ thuật phần mềm,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7480103,Kỹ thuật phần mềm,THPT,30,,2026,15,A00;A01;B03;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7480103,Kỹ thuật phần mềm,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7480103,Kỹ thuật phần mềm,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7480103,Kỹ thuật phần mềm,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -32,14 +32,14 @@ HSU,Trụ sở chính,7480103,Kỹ thuật phần mềm,KHAC,30,Điểm phỏng 
 HSU,Trụ sở chính,7480103,Kỹ thuật phần mềm,KHAC,30,Xét tuyển thẳng,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7480103,Kỹ thuật phần mềm,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7480103,Kỹ thuật phần mềm,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
-HSU,Trụ sở chính,7480208,An ninh mạng,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7480208,An ninh mạng,THPT,30,,2026,15,A00;A01;B03;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7480208,An ninh mạng,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7480208,An ninh mạng,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7480208,An ninh mạng,KHAC,30,Điểm phỏng vấn,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7480208,An ninh mạng,KHAC,30,Xét tuyển thẳng,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7480208,An ninh mạng,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340412,Quản trị sự kiện,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7340412,Quản trị sự kiện,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7340412,Quản trị sự kiện,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;D09;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340412,Quản trị sự kiện,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340412,Quản trị sự kiện,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340412,Quản trị sự kiện,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -50,7 +50,7 @@ HSU,Trụ sở chính,7340412,Quản trị sự kiện,KHAC,30,Xét tuyển th�
 HSU,Trụ sở chính,7340412,Quản trị sự kiện,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7340412,Quản trị sự kiện,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7810201,Quản trị khách sạn,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7810201,Quản trị khách sạn,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7810201,Quản trị khách sạn,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;D09;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7810201,Quản trị khách sạn,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7810201,Quản trị khách sạn,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7810201,Quản trị khách sạn,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -61,7 +61,7 @@ HSU,Trụ sở chính,7810201,Quản trị khách sạn,KHAC,30,Xét tuyển th�
 HSU,Trụ sở chính,7810201,Quản trị khách sạn,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7810201,Quản trị khách sạn,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7810202,Quản trị nhà hàng và DV Ăn uống,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7810202,Quản trị nhà hàng và DV Ăn uống,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7810202,Quản trị nhà hàng và DV Ăn uống,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;D09;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7810202,Quản trị nhà hàng và DV Ăn uống,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7810202,Quản trị nhà hàng và DV Ăn uống,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7810202,Quản trị nhà hàng và DV Ăn uống,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -72,7 +72,7 @@ HSU,Trụ sở chính,7810202,Quản trị nhà hàng và DV Ăn uống,KHAC,30,
 HSU,Trụ sở chính,7810202,Quản trị nhà hàng và DV Ăn uống,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7810202,Quản trị nhà hàng và DV Ăn uống,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7810103,Quản trị Dịch vụ du lịch và lữ hành,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7810103,Quản trị Dịch vụ du lịch và lữ hành,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7810103,Quản trị Dịch vụ du lịch và lữ hành,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;D09;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7810103,Quản trị Dịch vụ du lịch và lữ hành,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7810103,Quản trị Dịch vụ du lịch và lữ hành,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7810103,Quản trị Dịch vụ du lịch và lữ hành,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -83,7 +83,7 @@ HSU,Trụ sở chính,7810103,Quản trị Dịch vụ du lịch và lữ hành,
 HSU,Trụ sở chính,7810103,Quản trị Dịch vụ du lịch và lữ hành,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7810103,Quản trị Dịch vụ du lịch và lữ hành,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340101,Quản trị kinh doanh,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7340101,Quản trị kinh doanh,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7340101,Quản trị kinh doanh,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340101,Quản trị kinh doanh,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340101,Quản trị kinh doanh,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340101,Quản trị kinh doanh,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -94,7 +94,7 @@ HSU,Trụ sở chính,7340101,Quản trị kinh doanh,KHAC,30,Xét tuyển thẳ
 HSU,Trụ sở chính,7340101,Quản trị kinh doanh,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7340101,Quản trị kinh doanh,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340404,Quản trị nhân lực,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7340404,Quản trị nhân lực,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7340404,Quản trị nhân lực,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340404,Quản trị nhân lực,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340404,Quản trị nhân lực,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340404,Quản trị nhân lực,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -105,7 +105,7 @@ HSU,Trụ sở chính,7340404,Quản trị nhân lực,KHAC,30,Xét tuyển th�
 HSU,Trụ sở chính,7340404,Quản trị nhân lực,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7340404,Quản trị nhân lực,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340201,Tài chính – Ngân hàng,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7340201,Tài chính – Ngân hàng,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7340201,Tài chính – Ngân hàng,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340201,Tài chính – Ngân hàng,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340201,Tài chính – Ngân hàng,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340201,Tài chính – Ngân hàng,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -116,7 +116,7 @@ HSU,Trụ sở chính,7340201,Tài chính – Ngân hàng,KHAC,30,Xét tuyển t
 HSU,Trụ sở chính,7340201,Tài chính – Ngân hàng,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7340201,Tài chính – Ngân hàng,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340301,Kế toán,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7340301,Kế toán,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7340301,Kế toán,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340301,Kế toán,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340301,Kế toán,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340301,Kế toán,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -127,7 +127,7 @@ HSU,Trụ sở chính,7340301,Kế toán,KHAC,30,Xét tuyển thẳng,2026,18,,,
 HSU,Trụ sở chính,7340301,Kế toán,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7340301,Kế toán,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340205,Công nghệ tài chính,THPT,30,,2025,17,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7340205,Công nghệ tài chính,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7340205,Công nghệ tài chính,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340205,Công nghệ tài chính,HOCBA,30,,2025,19.45,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340205,Công nghệ tài chính,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340205,Công nghệ tài chính,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -138,7 +138,7 @@ HSU,Trụ sở chính,7340205,Công nghệ tài chính,KHAC,30,Xét tuyển th�
 HSU,Trụ sở chính,7340205,Công nghệ tài chính,VACT,1200,,2025,652,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7340205,Công nghệ tài chính,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7310113,Kinh tế thể thao,THPT,30,,2025,17,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7310113,Kinh tế thể thao,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7310113,Kinh tế thể thao,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7310113,Kinh tế thể thao,HOCBA,30,,2025,19.45,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7310113,Kinh tế thể thao,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7310113,Kinh tế thể thao,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -149,7 +149,7 @@ HSU,Trụ sở chính,7310113,Kinh tế thể thao,KHAC,30,Xét tuyển thẳng,
 HSU,Trụ sở chính,7310113,Kinh tế thể thao,VACT,1200,,2025,652,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7310113,Kinh tế thể thao,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340120,Kinh doanh quốc tế,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7340120,Kinh doanh quốc tế,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7340120,Kinh doanh quốc tế,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340120,Kinh doanh quốc tế,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340120,Kinh doanh quốc tế,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340120,Kinh doanh quốc tế,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -160,7 +160,7 @@ HSU,Trụ sở chính,7340120,Kinh doanh quốc tế,KHAC,30,Xét tuyển thẳn
 HSU,Trụ sở chính,7340120,Kinh doanh quốc tế,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7340120,Kinh doanh quốc tế,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340122,Thương mại điện tử,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7340122,Thương mại điện tử,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7340122,Thương mại điện tử,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340122,Thương mại điện tử,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340122,Thương mại điện tử,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340122,Thương mại điện tử,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -171,7 +171,7 @@ HSU,Trụ sở chính,7340122,Thương mại điện tử,KHAC,30,Xét tuyển t
 HSU,Trụ sở chính,7340122,Thương mại điện tử,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7340122,Thương mại điện tử,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7510605,Logistics và QL chuỗi cung ứng,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7510605,Logistics và QL chuỗi cung ứng,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7510605,Logistics và QL chuỗi cung ứng,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;D09;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7510605,Logistics và QL chuỗi cung ứng,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7510605,Logistics và QL chuỗi cung ứng,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7510605,Logistics và QL chuỗi cung ứng,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -182,23 +182,23 @@ HSU,Trụ sở chính,7510605,Logistics và QL chuỗi cung ứng,KHAC,30,Xét t
 HSU,Trụ sở chính,7510605,Logistics và QL chuỗi cung ứng,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7510605,Logistics và QL chuỗi cung ứng,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7380101,Luật,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7380101,Luật,THPT,30,,2026,20,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7380101,Luật,THPT,30,,2026,20,A00;A01;B03;C00;C01;C02;C03;C04;D01;D09;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7380101,Luật,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7380101,Luật,HOCBA,30,,2026,22.45,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7380101,Luật,KHAC,30,Điểm phỏng vấn,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7380101,Luật,KHAC,30,Xét tuyển thẳng,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7380101,Luật,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7380107,Luật kinh tế,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7380107,Luật kinh tế,THPT,30,,2026,20,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7380107,Luật kinh tế,THPT,30,,2026,20,A00;A01;B03;C00;C01;C02;C03;C04;D01;D09;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7380107,Luật kinh tế,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7380107,Luật kinh tế,HOCBA,30,,2026,22.45,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7380107,Luật kinh tế,KHAC,30,Điểm phỏng vấn,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7380107,Luật kinh tế,KHAC,30,Xét tuyển thẳng,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7380107,Luật kinh tế,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7380108,Luật quốc tế,THPT,30,,2026,20,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7380108,Luật quốc tế,THPT,30,,2026,20,A00;A01;B03;C00;C01;C02;C03;C04;D01;D09;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7380108,Luật quốc tế,HOCBA,30,,2026,22.45,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340115,Marketing,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7340115,Marketing,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7340115,Marketing,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340115,Marketing,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340115,Marketing,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340115,Marketing,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -209,7 +209,7 @@ HSU,Trụ sở chính,7340115,Marketing,KHAC,30,Xét tuyển thẳng,2026,18,,,,
 HSU,Trụ sở chính,7340115,Marketing,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7340115,Marketing,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340410,Quản trị công nghệ truyền thông,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7340410,Quản trị công nghệ truyền thông,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7340410,Quản trị công nghệ truyền thông,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340410,Quản trị công nghệ truyền thông,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340410,Quản trị công nghệ truyền thông,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340410,Quản trị công nghệ truyền thông,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -220,7 +220,7 @@ HSU,Trụ sở chính,7340410,Quản trị công nghệ truyền thông,KHAC,30,
 HSU,Trụ sở chính,7340410,Quản trị công nghệ truyền thông,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7340410,Quản trị công nghệ truyền thông,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340114,Digital Marketing,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7340114,Digital Marketing,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7340114,Digital Marketing,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7340114,Digital Marketing,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340114,Digital Marketing,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7340114,Digital Marketing,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -231,7 +231,7 @@ HSU,Trụ sở chính,7340114,Digital Marketing,KHAC,30,Xét tuyển thẳng,202
 HSU,Trụ sở chính,7340114,Digital Marketing,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7340114,Digital Marketing,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7320104,Truyền thông đa phương tiện,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7320104,Truyền thông đa phương tiện,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7320104,Truyền thông đa phương tiện,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;D09;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7320104,Truyền thông đa phương tiện,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7320104,Truyền thông đa phương tiện,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7320104,Truyền thông đa phương tiện,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -242,7 +242,7 @@ HSU,Trụ sở chính,7320104,Truyền thông đa phương tiện,KHAC,30,Xét t
 HSU,Trụ sở chính,7320104,Truyền thông đa phương tiện,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7320104,Truyền thông đa phương tiện,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7320108,Quan hệ công chúng,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7320108,Quan hệ công chúng,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7320108,Quan hệ công chúng,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;D09;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7320108,Quan hệ công chúng,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7320108,Quan hệ công chúng,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7320108,Quan hệ công chúng,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -253,7 +253,7 @@ HSU,Trụ sở chính,7320108,Quan hệ công chúng,KHAC,30,Xét tuyển thẳn
 HSU,Trụ sở chính,7320108,Quan hệ công chúng,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7320108,Quan hệ công chúng,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7210404,Thiết kế thời trang,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7210404,Thiết kế thời trang,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7210404,Thiết kế thời trang,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;D09;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7210404,Thiết kế thời trang,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7210404,Thiết kế thời trang,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7210404,Thiết kế thời trang,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -264,7 +264,7 @@ HSU,Trụ sở chính,7210404,Thiết kế thời trang,KHAC,30,Xét tuyển th�
 HSU,Trụ sở chính,7210404,Thiết kế thời trang,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7210404,Thiết kế thời trang,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7210403,Thiết kế đồ họa,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7210403,Thiết kế đồ họa,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7210403,Thiết kế đồ họa,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;D09;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7210403,Thiết kế đồ họa,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7210403,Thiết kế đồ họa,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7210403,Thiết kế đồ họa,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -275,7 +275,7 @@ HSU,Trụ sở chính,7210403,Thiết kế đồ họa,KHAC,30,Xét tuyển th�
 HSU,Trụ sở chính,7210403,Thiết kế đồ họa,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7210403,Thiết kế đồ họa,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7210408,Nghệ thuật số,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7210408,Nghệ thuật số,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7210408,Nghệ thuật số,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;D09;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7210408,Nghệ thuật số,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7210408,Nghệ thuật số,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7210408,Nghệ thuật số,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -286,7 +286,7 @@ HSU,Trụ sở chính,7210408,Nghệ thuật số,KHAC,30,Xét tuyển thẳng,2
 HSU,Trụ sở chính,7210408,Nghệ thuật số,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7210408,Nghệ thuật số,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7580108,Thiết kế nội thất,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7580108,Thiết kế nội thất,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7580108,Thiết kế nội thất,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;D09;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7580108,Thiết kế nội thất,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7580108,Thiết kế nội thất,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7580108,Thiết kế nội thất,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -297,7 +297,7 @@ HSU,Trụ sở chính,7580108,Thiết kế nội thất,KHAC,30,Xét tuyển th�
 HSU,Trụ sở chính,7580108,Thiết kế nội thất,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7580108,Thiết kế nội thất,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7220201,Ngôn ngữ Anh,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7220201,Ngôn ngữ Anh,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7220201,Ngôn ngữ Anh,THPT,30,,2026,15,A01;B03;C01;C02;C03;C04;D01;D14;D15;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7220201,Ngôn ngữ Anh,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7220201,Ngôn ngữ Anh,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7220201,Ngôn ngữ Anh,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -308,7 +308,7 @@ HSU,Trụ sở chính,7220201,Ngôn ngữ Anh,KHAC,30,Xét tuyển thẳng,2026,
 HSU,Trụ sở chính,7220201,Ngôn ngữ Anh,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7220201,Ngôn ngữ Anh,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,THPT,30,,2026,15,A01;B03;C01;C02;C03;C04;D01;D04;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -319,7 +319,7 @@ HSU,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,KHAC,30,Xét tuyển th�
 HSU,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7220204,Ngôn ngữ Trung Quốc,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7220210,Ngôn ngữ Hàn Quốc,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7220210,Ngôn ngữ Hàn Quốc,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7220210,Ngôn ngữ Hàn Quốc,THPT,30,,2026,15,A01;B03;C01;C02;C03;C04;D01;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7220210,Ngôn ngữ Hàn Quốc,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7220210,Ngôn ngữ Hàn Quốc,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7220210,Ngôn ngữ Hàn Quốc,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
@@ -330,7 +330,7 @@ HSU,Trụ sở chính,7220210,Ngôn ngữ Hàn Quốc,KHAC,30,Xét tuyển thẳ
 HSU,Trụ sở chính,7220210,Ngôn ngữ Hàn Quốc,VACT,1200,,2025,600,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
 HSU,Trụ sở chính,7220210,Ngôn ngữ Hàn Quốc,VACT,1200,,2026,600,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7310401,Tâm lý học,THPT,30,,2025,15,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,
-HSU,Trụ sở chính,7310401,Tâm lý học,THPT,30,,2026,15,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
+HSU,Trụ sở chính,7310401,Tâm lý học,THPT,30,,2026,15,A00;A01;B03;C00;C01;C02;C03;C04;D01;D09;X01;X02;X03;X04,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,
 HSU,Trụ sở chính,7310401,Tâm lý học,HOCBA,30,,2025,18,,,,https://www.hoasen.edu.vn/truong-dh-hoa-sen-cong-bo-diem-trung-tuyen-2025/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7310401,Tâm lý học,HOCBA,30,,2026,18,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,"Thang suy từ số liệu, thông báo không ghi"
 HSU,Trụ sở chính,7310401,Tâm lý học,HSA,150,,2026,75,,,,https://www.hoasen.edu.vn/dai-hoc-hoa-sen-cong-bo-diem-chuan-trung-tuyen-dai-hoc-chinh-quy-nam-2026/,

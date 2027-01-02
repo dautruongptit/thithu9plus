@@ -104,3 +104,10 @@ Số trường xong, số dòng theo năm, kết quả `kiem_tra.py`, những g�
 - `da-kiem-tra.csv` ghi từng trường và từng năm đã soát, kèm mã băm của đúng các dòng đã soát. Chỉ các dòng đó được nạp. Thêm năm mới vào tệp thì năm đó chờ soát; sửa dòng của năm đã soát thì việc nạp dừng lại cho đến khi soát lại.
 - Sửa một tệp đã soát thì báo cho phiên chính soát lại; `tao_sql.py` sẽ dừng nếu nội dung đã đổi.
 - `python -I tao_sql.py` viết ra `R__admission_data.sql` của school-service; Flyway tự chạy lại khi tệp đó đổi.
+
+## Tổ hợp xét tuyển (`to-hop/<MÃ>.csv`)
+
+Nhiều bảng điểm chuẩn không ghi tổ hợp, nên tổ hợp lấy từ thông tin tuyển sinh của trường được lưu riêng:
+`ma_truong,nam,ma_nganh,to_hop,nguon_url` (`to_hop` ngăn bằng `;`). Giá trị được chép vào cột `to_hop` của
+`diem/` cho đúng năm và đúng mã ngành, chỉ với phương thức `THPT`, `THPT40`, `TONGHOP`, và chỉ khi ô đó đang
+trống. Không chép tổ hợp của năm này sang năm khác. Sau khi chép phải soát và đánh dấu lại trong `da-kiem-tra.csv`.
