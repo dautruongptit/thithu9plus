@@ -24,7 +24,7 @@ export default function NotificationsPage() {
 
   return (
     <Page title="Thông báo">
-      <div className="mx-auto max-w-2xl">
+      <div>
         <Crumbs items={[["Trang chủ", "#/"], ["Thông báo"]]} />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl">Thông báo</h1>

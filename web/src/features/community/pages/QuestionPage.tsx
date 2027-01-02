@@ -28,7 +28,7 @@ export default function QuestionPage({ id, editing = false }: { id: string; edit
   if (!post) {
     return (
       <Page title="Bài viết">
-        <div className="mx-auto max-w-3xl">
+        <div>
           {crumbs}
           <Card className="p-8 text-center text-sm">
             {!error ? <p role="status">Đang tải…</p> : (
@@ -50,7 +50,7 @@ export default function QuestionPage({ id, editing = false }: { id: string; edit
 
   return (
     <Page title={post.title}>
-      <div className="mx-auto max-w-3xl">
+      <div>
         {crumbs}
         <Card as="article" className="p-4 md:px-6 md:py-5">
           <PostHeader post={post}>

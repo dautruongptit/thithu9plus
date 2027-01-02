@@ -158,7 +158,7 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
   return (
     <div className={`min-h-screen transition-colors ${D ? "bg-ink text-slate-100" : "bg-paper text-ink"}`}>
       <header className={`sticky top-0 z-40 border-b backdrop-blur-xl ${D ? "border-slate-700 bg-ink/90" : "border-line bg-white/90"}`}>
-        <div className="mx-auto flex h-14 max-w-[1320px] items-center gap-2 px-3 md:h-16 md:gap-4 md:px-8">
+        <div className="mx-auto flex h-14 max-w-[1080px] items-center gap-2 px-3 md:h-16 md:gap-4 md:px-8">
           <button type="button" onClick={exit} aria-label="Thoát phòng thi" className={`grid size-11 shrink-0 place-items-center rounded-full border ${edge}`}><Icon n="x" className="size-4" /></button>
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-sm font-extrabold md:text-base">Thi thử {subject}</h1>
@@ -173,7 +173,7 @@ export default function Room({ userId, session, subject, draft, onFinish, onExit
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1320px] px-3 py-4 pb-[calc(7rem+env(safe-area-inset-bottom))] md:px-8 md:py-5 lg:pb-8">
+      <main className="mx-auto max-w-[1080px] px-3 py-4 pb-[calc(7rem+env(safe-area-inset-bottom))] md:px-8 md:py-5 lg:pb-8">
         <div className="grid gap-5 lg:grid-cols-[7fr_3fr]">
           <section aria-label={`${PART_NAME[q.type]} câu ${partNo(questions, cur)}`} className={`min-w-0 rounded-3xl border p-4 [overflow-wrap:anywhere] md:p-8 ${card}`}>
             <div className="flex items-center justify-between gap-3">

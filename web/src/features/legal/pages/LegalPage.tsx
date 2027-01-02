@@ -78,7 +78,7 @@ export default function LegalPage({ kind }: { kind: LegalKind }) {
   return (
     <Page title={doc.title}>
       <Crumbs items={[["Trang chủ", "#/"], [doc.title]]} />
-      <Card as="section" className="mx-auto max-w-3xl p-5 md:p-10">
+      <Card as="section" className="p-5 md:p-10">
         <h1 className="text-2xl">{doc.title}</h1>
         <p className="mt-1 text-xs text-slate-500">Cập nhật ngày {UPDATED}</p>
         <p className="mt-4 text-sm leading-relaxed text-slate-700">{doc.intro}</p>

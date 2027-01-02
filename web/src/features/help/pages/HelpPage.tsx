@@ -30,7 +30,7 @@ const TOPICS: [string, [string, string][]][] = [
 export default function HelpPage() {
   return (
     <Page title="Trợ giúp">
-      <div className="mx-auto max-w-3xl">
+      <div>
         <Crumbs items={[["Trang chủ", "#/"], ["Trợ giúp"]]} />
         <h1 className="sr-only">Trợ giúp</h1>
         <div className="grid gap-6">

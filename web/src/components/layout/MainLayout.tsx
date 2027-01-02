@@ -35,7 +35,7 @@ export default function MainLayout({ route, children }: { route: string; childre
     <div className="flex min-h-dvh flex-col bg-paper">
       <a href="#main" onClick={(e) => { e.preventDefault(); document.querySelector("main")?.scrollIntoView(); }} className="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-white focus:p-3">Bỏ qua đến nội dung</a>
       <header className="sticky top-0 z-50 border-b border-line bg-white/70 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1320px] items-center gap-1.5 px-3 min-[400px]:gap-3 min-[400px]:px-4 md:px-8">
+        <div className="mx-auto flex h-16 max-w-[1080px] items-center gap-1.5 px-3 min-[400px]:gap-3 min-[400px]:px-4 md:px-8">
           <button type="button" className="grid size-11 shrink-0 place-items-center rounded-xl border border-line xl:hidden" onClick={openMenu} aria-expanded={open} aria-label="Mở menu"><Icon n="menu" /></button>
           <a href="#/" aria-label="Sĩ Tử 9+ - Trang chủ" className="inline-flex min-h-11 items-center"><Logo /></a>
           <nav aria-label="Điều hướng chính" className="ml-4 hidden items-center gap-1 xl:flex">

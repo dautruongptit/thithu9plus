@@ -12,7 +12,7 @@ export const action = "inline-flex min-h-11 items-center gap-1.5 rounded-full bo
 export default function Shell({ title, wide = false, trail, children }: { title: string; wide?: boolean; trail?: [string, string?][]; children: ReactNode }) {
   return (
     <Page title={title}>
-      <div className={`mx-auto ${wide ? "max-w-5xl" : "max-w-3xl"}`}>
+      <div>
         <Crumbs items={[["Trang chủ", "#/"], ...(trail ?? [["Cộng đồng", "#" + paths.home] as [string, string]]), [title]]} />
         {children}
       </div>

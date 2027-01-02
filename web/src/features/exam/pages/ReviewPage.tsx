@@ -166,7 +166,7 @@ function Round({ subject }: { subject: { id: number; name: string } }) {
   }));
 
   return (
-    <Card as="section" className="mx-auto mt-2 max-w-3xl p-5 [overflow-wrap:anywhere] md:p-8">
+    <Card as="section" className="mt-2 p-5 [overflow-wrap:anywhere] md:p-8">
       <div className="flex items-center justify-between gap-3">
         <h1 ref={heading} tabIndex={-1} className="text-xl outline-none md:text-2xl">Câu {i + 1}/{count}</h1>
         <span className="text-sm font-bold text-slate-500">Môn {subject.name} còn {round.total - right} câu</span>
