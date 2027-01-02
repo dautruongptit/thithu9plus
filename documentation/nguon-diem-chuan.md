@@ -93,6 +93,13 @@ Một "dòng" là một ngành xét theo một phương thức. Học phí, đá
   Chỉ tiêu, tổ hợp, điểm sàn của QHI, chỉ tiêu của QSB và tổ hợp của NEU cũng khớp. Hai thông báo 2024, 2025 của
   Ngoại thương khóa tải xuống và trang NEU cũ cần trình duyệt, nên phải mở xem trực tiếp.
 
+## Kinh tế Quốc dân: chuyển sang tệp CSV (02/01/2027)
+
+Số của KHA trên web nay lấy từ `du-lieu-tuyen-sinh/diem/KHA.csv`. Năm 2024 chép từ ảnh thông báo điểm chuẩn có dấu
+của trường (Dân trí đăng) và đối chiếu với bảng ba năm của VietnamNet: 66 ngành, gồm 23 ngành thang 40.
+Sửa một số sai của V6: Quản lý công (7340403) 2024 là 26,96, không phải 26,69 (trang nguồn cũ ghi đảo chữ số).
+Luật (7380101) 2025 giữ 26,41; bảng VietnamNet ghi 25,96.
+
 ## Cập nhật sau này
 
 Không sửa V6 sau khi đã chạy trên server. Thêm migration mới và bổ sung nguồn vào file này.

@@ -93,7 +93,7 @@ BKA,Trụ sở chính,IT-E10,Khoa học dữ liệu và Trí tuệ nhân tạo (
 ```
 
 Sáu trường BKA, KHA, NTH, QHI, QSB, DDK đã có điểm trên web (nguồn: `../nguon-diem-chuan.md`): không thu
-thập lại, chỉ khai trong `truong.csv` và bổ sung cơ sở còn thiếu.
+thập lại, chỉ khai trong `truong.csv` và bổ sung cơ sở còn thiếu. Riêng KHA đã chuyển sang `diem/KHA.csv` (đủ 2024-2026).
 
 ## Báo cáo mỗi đợt
 
